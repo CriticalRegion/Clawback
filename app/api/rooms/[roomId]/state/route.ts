@@ -1,5 +1,6 @@
 import { roomFixtures, errorResponse } from "@/lib/fixtures";
 import { getStore, isValidRoom } from "@/lib/store";
+import { publicParticipant } from "@/lib/participants/secret";
 
 export const dynamic = "force-dynamic";
 
@@ -18,5 +19,5 @@ export async function GET(req: Request, { params }: { params: Promise<{ roomId: 
   }
   // Pack ids authorize the offer route: public room state must not carry them (the phone reads its own via /api/participants/:id).
   const room = await getStore().getRoom(roomId, { plan: q.get("plan"), since: q.get("since") });
-  return Response.json({ ...room, participants: room.participants.map((p) => ({ ...p, packId: null })) });
+  return Response.json({ ...room, participants: room.participants.map((p) => ({ ...publicParticipant(p), packId: null })) });
 }

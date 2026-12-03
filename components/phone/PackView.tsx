@@ -7,6 +7,7 @@ import { OPERATOR_NAMES, Translation, englishOf, formatEur, planOperator, quoted
 import { demoOfferText } from "@/lib/wins/demo";
 import WatchOffer from "@/components/phone/WatchOffer";
 import { BadgeCheckIcon, CopyIcon, ExternalLinkIcon } from "@/components/phone/PackIcons";
+import { secretHeader } from "@/components/phone/secret";
 
 type Load = { status: "loading" } | { status: "error" } | { status: "ok"; pack: ProofPack };
 /** "I got an offer": POST /api/participants/:id/offer. rejected = read and checked, not verified (reason in plain words). */
@@ -125,7 +126,7 @@ export default function PackView({ participantId, packId }: { participantId: str
     if (!packId) return;
     try {
       const q = `?participant=${encodeURIComponent(participantId)}${fixture.current ? `&fixture=${encodeURIComponent(fixture.current)}` : ""}`;
-      const r = await fetch(`/api/packs/${encodeURIComponent(packId)}${q}`, { cache: "no-store" });
+      const r = await fetch(`/api/packs/${encodeURIComponent(packId)}${q}`, { cache: "no-store", headers: secretHeader(participantId) });
       if (!r.ok) throw new Error(String(r.status));
       const { pack } = (await r.json()) as PackResponse;
       if (live.current) setLoad({ status: "ok", pack });
@@ -294,7 +295,7 @@ export default function PackView({ participantId, packId }: { participantId: str
     try {
       const r = await fetch(`/api/participants/${encodeURIComponent(participantId)}/offer`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...secretHeader(participantId) },
         body: JSON.stringify({ text: t, demo, packId: packId ?? undefined } satisfies OfferRequest),
       });
       const d = (await r.json().catch(() => null)) as (Partial<OfferResponse> & { error?: string }) | null;

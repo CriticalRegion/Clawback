@@ -2,12 +2,13 @@
 
 import { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { EvidenceResponse, ParticipantResponse } from "@/contracts/api";
+import type { EvidenceResponse, JoinResponse, ParticipantResponse } from "@/contracts/api";
 import type { PriceSource } from "@/contracts/types";
 import GapCard, { OPERATOR_NAMES, planOperator } from "@/components/phone/GapCard";
 import GiftHero from "@/components/phone/GiftHero";
 import MustKeep from "@/components/phone/MustKeep";
 import PackBuy from "@/components/phone/PackBuy";
+import { saveSecret } from "@/components/phone/secret";
 
 type View = { status: "loading" } | { status: "missing" } | { status: "error" } | { status: "ok"; data: ParticipantResponse };
 
@@ -29,7 +30,9 @@ function Unproven({ roomId, operator }: { roomId: string; operator: string }) {
         body: JSON.stringify({ typical: true, country: "FI" }),
       });
       if (!r.ok) throw new Error(String(r.status));
-      router.push(`/p/${encodeURIComponent((await r.json()).participant.id)}`);
+      const { participant, secret } = (await r.json()) as JoinResponse;
+      saveSecret(participant.id, secret);
+      router.push(`/p/${encodeURIComponent(participant.id)}`);
     } catch {
       setBusy(false);
       setFailed(true);
