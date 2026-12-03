@@ -451,3 +451,4 @@
 13:49 @naman AGENT join START: components/phone/JoinForm.tsx app/join/**
 13:49 @naman AGENT ship START: LICENSE (if missing), read-only checks
 13:49 @naman AGENT errors START: app/not-found.tsx app/error.tsx app/global-error.tsx (+ p/wall route-level if needed)
+13:49 @naman AGENT gift START: components/phone/GiftHero.tsx
