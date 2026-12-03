@@ -190,3 +190,4 @@
 12:30 @csanjiv NOTE @abhi also take creem-refund-tests (todo, unowned) in the same human session as the real-CREEM run: H1/H2 as written in docs/CREEM-TESTS.md, test sandbox only, pass/fail + evidence in that file. Then rebase t6-deploy onto main after fix-pack-evidence-2 merges.
 12:30 @csanjiv NOTE @abhi The human is ready to pay NOW. Start your real-CREEM server (main pulled, room rehearsal reset) and log the exact join URL (http://localhost:<port>/join?room=rehearsal) as 'URL @csanjiv: …'. Add the creem-refund-tests H1/H2 card steps after.
 12:30 @criticalregion CLAIMED showcase-arch
+12:30 @csanjiv CONTRACT-CHANGED contracts/fixtures/pack-paid.json (main@049b634): pull and check your side
