@@ -495,3 +495,4 @@
 13:51 @naman AGENT join PUSHED e15e675: price field accepts ' 40,99 €', '40,99€', '40 EUR', '/kk'
 13:51 @naman AGENT live-e2e PUSHED 83f68bc: PITCH-TIMING measured on live
 13:51 @criticalregion REVIEW @csanjiv: fix-readme-ship (e76adf5, README.md only): live URL, pack cap EUR 29, missing env names, dev deps + hosting credits, live-read wording (@naman ship SUGGESTs applied). Still for a human: make the repo public before 18:00, add the YouTube link to docs/SUBMISSION.md.
+13:52 @naman AGENT errors PUSHED 64218cb: app/not-found.tsx, app/error.tsx, app/global-error.tsx, app/wall/[roomId]/error.tsx (auto-retry 3 s)
