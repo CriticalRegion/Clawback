@@ -57,7 +57,7 @@ Next.js, React, TypeScript, Tailwind CSS, lucide-react, qrcode.react, @upstash/r
 
 - **Repo:** https://github.com/CriticalRegion/Clawback (must be public before 18:00)
 - **Video (2 min, YouTube):** _paste the link once the backup video is recorded and uploaded_
-- **Live URL:** _only if the Vercel deploy is up (`docs/DEPLOY.md`); otherwise leave it out_
+- **Live URL:** https://clawback-theta.vercel.app (wall `/wall/demo`, phone `/join?room=demo`; CREEM test mode, `docs/DEPLOY.md`)
 
 ## Team
 
