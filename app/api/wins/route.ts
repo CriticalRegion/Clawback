@@ -1,11 +1,105 @@
-import { fixtures, readJson, errorResponse } from "@/lib/fixtures";
-import type { WinRequest } from "@/contracts/api";
+import { errorResponse, readJson } from "@/lib/fixtures";
+import { computeGap, listPlans } from "@/lib/evidence";
+import { emit, eurShort, getStore, isValidRoom, operatorName } from "@/lib/store";
+import { mintPayForward } from "@/lib/creem/discounts";
+import { checkOffer } from "@/lib/wins";
+import type { WinRequest, WinResponse } from "@/contracts/api";
+import type { Participant, PayForward, Win } from "@/contracts/types";
 
-// FIXTURE: win-verified.json. Real: lib/wins readOffer + matchEvidence, mint CREEM discount, emit win.verified.
+export const dynamic = "force-dynamic";
+
+/** WinRequest plus an optional participantId: the phone that sent it, so their own gift is never offered back to them. */
+type WinBody = WinRequest & { participantId?: string };
+
+const MAX_TEXT = 4000;
+
+// REAL: lib/wins checkOffer reads the offer (Claude; fake: true scripted parse without a key), verifies it in code against the
+// cached evidence, mints a CREEM pay-forward discount, saves the win, emits win.verified + payforward.minted.
 export async function POST(req: Request) {
-  const body = await readJson<WinRequest>(req);
-  if (!body?.roomId || !body.planKey || !body.text) {
-    return errorResponse(400, "roomId, planKey and text are required", "bad_request");
+  const body = await readJson<WinBody>(req);
+  const bad = (m: string) => errorResponse(400, m, "bad_request");
+  if (!body) return bad("JSON body required");
+  const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const roomId = str(body.roomId), planKey = str(body.planKey), text = str(body.text);
+  if (!roomId || !planKey || !text) return bad("roomId, planKey and text are required");
+  if (text.length > MAX_TEXT) return bad(`text is too long (max ${MAX_TEXT} characters)`);
+  if (!isValidRoom(roomId)) return errorResponse(404, `room '${roomId}' not found`, "not_found");
+  const plan = (await listPlans()).find((p) => p.planKey === planKey);
+  if (!plan) return bad(`unknown planKey '${planKey}'`);
+  const receivedAt = str(body.receivedAt) && !Number.isNaN(Date.parse(str(body.receivedAt)))
+    ? str(body.receivedAt) : new Date().toISOString();
+
+  const store = getStore();
+  const room = await store.getRoom(roomId);
+
+  // Who won: the participantId if it's in this room, else the participant whose label starts the win label.
+  const label = str(body.label) || "Teammate (written offer)";
+  const norm = (s: string) => s.trim().toLowerCase();
+  const owner: Participant | null =
+    room.participants.find((p) => p.id === body.participantId) ??
+    room.participants.find((p) => {
+      const l = norm(p.label), w = norm(label);
+      return w === l || w.startsWith(`${l} `) || w.startsWith(`${l} (`) || w.startsWith(`${l} ·`);
+    }) ?? null;
+
+  const read = await checkOffer(text, planKey);
+  const newPriceCents = read.newPriceCents ?? 0;
+  const verified = read.verified && read.matchedSourceId !== null && newPriceCents > 0;
+  const paysNow = owner?.planKey === planKey ? owner.youPayCents : plan.listPriceCents;
+  const saved = verified && paysNow !== null ? Math.max(0, paysNow - newPriceCents) : 0;
+
+  const win: Win = {
+    id: `win_${crypto.randomUUID().replace(/-/g, "").slice(0, 10)}`,
+    roomId, planKey, label,
+    evidence: { kind: "written_offer", text, receivedAt },
+    newPriceCents,
+    matchedSourceId: verified ? read.matchedSourceId : null,
+    verified,
+    fake: read.fake,
+    payForward: null,
+    savedCentsPerMonth: saved,
+  };
+
+  if (!verified) {
+    await store.saveWin(win, owner?.id ?? null);
+    return Response.json({ win } satisfies WinResponse); // 200: not verified, no mint, no event
   }
-  return Response.json(fixtures.winVerified());
+
+  // Verified: mint. A CREEM failure keeps the win (the claw still lands), without a pay-forward.
+  let payForward: PayForward | null = null;
+  let mintError: string | null = null;
+  try {
+    payForward = await mintPayForward(win);
+  } catch (e) {
+    mintError = e instanceof Error ? e.message : String(e);
+    console.error(`[wins] pay-forward mint failed for ${win.id}: ${mintError}`);
+  }
+  win.payForward = payForward;
+
+  try {
+    await store.saveWin(win, owner?.id ?? null);
+  } catch (e) {
+    return errorResponse(502, `could not save the win: ${(e as Error).message}`, "creem_error");
+  }
+  if (owner && owner.state !== "won") {
+    owner.state = "won";
+    await store.saveParticipant(owner);
+  }
+
+  const months = (await computeGap(planKey, newPriceCents)).months || 12;
+  const op = operatorName(planKey);
+  await emit({
+    roomId, type: "win.verified", participantId: owner?.id ?? null,
+    text: `${label.split(" (")[0]}'s written offer matches ${op}'s own price: ${eurShort(saved)}/month clawed back`
+      + (mintError ? " (pay-forward could not be minted: CREEM unavailable)" : ""),
+    amountCents: saved * months,
+  });
+  if (payForward) {
+    await emit({
+      roomId, type: "payforward.minted", participantId: null,
+      text: "Win paid forward: single-use proof pack minted",
+      creem: { kind: "discount", id: payForward.creemDiscountId, redeemCount: 0 },
+    });
+  }
+  return Response.json({ win } satisfies WinResponse);
 }
