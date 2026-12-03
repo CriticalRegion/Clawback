@@ -327,7 +327,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                   </label>
                   <div className="mt-2 flex gap-2">
                     <div
-                      className={`flex h-14 w-36 shrink-0 items-center rounded-control border bg-surface px-3 focus-within:border-scan ${
+                      className={`flex h-14 w-40 shrink-0 items-center rounded-control border bg-surface px-3 focus-within:border-scan ${
                         priceInvalid ? "border-text" : "border-line"
                       }`}
                     >

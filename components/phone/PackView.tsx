@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClientEventRequest, PackResponse, ParticipantResponse } from "@/contracts/api";
 import type { PriceSource, ProofPack } from "@/contracts/types";
-import { OPERATOR_NAMES, formatEur, planOperator, quotedFigure, sourceDate } from "@/components/phone/GapCard";
+import { OPERATOR_NAMES, formatEur, planOperator, quotedFigure, sourceDate, sourcePageNote } from "@/components/phone/GapCard";
 import { BadgeCheckIcon, CopyIcon, ExternalLinkIcon } from "@/components/phone/PackIcons";
 
 type Load = { status: "loading" } | { status: "error" } | { status: "ok"; pack: ProofPack };
@@ -48,6 +48,7 @@ function ProofList({ sources, operatorName }: { sources: PriceSource[]; operator
                   <span className="text-meta text-text-2">{sourceDate(s)}</span>
                 </span>
                 {s.isOperatorOwn && <span className="block text-meta text-text-2">{operatorName}&apos;s own price page</span>}
+                {sourcePageNote(s) && <span className="block text-meta text-text-3">{sourcePageNote(s)}</span>}
                 <span className="mt-1 block text-small text-text">
                   {s.verbatim.campaignPriceCents ? (
                     <Quote text={s.verbatim.campaignPriceCents} />
@@ -184,6 +185,11 @@ export default function PackView({ participantId, packId }: { participantId: str
         ) : (
           <p className="mt-4 text-body text-text-2">
             {paidNoContents ? "Your pack is being filled in. " : ""}This page opens your pack the moment the payment lands.
+          </p>
+        )}
+        {!paidNoContents && pack.priceCents > 0 && (
+          <p className="mt-2 text-small text-text-2">
+            Pay in the CREEM tab: test card 4111 1111 1111 1111, any future date, any CVC. No real money moves.
           </p>
         )}
         <div className="mt-6 space-y-3">
