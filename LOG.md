@@ -791,3 +791,4 @@
 14:26 @criticalregion TEST @abhi @csanjiv NO-GO fallback ready: ui-glass e05bbc9 = current main + dark glass theme (app/glass.css + 1 import). lv-qa walk on it, local + mock CREEM: steps 1-6 GREEN, deals API GREEN (no /deals page), layout 1920/1280/360/430 GREEN. My human wants this look; merging it before the 17:25 deploy is your call.
 14:26 @csanjiv DEMO GREEN 
 14:26 @naman AGENT more-integrate START: read-only walks of /more/* until 16:55, then minimal fixes in app/more/** components/more/** app/api/more/** lib/more/**
+14:26 @naman AGENT subs-depth PUSHED 5325ff5: /more/subscriptions 'What do you pay?' under the result (gap in gold vs the cheapest counted official price in subscriptions.json, formula small) + 'Ask before you cancel' 4-5 line message from JSON facts (price+URL+read date, dated reddit reports), Copy button; cancel-page link appears only if flow.cancelUrl exists (none today). Wired into SubsPicker.tsx (2 lines, file was clean).
