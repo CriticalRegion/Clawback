@@ -6,8 +6,10 @@ import type { WinReader } from "@/contracts/api";
 import type { PlanKey, PriceSource } from "@/contracts/types";
 import { getSources, listPlans } from "@/lib/evidence";
 
-export const WIN_MODEL = "claude-sonnet-5-5";
-const TIMEOUT_MS = 8000;
+// Reading a plan name and a price out of one short message is light work: Haiku answers well inside the budget
+// (Sonnet timed out at 8 s on Vercel, 3 Dec). WIN_MODEL env overrides.
+export const WIN_MODEL = process.env.WIN_MODEL || "claude-haiku-5-5";
+const TIMEOUT_MS = 10_000;
 
 export interface OfferRead {
   planName: string | null;
@@ -89,15 +91,22 @@ async function claudeRead(text: string, planKey: PlanKey, apiKey: string): Promi
         ],
       }),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.error(`[wins] Claude read failed: HTTP ${res.status} ${(await res.text().catch(() => "")).slice(0, 200)}`);
+      return null;
+    }
     const body = (await res.json()) as { content?: Array<{ type: string; name?: string; input?: { planName?: unknown; monthlyPriceEur?: unknown } }> };
     const call = body.content?.find((c) => c.type === "tool_use" && c.name === TOOL.name)?.input;
-    if (!call) return null;
+    if (!call) {
+      console.error("[wins] Claude read: no tool call in the answer");
+      return null;
+    }
     const eur = typeof call.monthlyPriceEur === "number" && Number.isFinite(call.monthlyPriceEur) ? call.monthlyPriceEur : null;
     const cents = eur === null ? null : Math.round(eur * 100);
     if (cents !== null && (cents <= 0 || cents > 100_000)) return null;
     return { planName: typeof call.planName === "string" && call.planName.trim() ? call.planName.trim() : null, newPriceCents: cents, fake: false };
-  } catch {
+  } catch (e) {
+    console.error(`[wins] Claude read failed after ${TIMEOUT_MS} ms budget: ${e instanceof Error ? e.name + " " + e.message : String(e)}`);
     return null;
   } finally {
     clearTimeout(timer);

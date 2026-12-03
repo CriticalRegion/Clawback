@@ -78,7 +78,14 @@ export interface OfferCheck {
   priceCents: number | null;
   kept: boolean;
   /** When kept = false: which must-keep it broke and the clause quoted verbatim from the page. */
-  failed: { mustKeep: MustKeepId; clause: string } | null;
+  failed: {
+    mustKeep: MustKeepId;
+    clause: string;
+    /** Plain-English why, e.g. "Only 50 GB EU data" (optional: UI falls back to clause). */
+    reason?: string;
+    /** Verbatim page quotes behind the reason (several when pages disagree; none when not stated). */
+    quotes?: { host: string; text: string }[];
+  } | null;
 }
 
 /** The proven gap for one participant. Computed only by lib/evidence `computeGap`. */

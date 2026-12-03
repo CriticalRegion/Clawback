@@ -30,7 +30,18 @@ function OfferRow({ offer }: { offer: OfferCheck }) {
         )}
       </div>
       {offer.failed ? (
-        <p className="mt-1 text-small text-text">&ldquo;{offer.failed.clause}&rdquo;</p>
+        <>
+          <p className="mt-1 text-small text-text">{offer.failed.reason ?? offer.failed.clause}</p>
+          {offer.failed.quotes && offer.failed.quotes.length > 0 && (
+            <p className="mt-0.5 text-meta text-text-3">
+              {offer.failed.quotes.map((q, i) => (
+                <span key={i} className="block">
+                  {q.host} &ldquo;{q.text}&rdquo;
+                </span>
+              ))}
+            </p>
+          )}
+        </>
       ) : (
         <p className="mt-1 text-meta text-text-2">Keeps what you need</p>
       )}

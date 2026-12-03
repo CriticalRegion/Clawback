@@ -323,15 +323,14 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                   </p>
                   <label htmlFor={priceId} className="mt-1 block text-meta text-text-2">
                     You pay a month
-                    {listPrice ? ` · ${OPERATOR_NAMES[picked?.operatorId ?? ""] ?? "the operator"}'s list price, change it if you pay something else` : ""}
                   </label>
                   <div className="mt-2 flex gap-2">
                     <div
-                      className={`flex h-14 w-36 shrink-0 items-center rounded-control border bg-surface px-3 focus-within:border-scan ${
+                      className={`flex h-14 w-[10.25rem] shrink-0 items-center rounded-control border bg-surface px-3 focus-within:border-scan ${
                         priceInvalid ? "border-text" : "border-line"
                       }`}
                     >
-                      <span aria-hidden className="font-figure text-[28px] font-medium text-text-2">
+                      <span aria-hidden className="font-figure text-[26px] font-medium text-text-2">
                         €
                       </span>
                       <input
@@ -345,16 +344,24 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                           setFailed(false);
                         }}
                         onFocus={(e) => e.currentTarget.select()}
+                        onPointerUp={(e) => e.currentTarget.select()}
                         aria-describedby={priceInvalid ? `${priceId}-err` : undefined}
                         aria-invalid={priceInvalid}
                         placeholder="40,99"
-                        className="ml-2 h-full min-w-0 flex-1 bg-transparent font-figure text-[28px] font-medium text-you outline-none placeholder:text-text-3 disabled:opacity-60"
+                        className="ml-2 h-full min-w-0 flex-1 bg-transparent font-figure text-[26px] font-medium text-you outline-none placeholder:text-text-3 disabled:opacity-60"
                       />
                     </div>
                     <button type="submit" disabled={disabled || !picked} className={`${BUTTON} flex-1`}>
                       {busy === "check" ? "Checking prices" : "Check my plan"}
                     </button>
                   </div>
+                  {picked?.listPriceCents != null && !priceInvalid && (
+                    <p className="mt-2 truncate text-meta text-text-2">
+                      {listPrice
+                        ? `${OPERATOR_NAMES[picked.operatorId] ?? "The operator"}'s list price. Change it if you pay something else.`
+                        : `${OPERATOR_NAMES[picked.operatorId] ?? "The operator"}'s list price is ${centsToInput(picked.listPriceCents)}.`}
+                    </p>
+                  )}
                   {priceInvalid && (
                     <p id={`${priceId}-err`} className="mt-2 text-small text-text">
                       Type what you pay a month, like 40,99.

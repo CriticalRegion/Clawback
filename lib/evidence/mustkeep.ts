@@ -11,16 +11,25 @@ const RULES: Record<MustKeepId, { field: "euDataGb" | "bindingMonths"; label: st
 
 export const isMustKeep = (v: unknown): v is MustKeepId => typeof v === "string" && Object.hasOwn(RULES, v);
 
+type Broken = NonNullable<OfferCheck["failed"]>;
+
+const WHAT: Record<MustKeepId, string> = { eu_data_60gb: "EU data", no_contract: "the contract" };
+const failReason = (mustKeep: MustKeepId, v: number): string =>
+  mustKeep === "eu_data_60gb" ? `Only ${v} GB EU data` : `${v}-month contract`;
+
 /** null when the offer keeps it; otherwise the clause to show. Unstated never counts as kept. */
-function broken(sources: PriceSource[], mustKeep: MustKeepId): string | null {
+function broken(sources: PriceSource[], mustKeep: MustKeepId): Omit<Broken, "mustKeep"> | null {
   const { field, label, passes } = RULES[mustKeep];
   const stated = sources.filter((s) => s.terms[field] !== null && s.verbatim[field as keyof PlanTerms]);
-  if (stated.length === 0) return `${label} not stated`;
+  if (stated.length === 0) return { clause: `${label} not stated`, reason: `${mustKeep === "eu_data_60gb" ? "EU data" : "Contract term"} not stated`, quotes: [] };
   const failing = stated.filter((s) => !passes(s.terms[field]!));
   if (failing.length === 0) return null;
-  const quote = (s: PriceSource) => `${s.host}: "${s.verbatim[field]!.replace(/\*\*/g, "")}"`;
+  const q = (s: PriceSource) => ({ host: s.host, text: s.verbatim[field]!.replace(/\*\*/g, "") });
+  const quote = (s: PriceSource) => `${s.host}: "${q(s).text}"`;
   const passing = stated.find((s) => passes(s.terms[field]!));
-  return passing ? `Pages disagree. ${quote(failing[0])} vs ${quote(passing)}` : quote(failing[0]);
+  return passing
+    ? { clause: `Pages disagree. ${quote(failing[0])} vs ${quote(passing)}`, reason: `Pages disagree on ${WHAT[mustKeep]}`, quotes: [q(failing[0]), q(passing)] }
+    : { clause: quote(failing[0]), reason: failReason(mustKeep, failing[0].terms[field]!), quotes: [q(failing[0])] };
 }
 
 const priceOf = (sources: PriceSource[]): number | null =>
@@ -50,8 +59,8 @@ export async function applyMustKeeps(planKey: PlanKey, mustKeeps: MustKeepId[]):
   const checks = (await candidates(planKey)).map((sources): OfferCheck => {
     let failed: OfferCheck["failed"] = null;
     for (const mustKeep of mustKeeps) {
-      const clause = broken(sources, mustKeep);
-      if (clause) { failed = { mustKeep, clause }; break; }
+      const b = broken(sources, mustKeep);
+      if (b) { failed = { mustKeep, ...b }; break; }
     }
     const first = sources[0];
     return {

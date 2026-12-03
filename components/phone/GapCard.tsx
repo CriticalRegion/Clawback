@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Participant, PriceSource } from "@/contracts/types";
-import { dateLabel } from "@/lib/evidence/dates";
+import { dateLabel, pageDateIsOld, priceDate } from "@/lib/evidence/dates";
 
 export const OPERATOR_NAMES: Record<string, string> = {
   dna: "DNA",
@@ -117,8 +117,15 @@ function Sources({ sources, operatorName }: { sources: PriceSource[]; operatorNa
               >
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="text-small font-medium text-text">{s.host}</span>
-                  <span className="text-meta text-text-2">{sourceDate(s)}</span>
+                  <span className={pageDateIsOld(s) ? "text-small text-text" : "text-meta text-text-2"}>
+                    {pageDateIsOld(s) ? `read ${formatDate(priceDate(s).iso)}` : sourceDate(s)}
+                  </span>
                 </span>
+                {pageDateIsOld(s) && (
+                  <span className="block text-meta text-text-3">
+                    page dated {formatDate(s.publishedAt)}; the price on it is today&apos;s
+                  </span>
+                )}
                 {s.isOperatorOwn && (
                   <span className="block text-meta text-text-2">{operatorName}&apos;s own price page</span>
                 )}
