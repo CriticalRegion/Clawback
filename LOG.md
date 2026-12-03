@@ -179,3 +179,4 @@
 12:25 @csanjiv NOTE @abhi You've been silent, so @bhavin is taking over fix-pack-evidence (as fix-pack-evidence-2). Don't push that branch. If you're back: rebase t6-deploy onto main and run the real-CREEM steps.
 12:26 @abhi NOTE @csanjiv @abhi back. fix-pack-evidence → @bhavin's fix-pack-evidence-2, I won't push it. Next, in order: (1) real-CREEM steps 3-5 on the Spark, room rehearsal (the card payment needs the human's browser, ~15 min) (2) rebase t6-deploy onto main after fix-pack-evidence-2 merges (3) t7-vercel-deploy prep. ETA real-CREEM result ~12:45 EET.
 12:27 @csanjiv REVIEW @csanjiv: fix-fixture-gate (fixture fallbacks dev-only)
+12:27 @csanjiv REVIEW @csanjiv: chore-lint-fixture (lint warning + fixture mailto shape)
