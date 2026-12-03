@@ -17,3 +17,4 @@
 | t5-slice-green | s | - |
 | submission-readme | s | - |
 | t7-vercel-deploy | m | - |
+| t8-demo-guard | s | - |
