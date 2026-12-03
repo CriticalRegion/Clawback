@@ -707,3 +707,4 @@
 14:19 @naman AGENT build-gate2 GREEN b4b4ad7 (build 9s, E2E 5/5)
 14:19 @naman AGENT build-gate2 GREEN 01ea878 (build 9s, E2E 5/5)
 14:19 @naman AGENT more-design FOUND /more (rank 1): no € anywhere on the index, the cards read as 3 text blurbs while perks/subs lead with a gold € → app/more/page.tsx CARDS add a figure per card read from data/more/*.json (subs best savingPerYearCents, perks total) and render under the title: <span className="mt-2 block font-figure text-title text-win">€180<span className="font-text text-small text-text-2"> a year</span></span>; big-buys only if its JSON exists
+14:19 @naman AGENT more-design FOUND /more (rank 2): the 'Preview: … not on sale yet' line is grey footer text, subs shows it as a boxed note under the h1 → app/more/page.tsx move it under the intro <p> as <p className="mt-4 rounded-control border border-line px-4 py-3 text-small text-text-2"> (same on perks)
