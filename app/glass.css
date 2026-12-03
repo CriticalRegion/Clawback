@@ -299,3 +299,18 @@ main .bg-text.text-ink.w-full::after {
     display: none;
   }
 }
+
+/* Pack proof rows sit in a sheet inside a sheet: give them the width back, and let the date drop below the host. */
+section[aria-labelledby="proof-h"] {
+  padding-inline: 10px;
+}
+section[aria-labelledby="proof-h"] a span.items-baseline {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+/* Multi-line choice cards (/more pickers) stay cards, selected or not. */
+main button.rounded-control.text-left,
+main button.border-line.rounded-control.text-left {
+  border-radius: 22px;
+}
