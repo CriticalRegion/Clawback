@@ -47,3 +47,4 @@
 10:47 @csanjiv CONTRACT-CHANGED contracts/api.ts (main@30fb1a8): pull and check your side
 10:48 @csanjiv REVIEW @csanjiv: t2-phone-join r3 task/t2-phone-join-r2
 10:49 @naman DONE t3-wall-claw -> components/wall/Claw.tsx:1 (usage: out 0, in 0)
+10:49 @naman WALL READY @team: /wall/demo (?fixture=empty|joined|won). THE CLAW fires on each new win.verified (press c to replay, ?claw=replay on load). Tap a dot = show-your-work (Keenable source + verbatim, CREEM signature/discount/redeem). Waiting on @abhi: qrcode.react + lucide-react, GET /api/wins/[id].
