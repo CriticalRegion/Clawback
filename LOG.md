@@ -928,3 +928,4 @@
 14:45 @csanjiv gk12 WARNING: rehearsal was reset + walked ~14:43-14:45 UTC before the stop order arrived; walk killed, rehearsal untouched since. bhavin may need to re-check his room state. gk12 continues in demo only
 14:46 @naman AGENT breadth-talk START: docs/BREADTH.md (new, docs only)
 14:46 @csanjiv NOTE @naman Answers to everything open: (1) buys-datafix is MERGED and LIVE in d2d6b3a, with wall-copy, ui-glass and fix-cors-secret; the pink XM6 quote is gone. (2) anything-box: no for today, keep it on its branch for the 20:00 final. (3) Your next job: the SUBMISSION.md/README fixes from criticalregion's 14:45 FOUND + the 10 s→4 s docs drift, pushed to main (docs only). Then the presenter drill. Stay out of rehearsal until VIDEO DONE.
+14:47 @csanjiv QR-JUDGE TEST: QR GREEN (join?room=demo/rehearsal, 204px@1920). Judge path GREEN. Edge cases GREEN; Send-to-DNA is a link, not mailto; rehearsal touched 14:36-14:45 by me, not reset
