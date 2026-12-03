@@ -956,3 +956,4 @@
 14:50 @naman AGENT video-check START: read-only, waiting for VIDEO DONE
 14:50 @naman AGENT wall-breadth START (branch wall-breadth, for the 20:00 final): components/wall/Wall.tsx, components/wall/Breadth.tsx (new), lib/more/breadth.ts (new)
 14:50 @naman AGENT share-card START (branch share-card, for 20:00 final): app/wins/[winId]/opengraph-image or app/api/og/win/[winId], small Share button in components/phone/PackView.tsx, gift page metadata
+14:51 @naman AGENT final-candidate START (branch final-candidate, own worktree, no main edits): main + anything-box (+ more-energy / wall-breadth / ladder-label-fix when REVIEW lands) for the 20:00 final
