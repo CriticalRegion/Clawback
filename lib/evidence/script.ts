@@ -13,6 +13,9 @@ const OPERATORS: Record<OperatorId, { name: string; contactUrl: string }> = {
   o2: { name: "O2", contactUrl: "https://www.o2online.de/kontakt/" },
 };
 
+/** The operator's contact page (no e-mail is published, none invented). Used by the pack's fallback script too. */
+export const operatorContactUrl = (id: OperatorId): string => OPERATORS[id].contactUrl;
+
 const euro = (cents: number) => `€${(cents / 100).toFixed(2)}`;
 const date = (iso: string) => {
   const d = new Date(iso);

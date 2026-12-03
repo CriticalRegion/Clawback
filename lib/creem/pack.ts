@@ -1,6 +1,7 @@
 // Proof pack lifecycle shared by POST /api/packs/checkout, GET /api/packs/:id (poll) and POST /api/creem/webhook.
 import type { Participant, ProofPack, PackContents, Win } from "@/contracts/types";
 import { applyMustKeeps, buildScript, getSources } from "@/lib/evidence";
+import { operatorContactUrl } from "@/lib/evidence/script";
 import { emit, getStore } from "@/lib/store";
 
 /** request_id sent to CREEM: the pack id, prefixed "gift:" for a pay-forward redeem (DECISIONS 10:36). */
@@ -37,13 +38,36 @@ export const creemState: CreemState = (g.__clawbackCreem ??= {
  * from applyMustKeeps (the same call the must-keep chips screen made), the sources the gap was proven on.
  */
 export async function buildPackContents(p: Participant): Promise<PackContents> {
-  const [all, { script, mailto }, { kept }] = await Promise.all([
-    getSources(p.planKey),
-    buildScript(p.planKey, p.gap),
-    applyMustKeeps(p.planKey, p.mustKeeps),
-  ]);
+  const all = await getSources(p.planKey);
   const proven = all.filter((s) => p.gap.sourceIds.includes(s.id));
-  return { sources: proven.length ? proven : all, script, mailto, keptOffers: kept }; // getSources puts the operator's own page first
+  const sources = proven.length ? proven : all; // getSources puts the operator's own page first
+  try {
+    const [{ script, mailto }, { kept }] = await Promise.all([
+      buildScript(p.planKey, p.gap),
+      applyMustKeeps(p.planKey, p.mustKeeps),
+    ]);
+    return { sources, script, mailto, keptOffers: kept };
+  } catch (err) {
+    // A paid pack must never throw on the webhook/poll path: ship a plain script from the gap numbers and sources.
+    console.error(`[pack] buildScript/applyMustKeeps failed for ${p.planKey}, using fallback script`, err);
+    return { sources, ...fallbackScript(p, sources), keptOffers: [] };
+  }
+}
+
+// STAND-IN fallback: plain text from the gap's integer cents and the source urls; no invented e-mail, contact page only.
+function fallbackScript(p: Participant, sources: PackContents["sources"]): { script: string; mailto: string } {
+  const eur = (c: number) => `€${(c / 100).toFixed(2)}`;
+  const g = p.gap;
+  const op = sources[0]?.operatorId;
+  const script = [
+    "Hello,",
+    "",
+    `I pay ${eur(g.youPayCents)} a month. You sell the same plan to new customers for ${eur(g.newCustomerPriceCents)} a month for ${g.months} months:`,
+    ...sources.map((s) => `- ${s.host}: ${s.url}`),
+    "",
+    "Please match it for my plan. Thank you.",
+  ].join("\n");
+  return { script, mailto: op ? operatorContactUrl(op) : "" };
 }
 
 /** What GET /api/packs/:id returns: contents only once paid (pack-pending.json has contents: null). */
