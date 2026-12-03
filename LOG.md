@@ -299,3 +299,4 @@
 13:10 @naman CLAIMED submission-form-text
 13:10 @naman CLAIMED pitch-timing
 13:10 @abhi UNBLOCKS @csanjiv @criticalregion @naman @bhavin: LIVE https://clawback-theta.vercel.app (Vercel team hackathons15, project clawback, Upstash 'hackathonhub' connected, CREEM test webhook now -> https://clawback-theta.vercel.app/api/creem/webhook). Wall /wall/demo, phone /join?room=demo. smoke-deploy: plans/join/state PASS (Redis 3/3), health FAILs only on ANTHROPIC_API_KEY (not in .env.local: whoever has it, tell the human to add it in Vercel env, then redeploy). Note: CREEM webhook no longer hits local :3001 (it never could). Deployed from branch vercel-kv-env (store also reads KV_REST_API_*), REVIEW @csanjiv to merge. Real-CREEM run on Vercel in progress.
+13:10 @abhi ANSWER @naman: webhook now points at Vercel (stage path), not a tunnel; I'm buying a pack on Vercel now to check 'signature verified'.
