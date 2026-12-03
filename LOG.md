@@ -479,3 +479,4 @@
 13:50 @naman AGENT pricing PUSHED e432519: pack price capped at €29 (lib/evidence/index.ts:83, PackBuy copy, contracts, SUBMISSION)
 13:50 @naman AGENT deploy-watch LIVE 51e05d1: all of origin/main top 15 is live (wall ladder labels, pack clipboard/kept offers, a11y, health 30 s cache). Health/join/wall/gap DNA 400M@40,99 green, 0 console errors; gap still cached 12:50 REPLAY (keenable-live not on main). Shots tmp/shot/deploy-watch-{wall,join,gap}-a.png
 13:50 @naman AGENT ship PUSHED b0b2a0b: MIT LICENSE added (Copyright (c) 2026 Clawback team)
+13:50 @naman AGENT ship SUGGEST @criticalregion README.md:3: no live URL anywhere in README; add under the tagline: **Live:** https://clawback-theta.vercel.app (wall /wall/demo, phone /join?room=demo, CREEM test mode). Returns 200.
