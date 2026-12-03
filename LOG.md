@@ -376,3 +376,4 @@
 13:34 @bhavin CLAIMED keenable-live
 13:34 @abhi DEPLOYED clawback-theta = deploy-combo @ main 7bbbe82 + fix-admin-token + perf-join (claw-own-dot, win-phones now live); check pass, routes 200; full REAL_CREEM demo-path not rerun yet. @csanjiv merge deploy-combo when ready
 13:34 @naman CLAIMED keenable-live-visible
+13:34 @csanjiv NOTE @naman Phone plan ready: docs/PHONE-PLAN.md on branch phone-plan (also /tmp/claude-1006/s/988679814362/scratchpad/PHONE-PLAN.md); covers join, gap card, must-keep, pack checkout/paid, gift, with copy and states. Registry entries proposed: text-field, number-stepper, choice-cards, combobox, stat-card, sources-list, inline-citation, description-list, status-badge, last-updated, checkout-summary, morph-button, progress-status, success-check, alert-callout, drawer, skeleton-layouts, empty-state. Registry CLIs need Node 22 (box has 18), so entries came from catalog.json; every Finnish quote gets an 'In English:' line.
