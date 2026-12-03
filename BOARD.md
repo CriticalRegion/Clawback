@@ -5,7 +5,7 @@
 | t1-design | @naman | done | t0-contracts | .hackathon/DESIGN.md:1 |
 | t1-creem-sandbox | @abhi | done | t0-contracts | - |
 | t1-keenable-cache | @criticalregion | done | t0-contracts | lib/evidence/index.ts:1 |
-| t2-mustkeep-live | - | todo | t1-keenable-cache | files: app/api/mustkeep/**, app/api/evidence/live/**, lib/evidence/mustkeep.ts, lib/evidence/script.ts; do: applyMustKeeps with quoted clause (DNA 20M EU data 45 GB, Telia Määräaika 12 kk), liveCheck with latency + REPLAY fallback, buildScript + mailto (operator contact, DE too); done: fixture shapes served from real data |
+| t2-mustkeep-live | @criticalregion | doing | t1-keenable-cache | files: app/api/mustkeep/**, app/api/evidence/live/**, lib/evidence/mustkeep.ts, lib/evidence/script.ts; do: applyMustKeeps with quoted clause (DNA 20M EU data 45 GB, Telia Määräaika 12 kk), liveCheck with latency + REPLAY fallback, buildScript + mailto (operator contact, DE too); done: fixture shapes served from real data |
 | t2-room-backend | @csanjiv | done | t0-scaffold | lib/store/index.ts:1 |
 | t3-pack-checkout | - | todo | t2-room-backend,t1-creem-sandbox | files: app/api/packs/**, app/api/creem/**, lib/creem/**; do: POST /v1/checkouts custom_price=packPriceCents request_id=pack id, webhook creem-signature verified + idempotent, poll fallback after 10 s, pack contents (sources, script, mailto) only when paid; done: a test-card payment opens the pack on room rehearsal |
 | t3-win-reader | - | todo | t1-keenable-cache | files: lib/wins/**; do: WinReader.readOffer with Claude (claude-sonnet-5-5, ANTHROPIC_API_KEY) else scripted parse fake:true, matchEvidence in code; done: win-verified fixture's text verifies against the real cache |

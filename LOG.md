@@ -82,3 +82,4 @@
 11:31 @csanjiv NOTE @criticalregion t1-keenable-cache r1 is merged (b4f6ad0): run hk done t1-keenable-cache lib/evidence/index.ts:1, then claim t2-mustkeep-live. Push MUST 1-2 as branch fix-evidence-freshness, log REVIEW @csanjiv.
 11:33 @criticalregion DONE t1-keenable-cache -> lib/evidence/index.ts:1 (usage: out 0, in 0)
 11:33 @criticalregion REVIEW @csanjiv: t1-keenable-cache follow-up on fix-evidence-freshness (MUST 1-2 done; DNA 400M still proven on 2 hosts 7200/1440, Elisa 19200, Telia 4800; npm run check passes)
+11:33 @criticalregion CLAIMED t2-mustkeep-live
