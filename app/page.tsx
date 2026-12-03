@@ -29,9 +29,15 @@ export default function Home() {
       </div>
 
       <p className="mt-8 text-small text-text-3">CREEM test mode: use card 4111 1111 1111 1111</p>
+      <Link
+        href="/more"
+        className="mt-2 inline-flex min-h-12 items-center self-start text-small text-text-2 underline decoration-line underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan"
+      >
+        Beyond phone plans
+      </Link>
       <a
         href="https://github.com/CriticalRegion/Clawback"
-        className="mt-2 inline-flex min-h-12 items-center self-start text-small text-text-2 underline decoration-line underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan"
+        className="inline-flex min-h-12 items-center self-start text-small text-text-2 underline decoration-line underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan"
       >
         Source on GitHub
       </a>

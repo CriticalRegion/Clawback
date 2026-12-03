@@ -1,12 +1,25 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ClientEventRequest, PackResponse, ParticipantResponse } from "@/contracts/api";
-import type { PriceSource, ProofPack } from "@/contracts/types";
+import type { ClientEventRequest, OfferRequest, OfferResponse, PackResponse, ParticipantResponse, PlansResponse } from "@/contracts/api";
+import type { Participant, PriceSource, ProofPack } from "@/contracts/types";
 import { OPERATOR_NAMES, formatEur, planOperator, quotedFigure, sourceDate } from "@/components/phone/GapCard";
+import WatchOffer from "@/components/phone/WatchOffer";
 import { BadgeCheckIcon, CopyIcon, ExternalLinkIcon } from "@/components/phone/PackIcons";
 
 type Load = { status: "loading" } | { status: "error" } | { status: "ok"; pack: ProofPack };
+/** "I got an offer": POST /api/participants/:id/offer. rejected = read and checked, not verified (reason in plain words). */
+type OfferState = { s: "idle" } | { s: "checking" } | { s: "rejected"; reason: string } | { s: "error"; message: string };
+
+/** The demo offer, written by the Clawback team in the operator's words: the participant's plan at the proven
+ *  new-customer price ("DNA: Voimme tarjota liittymäsi Huoleton Plus 5G 400M hintaan 34,99 €/kk 12 kk ajan."). */
+function demoOfferText(p: Participant, planName: string, operatorName: string): string {
+  const price = (p.gap.newCustomerPriceCents / 100).toFixed(2).replace(".", ",");
+  const months = p.gap.months || 12;
+  if (p.planKey.startsWith("FI:")) return `${operatorName}: Voimme tarjota liittymäsi ${planName} hintaan ${price} €/kk ${months} kk ajan.`;
+  if (p.planKey.startsWith("DE:")) return `${operatorName}: Wir bieten Ihnen ${planName} für ${price} €/Monat für ${months} Monate an.`;
+  return `${operatorName}: We can offer you ${planName} for €${price.replace(",", ".")}/month for ${months} months.`;
+}
 
 const PENDING_LONG_MS = 30_000;
 const SECONDARY =
@@ -156,6 +169,9 @@ export default function PackView({ participantId, packId }: { participantId: str
   // The message in the operator's language (Finnish for FI plans) unless the person switches to English.
   const [english, setEnglish] = useState(false);
   const [wonCents, setWonCents] = useState<number | null>(null);
+  const [me, setMe] = useState<Participant | null>(null);
+  const [offerText, setOfferText] = useState("");
+  const [offer, setOffer] = useState<OfferState>({ s: "idle" });
   useEffect(() => {
     let alive = true;
     const read = () =>
@@ -164,6 +180,7 @@ export default function PackView({ participantId, packId }: { participantId: str
         .then((d) => {
           if (!alive || !d) return;
           setRoomId(d.participant.roomId);
+          setMe(d.participant);
           if (d.participant.state === "won") setWonCents(d.participant.gap.totalGapCents);
         })
         .catch(() => undefined);
@@ -272,6 +289,52 @@ export default function PackView({ participantId, packId }: { participantId: str
     }
   }
 
+  // Claude reads the offer, plain code checks it against the proof; verified → the claw on the wall + the gold banner.
+  async function checkOffer(text: string, demo: boolean) {
+    const t = text.trim();
+    if (!t) {
+      setOffer({ s: "rejected", reason: `Paste ${operatorName}'s reply first.` });
+      return;
+    }
+    setOffer({ s: "checking" });
+    try {
+      const r = await fetch(`/api/participants/${encodeURIComponent(participantId)}/offer`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: t, demo } satisfies OfferRequest),
+      });
+      const d = (await r.json().catch(() => null)) as (Partial<OfferResponse> & { error?: string }) | null;
+      if (d?.win?.verified) {
+        // 200 for a new win, 409 when this person's win already landed: either way the gold banner takes over.
+        setWonCents(me?.gap.totalGapCents ?? d.win.savedCentsPerMonth * 12);
+        setOffer({ s: "idle" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (r.ok && d?.win) {
+        setOffer({ s: "rejected", reason: d.reason ?? `This offer doesn't match ${operatorName}'s dated new-customer price.` });
+      } else {
+        setOffer({ s: "error", message: d?.error ?? "Couldn't check your offer. Try again." });
+      }
+    } catch {
+      setOffer({ s: "error", message: "Couldn't reach Clawback. Check your connection and try again." });
+    }
+  }
+
+  async function onDemoOffer() {
+    if (!me) return;
+    setOffer({ s: "checking" });
+    const plans = await fetch("/api/plans", { cache: "no-store" })
+      .then((r) => (r.ok ? (r.json() as Promise<PlansResponse>) : null))
+      .catch(() => null);
+    const name = plans?.plans.find((p) => p.planKey === me.planKey)?.planName;
+    if (!name) {
+      setOffer({ s: "error", message: "The demo offer didn't load. Try again." });
+      return;
+    }
+    const text = demoOfferText(me, name, operatorName);
+    setOfferText(text);
+    await checkOffer(text, true);
+  }
+
   async function onCopy() {
     setCopied((await copyText(message)) ? "done" : "failed");
   }
@@ -336,6 +399,11 @@ export default function PackView({ participantId, packId }: { participantId: str
             ? `Opens your email to ${address}`
             : `Opens ${operatorName}'s contact page`}
       </p>
+      {pack.status === "paid" && roomId && (
+        <div className="mt-6">
+          <WatchOffer roomId={roomId} participantId={participantId} planKey={pack.planKey} />
+        </div>
+      )}
 
       <ProofList sources={c.sources} operatorName={operatorName} />
 
@@ -370,6 +438,54 @@ export default function PackView({ participantId, packId }: { participantId: str
           {copied === "failed" && "Couldn't copy. Press and hold the message to select it."}
         </p>
       </section>
+
+      {pack.status === "paid" && wonCents === null && (
+        <section aria-labelledby="offer-h" className="mt-8">
+          <h2 id="offer-h" className="text-body font-medium text-text">
+            Got an offer from {operatorName}?
+          </h2>
+          <p className="mt-1 text-small text-text-2">Claude reads it, then we check the price against the proof above.</p>
+          <label htmlFor="offer-text" className="sr-only">
+            {operatorName}&apos;s reply
+          </label>
+          <textarea
+            id="offer-text"
+            value={offerText}
+            onChange={(e) => {
+              setOfferText(e.target.value);
+              if (offer.s === "rejected" || offer.s === "error") setOffer({ s: "idle" });
+            }}
+            maxLength={4000}
+            rows={3}
+            placeholder="Paste their reply here"
+            disabled={offer.s === "checking"}
+            className="mt-3 block w-full resize-y rounded-sheet border border-line bg-surface p-4 text-small text-text placeholder:text-text-3 disabled:opacity-60"
+          />
+          <button
+            type="button"
+            onClick={() => void checkOffer(offerText, false)}
+            disabled={offer.s === "checking"}
+            className="mt-3 flex min-h-12 w-full items-center justify-center rounded-control bg-text px-4 text-body font-medium text-ink disabled:opacity-60"
+          >
+            {offer.s === "checking" ? "Reading your offer…" : "Check my offer"}
+          </button>
+          {me && me.gap.newCustomerPriceCents > 0 && (
+            <button
+              type="button"
+              onClick={() => void onDemoOffer()}
+              disabled={offer.s === "checking"}
+              className="mt-1 flex min-h-12 w-full items-center justify-center px-4 text-small text-text-2 underline decoration-line underline-offset-4 disabled:opacity-60"
+            >
+              Use the demo offer
+            </button>
+          )}
+          <p aria-live="polite" role={offer.s === "error" ? "alert" : undefined} className="mt-1 min-h-6 text-small text-text">
+            {offer.s === "rejected" && <>Not verified: {offer.reason.replace(/\.?$/, ".")}</>}
+            {offer.s === "error" && offer.message}
+          </p>
+          <p className="text-meta text-text-3">The demo offer is written by the Clawback team and labelled on the wall.</p>
+        </section>
+      )}
 
       {c.keptOffers.length > 0 && (
         <section aria-labelledby="kept-h" className="mt-8">

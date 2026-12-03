@@ -41,8 +41,10 @@ const dateFi = (iso: string) => {
 const whenFi = (s: PriceSource): string => {
   const pd = priceDate(s);
   if (pd.read) return `luettu ${dateFi(s.fetchedAt)}`;
-  return `${pd.iso ? `julkaistu ${dateFi(pd.iso)}` : "päiväys puuttuu"}, luettu ${dateFi(s.fetchedAt)}`;
+  return `${pd.iso ? `julkaistu ${dateFi(pd.iso)}` : "julkaisupäivä puuttuu"}, luettu ${dateFi(s.fetchedAt)}`;
 };
+/** "Huoleton Plus 5G 400M -liittymä"; Elisa's names already end in "Liittymäturva", so they stand alone. */
+const planFi = (name: string | null) => (!name ? "liittymä" : /liittymä/i.test(name) ? name : `${name} -liittymä`);
 const citeFi = (s: PriceSource) => `- ${s.host}${s.isOperatorOwn ? " (oma sivunne)" : ""}, ${whenFi(s)}: ${s.url}`;
 
 export async function buildScript(planKey: PlanKey, gap: Gap): Promise<{ script: string; scriptLocal?: string; mailto: string }> {
@@ -64,10 +66,10 @@ export async function buildScript(planKey: PlanKey, gap: Gap): Promise<{ script:
     ? [
         `Hei ${op.name},`,
         "",
-        `Minulla on liittymä ${plan}, ja maksan siitä ${euroFi(gap.youPayCents)}. Myytte samaa liittymää uusille asiakkaille hintaan ${euroFi(gap.newCustomerPriceCents)} ${gap.months} kuukauden ajan${after ? ` (sen jälkeen ${euroFi(after)})` : ""}:`,
+        `Minulla on ${planFi(plan)}, josta maksan ${euroFi(gap.youPayCents)}. Tarjoatte samaa liittymää uusille asiakkaille hintaan ${euroFi(gap.newCustomerPriceCents)} ${gap.months} kuukauden ajan${after ? ` (sen jälkeen ${euroFi(after)})` : ""}:`,
         ...sources.map(citeFi),
         "",
-        `Pyydän samaa ${gap.months} kuukauden hintaa myös omaan liittymääni. Kiitos!`,
+        `Pyydän samaa hintaa myös omaan liittymääni ${gap.months} kuukauden ajaksi. Kiitos!`,
       ].join("\n")
     : undefined;
   return { script, scriptLocal, mailto: op.contactUrl };

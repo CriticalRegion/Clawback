@@ -43,6 +43,7 @@ function fromJson(s: string | null): RoomData {
 }
 
 const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
+const LOCK_WAIT_MS = 20_000;
 
 export function upstashFromEnv(): RedisLike | null {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL; // KV_* = names the Vercel Marketplace injects
@@ -81,13 +82,18 @@ export class RedisBackend implements Backend {
     }
   }
 
-  /** Waits up to ~4 s for the room lock. A holder that died is cleared by the 3 s expiry; after the wait we proceed anyway (demo: never hang). */
+  /** Waits up to LOCK_WAIT_MS for the room lock. A holder that died is cleared by the 3 s expiry.
+   *  Load test 3 Dec (20 joins at once on Vercel): each write holds the lock ~0.3 s, so a QR burst queues for 5-10 s;
+   *  the old ~4 s wait then wrote WITHOUT the lock and dropped ~11% of joins. Waiting longer is the cheap, safe fix:
+   *  a slow join beats a lost judge. Only after the full wait do we proceed unlocked (never hang a request). */
   private async lockWait(key: string): Promise<() => Promise<void>> {
-    for (let i = 0; i < 80; i++) {
+    const until = Date.now() + LOCK_WAIT_MS;
+    while (Date.now() < until) {
       const release = await this.tryLock(key, 3000);
       if (release) return release;
-      await sleep(25 + Math.floor(Math.random() * 25));
+      await sleep(15 + Math.floor(Math.random() * 35));
     }
+    console.error(`[store] room lock ${key} not acquired in ${LOCK_WAIT_MS} ms: writing unlocked`);
     return async () => {};
   }
 
