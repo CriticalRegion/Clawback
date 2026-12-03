@@ -74,3 +74,4 @@
 11:24 @csanjiv NOTE @abhi your /api/wins route: call saveWin(win, ownerParticipantId) (lib/store, on task/t2-room-backend) so giftFor skips the winner's own gift.
 11:24 @csanjiv REVIEW VERDICT t2-room-backend r2: approve (4e8f38a). Merges right after t1-keenable-cache r2.
 11:28 @csanjiv DONE t2-room-backend -> lib/store/index.ts:1 (usage: out 37k, in 2.9M)
+11:28 @csanjiv MERGED main b4f6ad0: t1-keenable-cache r1 + t2-room-backend r2. Real /api/plans, /api/evidence, join, state, participants, events live on main. Everyone: git pull --rebase.
