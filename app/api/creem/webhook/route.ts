@@ -1,5 +1,6 @@
 import { errorResponse } from "@/lib/fixtures";
 import { customerIdOf, verifySignature, type CreemWebhookEvent } from "@/lib/creem/client";
+import { recordWatchEvent } from "@/lib/creem/watch";
 import { creemState, markPackPaid, packIdFromRequestId } from "@/lib/creem/pack";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +25,11 @@ export async function POST(req: Request) {
   creemState.seenEvents.add(event.id); // claim before any await: a concurrent retry sees it
 
   try {
+    // Clawback Watch (EUR 2.99/month): subscription.active / .paid / .canceled and its checkout.completed become wall-feed
+    // events. null for anything that is not the Watch product, so the pack path below is untouched.
+    const watch = await recordWatchEvent(event);
+    if (watch) return Response.json({ ok: true, watch: watch.type });
+
     if (event.eventType === "checkout.completed") {
       const obj = event.object;
       const requestId = typeof obj?.request_id === "string" ? obj.request_id : "";

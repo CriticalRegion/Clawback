@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { RoomState } from "@/contracts/types";
 
-export type RoomStatus = "loading" | "ok" | "stale" | "error";
+export type RoomStatus = "loading" | "ok" | "stale" | "error" | "missing";
 
 /** Polls GET /api/rooms/:roomId/state every second. Keeps the last good state when a poll fails (stage wifi). */
 export function useRoomState(roomId: string, fixture: string | null, everyMs = 1000) {
@@ -17,6 +17,12 @@ export function useRoomState(roomId: string, fixture: string | null, everyMs = 1
     const tick = async () => {
       try {
         const res = await fetch(url, { cache: "no-store" });
+        if (res.status === 404 && alive) {
+          // The room doesn't exist: say so once and stop polling. Network errors and 5xx keep retrying.
+          setStatus("missing");
+          clearInterval(id);
+          return;
+        }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const next = (await res.json()) as RoomState;
         if (!alive) return;
@@ -32,8 +38,8 @@ export function useRoomState(roomId: string, fixture: string | null, everyMs = 1
         if (fails.current >= 3) setStatus((s) => (s === "loading" || s === "error" ? "error" : "stale"));
       }
     };
-    tick();
     const id = setInterval(tick, everyMs);
+    tick();
     return () => {
       alive = false;
       clearInterval(id);

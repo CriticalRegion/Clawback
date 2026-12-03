@@ -3,6 +3,8 @@ import type { Participant, ProofPack, PackContents, Win } from "@/contracts/type
 import { applyMustKeeps, buildScript, getSources } from "@/lib/evidence";
 import { operatorContactUrl } from "@/lib/evidence/script";
 import { emit, getStore } from "@/lib/store";
+import { productId } from "@/lib/creem/client";
+import { getOrCreateProduct } from "@/lib/creem/products";
 
 /** request_id sent to CREEM: the pack id, prefixed "gift:" for a pay-forward redeem (DECISIONS 10:36). */
 export const requestIdFor = (pack: ProofPack): string => (pack.creem.discountCode ? `gift:${pack.id}` : pack.id);
@@ -15,6 +17,21 @@ export function baseUrl(): string {
   return base.replace(/^(https?:\/\/)127\.0\.0\.1(?=[:/]|$)/, "$1localhost");
 }
 
+/**
+ * Which CREEM product a checkout buys and how it is priced. A priced pack gets its own CREEM product at its real
+ * price (no override); a pay-forward redeem keeps the shared product its discount is scoped to
+ * (lib/creem/discounts.ts applies_to_products), and any CREEM failure falls back to shared product + custom_price.
+ */
+export async function resolveCheckoutProduct(
+  priceCents: number, opts: { discounted: boolean },
+): Promise<{ productId: string; ownProductId?: string; customPrice?: number }> {
+  if (!opts.discounted) {
+    const own = await getOrCreateProduct(priceCents);
+    if (own) return { productId: own, ownProductId: own };
+  }
+  return { productId: productId(), ...(opts.discounted ? {} : { customPrice: priceCents }) };
+}
+
 // ───────── per-process state on globalThis (survives HMR). On Vercel these are best effort per instance:
 // the durable guards are in lib/store (pack status, pay-forward redeem log, the markPackPaid lock). ─────────
 interface CreemState {
@@ -22,7 +39,7 @@ interface CreemState {
   seenEvents: Set<string>;
   /** packId → last time we polled CREEM for it (rate limit for GET /api/packs/:id). */
   lastPoll: Map<string, number>;
-  /** packId → when its CREEM checkout was created (ProofPack has no createdAt): starts the 10 s webhook grace. */
+  /** packId → when its CREEM checkout was created (ProofPack has no createdAt): starts the 4 s webhook grace. */
   createdAt: Map<string, number>;
   /** packId → last time we asked CREEM for the customer portal link (retry at most every 30 s). */
   portalTried: Map<string, number>;
@@ -83,9 +100,11 @@ export async function packForResponse(pack: ProofPack): Promise<ProofPack> {
 // ───────── paid ─────────
 
 /** The win whose pay-forward carries this discount code (not "the latest win on the plan": several can be live). */
-async function winForCode(roomId: string, code: string): Promise<Win | null> {
+// The ladder's dots only cover one plan (the room's focus plan by default), so ask for the redeemer's plan: a gift is
+// always for the same plan as the win that paid for it.
+async function winForCode(roomId: string, planKey: string, code: string): Promise<Win | null> {
   const store = getStore();
-  const room = await store.getRoom(roomId);
+  const room = await store.getRoom(roomId, { plan: planKey });
   for (const dot of room.dots) {
     if (dot.kind !== "win" || !dot.winId) continue;
     const win = await store.getWin(dot.winId);
@@ -142,7 +161,7 @@ export async function markPackPaid(packId: string, how: PaidVia): Promise<{ pack
       const code = pack.creem.discountCode.toUpperCase();
       const redeemCount = await store.recordRedeem(code, pack.id); // distinct packs: a replay does not double count
 
-      const win = await winForCode(participant.roomId, code);
+      const win = await winForCode(participant.roomId, participant.planKey, code);
       let discountId = how.discountId ?? null;
       if (win?.payForward) {
         win.payForward = { ...win.payForward, redeemCount, redeemCountSource: "webhook_log" };

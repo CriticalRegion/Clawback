@@ -98,6 +98,35 @@ export async function call<T>(method: "GET" | "POST", path: string, body?: unkno
   return json as T;
 }
 
+export interface CreateProductInput {
+  /** Upsert key (letters, digits, _ - . :): the same key updates the same product, so a retry never duplicates. */
+  external_id?: string;
+  name: string;
+  description: string;
+  /** Cents, 0 or >= 100. */
+  price: number;
+  currency: "EUR" | "USD";
+  billing_type: "onetime" | "recurring";
+  tax_category?: string;
+  tax_mode?: "inclusive" | "exclusive";
+}
+
+export interface CreemProduct {
+  id: string; // "prod_…"
+  name?: string;
+  price?: number;
+  currency?: string;
+  status?: string;
+  external_id?: string;
+  /** "created" | "updated" | "unchanged" */
+  write_result?: string;
+}
+
+/** POST /v1/products (upsert by external_id; docs/CREEM-TESTS.md §0b). Short timeout: callers fall back to the shared product. */
+export function createProduct(input: CreateProductInput, timeoutMs = 5_000): Promise<CreemProduct> {
+  return call<CreemProduct>("POST", "/products", input, timeoutMs);
+}
+
 export function createCheckout(input: CreateCheckoutInput): Promise<CreemCheckout> {
   return call<CreemCheckout>("POST", "/checkouts", input);
 }

@@ -121,13 +121,6 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   // The QR stays big enough for the next judge to scan; show-your-work gets the full rail back.
   const compact = (state?.participants.length ?? 0) > 0 && !selected;
   const gap = state ? newestGap(state) : null;
-  // The new-customer price: from the newest gap, else the operator's own page, else the cheapest web price.
-  const fairPriceCents = useMemo(() => {
-    if (gap) return gap.fairPriceCents;
-    const web = state?.dots.filter((d) => d.kind === "web") ?? [];
-    const own = web.find((d) => d.sourceId && sources.some((s) => s.id === d.sourceId && s.isOperatorOwn));
-    return own?.priceCents ?? (web.length ? Math.min(...web.map((d) => d.priceCents)) : null);
-  }, [gap, state, sources]);
   const joinUrl = `/join?room=${encodeURIComponent(roomId)}`;
   // The QR must open on a phone: NEXT_PUBLIC_BASE_URL (the deployed URL) beats this tab's origin.
   const [origin, setOrigin] = useState<string | null>(null);
@@ -143,7 +136,27 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   })), [sources]);
   const readDays = [...new Set(sources.map((s) => day(s.fetchedAt)))];
   const readNote = readDays.length ? `Web prices, read ${readDays.join(" and ")} by Keenable` : null;
+  // The price new customers pay today: the cheapest web price two or more sources agree on. None proven → no line.
+  const newCustomerCents = useMemo(() => {
+    const seen = new Map<number, number>();
+    for (const d of state?.dots ?? []) if (d.kind === "web" && d.priceCents > 0) seen.set(d.priceCents, (seen.get(d.priceCents) ?? 0) + 1);
+    const agreed = [...seen].filter(([, n]) => n >= 2).map(([c]) => c);
+    return agreed.length ? Math.min(...agreed) : null;
+  }, [state?.dots]);
+  // "New customers pay …" on the ladder: the newest gap's price, else the web price two or more pages agree on.
+  const fairPriceCents = gap?.fairPriceCents ?? newCustomerCents;
   const operatorOwn = useMemo(() => new Set(sources.filter((s) => s.isOperatorOwn).map((s) => s.id)), [sources]);
+
+  if (status === "missing" && !state) {
+    return (
+      <main className="grid h-screen w-screen place-items-center" style={{ background: "var(--ink)", padding: "3vw" }}>
+        <div className="text-center">
+          <h1 style={{ fontSize: "var(--wall-title)", lineHeight: 1.15, color: "var(--text)" }}>This room doesn&rsquo;t exist.</h1>
+          <p style={{ fontSize: "var(--wall-body)", color: "var(--text-2)", marginTop: "1vh" }}>Room “{roomId}” was not found. Check the link.</p>
+        </div>
+      </main>
+    );
+  }
 
   const fixtureTag = fixture ? `FIXTURE ${fixture}` : null;
   let feedLines: FeedLine[];
@@ -165,7 +178,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   return (
     <main
       className="grid h-screen w-screen overflow-hidden"
-      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: compact ? "minmax(0, 76fr) minmax(0, 24fr)" : "minmax(0, 64fr) minmax(0, 36fr)", transition: "grid-template-columns 600ms var(--ease-out)", gridTemplateRows: "22fr 70fr 8fr" }}
+      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: compact ? "minmax(0, 76fr) minmax(0, 24fr)" : "minmax(0, 64fr) minmax(0, 36fr)", transition: "grid-template-columns 600ms var(--ease-out)", gridTemplateRows: "19fr 60fr auto" }}
     >
       <section className="col-span-2 self-end">
         <Counters counters={state ? state.counters : null} clawing={claw !== null} empty={(state?.participants.length ?? 0) === 0} />
@@ -216,12 +229,12 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
         <div className={selected ? "mt-auto flex items-center gap-4" : "flex min-h-[18vh] flex-1 flex-col justify-end gap-3"}>
           <div className={selected ? "" : "min-h-0 flex-1"} style={{ width: selected ? "9vh" : undefined, flex: selected ? "none" : undefined, display: "flex", alignItems: "flex-end" }}>
             {origin && (
-              <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={selected ? { width: "100%", height: "auto", display: "block" } : { height: "100%", width: "auto", maxHeight: compact ? "22vh" : "25vh", maxWidth: "100%", display: "block" }} />
+              <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#000000" bgColor="#f2f2ee" style={selected ? { width: "100%", height: "auto", display: "block" } : { height: "100%", width: "auto", maxHeight: compact ? "22vh" : "25vh", maxWidth: "100%", display: "block" }} />
             )}
           </div>
           <div className="flex min-w-0 flex-col gap-1">
-            <div style={{ fontSize: compact ? "var(--wall-meta)" : "var(--wall-body)", color: "var(--text)" }}>Scan to check your plan</div>
-            <div className="break-all" style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", color: "var(--text-2)" }}>{shortUrl}</div>
+            <div style={{ fontSize: compact || selected ? "var(--wall-meta)" : "var(--wall-body)", color: "var(--text)" }}>{compact || selected ? "Scan to check your plan" : "Scan to join: check your plan"}</div>
+            <div style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", lineHeight: 1.25, color: "var(--text-2)", overflowWrap: "anywhere" }}>{shortUrl.split("/join")[0]}<wbr />/join{shortUrl.split("/join")[1] ?? ""}</div>
           </div>
         </div>
       </aside>

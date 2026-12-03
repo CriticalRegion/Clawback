@@ -1,9 +1,10 @@
 import { errorResponse, readJson } from "@/lib/fixtures";
 import { emit, eur, eurShort, getStore, giftFor } from "@/lib/store";
 import { CreemError, createCheckout, productId } from "@/lib/creem/client";
-import { baseUrl, creemState, requestIdFor } from "@/lib/creem/pack";
+import { forgetProduct } from "@/lib/creem/products";
+import { baseUrl, creemState, requestIdFor, resolveCheckoutProduct } from "@/lib/creem/pack";
 import type { CheckoutRequest, CheckoutResponse } from "@/contracts/api";
-import type { ProofPack } from "@/contracts/types";
+import type { Participant, ProofPack } from "@/contracts/types";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +40,36 @@ export async function POST(req: Request) {
     discountCode = gift.code;
   }
 
+  // Double tap / two parallel posts: one CREEM checkout per participant at a time. The second waits for the first,
+  // then gets the same fresh pending pack back instead of creating an orphan checkout the buyer might pay.
+  let release = await store.tryLock(`checkout:${participant.id}`, 20_000);
+  for (let i = 0; !release && i < 60; i++) {
+    await new Promise((r) => setTimeout(r, 100));
+    release = await store.tryLock(`checkout:${participant.id}`, 20_000);
+  }
+  if (!release) return errorResponse(409, "a checkout is already being created, try again in a moment", "bad_request");
+  try {
+    const fresh = await store.getParticipant(participant.id);
+    const again = fresh?.packId ? await store.getPack(fresh.packId) : null;
+    if (again?.status === "paid") {
+      const res: CheckoutResponse = { pack: { ...again, contents: null }, checkoutUrl: "" };
+      return Response.json(res);
+    }
+    if (
+      again?.status === "pending" && again.creem.checkoutUrl && again.creem.discountCode === discountCode &&
+      Date.now() - (creemState.createdAt.get(again.id) ?? 0) < 60_000
+    ) {
+      const res: CheckoutResponse = { pack: again, checkoutUrl: again.creem.checkoutUrl };
+      return Response.json(res);
+    }
+    return await createPack(participant, gap, discountCode);
+  } finally {
+    await release();
+  }
+}
+
+async function createPack(participant: Participant, gap: Participant["gap"], discountCode: string | null): Promise<Response> {
+  const store = getStore();
   const oneEuro = discountCode !== null && giftAsOneEuro();
   const priceCents = discountCode === null ? Math.max(100, gap.packPriceCents) : oneEuro ? 100 : 0;
   const pack: ProofPack = {
@@ -56,14 +87,32 @@ export async function POST(req: Request) {
   };
 
   try {
-    const checkout = await createCheckout({
-      product_id: productId(),
+    // Own CREEM product at the pack's real price when we can make one; else the shared product + custom_price.
+    const prod = await resolveCheckoutProduct(priceCents, { discounted: discountCode !== null && !oneEuro });
+    const base = {
       request_id: requestIdFor(pack),
-      ...(discountCode === null || oneEuro ? { custom_price: priceCents } : { discount_code: discountCode }),
+      ...(discountCode !== null && !oneEuro ? { discount_code: discountCode } : {}),
       success_url: `${baseUrl()}/p/${encodeURIComponent(participant.id)}/pack?pack=${encodeURIComponent(pack.id)}`,
       metadata: { packId: pack.id, participantId: participant.id, roomId: participant.roomId },
-    });
+    };
+    let checkout;
+    let usedOwn = false;
+    try {
+      checkout = await createCheckout({
+        product_id: prod.productId,
+        ...(prod.customPrice !== undefined ? { custom_price: prod.customPrice } : {}),
+        ...base,
+      });
+      usedOwn = !!prod.ownProductId;
+    } catch (e) {
+      if (!prod.ownProductId) throw e;
+      // The pack's own product existed but CREEM refused a checkout on it: retry once on the shared product + custom_price.
+      console.error(`[creem] checkout on own product ${prod.ownProductId} failed, retrying on the shared product: ${e instanceof Error ? e.message : e}`);
+      forgetProduct(priceCents);
+      checkout = await createCheckout({ product_id: productId(), custom_price: priceCents, ...base });
+    }
     if (!checkout.checkout_url) throw new CreemError("CREEM returned no checkout_url", 502, null);
+    if (usedOwn && prod.ownProductId) pack.creem.productId = prod.ownProductId;
     pack.creem.checkoutId = checkout.id;
     pack.creem.checkoutUrl = checkout.checkout_url;
   } catch (e) {
@@ -80,7 +129,8 @@ export async function POST(req: Request) {
     roomId: participant.roomId, type: "pack.checkout_created", participantId: participant.id,
     text: discountCode
       ? `Paid-forward proof pack ${eur(priceCents)} (code ${discountCode})`
-      : `Proof pack ${eur(priceCents)} (20% of ${eurShort(gap.totalGapCents)})`,
+      : `Proof pack ${eur(priceCents)} (${priceCents === Math.round(gap.totalGapCents * 0.2)
+        ? `20% of ${eurShort(gap.totalGapCents)}` : `capped, gap ${eurShort(gap.totalGapCents)}`})`,
     amountCents: priceCents,
     creem: { kind: "checkout", id: pack.creem.checkoutId! },
   });

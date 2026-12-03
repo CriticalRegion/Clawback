@@ -85,7 +85,9 @@ function LadderSvg({ dots, pageDates, readNote, fairPriceCents, domainExtraCents
   const TOP = Math.round(Math.max(META * 5.4, 112)); // the legend and the parked claw sit above the highest rung
   const AXIS_X = 90;
   const FIRST_COL = AXIS_X + 110;
-  const LAST_COL = LADDER_W - 220; // room for the gap caption / the winner's label right of the newest dot
+  // room right of the last dot for the winner's label ("Judge 1 · €72 back" runs ~230 px at 1920) or the gap caption
+  const winLabelW = Math.max(0, ...dots.filter((d) => ownWin(d) && !hiddenDotIds?.has(d.id)).map((d) => { const [a, b] = splitLabel(d.label); return Math.max(textW(a, META), textW(b, META)); }));
+  const LAST_COL = LADDER_W - Math.max(220, winLabelW + 46 + 16);
   const ordered = [...dots].sort((a, b) => {
     const k = rank(a) - rank(b);
     if (k !== 0) return k;
@@ -202,7 +204,7 @@ function LadderSvg({ dots, pageDates, readNote, fairPriceCents, domainExtraCents
   const gapDot = gap ? ordered.find((d) => d.id === gap.dotId) ?? null : null;
   const gapX = gapDot ? xFor(gapDot.id) : null;
   // Gap caption: the first spot that touches no dot, label or price (right of the red line first, then left).
-  const capSizes = gap ? { w: Math.max(textW(euros(gap.monthlyGapCents) + " a month", BODY, true), textW(`${euros(gap.totalGapCents, { whole: true })} over ${gap.months} months`, META, true)) + 8, h: BODY + 1.4 * META + 6 } : { w: 0, h: 0 };
+  const capSizes = gap ? { w: Math.max(textW(euros(gap.monthlyGapCents, { trim: true }) + " a month", BODY, true), textW(`${euros(gap.totalGapCents, { whole: true })} over ${gap.months} months`, META, true)) + 8, h: BODY + 1.4 * META + 6 } : { w: 0, h: 0 };
   const cap = (() => {
     if (!gap || !gapDot || gapX === null) return { x: 0, y: 0, right: true };
     const topY = yFor(gapDot.priceCents), rungY = yFor(gap.fairPriceCents);
@@ -236,7 +238,7 @@ function LadderSvg({ dots, pageDates, readNote, fairPriceCents, domainExtraCents
           <line x1={FIRST_COL - 40} x2={gapX} y1={yFor(gap.fairPriceCents)} y2={yFor(gap.fairPriceCents)} stroke="var(--web)" strokeWidth={2} strokeDasharray="8 8" />
           <line x1={gapX} x2={gapX} y1={yFor(gapDot.priceCents) + 20} y2={yFor(gap.fairPriceCents)} stroke="var(--you)" strokeWidth={4} />
           <text x={cap.x} textAnchor={capRight ? "start" : "end"} y={cap.y} style={{ fontFamily: "var(--font-figure)" }}>
-            <tspan fill="var(--you)" style={{ fontSize: "var(--wall-body)" }}>{euros(gap.monthlyGapCents)} a month</tspan>
+            <tspan fill="var(--you)" style={{ fontSize: "var(--wall-body)" }}>{euros(gap.monthlyGapCents, { trim: true })} a month</tspan>
             <tspan x={cap.x} dy="1.4em" fill="var(--you)" style={{ fontSize: "var(--wall-meta)" }}>
               {euros(gap.totalGapCents, { whole: true })} over {gap.months} months
             </tspan>

@@ -37,3 +37,18 @@ With cuts 1-6: ~134 s − ~45 s ≈ **89 s**, inside 1:30 with no margin. A judg
 - The real CREEM card form typed by hand on a phone (CREEM-TESTS paid it headless only), and CREEM's webhook delivery time over the tunnel (needs the keys: the ASK to @abhi on the board).
 - QR scan time on a judge's own phone camera.
 - Anyone speaking the script out loud: run `hk pitch time` after the cuts and log the real number.
+
+## Measured on live, 3 Dec 15:50 EET
+
+Real CREEM test mode on clawback-theta.vercel.app, room rehearsal, 390x844 headless phone, card 4111 typed by script (live-e2e agent).
+
+| Beat | Measured |
+|---|---|
+| Join DNA Huoleton Plus 5G 400M at 40,99 → gap €34.99 / €72 | 1.8 s (tap Check my plan → "over the campaign") |
+| Two must-keeps | 0.06 s of taps |
+| Click Pay on CREEM → pack open ("Send it to DNA now") | 8.9 s |
+| Pack: "Paid €14.40. CREEM signature verified.", Order id, CREEM receipt link | all present; webhook pack.paid carried ch_ id, signatureVerified true |
+| Second phone, gift / Redeem | not shown: no win in the room (needs POST /api/wins, not allowed here) |
+| Typical DE join | 200, but MagentaMobil M shows "can't prove" with no gap |
+
+Pay→pack at 8.9 s is the 4-10 s poll, not a 1-2 s webhook: budget ~9 s of the pitch for it. The wall feed line carries "CREEM ch_…" but only stays among the last four lines, so other joins push it off fast.

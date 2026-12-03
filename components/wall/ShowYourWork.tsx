@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import type { Dot, PayForward, PlanTerms, PriceSource, RoomState, Win } from "@/contracts/types";
 import { pageDateIsOld } from "@/lib/evidence/dates";
+import { UNTRANSLATED, glossClause } from "@/lib/evidence/english";
 import { euros } from "./ladderLayout";
 
 // Show-your-work (DESIGN.md, Screen 1): replaces the rail when the presenter taps a dot. The ladder stays.
@@ -20,24 +21,26 @@ function fmtDate(iso: string | null, withTime = false): string {
 }
 const hhmm = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Helsinki" });
 
-/** Verbatim page text, the number we use underlined 4px cyan (the whole quote if it has no number). */
-/** A verbatim quote, kept as written. Only a price is underlined cyan (a quote with no price has no underline);
- *  an English line, labelled as a translation, sits under it when we have one. */
-function Quote({ text, english, label = "Translation" }: { text: string; english?: string | null; label?: string }) {
+/** A verbatim quote, kept as written (markdown dropped). Only a price is underlined cyan (a quote with no price has
+ *  no underline); the English line, labelled, comes from the evidence (PriceSource.english) or our fixed gloss list,
+ *  and is left out when it would only repeat the quote or still has Finnish in it. */
+function Quote({ text: raw, english: given, label = "Translation" }: { text: string; english?: string | null; label?: string }) {
+  const text = raw.replace(/(\*\*|__)/g, "");
+  const gloss = given ?? glossClause(text);
+  const english = gloss && gloss.toLowerCase() !== text.trim().toLowerCase() && !UNTRANSLATED.test(gloss) ? gloss : null;
   const m = text.match(/€\s?\d+(?:[.,]\d{2})?|\d+[.,]\d{2}\s?(?:€(?:\/kk)?|euro\w*)/i);
   const u = { textDecoration: "underline", textDecorationColor: "var(--scan)", textDecorationThickness: 4, textUnderlineOffset: 8 } as const;
-  const clean = text.replace(/\*\*/g, "");
   return (
     <div style={{ background: "var(--surface)", borderRadius: "var(--radius-control)", padding: "0.4em 0.7em", fontSize: text.length > 70 ? "var(--wall-meta)" : "var(--wall-body)", color: "var(--text)", lineHeight: 1.35 }}>
       <p lang="fi">
-        {m && m.index !== undefined && clean === text ? (
+        {m && m.index !== undefined ? (
           <>
             {text.slice(0, m.index)}
             <span style={u}>{m[0]}</span>
             {text.slice(m.index + m[0].length)}
           </>
         ) : (
-          clean
+          text
         )}
       </p>
       {english && (
