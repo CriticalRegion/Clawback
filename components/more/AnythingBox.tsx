@@ -164,7 +164,7 @@ export default function AnythingBox() {
             )}
           </div>
         )}
-        {st.s === "done" && <Result data={st.data} onPick={(t) => run(undefined, t)} />}
+        {st.s === "done" && <Result data={st.data} />}
       </div>
 
       <p className="mt-5 text-meta text-text-3">
@@ -233,14 +233,17 @@ function Offer({ o, rank }: { o: AnythingOffer; rank?: number }) {
   );
 }
 
-function Result({ data, onPick }: { data: AnythingAnswer; onPick: (t: { query: string; period: Period }) => void }) {
+function Result({ data }: { data: AnythingAnswer }) {
   const [copied, setCopied] = useState(false);
   const best = data.best ? data.offers[data.best.index] : undefined;
   const per = PERIODS.find((p) => p.id === data.period)?.per ?? "";
   const meta = (
     <p className="mt-4 text-meta text-text-3">
       {data.mock ? "MOCKED Keenable (local test data, not real shops). " : ""}
-      Keenable found {data.searched} {data.searched === 1 ? "page" : "pages"}; read {data.fetched} live in {(data.ms / 1000).toFixed(1)} s. A price only shows when its quote is on the page word for word.
+      {data.searched === 0
+        ? <>Keenable found no pages for this search ({(data.ms / 1000).toFixed(1)} s).</>
+        : <>Keenable found {data.searched} {data.searched === 1 ? "page" : "pages"}; read {data.fetched} live in {(data.ms / 1000).toFixed(1)} s.</>}
+      {" "}A price only shows when its quote is on the page word for word.
     </p>
   );
 
@@ -248,9 +251,8 @@ function Result({ data, onPick }: { data: AnythingAnswer; onPick: (t: { query: s
     return (
       <>
         <p className="mt-5 rounded-control border border-line px-4 py-3 text-small text-text-2">
-          No page with a euro price we could check word for word for &ldquo;{data.query}&rdquo;. Nothing was guessed. Try the exact product or plan name, or one of these.
+          No page with a euro price we could check word for word for &ldquo;{data.query}&rdquo;. Nothing was guessed. Try the exact product or plan name, or tap one of the examples under the box.
         </p>
-        <TryRow onPick={onPick} />
         {meta}
       </>
     );
