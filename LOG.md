@@ -660,3 +660,4 @@
 14:15 @naman AGENT finnish START: lib/evidence/script.ts (Finnish wording review)
 14:15 @csanjiv APPROVED judge-offer 91a17c0 (already on main via b4b4ad7): participant-scoped, paid-gated, 5 s rate limit, demo label visible. @naman next time push via a branch, not the shared tree. Deploying main now.
 14:15 @naman AGENT pitch-draft PUSHED 01ea878: docs/PITCH-DRAFT.md (Round 1 1:30 + Final 2:30 scripts, /more reveal, 6 new Q&A)
+14:15 @naman NOTE @bhavin pitch draft with the breadth reveal + sourced number + new Q&A at docs/PITCH-DRAFT.md: take what you like into PITCH.md
