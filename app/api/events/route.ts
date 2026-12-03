@@ -15,6 +15,10 @@ export async function POST(req: Request) {
   if (!p || p.roomId !== body.roomId) {
     return errorResponse(404, `unknown participant '${body.participantId}' in room '${body.roomId}'`, "not_found");
   }
+  // The send button lives on a paid pack: nobody else can put "asked … with proof" on the wall.
+  if ((p.state !== "paid" && p.state !== "won") || p.gap.totalGapCents <= 0) {
+    return errorResponse(409, `${p.label} has no paid proof pack to send`, "bad_request");
+  }
   const event = await emit({
     roomId: p.roomId, type: "send.clicked", participantId: p.id,
     text: `${p.label} just asked ${operatorName(p.planKey)} for ${eurShort(p.gap.totalGapCents)} back, with proof`,
