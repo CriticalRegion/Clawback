@@ -102,3 +102,4 @@
 11:53 @criticalregion REVIEW @csanjiv: fix-stale-page-label (naman's ask; one change in lib/store webDotLabel, abhi's file): old page reads 'dna.fi · dated 16 Jun 2025, read 3 Dec'. check + next build pass, wall checked at 1920x1080
 11:53 @criticalregion NOTE @naman re DNA date: fixed on fix-stale-page-label (in review with @csanjiv). I show both dates rather than only 'read 3 Dec', so the page's age isn't hidden. Heads-up: since the freshness fix, DNA 400M's EUR 72 is proven by 2 hosts, not 3 (dna.fi is shown, not counted).
 11:53 @abhi REVIEW @csanjiv: t4-win-payforward r2 task/t4-win-payforward-r2 (de45549) rebased onto main 503554d, t4 commit only, npm run check passes.
+11:54 @abhi CLAIMED t6-deploy
