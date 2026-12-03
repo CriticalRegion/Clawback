@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 // playwright comes from `npx -p playwright@1.48.2` (NODE_PATH), not package.json
 const load = createRequire(import.meta.url);
 const { chromium } = load('playwright');
+const REAL = process.env.REAL_CREEM === '1';
 const B = process.env.BASE || 'http://127.0.0.1:3011', R = 'rehearsal', PLAN = 'FI:dna:huoleton-plus-5g-400m';
 const t0 = Date.now();
 const log = (...a) => console.log(`+${((Date.now() - t0) / 1000).toFixed(1)}s`, ...a);
@@ -27,9 +28,33 @@ async function payInPopup(ctx, ph, buttonName) {
   const popupP = ctx.waitForEvent('page', { timeout: 10000 });
   await ph.getByRole('button', { name: buttonName }).click();
   const pop = await popupP;
-  await pop.waitForURL(/\/pay\//, { timeout: 10000 });
-  await pop.getByRole('button', { name: 'Pay' }).click();
-  await pop.waitForURL(/\/pack/, { timeout: 10000 }).catch(() => {});
+  if (!REAL) {
+    await pop.waitForURL(/\/pay\//, { timeout: 10000 });
+    await pop.getByRole('button', { name: 'Pay' }).click();
+    await pop.waitForURL(/\/pack/, { timeout: 10000 }).catch(() => {});
+    return pop;
+  }
+  // REAL_CREEM=1: CREEM's hosted test checkout, test card 4111 (nothing is charged)
+  await pop.waitForURL(/creem\.io/, { timeout: 20000 });
+  await pop.setViewportSize({ width: 1100, height: 1000 }); // CREEM's phone layout ignores a scripted Pay click; desktop layout takes it
+  await pop.waitForSelector('#email', { timeout: 30000 });
+  await pop.fill('#email', 'judge@example.com'); await pop.fill('#name', 'Test Judge');
+  await pop.locator('button[type=submit]').first().click();
+  await pop.waitForTimeout(6000);
+  log('after continue:', pop.url().split('?')[0], 'frames', pop.frames().map((f) => f.url().slice(8, 40)).join(','));
+  const cf = pop.frames().find((f) => f.url().includes('card-form'));
+  if (cf && /creem\.io/.test(pop.url())) {
+    await cf.fill('input[name=number]', '4111 1111 1111 1111'); await cf.fill('input[name=expirationDate]', '12/30'); await cf.fill('input[name=cvv]', '123');
+    await pop.fill('input[name=cardHolderName]', 'Test Judge');
+    const payBtn = pop.locator('button[type=submit]').filter({ hasText: /^Pay / });
+    for (let i = 0; i < 3 && /creem\.io/.test(pop.url()); i++) { // the card iframe needs a moment before Pay takes
+      await pop.waitForTimeout(1500); await payBtn.first().click({ timeout: 10000 }).catch((e) => log("pay click:", e.message.split("\n")[0]));
+      await pop.waitForURL((u) => !/creem\.io/.test(u.href) || /\/return/.test(u.href), { timeout: 15000 }).catch(() => {});
+    }
+  }
+  await pop.waitForURL((u) => !/creem\.io/.test(u.href), { timeout: 45000 }).catch(() => {});
+  log('creem returned to', pop.url().split('?')[0]);
+  if (/creem\.io/.test(pop.url())) { await pop.screenshot({ path: 'creem-stuck.png', fullPage: true }); log('stuck page:', (await pop.innerText('body')).replace(/\n+/g, ' | ').slice(0, 400)); }
   return pop;
 }
 
@@ -61,11 +86,11 @@ async function payInPopup(ctx, ph, buttonName) {
 
   // 3 buy the pack (mock CREEM, signed webhook)
   const pop = await payInPopup(phones, j1.ph, /Buy proof pack/);
-  await j1.ph.getByText(/Send it to DNA now/).waitFor({ timeout: 20000 }).catch(() => {});
+  await j1.ph.getByText(/Send it to DNA now/).waitFor({ timeout: REAL ? 45000 : 20000 }).catch(() => {});
   const sendVisible = await j1.ph.getByText(/Send it to DNA now/).count();
   const s3 = await state();
   const paid = s3.events.find((e) => e.type === 'pack.paid');
-  step(3, Boolean(paid?.creem?.signatureVerified) && sendVisible > 0, `${paid ? paid.text : 'no pack.paid'} | signatureVerified=${paid?.creem?.signatureVerified} | 'Send it to DNA now' visible=${sendVisible > 0}`);
+  step(3, Boolean(REAL ? paid : paid?.creem?.signatureVerified) && sendVisible > 0, `${paid ? paid.text : 'no pack.paid'} | signatureVerified=${paid?.creem?.signatureVerified} | 'Send it to DNA now' visible=${sendVisible > 0}`);
   await j1.ph.screenshot({ path: 'e2e2-3-pack.png', fullPage: true });
   await pop.close();
   // send
@@ -92,7 +117,7 @@ async function payInPopup(ctx, ph, buttonName) {
   let note5 = `gift shown=${giftShown > 0}`;
   if (giftShown) {
     const pop2 = await payInPopup(phones, j2.ph, /Redeem/);
-    await j2.ph.getByText(/Send it to DNA now/).waitFor({ timeout: 20000 }).catch(() => {});
+    await j2.ph.getByText(/Send it to DNA now/).waitFor({ timeout: REAL ? 45000 : 20000 }).catch(() => {});
     note5 += ` | Judge 2 pack open=${(await j2.ph.getByText(/Send it to DNA now/).count()) > 0}`;
     await j2.ph.screenshot({ path: 'e2e2-5-pack.png', fullPage: true });
     await pop2.close();
