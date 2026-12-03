@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const BUTTON =
-  "flex min-h-14 w-full items-center justify-center rounded-control bg-text px-4 text-body font-medium text-ink disabled:opacity-60";
+  "flex min-h-12 w-full items-center justify-center rounded-control border border-line px-4 text-body text-text disabled:opacity-60";
 
 /**
  * "Clawback Watch": a EUR 2.99/month CREEM subscription that re-checks the person's price every month.
@@ -47,7 +47,7 @@ export default function WatchOffer({
         Clawback Watch
       </h2>
       <p className="mt-1 text-small text-text-2">
-        €2.99/month via CREEM. Clawback Watch is set up to re-check your price every month.
+        €2.99 a month via CREEM. Clawback Watch is set up to re-check your price every month.
       </p>
       <p className="mt-1 text-small text-text-2">
         Demo: the monthly re-check is simulated. The CREEM subscription is real (test mode).
