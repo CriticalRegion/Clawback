@@ -7,15 +7,14 @@ goto http://127.0.0.1:3001/wall/rehearsal
 say "If you've kept the same phone plan for years, you're probably paying more than someone who signed up yesterday, for the exact same plan."
 wait 1
 goto http://127.0.0.1:3001/join?room=rehearsal
-say "Judge 1 scans the code, picks DNA Huoleton Plus 5G 400M and types what they pay: 40,99 euros."
+say "Judge 1 scans the code, picks DNA Huoleton Plus 5G 400M: they pay 40,99 euros."
 click Huoleton Plus 5G 400M
-type input[inputmode="decimal"] | 40,99
 click Check my plan
 wait 3
 say "DNA sells the same plan to new customers for 34,99. That is 72 euros over the campaign. Sources are cached, labelled REPLAY with their read time."
 wait 2
 say "Keep what you need: 60 GB of EU data and no contract. Offers that break it drop out."
-click 60 GB EU
+click Keep 60 GB EU data
 click No contract
 wait 3
 say "Buy the proof pack for 14,40 euros. This is CREEM test mode, with the test card, so no real money moves."
@@ -30,7 +29,6 @@ wait 8
 say "Judge 2 scans next. Someone on their plan just won, and that win paid for their proof."
 goto http://127.0.0.1:3001/join?room=rehearsal
 click Huoleton Plus 5G 400M
-type input[inputmode="decimal"] | 40,99
 click Check my plan
 wait 3
 say "Redeem the gift: a zero euro checkout, no card."
