@@ -115,31 +115,24 @@ function WinPanel({ dot, state, win, payForward }: { dot: Dot; state: RoomState;
       <h2 style={{ fontSize: "var(--wall-body)", lineHeight: 1.2 }}>
         <span style={{ fontFamily: "var(--font-figure)", color: "var(--win)" }}>{backCents != null ? euros(backCents) : "?"}</span> a month back
       </h2>
-      {win ? (
-        <div className="flex flex-col gap-1">
-          <Quote text={win.evidence.text} />
-          <p style={{ ...meta, color: "var(--text-2)" }}>Written offer received {hhmm(win.evidence.receivedAt)}</p>
-          {win.matchedSourceId && <p style={{ ...meta, color: "var(--text-2)" }}>Matches {op}&apos;s own price, {own}</p>}
-          {win.fake && <p style={meta}>Scripted read: Claude was unavailable</p>}
-        </div>
-      ) : (
-        <p style={{ ...body, color: "var(--text-2)" }}>{ev("win.verified")?.text ?? dot.label}</p>
+      {/* One block each, most important first: when the rail is short, the tail drops out whole. */}
+      {win ? <Quote text={win.evidence.text} /> : <p style={{ ...body, color: "var(--text-2)" }}>{ev("win.verified")?.text ?? dot.label}</p>}
+      {win?.fake && <p style={meta}>Scripted read: Claude was unavailable</p>}
+      {paid?.creem?.signatureVerified && (
+        <p style={{ ...body, color: "var(--scan)", borderTop: "1px solid var(--line)", paddingTop: "0.4em" }}>
+          <BadgeCheck aria-hidden size="1em" strokeWidth={1.5} style={{ display: "inline", verticalAlign: "-0.15em", marginRight: "0.4em" }} />
+          Webhook signature verified
+        </p>
       )}
-      <div className="flex flex-col gap-1" style={{ borderTop: "1px solid var(--line)", paddingTop: "0.5em" }}>
-        {paid?.creem?.signatureVerified && (
-          <p style={{ ...body, color: "var(--scan)" }}>
-            <BadgeCheck aria-hidden size="1em" strokeWidth={1.5} style={{ display: "inline", verticalAlign: "-0.15em", marginRight: "0.4em" }} />
-            Webhook signature verified
-          </p>
-        )}
-        {checkout?.creem?.id && <p style={mono}>Checkout {checkout.creem.id}</p>}
-        {discountId && <p style={mono}>Pay-forward discount {discountId}</p>}
-        {redeemCount != null && (
-          <p style={mono}>
-            Redeemed {redeemCount} {redeemCount === 1 ? "time" : "times"}, read from {payForward?.redeemCountSource === "webhook_log" ? "our webhook log" : "CREEM"}
-          </p>
-        )}
-      </div>
+      {win?.matchedSourceId && <p style={{ ...meta, color: "var(--text-2)" }}>Matches {op}&apos;s own price, {own}</p>}
+      {win && <p style={{ ...meta, color: "var(--text-2)" }}>Written offer received {hhmm(win.evidence.receivedAt)}</p>}
+      {checkout?.creem?.id && <p style={mono}>Checkout {checkout.creem.id}</p>}
+      {discountId && <p style={mono}>Pay-forward discount {discountId}</p>}
+      {redeemCount != null && (
+        <p style={mono}>
+          Redeemed {redeemCount} {redeemCount === 1 ? "time" : "times"}, read from {payForward?.redeemCountSource === "webhook_log" ? "our webhook log" : "CREEM"}
+        </p>
+      )}
     </>
   );
 }
