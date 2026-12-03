@@ -4,7 +4,7 @@ import type { RoomState } from "@/contracts/types";
 import { euros } from "./ladderLayout";
 
 /** Counts up to the new value (~900 ms); jumps straight there under reduced motion. */
-export function useTicker(target: number, ms = 900) {
+export function useTicker(target: number, ms = 900, delayMs = 0, easeInOut = false) {
   const [shown, setShown] = useState(target);
   const from = useRef(target);
   useEffect(() => {
@@ -14,18 +14,19 @@ export function useTicker(target: number, ms = 900) {
       setShown(target);
       return;
     }
-    const start = performance.now();
+    const start = performance.now() + delayMs;
     const a = from.current;
     let raf = 0;
     const step = (t: number) => {
-      const k = Math.min(1, (t - start) / ms);
-      setShown(Math.round(a + (target - a) * (1 - Math.pow(1 - k, 3))));
+      const k = Math.max(0, Math.min(1, (t - start) / ms));
+      const e = easeInOut ? (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2) : 1 - Math.pow(1 - k, 3);
+      setShown(Math.round(a + (target - a) * e));
       if (k < 1) raf = requestAnimationFrame(step);
       else from.current = target;
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [target, ms]);
+  }, [target, ms, delayMs, easeInOut]);
   return shown;
 }
 
@@ -44,9 +45,10 @@ function Figure({ label, figure, suffix, color, size }: { label: string; figure:
 }
 
 /** The counters band (DESIGN.md): three bare figures in a row, uneven widths, no boxes. `null` = loading. */
-export default function Counters({ counters }: { counters: RoomState["counters"] | null }) {
+export default function Counters({ counters, clawing = false }: { counters: RoomState["counters"] | null; clawing?: boolean }) {
   const tax = useTicker(counters?.loyaltyTaxYearCents ?? 0);
-  const back = useTicker(counters?.clawedBackCents ?? 0, 3400); // counts up with THE CLAW
+  // During THE CLAW, "Clawed back" streams while the dot is carried (1150-2350 ms of 3400).
+  const back = useTicker(counters?.clawedBackCents ?? 0, clawing ? 1200 : 900, clawing ? 1150 : 0, clawing);
   const fwd = useTicker(counters?.paidForwardCount ?? 0, 600);
   const on = counters !== null;
   return (

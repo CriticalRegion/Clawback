@@ -32,6 +32,8 @@ export interface LadderProps {
   selectedId?: string | null;
   fadedDotIds?: Set<string>;
   emptyHint?: string | null;
+  /** Extra prices the axis must include (the claw's grab price). */
+  domainExtraCents?: number[];
   onSelect?: (dot: Dot) => void;
   children?: (g: LadderGeometry) => React.ReactNode;
 }
@@ -58,7 +60,7 @@ export default function Ladder(props: LadderProps) {
   );
 }
 
-function LadderSvg({ dots, operatorOwnSourceIds, gap, hiddenDotIds, selectedId, fadedDotIds, emptyHint, onSelect, children, w: LADDER_W, h: LADDER_H }: LadderProps & { w: number; h: number }) {
+function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDotIds, selectedId, fadedDotIds, emptyHint, onSelect, children, w: LADDER_W, h: LADDER_H }: LadderProps & { w: number; h: number }) {
   const TOP = 40;
   const BOTTOM = LADDER_H - 130; // two label lines under the lowest dot
   const AXIS_X = 90;
@@ -71,12 +73,13 @@ function LadderSvg({ dots, operatorOwnSourceIds, gap, hiddenDotIds, selectedId, 
     const ownB = b.sourceId && operatorOwnSourceIds?.has(b.sourceId) ? 0 : 1;
     return ownA - ownB;
   });
-  const domain = ladderDomain(dots);
+  const extra = (domainExtraCents ?? []).filter((c) => Number.isFinite(c));
+  const domain = ladderDomain(extra.length && dots.length ? [...dots, ...extra.map((c) => ({ ...dots[0], priceCents: c }))] : dots);
   const ticks = ladderTicks(domain);
   const yFor = (c: number) => yForCents(c, domain, TOP, BOTTOM);
   // Column widths by kind (web labels are hostnames, the longest), scaled down to fit; if they still
   // crowd, every other web label drops two lines so hostnames never overlap.
-  const WANT: Record<Dot["kind"], number> = { web: 230, you: 190, win: 210 };
+  const WANT: Record<Dot["kind"], number> = { web: 230, you: 190, win: 300 };
   const raw = ordered.map((d) => WANT[d.kind]);
   const total = raw.slice(1).reduce((a, b) => a + b, 0);
   const scale = Math.min(1, (LAST_COL - FIRST_COL) / Math.max(1, total));
@@ -90,11 +93,12 @@ function LadderSvg({ dots, operatorOwnSourceIds, gap, hiddenDotIds, selectedId, 
   const gapDot = gap ? ordered.find((d) => d.id === gap.dotId) ?? null : null;
   const gapX = gapDot ? xFor(gapDot.id) : null;
   // Gap caption: right of the red line when it fits (~0.62em per monospace glyph at wall-body), else left.
-  const capRight = gapX !== null && gapX + 26 + 270 <= LADDER_W;
+  const nextX = gapX === null ? LADDER_W : Math.min(LADDER_W, ...ordered.map((d) => xById.get(d.id)!).filter((x) => x > gapX + 1).map((x) => x - 40));
+  const capRight = gapX !== null && gapX + 26 + 270 <= nextX;
   const capX = gapX === null ? 0 : capRight ? gapX + 26 : gapX - 26;
 
   return (
-    <svg width={LADDER_W} height={LADDER_H} viewBox={`0 0 ${LADDER_W} ${LADDER_H}`} className="block" role="img" aria-label="Price ladder, euros per month">
+    <svg width={LADDER_W} height={LADDER_H} viewBox={`0 0 ${LADDER_W} ${LADDER_H}`} className="block" style={{ overflow: "visible" }} role="img" aria-label="Price ladder, euros per month">
       {/* rungs */}
       {ticks.map((c) => (
         <g key={c}>
