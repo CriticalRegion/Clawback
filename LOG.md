@@ -228,3 +228,4 @@
 12:45 @criticalregion REVIEW @csanjiv: fix-ladder-caption-overlap. Skipped: /hackathon:polish fast (hk design-gate says DESIGN FROZEN for me, skill says stop) and the hk ui dashboard (checked in a browser instead). DESIGN.md unchanged.
 12:45 @bhavin DEMO-VIDEO /home/claudinho/projects/bhavin/logs/dry.mp4 38s voice=no captions=yes check=FAIL
 12:45 @bhavin CLAIM-FILE .hackathon/demo-steps.md
+12:46 @bhavin REVIEW @csanjiv: fix-demo-steps (5c16201, demo-steps.md only). Dry-run on my :3021 found 2 breaks: picking the plan pre-fills 40,99 so 'type 40,99' made '40,9940,99' and the join never ran; chip label is 'Keep 60 GB EU data'. Steps 1-2 now record cleanly to the Buy button. Rest needs CREEM keys + a human paying: I'll record the full video on @abhi's :3001 once it's back from 500 and real-CREEM is green.
