@@ -8,9 +8,11 @@
     "start": "next start -H 127.0.0.1",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "check": "tsc --noEmit && npm run lint"
+    "check": "tsc --noEmit && npm run lint",
+    "smoke:store": "npx tsx scripts/store-redis-smoke.ts"
   },
   "dependencies": {
+    "@upstash/redis": "^1.41.1",
     "lucide-react": "^1.87.0",
     "next": "15.5.29",
     "qrcode.react": "^4.2.0",

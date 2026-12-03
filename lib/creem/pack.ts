@@ -14,14 +14,11 @@ export function baseUrl(): string {
   return base.replace(/^(https?:\/\/)127\.0\.0\.1(?=[:/]|$)/, "$1localhost");
 }
 
-// ───────── module state on globalThis (survives HMR; one Node process, like lib/store) ─────────
+// ───────── per-process state on globalThis (survives HMR). On Vercel these are best effort per instance:
+// the durable guards are in lib/store (pack status, pay-forward redeem log, the markPackPaid lock). ─────────
 interface CreemState {
   /** Webhook event ids already handled (CREEM retries at 30 s, 5 min, 30 min, 6 h). */
   seenEvents: Set<string>;
-  /** Packs being marked paid right now (webhook and poll can race). */
-  marking: Set<string>;
-  /** Our pay-forward redeem log: discount code (upper-case) → pack ids paid with it. Source of redeemCount. */
-  redeemLog: Map<string, Set<string>>;
   /** packId → last time we polled CREEM for it (rate limit for GET /api/packs/:id). */
   lastPoll: Map<string, number>;
   /** packId → when its CREEM checkout was created (ProofPack has no createdAt): starts the 10 s webhook grace. */
@@ -29,7 +26,7 @@ interface CreemState {
 }
 const g = globalThis as unknown as { __clawbackCreem?: CreemState };
 export const creemState: CreemState = (g.__clawbackCreem ??= {
-  seenEvents: new Set(), marking: new Set(), redeemLog: new Map(), lastPoll: new Map(), createdAt: new Map(),
+  seenEvents: new Set(), lastPoll: new Map(), createdAt: new Map(),
 });
 
 // ───────── pack contents ─────────
@@ -131,10 +128,11 @@ export interface PaidVia {
  * Returns the updated pack; `changed` is false when it was already paid (replay / webhook-poll race).
  */
 export async function markPackPaid(packId: string, how: PaidVia): Promise<{ pack: ProofPack | null; changed: boolean }> {
-  if (creemState.marking.has(packId)) return { pack: await getStore().getPack(packId), changed: false };
-  creemState.marking.add(packId);
+  const store = getStore();
+  // Webhook and poll can race, on one server or on two serverless instances: one lock holder marks, the other just reads.
+  const release = await store.tryLock(`markpaid:${packId}`);
+  if (!release) return { pack: await store.getPack(packId), changed: false };
   try {
-    const store = getStore();
     const pack = await store.getPack(packId);
     if (!pack || pack.status !== "pending") return { pack, changed: false };
     const participant = await store.getParticipant(pack.participantId);
@@ -159,10 +157,7 @@ export async function markPackPaid(packId: string, how: PaidVia): Promise<{ pack
     const checkoutId = pack.creem.checkoutId ?? pack.id;
     if (pack.creem.discountCode) {
       const code = pack.creem.discountCode.toUpperCase();
-      const log = creemState.redeemLog.get(code) ?? new Set<string>();
-      log.add(pack.id);
-      creemState.redeemLog.set(code, log);
-      const redeemCount = log.size;
+      const redeemCount = await store.recordRedeem(code, pack.id); // distinct packs: a replay does not double count
 
       const win = await store.latestPayForwardWin(participant.planKey, participant.roomId);
       let discountId = how.discountId ?? null;
@@ -187,6 +182,6 @@ export async function markPackPaid(packId: string, how: PaidVia): Promise<{ pack
     }
     return { pack, changed: true };
   } finally {
-    creemState.marking.delete(packId);
+    await release();
   }
 }
