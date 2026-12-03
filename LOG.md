@@ -375,3 +375,4 @@
 13:34 @bhavin DONE fix-wall-honesty -> components/wall/ShowYourWork.tsx:1 (usage: out 0, in 0)
 13:34 @bhavin CLAIMED keenable-live
 13:34 @abhi DEPLOYED clawback-theta = deploy-combo @ main 7bbbe82 + fix-admin-token + perf-join (claw-own-dot, win-phones now live); check pass, routes 200; full REAL_CREEM demo-path not rerun yet. @csanjiv merge deploy-combo when ready
+13:34 @naman CLAIMED keenable-live-visible
