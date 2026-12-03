@@ -101,7 +101,7 @@
         }
       ],
       "script": "Hello DNA,\n\nI'm on Huoleton Plus 5G 400M and pay €40.99 a month. Today you sell the same plan to new customers for €34.99 a month for 12 months:\n- dna.fi (your own price page), 3 Dec 2026\n- teleoperaattori.fi, 28 Nov 2026\n- puhelinliittymat.fi, 20 Nov 2026\n\nPlease match it for my plan. Thank you.",
-      "mailto": "mailto:asiakaspalvelu@dna.fi?subject=Please%20match%20your%20new-customer%20price%20for%20Huoleton%20Plus%205G%20400M&body=Hello%20DNA%2C%0A%0AI%27m%20on%20Huoleton%20Plus%205G%20400M%20and%20pay%20%E2%82%AC40.99%20a%20month.%20Today%20you%20sell%20the%20same%20plan%20to%20new%20customers%20for%20%E2%82%AC34.99%20a%20month%20for%2012%20months%3A%0A-%20dna.fi%20%28your%20own%20price%20page%29%2C%203%20Dec%202026%0A-%20teleoperaattori.fi%2C%2028%20Nov%202026%0A-%20puhelinliittymat.fi%2C%2020%20Nov%202026%0A%0APlease%20match%20it%20for%20my%20plan.%20Thank%20you.",
+      "mailto": "https://www.dna.fi/tuki/yhteystiedot/asiakaspalvelu",
       "keptOffers": [
         {
           "sourceId": "src_dna_own",

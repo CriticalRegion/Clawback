@@ -10,7 +10,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ roomId: 
   if (!isValidRoom(roomId)) return errorResponse(404, `unknown room '${roomId}'`, "not_found");
   const q = new URL(req.url).searchParams;
   const fx = q.get("fixture");
-  if (fx && fx in roomFixtures) {
+  // FIXTURE (dev only)
+  if (process.env.NODE_ENV !== "production" && fx && fx in roomFixtures) {
     const res = roomFixtures[fx as keyof typeof roomFixtures]();
     res.roomId = roomId;
     return Response.json(res);

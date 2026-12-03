@@ -167,7 +167,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
             </h1>
             <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>€/month, sold today</div>
             <div className="mt-auto flex flex-col gap-3">
-              <div style={{ width: "max(240px, 30%)" }}>
+              <div style={{ width: "min(max(240px, 30%), 30vh)" }}>
                 {origin && (
                   <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={{ width: "100%", height: "auto", display: "block" }} />
                 )}

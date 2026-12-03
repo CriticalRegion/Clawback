@@ -21,7 +21,8 @@ function recent(s: Dated): boolean {
   if (!s.publishedAt) return false;
   const pub = Date.parse(s.publishedAt);
   const got = Date.parse(s.fetchedAt);
-  return Number.isFinite(pub) && Number.isFinite(got) && got - pub <= STALE_DAYS * 86_400_000;
+  // A date more than a day after our read is wrong (a day of slack for time zones).
+  return Number.isFinite(pub) && Number.isFinite(got) && got - pub <= STALE_DAYS * 86_400_000 && pub - got <= 86_400_000;
 }
 
 /** Counts towards a proven gap: a recent page, or the operator's own price page read by us. */
@@ -33,6 +34,14 @@ export function priceDate(s: Dated): PriceDate {
   if (recent(s)) return { iso: s.publishedAt, read: false };
   if (s.isOperatorOwn) return { iso: s.fetchedAt, read: true };
   return { iso: s.publishedAt, read: false };
+}
+
+/** The date wording on wall and phone: "29 Nov", or "dated 16 Jun 2025, read 3 Dec" for an old operator page. */
+export function dateLabel(s: Dated, format: (iso: string) => string): string {
+  const pd = priceDate(s);
+  if (!pd.iso) return "date not stated";
+  if (!pd.read) return format(pd.iso);
+  return `${s.publishedAt ? `dated ${format(s.publishedAt)}, ` : ""}read ${format(pd.iso)}`;
 }
 
 /** True when the page carries a date older than the price we read on it (a quiet note, never the headline). */
