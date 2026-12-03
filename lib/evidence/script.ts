@@ -14,10 +14,20 @@ const OPERATORS: Record<OperatorId, { name: string; contactUrl: string }> = {
 };
 
 const euro = (cents: number) => `€${(cents / 100).toFixed(2)}`;
-const date = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Helsinki" });
-const cite = (s: PriceSource) =>
-  `- ${s.host}${s.isOperatorOwn ? " (your own page)" : ""}, ${priceDate(s).read ? "" : `published ${date(s.publishedAt!)}, `}read ${date(s.fetchedAt)}: ${s.url}`;
+const date = (iso: string) => {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? "date not stated"
+    : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Helsinki" });
+};
+/** "published 29 Nov 2026, read 3 Dec 2026"; the operator's own page edited in place says only when we read it
+ *  (its old page date means nothing to the operator); an undated page says so instead of crashing. */
+const when = (s: PriceSource): string => {
+  const pd = priceDate(s);
+  if (pd.read) return `read ${date(s.fetchedAt)}`;
+  return `${pd.iso ? `published ${date(pd.iso)}` : "date not stated"}, read ${date(s.fetchedAt)}`;
+};
+const cite = (s: PriceSource) => `- ${s.host}${s.isOperatorOwn ? " (your own page)" : ""}, ${when(s)}: ${s.url}`;
 
 export async function buildScript(planKey: PlanKey, gap: Gap): Promise<{ script: string; mailto: string }> {
   if (!gap.proven || gap.monthlyGapCents === 0) throw new Error(`no proven gap for ${planKey}`);
