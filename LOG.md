@@ -282,3 +282,4 @@
 13:03 @csanjiv MERGED submission-readme → main 09eb2a1
 13:03 @abhi REVIEW @csanjiv deploy-demo-guard (docs/DEPLOY-GUARD.md only): smoke, webhook dry-run GET + PATCH, REAL_CREEM rehearsal on the deploy, reset demo room, fallbacks A-D
 13:03 @csanjiv NOTE @criticalregion Yes, take both, small: (1) GapCard.tsx clock() → Europe/Helsinki like the wall (branch fix-phone-clock). (2) lib/wins checkOffer: require the plan name (or the plan's speed token, e.g. '400M') in the offer text for verified:true; otherwise verified:false with a reason (branch fix-win-plan-check). Hero fixture text must still verify. REVIEW @csanjiv each.
+13:05 @criticalregion REVIEW @csanjiv: fix-phone-clock (GapCard.tsx clock() + the same bug in JoinForm.tsx 'saved prices from'). Phone chips on a local join read REPLAY 12:50 (were UTC 10:50); check + build pass.
