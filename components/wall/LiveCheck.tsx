@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { EvidenceLiveResponse } from "@/contracts/api";
 import type { PlanKey, PriceSource } from "@/contracts/types";
 import { euros } from "./ladderLayout";
@@ -30,8 +30,11 @@ function label(check: Check) {
   return `${source.host}${price == null ? "" : ` ${euros(price)}`} live ${took}`;
 }
 
-export default function LiveCheck({ roomId, planKey }: { roomId: string; planKey: PlanKey }) {
+/** autoRun: the first time it turns true (the first person joined), the check runs once by itself, so every demo
+ *  shows one live Keenable read without the presenter remembering to tap. */
+export default function LiveCheck({ roomId, planKey, autoRun = false }: { roomId: string; planKey: PlanKey; autoRun?: boolean }) {
   const [check, setCheck] = useState<Check>({ step: "idle" });
+  const autoDone = useRef(false);
   const run = async () => {
     setCheck({ step: "loading" });
     try {
@@ -47,6 +50,14 @@ export default function LiveCheck({ roomId, planKey }: { roomId: string; planKey
       setCheck({ step: "failed" });
     }
   };
+
+  useEffect(() => {
+    if (!autoRun || autoDone.current) return;
+    autoDone.current = true;
+    void run();
+    // run is recreated each render; the ref makes this fire once
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoRun]);
 
   // Cyan = the system working or a read that really was live. Errors and replays stay white.
   const cyan = check.step === "loading" || (check.step === "done" && check.source.mode === "LIVE");

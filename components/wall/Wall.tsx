@@ -112,6 +112,11 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
     return () => window.removeEventListener("keydown", onKey);
   }, [state, startClaw]);
 
+  // The newest Keenable read that really was live: its dot on the ladder gets a cyan ring and "live 0.5 s".
+  const liveRead = useMemo(() => {
+    const e = state ? [...state.events].reverse().find((x) => x.type === "evidence.live" && x.keenable?.mode === "LIVE") : undefined;
+    return e?.keenable ? { host: e.keenable.host, latencyMs: e.keenable.latencyMs } : null;
+  }, [state]);
   const gap = state ? newestGap(state) : null;
   const joinUrl = `/join?room=${encodeURIComponent(roomId)}`;
   // The QR must open on a phone: NEXT_PUBLIC_BASE_URL (the deployed URL) beats this tab's origin.
@@ -130,7 +135,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
       key: e.id,
       at: e.at,
       text: e.text,
-      tag: e.type === "mustkeep.applied" ? "MUST-KEEP" : i === a.length - 1 ? fixtureTag : null,
+      tag: e.type === "mustkeep.applied" ? "MUST-KEEP" : e.type === "evidence.live" && e.keenable?.mode === "LIVE" ? "KEENABLE LIVE" : i === a.length - 1 ? fixtureTag : null,
     }));
   } else feedLines = [{ key: "s", at: state.serverTime ?? null, text: "Waiting for the first phone", tag: fixtureTag }];
 
@@ -154,6 +159,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
             // the plan's list price stays on the axis, so the scale doesn't jump when a rescued red dot turns gold
             domainExtraCents={[...(claw ? [claw.grabCents] : []), ...(state?.plan?.listPriceCents != null ? [state.plan.listPriceCents] : [])]}
             operatorOwnSourceIds={operatorOwn}
+            liveRead={liveRead}
             gap={gap}
             emptyHint={emptyHint}
             hiddenDotIds={hidden}
@@ -175,7 +181,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
           <ShowYourWork key={selected.id} dot={selected} state={state} sources={sources} onClose={() => setSelected(null)} />
         ) : (
           <>
-            <div className="flex items-center justify-between gap-4" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} />}</div>
+            <div className="flex items-center justify-between gap-4" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} autoRun={(state?.participants.length ?? 0) > 0} />}</div>
             <h1 style={{ fontSize: "var(--wall-title)", lineHeight: 1.15, color: "var(--text)" }}>
               {state?.plan ? `${OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} ${state.plan.planName}` : " "}
             </h1>

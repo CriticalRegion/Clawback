@@ -33,6 +33,8 @@ export interface LadderProps {
   dots: Dot[];
   operatorOwnSourceIds?: Set<string>;
   gap?: GapInfo | null;
+  /** The newest Keenable read that really was live: that host's dot gets a cyan ring and "live 0.5 s". */
+  liveRead?: { host: string; latencyMs: number } | null;
   hiddenDotIds?: Set<string>;
   selectedId?: string | null;
   fadedDotIds?: Set<string>;
@@ -68,7 +70,7 @@ export default function Ladder(props: LadderProps) {
   );
 }
 
-function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDotIds, selectedId, fadedDotIds, emptyHint, onSelect, children, w: LADDER_W, h: LADDER_H }: LadderProps & { w: number; h: number }) {
+function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead, hiddenDotIds, selectedId, fadedDotIds, emptyHint, onSelect, children, w: LADDER_W, h: LADDER_H }: LadderProps & { w: number; h: number }) {
   const TOP = 40;
   const BOTTOM = LADDER_H - 130; // two label lines under the lowest dot
   const AXIS_X = 90;
@@ -98,6 +100,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
   const stagger = scale < 0.85;
   const webIndex = new Map(ordered.filter((d) => d.kind === "web").map((d, i) => [d.id, i] as const));
   const xFor = (id: string) => xById.get(id) ?? null;
+  const isLive = (d: Dot) => Boolean(liveRead) && d.label.split(" · ")[0] === liveRead!.host;
   const youDots = ordered.filter((d) => d.kind === "you");
   const youCount = youDots.length;
   const youGroups: Dot[][] = [];
@@ -181,6 +184,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
           >
             {selectedId === d.id && <circle cx={x} cy={y} r={38} fill="none" stroke="var(--scan)" strokeWidth={3} />}
             {d.kind === "web" && <circle cx={x} cy={y} r={14} fill="var(--ink)" stroke="var(--web)" strokeWidth={4} />}
+            {d.kind === "web" && isLive(d) && <circle cx={x} cy={y} r={24} fill="none" stroke="var(--scan)" strokeWidth={3} />}
             {d.kind === "you" && <circle cx={x} cy={y} r={18} fill="var(--you)" />}
             {d.kind === "win" && (
               <>
@@ -210,6 +214,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
                   <tspan x={x}>{l1}</tspan>
                   {/* "dated 16 Jun 2025, read 3 Dec" takes two lines: on one it runs into the axis ticks */}
                   {l2 && l2.split(/(?<=,) /).map((line) => <tspan key={line} x={x} dy="1.25em" fill="var(--text-3)">{line}</tspan>)}
+                  {isLive(d) && liveRead && <tspan x={x} dy="1.25em" fill="var(--scan)" style={{ fontFamily: "var(--font-figure)" }}>live {(liveRead.latencyMs / 1000).toFixed(1)} s</tspan>}
                 </>
               )}
             </text>}
