@@ -162,7 +162,8 @@ function LadderSvg({ dots, pageDates, readNote, fairPriceCents, domainExtraCents
     const must = new Set([pinnedWin.current, selectedId, ...(hiddenDotIds ?? [])].filter(Boolean) as string[]);
     const winPitchAfter = (d: Dot) => (ownWin(d) ? winGap : Math.max(...splitLabel(d.label).map((t) => textW(t, META))) / 2 + 76);
     // the fold's label sits centred under its dot, so the next win only has to clear half of it
-    const foldW = (n: number) => Math.max(95, textW(`+${n} more wins`, META) / 2 + 46);
+    // ...and the next win's label: half of it when centred under its dot (a teammate's win), none when it runs right
+    const foldW = (n: number, next?: Dot) => Math.max(95, textW(`+${n} more wins`, META) / 2 + 24 + (next && !ownWin(next) ? Math.max(...splitLabel(next.label).map((t) => textW(t, META))) / 2 : 22));
     // the gap's red dot comes last among the reds; its price runs to the right, so the step after it clears that
     const gapPriceW = gap && youDots.some((d) => d.id === gap.dotId) ? 30 + textW(euros(youDots.find((d) => d.id === gap.dotId)!.priceCents), BODY, true) + 12 : 0;
     const gapDrop = gap && winDots.length ? Math.abs((youDots.find((d) => d.id === gap.dotId)?.priceCents ?? 0) - winDots[winDots.length - 1].priceCents) : 0;
@@ -178,7 +179,7 @@ function LadderSvg({ dots, pageDates, readNote, fairPriceCents, domainExtraCents
     };
     const fixedFor = (shownWins: Dot[], webP: number) => {
       const nFold = winDots.length - shownWins.length;
-      const winCols: { p: number }[] = [...(nFold ? [{ p: foldW(nFold) }] : []), ...shownWins.slice(0, -1).map((d) => ({ p: winPitchAfter(d) }))];
+      const winCols: { p: number }[] = [...(nFold ? [{ p: foldW(nFold, shownWins[0]) }] : []), ...shownWins.slice(0, -1).map((d) => ({ p: winPitchAfter(d) }))];
       return Math.max(0, nWeb - 1) * webP + (nWeb && youDots.length ? 60 : 0) + ((nWeb || youDots.length) && (shownWins.length || nFold) ? toWins : 0) + winCols.reduce((a, c) => a + c.p, 0);
     };
     const redNeed = Math.max(0, allGroups.length - 1) * 30;
@@ -226,7 +227,7 @@ function LadderSvg({ dots, pageDates, readNote, fairPriceCents, domainExtraCents
       fold = { x: place(null, toWins, !any), priceCents: folded[folded.length - 1].priceCents, n: nFold };
       any = true;
     }
-    let prevP = nFold ? foldW(nFold) : toWins;
+    let prevP = nFold ? foldW(nFold, shownWins[0]) : toWins;
     shownWins.forEach((d) => { place(d, prevP, !any); any = true; prevP = winPitchAfter(d); });
     // last resort (a very narrow wall): squeeze every step evenly so nothing passes LAST_COL
     if (x > LAST_COL && x > FIRST_COL) {
@@ -312,7 +313,7 @@ function LadderSvg({ dots, pageDates, readNote, fairPriceCents, domainExtraCents
   groupLabels.forEach((l) => labelBoxes.push(l.boxed));
   const TITLE = BODY * 1.375;
   const fairY = fairPriceCents != null ? yFor(fairPriceCents) - 32 - META * 0.5 : null;
-  const firstPersonX = Math.min(LADDER_W, ...ordered.filter((d) => d.kind !== "web").map((d) => xById.get(d.id)! - 40));
+  const firstPersonX = Math.min(LADDER_W, ...ordered.filter((d) => d.kind !== "web" && xById.has(d.id)).map((d) => xById.get(d.id)! - 40));
   const fairOneLineW = fairPriceCents != null ? textW("New customers pay ", TITLE) + textW(euros(fairPriceCents), TITLE, true) : 0;
   const fairTwoLines = AXIS_X + 24 + fairOneLineW > firstPersonX;
   if (fairPriceCents != null && fairY != null) {
