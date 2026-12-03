@@ -1,0 +1,178 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import type { Dot } from "@/contracts/types";
+import { euros, ladderDomain, ladderTicks, yForCents } from "./ladderLayout";
+
+// The price ladder (DESIGN.md, Screen 1). y = €/month. x = columns: web sources first (operator's own
+// leftmost), then one column per participant, then wins. Shapes carry meaning as well as colour:
+// white hollow ring = dated web price, red disc = you, gold disc + seal ring = verified win.
+
+// The SVG is sized in real pixels (ResizeObserver), so wall font tokens render at their true size.
+
+const KIND_RANK: Record<Dot["kind"], number> = { web: 0, you: 1, win: 2 };
+
+export interface GapInfo {
+  dotId: string;            // the newest red dot
+  fairPriceCents: number;   // new-customer price
+  monthlyGapCents: number;
+  totalGapCents: number;
+  months: number;
+}
+
+export interface LadderGeometry {
+  yFor: (cents: number) => number;
+  xFor: (dotId: string) => number | null;
+}
+
+export interface LadderProps {
+  dots: Dot[];
+  operatorOwnSourceIds?: Set<string>;
+  gap?: GapInfo | null;
+  hiddenDotIds?: Set<string>;
+  selectedId?: string | null;
+  fadedDotIds?: Set<string>;
+  emptyHint?: string | null;
+  onSelect?: (dot: Dot) => void;
+  children?: (g: LadderGeometry) => React.ReactNode;
+}
+
+function splitLabel(label: string): [string, string] {
+  const [a, ...rest] = label.split(" · ");
+  return [a, rest.join(" ")];
+}
+
+export default function Ladder(props: LadderProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setSize({ w: Math.round(e.contentRect.width), h: Math.round(e.contentRect.height) }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="h-full w-full">
+      {size && size.w > 0 && size.h > 0 && <LadderSvg {...props} w={size.w} h={size.h} />}
+    </div>
+  );
+}
+
+function LadderSvg({ dots, operatorOwnSourceIds, gap, hiddenDotIds, selectedId, fadedDotIds, emptyHint, onSelect, children, w: LADDER_W, h: LADDER_H }: LadderProps & { w: number; h: number }) {
+  const TOP = 40;
+  const BOTTOM = LADDER_H - 130; // two label lines under the lowest dot
+  const AXIS_X = 90;
+  const FIRST_COL = AXIS_X + 110;
+  const LAST_COL = LADDER_W - 220; // room for the gap caption right of the newest red dot
+  const ordered = [...dots].sort((a, b) => {
+    const k = KIND_RANK[a.kind] - KIND_RANK[b.kind];
+    if (k !== 0) return k;
+    const ownA = a.sourceId && operatorOwnSourceIds?.has(a.sourceId) ? 0 : 1;
+    const ownB = b.sourceId && operatorOwnSourceIds?.has(b.sourceId) ? 0 : 1;
+    return ownA - ownB;
+  });
+  const domain = ladderDomain(dots);
+  const ticks = ladderTicks(domain);
+  const yFor = (c: number) => yForCents(c, domain, TOP, BOTTOM);
+  // Column widths by kind (web labels are hostnames, the longest), scaled down to fit; if they still
+  // crowd, every other web label drops two lines so hostnames never overlap.
+  const WANT: Record<Dot["kind"], number> = { web: 230, you: 190, win: 210 };
+  const raw = ordered.map((d) => WANT[d.kind]);
+  const total = raw.slice(1).reduce((a, b) => a + b, 0);
+  const scale = Math.min(1, (LAST_COL - FIRST_COL) / Math.max(1, total));
+  const xs: number[] = [];
+  ordered.forEach((_, i) => xs.push(i === 0 ? FIRST_COL : xs[i - 1] + raw[i] * scale));
+  const xById = new Map(ordered.map((d, i) => [d.id, xs[i]] as const));
+  const stagger = scale < 0.85;
+  const webIndex = new Map(ordered.filter((d) => d.kind === "web").map((d, i) => [d.id, i] as const));
+  const xFor = (id: string) => xById.get(id) ?? null;
+
+  const gapDot = gap ? ordered.find((d) => d.id === gap.dotId) ?? null : null;
+  const gapX = gapDot ? xFor(gapDot.id) : null;
+  // Gap caption: right of the red line when it fits (~0.62em per monospace glyph at wall-body), else left.
+  const capRight = gapX !== null && gapX + 26 + 270 <= LADDER_W;
+  const capX = gapX === null ? 0 : capRight ? gapX + 26 : gapX - 26;
+
+  return (
+    <svg width={LADDER_W} height={LADDER_H} viewBox={`0 0 ${LADDER_W} ${LADDER_H}`} className="block" role="img" aria-label="Price ladder, euros per month">
+      {/* rungs */}
+      {ticks.map((c) => (
+        <g key={c}>
+          <line x1={AXIS_X} x2={LADDER_W} y1={yFor(c)} y2={yFor(c)} stroke="var(--line)" strokeWidth={1} />
+          <text x={AXIS_X - 18} y={yFor(c) + 9} textAnchor="end" fill="var(--text-3)" style={{ fontSize: "var(--wall-meta)", fontFamily: "var(--font-figure)" }}>
+            €{c / 100}
+          </text>
+        </g>
+      ))}
+
+      {/* the gap: dashed white rung at the fair price across to the newest red dot, red line down to it */}
+      {gap && gapDot && gapX !== null && gap.monthlyGapCents > 0 && (
+        <g>
+          <line x1={FIRST_COL - 40} x2={gapX} y1={yFor(gap.fairPriceCents)} y2={yFor(gap.fairPriceCents)} stroke="var(--web)" strokeWidth={2} strokeDasharray="8 8" />
+          <line x1={gapX} x2={gapX} y1={yFor(gapDot.priceCents) + 20} y2={yFor(gap.fairPriceCents)} stroke="var(--you)" strokeWidth={4} />
+          <text x={capX} textAnchor={capRight ? "start" : "end"} y={(yFor(gapDot.priceCents) + yFor(gap.fairPriceCents)) / 2} style={{ fontFamily: "var(--font-figure)" }}>
+            <tspan fill="var(--you)" style={{ fontSize: "var(--wall-body)" }}>{euros(gap.monthlyGapCents)} a month</tspan>
+            <tspan x={capX} dy="1.4em" fill="var(--you)" style={{ fontSize: "var(--wall-meta)" }}>
+              {euros(gap.totalGapCents, { whole: true })} over {gap.months} months
+            </tspan>
+          </text>
+        </g>
+      )}
+
+      {/* dots */}
+      {ordered.map((d) => {
+        if (hiddenDotIds?.has(d.id)) return null;
+        const x = xFor(d.id)!;
+        const y = yFor(d.priceCents);
+        const tappable = Boolean(onSelect && (d.sourceId || d.winId || d.participantId));
+        const [l1, l2] = splitLabel(d.label);
+        const faded = fadedDotIds?.has(d.id);
+        return (
+          <g
+            key={d.id}
+            opacity={faded ? 0.4 : 1}
+            style={{ cursor: tappable ? "pointer" : "default", transition: "opacity var(--dur-fade) var(--ease-out)" }}
+            onClick={tappable ? () => onSelect?.(d) : undefined}
+            role={tappable ? "button" : undefined}
+            aria-label={`${d.label}, ${euros(d.priceCents)}`}
+          >
+            {selectedId === d.id && <circle cx={x} cy={y} r={38} fill="none" stroke="var(--scan)" strokeWidth={3} />}
+            {d.kind === "web" && <circle cx={x} cy={y} r={14} fill="var(--ink)" stroke="var(--web)" strokeWidth={4} />}
+            {d.kind === "you" && <circle cx={x} cy={y} r={18} fill="var(--you)" />}
+            {d.kind === "win" && (
+              <>
+                <circle cx={x} cy={y} r={28} fill="none" stroke="var(--win)" strokeWidth={3} />
+                <circle cx={x} cy={y} r={18} fill="var(--win)" />
+              </>
+            )}
+            {d.kind === "you" && (
+              <text x={x + 30} y={y + 9} fill="var(--you)" style={{ fontSize: "var(--wall-body)", fontFamily: "var(--font-figure)" }}>
+                {euros(d.priceCents)}
+              </text>
+            )}
+            <text x={d.kind === "you" ? x - 30 : x} y={d.kind === "you" ? y + 9 : y + 54 + (stagger && (webIndex.get(d.id) ?? 0) % 2 === 1 ? 56 : 0)} textAnchor={d.kind === "you" ? "end" : "middle"} style={{ fontFamily: "var(--font-text)", fontSize: "var(--wall-meta)" }} fill={d.kind === "web" ? "var(--text-2)" : d.kind === "you" ? "var(--you)" : "var(--win)"}>
+              {d.kind === "win" ? (
+                <>
+                  <tspan x={x}>{l1}</tspan>
+                  {l2 && <tspan x={x} dy="1.25em">{l2}</tspan>}
+                </>
+              ) : (
+                <>
+                  <tspan x={d.kind === "you" ? x - 30 : x}>{l1}</tspan>
+                  {l2 && <tspan x={d.kind === "you" ? x - 30 : x} dy="1.25em" fill="var(--text-3)">{l2}</tspan>}
+                </>
+              )}
+            </text>
+          </g>
+        );
+      })}
+
+      {emptyHint && (
+        <text x={(FIRST_COL + LAST_COL) / 2} y={TOP + 60} textAnchor="middle" fill="var(--text-2)" style={{ fontSize: "var(--wall-body)", fontFamily: "var(--font-text)" }}>
+          {emptyHint}
+        </text>
+      )}
+      {children?.({ yFor, xFor })}
+    </svg>
+  );
+}
