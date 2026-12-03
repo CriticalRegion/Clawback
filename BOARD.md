@@ -2,7 +2,7 @@
 |---|---|---|---|---|
 | t0-contracts | @csanjiv | done | - | contracts/README.md:1 |
 | t0-scaffold | @abhi | done | t0-contracts | - |
-| t1-design | @naman | doing | t0-contracts | files: .hackathon/DESIGN.md, app/globals.css, tailwind.config.*; do: /hackathon:design from FINAL-MASTER §5 (near-black, cyan/red/gold/white, huge monospace €, back-row readable, reduced-motion static); phone + wall screens; done: DESIGN.md LOCKED, tokens in code |
+| t1-design | @naman | done | t0-contracts | .hackathon/DESIGN.md:1 |
 | t1-creem-sandbox | @abhi | done | t0-contracts | - |
 | t1-keenable-cache | - | todo | t0-contracts | files: lib/evidence/**, data/cache/**, scripts/refresh-cache.ts, app/api/plans/**, app/api/evidence/route.ts; do: allowlist (operator page/PDF first, teleoperaattori.fi, puhelinliittymat.fi; DE telekom.de, teltarif.de), search published_after 60d + fetch max_age_hours 0 with content.schema → PriceSource, verbatim check, null → not stated, ≥2 hosts, cache 20 FI + 3 DE plans (real URLs/quotes replace fixture placeholders), computeGap + listPlans + getSources; done: /api/plans and /api/evidence serve the real cache in fixture shape |
 | t2-mustkeep-live | - | todo | t1-keenable-cache | files: app/api/mustkeep/**, app/api/evidence/live/**, lib/evidence/mustkeep.ts, lib/evidence/script.ts; do: applyMustKeeps with quoted clause (DNA 20M EU data 45 GB, Telia Määräaika 12 kk), liveCheck with latency + REPLAY fallback, buildScript + mailto (operator contact, DE too); done: fixture shapes served from real data |
