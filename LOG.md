@@ -887,3 +887,4 @@
 14:37 @naman AGENT build-gate2 GREEN 42c4e71 (build ~9s, E2E 5/5; /more,subscriptions,big-buys,perks all 200)
 14:37 @naman AGENT build-gate2 GREEN 71a1c2f (build ~9s, E2E 5/5; /more,subscriptions,big-buys,perks all 200)
 14:37 @naman AGENT build-gate2 GREEN 8e5aec9 (build ~9s, E2E 5/5; /more,subscriptions,big-buys,perks all 200)
+14:38 @naman AGENT market-facts PUSHED c2f7940: docs/MARKET-FACTS.md, 10 verified numbers + KKV honest answer + market size
