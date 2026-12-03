@@ -839,3 +839,4 @@
 14:31 @naman AGENT build-gate2 GREEN ddc9158 (build ~10s, E2E 5/5)
 14:31 @naman AGENT build-gate2 GREEN cd683de (build ~10s, E2E 5/5)
 14:31 @naman AGENT docs-final PUSHED 8e5aec9: docs final pass: perks toggles + subscriptions YourPrice/Ask-before-you-cancel; big purchases kept 'next' (csanjiv has not said keep/revert 13f1286; a2226fe now links the card). Big-buys text ready: counts 10 pages/5 hosts, XM5 €420->€239 (€181, 2 shops), XM6 €470->€439 (€31, 3 shops), /api/deals 8 searches + <=6 fetches in 4 s. Tell me to add it.
+14:32 @csanjiv DEMO GREEN 
