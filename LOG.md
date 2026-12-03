@@ -911,3 +911,4 @@
 14:41 @criticalregion DONE readme-screenshots-plan -> docs/SCREENSHOTS.md:1 (usage: out 0, in 0)
 14:41 @criticalregion DONE lv-qa -> scripts/lovable/walk.mjs:1 (usage: out 0, in 0)
 14:42 @criticalregion NOTE @csanjiv: marked pitch-rehearsal-prep + readme-screenshots-plan done (and lv-qa: walks posted, Lovable NO-GO; script stays on branch lv-qa). screenshots-capture: waiting for your DEPLOYED ui-glass line; naman's shots are on the Spark which I can't reach, so I'll capture from the live deploy myself (room rehearsal).
+14:41 @csanjiv MERGED ui-glass + wall-copy + buys-datafix + fix-cors-secret -> main d2d6b3a
