@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { AnythingAnswer, AnythingOffer, Period } from "@/lib/anything";
+import type { PhotoAnswer } from "@/lib/anything/photo";
 
 // "What do you pay for?": POST /api/anything → the lowest price Keenable found today in your period, each price a quote
 // copied from the page (checked word for word in code), the gap in gold, and a 3-line message asking for that price.
@@ -12,6 +13,8 @@ const PERIODS: { id: Period; label: string; per: string }[] = [
   { id: "once", label: "once", per: "" },
 ];
 const TIMEOUT_MS = 20_000;
+const PHOTO_TIMEOUT_MS = 28_000;
+const PHOTO_MAX_PX = 1280;
 const FOCUS = "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan";
 const BUTTON = `flex min-h-14 w-full items-center justify-center rounded-control bg-text px-4 text-body font-medium text-ink disabled:opacity-60 ${FOCUS}`;
 
@@ -60,10 +63,29 @@ function Chip({ o }: { o: AnythingOffer }) {
   return <>{live} <span className="inline-block rounded-chip border border-win px-2 text-win">Student price</span></>;
 }
 
+/** A phone photo (often 4000 px, 3-8 MB) → a JPEG data URL at most 1280 px on its long side, quality 0.8 (about 200 kB). */
+async function shrink(file: File): Promise<string> {
+  let src: ImageBitmap | HTMLImageElement;
+  try {
+    src = await createImageBitmap(file);
+  } catch {
+    const url = URL.createObjectURL(file);
+    try {
+      src = await new Promise<HTMLImageElement>((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = url; });
+    } finally { URL.revokeObjectURL(url); }
+  }
+  const k = Math.min(1, PHOTO_MAX_PX / Math.max(src.width, src.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(src.width * k)); canvas.height = Math.max(1, Math.round(src.height * k));
+  canvas.getContext("2d")!.drawImage(src, 0, 0, canvas.width, canvas.height);
+  if ("close" in src) src.close();
+  return canvas.toDataURL("image/jpeg", 0.8);
+}
+
 type State =
   | { s: "idle" }
-  | { s: "busy"; query: string }
-  | { s: "done"; data: AnythingAnswer }
+  | { s: "busy"; query: string; photo?: true }
+  | { s: "done"; data: AnythingAnswer; seen?: PhotoAnswer["seen"] }
   | { s: "error"; text: string; retry: boolean };
 
 export default function AnythingBox() {
@@ -75,6 +97,7 @@ export default function AnythingBox() {
   const [st, setSt] = useState<State>({ s: "idle" });
   const [ph, setPh] = useState(0);
   const qRef = useRef<HTMLInputElement>(null);
+  const photoId = `${qId}-photo`;
   const you = parseCents(price);
   const priceBad = you !== null && Number.isNaN(you);
   const busy = st.s === "busy";
@@ -102,6 +125,36 @@ export default function AnythingBox() {
       setSt({ s: "done", data: (await r.json()) as AnythingAnswer });
     } catch {
       setSt({ s: "error", text: `Keenable didn't answer in ${TIMEOUT_MS / 1000} s. Nothing was guessed: try again, or a shorter name.`, retry: true });
+    }
+  }
+
+  // A photo instead of typing: shrink it here, POST /api/photo, same result. A typed price (and its period) is sent along;
+  // with no typed price the photo decides (the price and period printed in it, if any).
+  async function runPhoto(file: File | undefined) {
+    if (!file || busy) return;
+    setSt({ s: "busy", query: "your photo", photo: true });
+    let image: string;
+    try { image = await shrink(file); } catch {
+      return setSt({ s: "error", text: "We couldn't open that photo on this phone. Try another photo, or type the name.", retry: false });
+    }
+    try {
+      const typed = you && !Number.isNaN(you) ? { youPayCents: you, period } : {};
+      const r = await fetch("/api/photo", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ image, ...typed, ...(student ? { student: true } : {}) }),
+        signal: AbortSignal.timeout(PHOTO_TIMEOUT_MS),
+      });
+      if (r.status === 429) return setSt({ s: "error", text: "Too many photos from this network right now. Try again in a minute, or type the name.", retry: false });
+      if (r.status === 422) return setSt({ s: "error", text: "We couldn't read a product name in that photo. Get the name or label in the picture, or type it.", retry: false });
+      if (r.status === 413) return setSt({ s: "error", text: "That photo is still too large after shrinking. Try another photo, or type the name.", retry: false });
+      if (r.status === 503) return setSt({ s: "error", text: "Photo reading is switched off on this server. Type the name instead.", retry: false });
+      if (!r.ok) return setSt({ s: "error", text: "We couldn't read that photo. Nothing was guessed: try again, or type the name.", retry: false });
+      const { seen, ...data } = (await r.json()) as PhotoAnswer;
+      setQuery(seen.productName); setPeriod(data.period);
+      setSt({ s: "done", data, seen });
+    } catch {
+      setSt({ s: "error", text: `No answer in ${PHOTO_TIMEOUT_MS / 1000} s. Nothing was guessed: try again, or type the name.`, retry: false });
     }
   }
 
@@ -152,10 +205,19 @@ export default function AnythingBox() {
         <button type="submit" disabled={busy || query.trim().length < 2 || priceBad} className={BUTTON}>
           {busy ? "Reading pages…" : "Find it for less"}
         </button>
+        <div>
+          <label htmlFor={photoId} aria-disabled={busy}
+            className={`flex min-h-12 w-full cursor-pointer items-center justify-center rounded-control border border-line px-4 text-body font-medium text-text has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-scan ${busy ? "pointer-events-none opacity-60" : ""}`}>
+            Or take a photo
+            <input id={photoId} type="file" accept="image/*" capture="environment" disabled={busy} className="sr-only"
+              onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; void runPhoto(f); }} />
+          </label>
+          <p className="mt-2 text-meta text-text-3">Of the box, the label or the bill. Claude reads the name in it; we don&apos;t keep the photo.</p>
+        </div>
       </form>
 
       <div aria-live="polite" aria-busy={busy}>
-        {st.s === "busy" && <Skeleton query={st.query} />}
+        {st.s === "busy" && <Skeleton query={st.query} photo={st.photo} />}
         {st.s === "error" && (
           <div className="mt-5 rounded-control border border-line px-4 py-3">
             <p className="text-small text-text">{st.text}</p>
@@ -163,6 +225,13 @@ export default function AnythingBox() {
               <button type="button" onClick={() => run()} className={`mt-2 min-h-11 rounded-control border border-scan px-4 text-small font-medium text-scan ${FOCUS}`}>Try again</button>
             )}
           </div>
+        )}
+        {st.s === "done" && st.seen && (
+          <p className="mt-5 break-words text-small text-text-2">
+            We read: <span className="font-medium text-text">{st.seen.productName}</span>
+            {st.seen.priceSeenCents ? <>, <span className="font-figure text-you">{eur(st.seen.priceSeenCents)}</span> printed in the photo</> : null}.
+            {st.seen.mock ? " MOCKED photo read (local test, Claude was not called)." : " Not right? Fix the name above and search again."}
+          </p>
         )}
         {st.s === "done" && <Result data={st.data} />}
       </div>
@@ -174,7 +243,7 @@ export default function AnythingBox() {
   );
 }
 
-function Skeleton({ query }: { query: string }) {
+function Skeleton({ query, photo }: { query: string; photo?: boolean }) {
   const [reading, setReading] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setReading(true), 1500);
@@ -182,7 +251,7 @@ function Skeleton({ query }: { query: string }) {
   }, []);
   return (
     <div className="mt-5">
-      <p className="text-small text-scan">{!reading ? <>Keenable is searching the web for &ldquo;{query}&rdquo;&hellip;</> : <>Keenable is reading up to 5 pages; Claude names each price, code checks every quote&hellip;</>}</p>
+      <p className="text-small text-scan">{!reading ? (photo ? <>Claude is reading the name in your photo&hellip;</> : <>Keenable is searching the web for &ldquo;{query}&rdquo;&hellip;</>) : <>Keenable is reading up to 5 pages; Claude names each price, code checks every quote&hellip;</>}</p>
       <div className="mt-3 animate-pulse rounded-sheet border border-line px-4 py-4 motion-reduce:animate-none">
         <div className="h-3 w-28 rounded-chip bg-surface-2" />
         <div className="mt-3 h-10 w-40 rounded-control bg-surface-2" />
