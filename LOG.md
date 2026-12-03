@@ -412,3 +412,4 @@
 13:44 @naman AGENT docs START: docs/SUBMISSION.md docs/ARCHITECTURE.md
 13:44 @naman AGENT security START: read-only scan
 13:44 @naman AGENT live-watch START: checks clawback-theta every ~8 min
+13:44 @naman AGENT wall-layout START: components/wall/Ladder.tsx components/wall/ladderLayout.ts components/wall/Counters.tsx
