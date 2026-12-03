@@ -38,7 +38,10 @@ export interface LadderProps {
   children?: (g: LadderGeometry) => React.ReactNode;
 }
 
+/** "dna.fi · 3 Dec" → two lines; "Teammate (written offer received 09:41)" → "Teammate" / "written offer received 09:41". */
 function splitLabel(label: string): [string, string] {
+  const paren = label.match(/^(.*?)\s*\((.*)\)\s*$/);
+  if (paren) return [paren[1], paren[2]];
   const [a, ...rest] = label.split(" · ");
   return [a, rest.join(" ")];
 }
@@ -79,7 +82,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
   const yFor = (c: number) => yForCents(c, domain, TOP, BOTTOM);
   // Column widths by kind (web labels are hostnames, the longest), scaled down to fit; if they still
   // crowd, every other web label drops two lines so hostnames never overlap.
-  const WANT: Record<Dot["kind"], number> = { web: 230, you: 190, win: 300 };
+  const WANT: Record<Dot["kind"], number> = { web: 230, you: 120, win: 300 };
   const raw = ordered.map((d) => WANT[d.kind]);
   const total = raw.slice(1).reduce((a, b) => a + b, 0);
   const scale = Math.min(1, (LAST_COL - FIRST_COL) / Math.max(1, total));
@@ -89,6 +92,14 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
   const stagger = scale < 0.85;
   const webIndex = new Map(ordered.filter((d) => d.kind === "web").map((d, i) => [d.id, i] as const));
   const xFor = (id: string) => xById.get(id) ?? null;
+  const youDots = ordered.filter((d) => d.kind === "you");
+  const youCount = youDots.length;
+  const youGroups: Dot[][] = [];
+  for (const d of youDots) {
+    const last = youGroups[youGroups.length - 1];
+    if (last && last[0].priceCents === d.priceCents) last.push(d);
+    else youGroups.push([d]);
+  }
 
   const gapDot = gap ? ordered.find((d) => d.id === gap.dotId) ?? null : null;
   const gapX = gapDot ? xFor(gapDot.id) : null;
@@ -149,12 +160,12 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
                 <circle cx={x} cy={y} r={18} fill="var(--win)" />
               </>
             )}
-            {d.kind === "you" && (
+            {d.kind === "you" && (d.id === gap?.dotId || youCount === 1) && (
               <text x={x + 30} y={y + 9} fill="var(--you)" style={{ fontSize: "var(--wall-body)", fontFamily: "var(--font-figure)" }}>
                 {euros(d.priceCents)}
               </text>
             )}
-            <text x={d.kind === "you" ? x - 30 : x} y={d.kind === "you" ? y + 9 : y + 54 + (stagger && (webIndex.get(d.id) ?? 0) % 2 === 1 ? 56 : 0)} textAnchor={d.kind === "you" ? "end" : "middle"} style={{ fontFamily: "var(--font-text)", fontSize: "var(--wall-meta)" }} fill={d.kind === "web" ? "var(--text-2)" : d.kind === "you" ? "var(--you)" : "var(--win)"}>
+            {d.kind !== "you" && <text x={x} y={y + 54 + (stagger && (webIndex.get(d.id) ?? 0) % 2 === 1 ? 56 : 0)} textAnchor="middle" style={{ fontFamily: "var(--font-text)", fontSize: "var(--wall-meta)" }} fill={d.kind === "web" ? "var(--text-2)" : "var(--win)"}>
               {d.kind === "win" ? (
                 <>
                   <tspan x={x}>{l1}</tspan>
@@ -162,12 +173,25 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
                 </>
               ) : (
                 <>
-                  <tspan x={d.kind === "you" ? x - 30 : x}>{l1}</tspan>
-                  {l2 && <tspan x={d.kind === "you" ? x - 30 : x} dy="1.25em" fill="var(--text-3)">{l2}</tspan>}
+                  <tspan x={x}>{l1}</tspan>
+                  {l2 && <tspan x={x} dy="1.25em" fill="var(--text-3)">{l2}</tspan>}
                 </>
               )}
-            </text>
+            </text>}
           </g>
+        );
+      })}
+
+      {/* red dots at the same price share one name label above the group */}
+      {youGroups.map((g) => {
+        if (g.every((d) => hiddenDotIds?.has(d.id))) return null;
+        const xs = g.map((d) => xFor(d.id)!);
+        const names = g.map((d) => d.label);
+        const text = names.length <= 2 ? names.join(", ") : `${names[0]} + ${names.length - 1} more`;
+        return (
+          <text key={g[0].id} x={(Math.min(...xs) + Math.max(...xs)) / 2} y={yFor(g[0].priceCents) - 34} textAnchor="middle" fill="var(--you)" style={{ fontFamily: "var(--font-text)", fontSize: "var(--wall-meta)" }}>
+            {text}
+          </text>
         );
       })}
 
