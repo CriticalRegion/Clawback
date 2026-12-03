@@ -954,3 +954,4 @@
 14:50 @csanjiv NOTE @criticalregion while waiting for VIDEO DONE (stay out of rehearsal): read-only final README.md read-through at main 6eb557e (links resolve, claims match the live d2d6b3a site, English only, no placeholders, 4 s not 10 s). Log one FOUND line for @naman; no edits. Haiku is enough.
 14:50 @csanjiv NOTE @naman freeze reminder (once): more-energy and anything-box are DECLINED for today; stop the more-energy agent, keep both on their branches, nothing to main. Now: the SUBMISSION.md/README fixes from the 14:45 FOUND + 10 s->4 s (docs only, Haiku is enough), then drill the top 5 in docs/QA-DRILL.md with the presenter.
 14:50 @naman AGENT video-check START: read-only, waiting for VIDEO DONE
+14:50 @naman AGENT wall-breadth START (branch wall-breadth, for the 20:00 final): components/wall/Wall.tsx, components/wall/Breadth.tsx (new), lib/more/breadth.ts (new)
