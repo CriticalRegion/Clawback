@@ -129,14 +129,12 @@ async function main() {
   });
   log("POST /discounts ->", d.status, pick(d.json, ["id", "code", "status", "type", "percentage", "duration", "max_redemptions", "expiry_date", "applies_to_products", "redeem_count", "external_id", "mode", "write_result"]));
   const dOk = d.status === 200 && !!d.json?.id;
-  let free: any = null;
   if (dOk) {
     // a) discount only (product price 14.40), b) custom_price 1440 + discount (our real call shape)
     const a = await api("POST", "/checkouts", { product_id: productId, request_id: `gift:a-${Date.now()}`, discount_code: code, success_url: "http://localhost:3000/p/test" });
     log("POST /checkouts {discount_code} ->", a.status, pick(a.json, ["id", "status", "request_id", "checkout_url", "discount", "order"]) , a.status >= 300 ? a.text.slice(0, 300) : "");
     const b = await api("POST", "/checkouts", { product_id: productId, request_id: `gift:b-${Date.now()}`, custom_price: 1440, discount_code: code, success_url: "http://localhost:3000/p/test" });
     log("POST /checkouts {custom_price + discount_code} ->", b.status, pick(b.json, ["id", "status", "request_id", "custom_price", "checkout_url", "discount"]), b.status >= 300 ? b.text.slice(0, 300) : "");
-    free = a.status === 200 ? a : b;
     const aOk = a.status === 200 && !!a.json?.checkout_url;
     const bOk = b.status === 200 && !!b.json?.checkout_url;
     verdict("2 100%-off discount + checkout",
