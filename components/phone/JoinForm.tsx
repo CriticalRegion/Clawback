@@ -112,8 +112,8 @@ function PlanGroup({
 }) {
   if (plans.length === 0) return null;
   return (
-    <fieldset className="mt-4" disabled={disabled}>
-      <legend className="mb-2 text-small text-text-2">{title}</legend>
+    <fieldset className="mt-5" disabled={disabled}>
+      <legend className="mb-2 text-small font-medium text-text-2">{title}</legend>
       <div className="space-y-2">
         {plans.map((p) => {
           const on = value === p.planKey;
@@ -255,23 +255,31 @@ export default function JoinForm({ roomId }: { roomId: string }) {
   }
 
   const disabled = busy !== null;
-  const fi = plans.status === "ok" ? plans.plans.filter((p) => p.country === "FI") : [];
-  const de = plans.status === "ok" ? plans.plans.filter((p) => p.country === "DE") : [];
+  // One short group per operator ("DNA · Finland"): 22 plans are findable by operator, not one long list.
+  const operatorGroups: [string, PlanOption[]][] = [];
+  if (plans.status === "ok") {
+    for (const country of ["FI", "DE"] as const) {
+      for (const op of [...new Set(plans.plans.filter((p) => p.country === country).map((p) => p.operatorId))]) {
+        const title = `${OPERATOR_NAMES[op] ?? op} · ${country === "FI" ? "Finland" : "Germany"}`;
+        operatorGroups.push([title, plans.plans.filter((p) => p.country === country && p.operatorId === op)]);
+      }
+    }
+  }
   const priceInvalid = touched && cents === null;
   const listPrice = picked?.listPriceCents != null && cents === picked.listPriceCents;
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-[390px] px-4 pb-64 pt-6">
+    <main className="mx-auto min-h-dvh w-full max-w-[390px] px-4 pb-64 pt-5">
       <p className="text-body text-text-2">Clawback</p>
-      <h1 className="mt-8 text-head font-medium text-text">Do new customers pay less for your plan?</h1>
-      <p className="mt-3 text-body text-text-2">Pick your plan and what you pay. We check the operator&apos;s own page.</p>
+      <h1 className="mt-5 text-head font-medium text-text">Do new customers pay less for your plan?</h1>
+      <p className="mt-2 text-body text-text-2">Pick your plan, type what you pay, tap Check my plan.</p>
 
-      <div className="mt-6">
+      <div className="mt-3">
         <button
           type="button"
           disabled={disabled}
           onClick={() => void join({ typical: true, country: "FI" }, "FI")}
-          className={SECONDARY}
+          className={TEXT_BUTTON}
         >
           Not on a Finnish plan? Be a typical DNA customer
         </button>
@@ -287,7 +295,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         {busy === "DE" && <Progress found={found} />}
       </div>
 
-      <form onSubmit={submit} noValidate className="mt-6">
+      <form onSubmit={submit} noValidate className="mt-3">
         <h2 className="text-body font-medium text-text">Your plan</h2>
         {plans.status === "loading" && <p role="status" className="mt-3 text-small text-text-3">
             Loading plans
@@ -304,8 +312,9 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         )}
         {plans.status === "ok" && (
           <>
-            <PlanGroup title="Finland" plans={fi} value={planKey} onPick={onPick} disabled={disabled} />
-            <PlanGroup title="Germany" plans={de} value={planKey} onPick={onPick} disabled={disabled} />
+            {operatorGroups.map(([title, group]) => (
+              <PlanGroup key={title} title={title} plans={group} value={planKey} onPick={onPick} disabled={disabled} />
+            ))}
 
           </>
         )}
@@ -348,6 +357,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                       <input
                         id={priceId}
                         inputMode="decimal"
+                        enterKeyHint="go"
                         autoComplete="off"
                         value={price}
                         disabled={disabled}
