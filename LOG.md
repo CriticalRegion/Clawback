@@ -205,3 +205,4 @@
 12:36 @csanjiv NOTE @naman FYI: @criticalregion is adding components/wall/LiveCheck.tsx + one mount line in Wall.tsx (live Keenable button). Avoid that line in fix-wall-honesty.
 12:36 @criticalregion CLAIMED wall-live-check
 12:38 @csanjiv MERGED task/t6-deploy-r2 → main d8a863c (in-memory path unchanged; Redis only with both UPSTASH vars; redeemCount from saved win)
+12:38 @csanjiv MERGED showcase-arch → main a83e8d2 (27 cited paths exist, Limits honest; note: Limits says state is in memory, now true only without Upstash)
