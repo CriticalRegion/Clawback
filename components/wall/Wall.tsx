@@ -120,6 +120,8 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   // Once someone has joined, the QR has done its first job: the rail narrows and the ladder gets the width.
   // The QR stays big enough for the next judge to scan; show-your-work gets the full rail back.
   const compact = (state?.participants.length ?? 0) > 0 && !selected;
+  // One column grid for the whole wall: the counters band lines up with the ladder | rail split below it.
+  const columns = compact ? "minmax(0, 76fr) minmax(0, 24fr)" : "minmax(0, 64fr) minmax(0, 36fr)";
   const gap = state ? newestGap(state) : null;
   const joinUrl = `/join?room=${encodeURIComponent(roomId)}`;
   // The QR must open on a phone: NEXT_PUBLIC_BASE_URL (the deployed URL) beats this tab's origin.
@@ -178,10 +180,11 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   return (
     <main
       className="grid h-screen w-screen overflow-hidden"
-      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: compact ? "minmax(0, 76fr) minmax(0, 24fr)" : "minmax(0, 64fr) minmax(0, 36fr)", transition: "grid-template-columns 600ms var(--ease-out)", gridTemplateRows: "19fr 60fr auto" }}
+      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: columns, transition: "grid-template-columns 600ms var(--ease-out)", gridTemplateRows: "19fr 60fr auto" }}
+
     >
       <section className="col-span-2 self-end">
-        <Counters counters={state ? state.counters : null} clawing={claw !== null} empty={(state?.participants.length ?? 0) === 0} />
+        <Counters counters={state ? state.counters : null} clawing={claw !== null} empty={(state?.participants.length ?? 0) === 0} columns={columns} />
       </section>
 
       <section className="relative min-h-0">
@@ -213,7 +216,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
 
       <aside className="flex min-h-0 flex-col gap-4 overflow-hidden">
         {/* Wordmark, plan and the QR stay put; a tapped dot's proof opens between them. */}
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} autoRun={(state?.participants.length ?? 0) > 0} />}</div>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} autoRun={(state?.participants.length ?? 0) > 0 && !state?.events.some((e) => e.type === "evidence.live")} />}</div>
         {!selected && (
           <p style={{ fontSize: compact ? "var(--wall-body)" : "var(--wall-title)", lineHeight: 1.15, color: "var(--text)", fontWeight: 500 }}>
             Your operator sells your exact plan cheaper. Claw it back.

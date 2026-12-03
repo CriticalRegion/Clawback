@@ -45,7 +45,7 @@ function Figure({ label, figure, suffix, color, size }: { label: string; figure:
 }
 
 /** The counters band (DESIGN.md): three bare figures in a row, uneven widths, no boxes. `null` = loading. */
-export default function Counters({ counters, clawing = false, empty = false }: { counters: RoomState["counters"] | null; clawing?: boolean; empty?: boolean }) {
+export default function Counters({ counters, clawing = false, empty = false, columns = "minmax(0, 64fr) minmax(0, 36fr)" }: { counters: RoomState["counters"] | null; clawing?: boolean; empty?: boolean; columns?: string }) {
   const tax = useTicker(counters?.loyaltyTaxYearCents ?? 0);
   // During THE CLAW, "Clawed back" streams while the dot is carried (1150-2350 ms of 3400).
   const back = useTicker(counters?.clawedBackCents ?? 0, clawing ? 1200 : 900, clawing ? 1150 : 0, clawing);
@@ -62,9 +62,12 @@ export default function Counters({ counters, clawing = false, empty = false }: {
     );
   }
   return (
-    <div className="grid items-start gap-[3vw]" style={{ gridTemplateColumns: "minmax(0, 40fr) minmax(0, 34fr) minmax(0, 26fr)" }}>
-      <Figure label="Loyalty tax in this room" figure={on ? euros(tax, { whole: true }) : null} suffix=" a year" color="var(--you)" size="var(--wall-figure)" />
-      <Figure label="Clawed back" figure={on ? euros(back, { whole: true }) : null} color="var(--win)" size="var(--wall-figure)" />
+    // Same columns as the ladder | rail below (64/36, or 76/24 once the rail narrows), so every edge lines up.
+    <div className="grid items-start gap-[2vw]" style={{ gridTemplateColumns: columns, transition: "grid-template-columns 600ms var(--ease-out)" }}>
+      <div className="grid items-start gap-[2vw]" style={{ gridTemplateColumns: "minmax(0, 55fr) minmax(0, 45fr)" }}>
+        <Figure label="Loyalty tax in this room" figure={on ? euros(tax, { whole: true }) : null} suffix=" a year" color="var(--you)" size="var(--wall-figure)" />
+        <Figure label="Clawed back" figure={on ? euros(back, { whole: true }) : null} color="var(--win)" size="var(--wall-figure)" />
+      </div>
       <Figure label="Proof paid forward" figure={on ? String(fwd) : null} color="var(--text)" size="var(--wall-figure-s)" />
     </div>
   );

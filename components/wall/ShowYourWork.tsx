@@ -88,8 +88,8 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
       ) : source.mode === "LIVE" ? (
         <p style={{ ...body, color: "var(--scan)" }}>Read by Keenable, live{source.latencyMs != null ? ` in ${(source.latencyMs / 1000).toFixed(1)} s` : ""}</p>
       ) : (
-        <p style={body}>
-          Read by Keenable. Saved copy, read {hhmm(source.fetchedAt)} <Chip>REPLAY</Chip>
+        <p style={{ ...body, lineHeight: 1.4 }}>
+          Read by Keenable, saved copy from {hhmm(source.fetchedAt)} <Chip>REPLAY</Chip>
         </p>
       )}
       <div className="flex flex-col" style={{ ...meta, color: "var(--text-2)" }}>
