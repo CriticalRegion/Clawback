@@ -10,9 +10,12 @@ import { HonestyTag, OPERATOR_NAMES, clock, planOperator, quotedFigure } from "@
 
 type PlansState = { status: "loading" } | { status: "error" } | { status: "ok"; plans: PlanOption[] };
 
-/** "40,99" or "40.99" or "41" → 4099. Null when it isn't a price between €1 and €999.99. */
+/** "40,99", "40.99", "41", " 40,99 €", "€40.99", "40 EUR" → cents. Null when it isn't a price between €1 and €999.99. */
 function parseCents(input: string): number | null {
-  const s = input.trim().replace(/^€\s*/, "").replace(",", ".");
+  const s = input
+    .replace(/€|eur(os?)?|\/\s*(kk|mo|month|monat)\w*/gi, "")
+    .replace(/\s+/g, "")
+    .replace(",", ".");
   if (!/^\d{1,3}(\.\d{1,2})?$/.test(s)) return null;
   const cents = Math.round(parseFloat(s) * 100);
   return cents >= 100 ? cents : null;
