@@ -43,24 +43,32 @@ function quoted(s: PriceSource, cents: number): boolean {
   return q.includes(text.replace(".", ",")) || q.includes(text) || (cents % 100 === 0 && q.includes(`${cents / 100} €`));
 }
 
+const FRESH_MS = 60 * 86_400_000;
+
+/** Proof needs a dated page: published at most 60 days before we read it. Older or undated pages are shown, not counted. */
+export function isFresh(s: PriceSource): boolean {
+  return s.publishedAt !== null && Date.parse(s.fetchedAt) - Date.parse(s.publishedAt) <= FRESH_MS;
+}
+
 /**
- * New-customer price = the operator's own campaign price if we have it, else the one most hosts state.
- * proven only when ≥2 allowlisted hosts quote that same price and the campaign length is stated; otherwise
- * no total is claimed.
+ * New-customer price = the operator's own campaign price if we have a fresh one, else the one most hosts state.
+ * proven only when ≥2 allowlisted hosts with fresh pages quote that same price and the campaign length is stated;
+ * otherwise nothing is claimed.
  */
 export async function computeGap(planKey: PlanKey, youPayCents: number): Promise<Gap> {
   const withPrice = (await getSources(planKey))
-    .filter((s) => s.terms.campaignPriceCents !== null && quoted(s, s.terms.campaignPriceCents));
+    .filter((s) => isFresh(s) && s.terms.campaignPriceCents !== null && quoted(s, s.terms.campaignPriceCents));
   const hosts = (cents: number) => new Set(withPrice.filter((s) => s.terms.campaignPriceCents === cents).map((s) => s.host)).size;
   const best = withPrice.find((s) => s.isOperatorOwn)
     ?? [...withPrice].sort((a, b) => hosts(b.terms.campaignPriceCents!) - hosts(a.terms.campaignPriceCents!))[0];
   const price = best?.terms.campaignPriceCents ?? null;
   const agreeing = price === null ? [] : withPrice.filter((s) => s.terms.campaignPriceCents === price);
-  const months = agreeing.find((s) => s.terms.campaignMonths !== null)?.terms.campaignMonths ?? 0;
+  const stated = agreeing.find((s) => s.terms.campaignMonths !== null)?.terms.campaignMonths ?? 0;
 
-  const monthly = price === null ? 0 : Math.max(0, youPayCents - price);
+  const proven = price !== null && hosts(price) >= 2 && stated > 0;
+  const months = proven ? stated : 0;
+  const monthly = proven ? Math.max(0, youPayCents - price) : 0;
   const total = monthly * months;
-  const proven = price !== null && hosts(price) >= 2 && months > 0;
   const name = NAMES[planKey.split(":")[1] as OperatorId] ?? "Your operator";
   const headline = !proven
     ? `Not enough dated proof of a new-customer price for this ${name} plan`
@@ -69,7 +77,8 @@ export async function computeGap(planKey: PlanKey, youPayCents: number): Promise
       : `${name} sells your exact plan to new customers for €${(monthly / 100).toFixed(2)} less a month today`;
 
   return {
-    planKey, youPayCents, newCustomerPriceCents: price ?? youPayCents, monthlyGapCents: monthly, months,
+    // Unproven: newCustomerPriceCents is a placeholder equal to what you pay (the type has no null).
+    planKey, youPayCents, newCustomerPriceCents: proven ? price : youPayCents, monthlyGapCents: monthly, months,
     totalGapCents: total, packPriceCents: Math.max(100, Math.round(total * 0.2)),
     sourceIds: agreeing.map((s) => s.id), proven, headline,
   };
