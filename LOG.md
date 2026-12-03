@@ -466,3 +466,4 @@
 13:50 @naman AGENT api-guard START: app/api/packs wins events mustkeep payforward participants + api-guard-fuzz.js
 13:50 @naman DEMO-GUARD FAIL https://clawback-theta.vercel.app: keys: missing: CREEM_API_KEY, CREEM_PRODUCT_ID, KEENABLE_API_KEY
 13:50 @naman AGENT perf START: app/layout.tsx next.config.* app/join/** (measure live, tiny diffs)
+13:50 @naman AGENT landing START: app/page.tsx
