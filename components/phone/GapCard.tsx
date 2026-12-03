@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Participant, PlanTerms, PriceSource } from "@/contracts/types";
-import { dateLabel, pageDateIsOld, priceDate } from "@/lib/evidence/dates";
+import { pageDateIsOld, priceDate } from "@/lib/evidence/dates";
 
 export const OPERATOR_NAMES: Record<string, string> = {
   dna: "DNA",
@@ -28,7 +28,10 @@ export function formatDate(iso: string | null): string {
 
 /** "29 Nov 2026", or "dated 16 Jun 2025, read 3 Dec 2026" for an old page (lib/evidence/dates.ts). */
 export function sourceDate(s: Pick<PriceSource, "publishedAt" | "fetchedAt" | "isOperatorOwn">): string {
-  return dateLabel(s, formatDate);
+  // The day we read it first; the page's own date second, only when it is a different day.
+  const read = `Read ${formatDate(s.fetchedAt)}`;
+  const page = s.publishedAt ? formatDate(s.publishedAt) : null;
+  return page && page !== formatDate(s.fetchedAt) ? `${read}, page dated ${page}` : read;
 }
 
 /** "12:05" Helsinki time, the same clock the wall shows, whatever the phone's own time zone. */

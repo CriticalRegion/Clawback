@@ -72,7 +72,7 @@ export default function Claw({ x, grabY, dropY, onDone }: ClawProps) {
  *  Static (no animation), so it also shows under reduced motion. `y` = hub centre. */
 export function ClawParked({ x, y }: { x: number; y: number }) {
   return (
-    <g aria-hidden opacity={0.9}>
+    <g aria-hidden opacity={0.9} pointerEvents="none">
       <line x1={x} x2={x} y1={0} y2={y - 20} stroke="var(--scan)" strokeWidth={4} />
       <circle cx={x} cy={y} r={20} fill="var(--ink)" stroke="var(--scan)" strokeWidth={4} />
       {[-1, 1].map((side) => (

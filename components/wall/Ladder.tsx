@@ -29,6 +29,7 @@ export interface LadderGeometry {
   xFor: (dotId: string) => number | null;
   /** Where the claw parks: over the newest red dot, else over the empty space where the next price lands. */
   parkX: number;
+  parkY: number;
 }
 
 export interface LadderProps {
@@ -41,6 +42,10 @@ export interface LadderProps {
   selectedId?: string | null;
   fadedDotIds?: Set<string>;
   emptyHint?: string | null;
+  /** Per web source: the page's own date when it differs from the day we read it ("page dated 29 Nov"). */
+  pageDates?: Map<string, string | null>;
+  /** One line for every white ring: "Web prices, read 3 Dec by Keenable". */
+  readNote?: string | null;
   /** What new customers pay today (the operator's own page): written large on its rung. */
   fairPriceCents?: number | null;
   /** Extra prices the axis must include (the claw's grab price). */
@@ -74,10 +79,10 @@ export default function Ladder(props: LadderProps) {
   );
 }
 
-function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceIds, gap, liveRead, hiddenDotIds, selectedId, fadedDotIds, emptyHint, onSelect, children, w: LADDER_W, h: LADDER_H }: LadderProps & { w: number; h: number }) {
+function LadderSvg({ dots, pageDates, readNote, fairPriceCents, domainExtraCents, operatorOwnSourceIds, gap, liveRead, hiddenDotIds, selectedId, fadedDotIds, emptyHint, onSelect, children, w: LADDER_W, h: LADDER_H }: LadderProps & { w: number; h: number }) {
   const vw = typeof window !== "undefined" ? window.innerWidth : 1600;
   const META = metaPx(vw), BODY = bodyPx(vw), LH = META * 1.25;
-  const TOP = 130; // the parked claw hangs above the highest rung
+  const TOP = Math.round(Math.max(META * 5.4, 112)); // the legend and the parked claw sit above the highest rung
   const AXIS_X = 90;
   const FIRST_COL = AXIS_X + 110;
   const LAST_COL = LADDER_W - 220; // room for the gap caption / the winner's label right of the newest dot
@@ -90,14 +95,12 @@ function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceId
     return ownA - ownB;
   });
   const isLive = (d: Dot) => Boolean(liveRead) && d.label.split(" · ")[0] === liveRead!.host;
-  // Web labels: hostname, then the date (two lines when it says "dated ..., read ..."), then "live 0.5 s".
+  // Web labels: the hostname, then the page's own date only when it differs from the day we read it (the read date is
+  // said once, in the legend). The live read is marked by its cyan ring and the Check live chip, not a third line.
   const webLines = (d: Dot): { t: string; c: string; mono?: boolean }[] => {
     const [l1, l2] = splitLabel(d.label);
-    return [
-      { t: l1, c: "var(--text-2)" },
-      ...(l2 ? l2.split(/(?<=,) /).map((t) => ({ t, c: "var(--text-3)" })) : []),
-      ...(isLive(d) && liveRead ? [{ t: `live ${(liveRead.latencyMs / 1000).toFixed(1)} s`, c: "var(--scan)", mono: true }] : []),
-    ];
+    const page = d.sourceId && pageDates ? pageDates.get(d.sourceId) ?? null : l2 || null;
+    return [{ t: l1, c: "var(--text)" }, ...(page ? [{ t: page, c: "var(--text-2)" }] : [])];
   };
   const lineW = (l: { t: string; mono?: boolean }) => textW(l.t, META, l.mono);
   const webDots = ordered.filter((d) => d.kind === "web");
@@ -112,12 +115,13 @@ function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceId
   const webPitch = Math.min(...pitches.filter((_, i) => i > 0 && kinds[i] === "web"), Infinity);
   const stagger = webPitch < webLabelW + 16;
   const webIndex = new Map(webDots.map((d, i) => [d.id, i] as const));
-  const belowLines = Math.max(2, ...webDots.filter((d) => !(stagger && (webIndex.get(d.id) ?? 0) % 2 === 1)).map((d) => webLines(d).length), ...(ordered.some((d) => d.kind === "win" && !ownWin(d)) ? [2] : []));
+  const belowLines = Math.max(2, ...webDots.map((d) => webLines(d).length + (stagger && (webIndex.get(d.id) ?? 0) % 2 === 1 ? 2 : 0)), ...(ordered.some((d) => d.kind === "win" && !ownWin(d)) ? [2] : []));
   const BOTTOM = LADDER_H - (54 + belowLines * LH + 6); // labels hang under the lowest dot
   const extra = (domainExtraCents ?? []).filter((c) => Number.isFinite(c));
   const domain = ladderDomain(extra.length && dots.length ? [...dots, ...extra.map((c) => ({ ...dots[0], priceCents: c }))] : dots);
-  const ticks = ladderTicks(domain);
-  const yFor = (c: number) => yForCents(c, domain, TOP, BOTTOM);
+  const ticks = ladderTicks(domain, 4);
+  // The highest dot keeps room for its name label under the parked claw.
+  const yFor = (c: number) => yForCents(c, domain, TOP + LH * 1.6, BOTTOM);
   const youDots = ordered.filter((d) => d.kind === "you");
   const youCount = youDots.length;
   const youGroups: Dot[][] = [];
@@ -136,8 +140,9 @@ function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceId
     const x = xById.get(d.id)!, y = yFor(d.priceCents);
     const lines = d.kind === "web" ? webLines(d) : (() => { const [a, b] = splitLabel(d.label); return [{ t: a, c: "var(--win)" }, ...(b ? [{ t: b, c: "var(--win)" }] : [])]; })();
     const wantAbove = d.kind === "web" && stagger && (webIndex.get(d.id) ?? 0) % 2 === 1;
-    const above = wantAbove && y - 34 - lines.length * LH >= 0;
-    const y0 = above ? y - 34 - (lines.length - 1) * LH : y + 54 + (wantAbove ? 3 * LH + 6 : 0);
+    const above = false; // above the rings is the new-customer price label's place
+    void wantAbove;
+    const y0 = above ? y - 34 - (lines.length - 1) * LH : y + 54 + (wantAbove ? 2 * LH + 6 : 0);
     labelOf.set(d.id, { x, y: y0, lines });
     const w = Math.max(...lines.map(lineW));
     labelBoxes.push({ x0: x - w / 2, x1: x + w / 2, y0: y0 - META, y1: y0 + (lines.length - 1) * LH + 6 });
@@ -153,7 +158,7 @@ function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceId
   for (const g of youGroups) {
     if (g.every((d) => !shown(d))) continue;
     const gx = g.map((d) => xById.get(d.id)!);
-    const text = g.length <= 2 ? g.map((d) => d.label).join(", ") : `${g[0].label} + ${g.length - 1} more`;
+    const text = g.length <= 2 ? g.map((d) => d.label).join(", ") : `${g.length} people`; // a count, never names merged into one
     const x = (Math.min(...gx) + Math.max(...gx)) / 2, w = textW(text, META) * 0.92;
     let y = yFor(g[0].priceCents) - 34;
     const box = (yy: number): Box => ({ x0: x - w / 2, x1: x + w / 2, y0: yy - META * 0.8, y1: yy + 2 });
@@ -161,6 +166,16 @@ function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceId
     groupLabels.push({ key: g[0].id, x, y, text, boxed: box(y) });
   }
   groupLabels.forEach((l) => labelBoxes.push(l.boxed));
+  const TITLE = BODY * 1.375;
+  const fairY = fairPriceCents != null ? yFor(fairPriceCents) - 32 - META * 0.5 : null;
+  const firstPersonX = Math.min(LADDER_W, ...ordered.filter((d) => d.kind !== "web").map((d) => xById.get(d.id)! - 40));
+  const fairOneLineW = fairPriceCents != null ? textW("New customers pay ", TITLE) + textW(euros(fairPriceCents), TITLE, true) : 0;
+  const fairTwoLines = AXIS_X + 24 + fairOneLineW > firstPersonX;
+  if (fairPriceCents != null && fairY != null) {
+    labelBoxes.push(fairTwoLines
+      ? { x0: AXIS_X + 24, x1: AXIS_X + 24 + Math.max(textW("New customers pay", BODY), textW(euros(fairPriceCents), TITLE, true)), y0: fairY - TITLE - BODY * 1.2, y1: fairY + 6 }
+      : { x0: AXIS_X + 24, x1: AXIS_X + 24 + fairOneLineW, y0: fairY - TITLE, y1: fairY + 6 });
+  }
 
   const gapDot0 = gap ? ordered.find((d) => d.id === gap.dotId) ?? null : null;
   const parkX = (gapDot0 && xById.get(gapDot0.id)) ?? (xs.length ? Math.min(LAST_COL, xs[xs.length - 1] + 260) : (FIRST_COL + LAST_COL) / 2);
@@ -188,8 +203,8 @@ function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceId
       {/* rungs */}
       {ticks.map((c) => (
         <g key={c}>
-          <line x1={AXIS_X} x2={LADDER_W} y1={yFor(c)} y2={yFor(c)} stroke="var(--line)" strokeWidth={1} />
-          <text x={AXIS_X - 18} y={yFor(c) + 9} textAnchor="end" fill="var(--text-3)" style={{ fontSize: "var(--wall-meta)", fontFamily: "var(--font-figure)" }}>
+          <line x1={AXIS_X - 8} x2={AXIS_X + 8} y1={yFor(c)} y2={yFor(c)} stroke="var(--text-3)" strokeWidth={2} />
+          <text x={AXIS_X - 18} y={yFor(c) + 9} textAnchor="end" fill="var(--text-2)" style={{ fontSize: "var(--wall-meta)", fontFamily: "var(--font-figure)" }}>
             €{c / 100}
           </text>
         </g>
@@ -211,9 +226,16 @@ function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceId
 
       {/* the price new customers pay, written on its rung */}
       {fairPriceCents != null && (
-        <text x={AXIS_X + 24} y={yFor(fairPriceCents) - 46} fill="var(--web)" style={{ fontSize: "var(--wall-title)", fontFamily: "var(--font-text)" }}>
-          New customers pay <tspan style={{ fontFamily: "var(--font-figure)" }}>{euros(fairPriceCents)}</tspan>
-        </text>
+        fairTwoLines ? (
+          <text x={AXIS_X + 24} y={fairY ?? 0} fill="var(--web)" pointerEvents="none" style={{ fontFamily: "var(--font-text)" }}>
+            <tspan x={AXIS_X + 24} dy={-TITLE * 1.1} style={{ fontSize: "var(--wall-body)" }}>New customers pay</tspan>
+            <tspan x={AXIS_X + 24} dy={TITLE * 1.1} style={{ fontSize: "var(--wall-title)", fontFamily: "var(--font-figure)" }}>{euros(fairPriceCents)}</tspan>
+          </text>
+        ) : (
+          <text x={AXIS_X + 24} y={fairY ?? 0} fill="var(--web)" pointerEvents="none" style={{ fontSize: "var(--wall-title)", fontFamily: "var(--font-text)" }}>
+            New customers pay <tspan style={{ fontFamily: "var(--font-figure)" }}>{euros(fairPriceCents)}</tspan>
+          </text>
+        )
       )}
 
       {/* dots */}
@@ -272,12 +294,20 @@ function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceId
         </text>
       ))}
 
+      {readNote && (
+        <g pointerEvents="none">
+          <circle cx={AXIS_X + 10} cy={META * 0.9} r={8} fill="none" stroke="var(--web)" strokeWidth={3} />
+          <text x={AXIS_X + 28} y={META * 0.9 + META * 0.35} fill="var(--text-2)" style={{ fontSize: "var(--wall-meta)", fontFamily: "var(--font-text)" }}>
+            {readNote}
+          </text>
+        </g>
+      )}
       {emptyHint && (
-        <text x={parkX} y={TOP + 30} textAnchor="middle" fill="var(--text-2)" style={{ fontSize: "var(--wall-body)", fontFamily: "var(--font-text)" }}>
+        <text x={parkX} y={TOP + 30} textAnchor="middle" fill="var(--text-2)" pointerEvents="none" style={{ fontSize: "var(--wall-body)", fontFamily: "var(--font-text)" }}>
           {emptyHint}
         </text>
       )}
-      {children?.({ yFor, xFor, parkX })}
+      {children?.({ yFor, xFor, parkX, parkY: Math.max(24, TOP - 84) })}
     </svg>
   );
 }

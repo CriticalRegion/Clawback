@@ -134,6 +134,15 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   useEffect(() => setOrigin((process.env.NEXT_PUBLIC_BASE_URL || window.location.origin).replace(/\/$/, "")), []);
   const shortUrl = origin ? `${origin.replace(/^https?:\/\//, "")}${joinUrl}` : joinUrl;
   const hidden = useMemo(() => new Set(claw ? [claw.dotId] : []), [claw]);
+  // Dates on the ladder: the read date once in the legend, a page's own date under its ring only when it differs.
+  const day = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Helsinki" }) : null);
+  const dayY = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Helsinki" }) : null);
+  const pageDates = useMemo(() => new Map(sources.map((s) => {
+    const page = s.publishedAt && day(s.publishedAt) !== day(s.fetchedAt) ? `page dated ${new Date(s.publishedAt).getFullYear() !== new Date(s.fetchedAt).getFullYear() ? dayY(s.publishedAt) : day(s.publishedAt)}` : null;
+    return [s.id, page] as const;
+  })), [sources]);
+  const readDays = [...new Set(sources.map((s) => day(s.fetchedAt)))];
+  const readNote = readDays.length ? `Web prices, read ${readDays.join(" and ")} by Keenable` : null;
   const operatorOwn = useMemo(() => new Set(sources.filter((s) => s.isOperatorOwn).map((s) => s.id)), [sources]);
 
   const fixtureTag = fixture ? `FIXTURE ${fixture}` : null;
@@ -172,13 +181,15 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
             liveRead={liveRead}
             gap={gap}
             fairPriceCents={fairPriceCents}
+            pageDates={pageDates}
+            readNote={readNote}
             emptyHint={emptyHint}
             hiddenDotIds={hidden}
             selectedId={selected?.id ?? null}
             onSelect={(d) => setSelected((s) => (s?.id === d.id ? null : d))}
           >
-            {({ yFor, xFor, parkX }) => {
-              if (!claw) return <ClawParked x={parkX} y={36} />;
+            {({ yFor, xFor, parkX, parkY }) => {
+              if (!claw) return <ClawParked x={parkX} y={parkY} />;
               const x = xFor(claw.dotId);
               if (x === null) return null;
               return <Claw key={claw.key} x={x} grabY={yFor(claw.grabCents)} dropY={yFor(claw.dropCents)} onDone={() => setClaw(null)} />;

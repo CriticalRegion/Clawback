@@ -28,7 +28,7 @@ function Quote({ text, english, label = "Translation" }: { text: string; english
   const u = { textDecoration: "underline", textDecorationColor: "var(--scan)", textDecorationThickness: 4, textUnderlineOffset: 8 } as const;
   const clean = text.replace(/\*\*/g, "");
   return (
-    <div style={{ background: "var(--surface)", borderRadius: "var(--radius-control)", padding: "0.4em 0.7em", fontSize: "var(--wall-body)", color: "var(--text)", lineHeight: 1.35 }}>
+    <div style={{ background: "var(--surface)", borderRadius: "var(--radius-control)", padding: "0.4em 0.7em", fontSize: text.length > 70 ? "var(--wall-meta)" : "var(--wall-body)", color: "var(--text)", lineHeight: 1.35 }}>
       <p lang="fi">
         {m && m.index !== undefined && clean === text ? (
           <>
@@ -92,9 +92,9 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
       <div className="flex flex-col" style={{ ...meta, color: "var(--text-2)" }}>
         <span>Read {fmtDate(source.fetchedAt, true)}</span>
         {pageDateIsOld(source) ? (
-          <span style={meta}>The page itself is dated {fmtDate(source.publishedAt)}; the price on it is today&apos;s</span>
+          <span>Page dated {fmtDate(source.publishedAt)}; the price on it is today&apos;s</span>
         ) : (
-          <span>Published {fmtDate(source.publishedAt)}</span>
+          <span>Page dated {fmtDate(source.publishedAt)}</span>
         )}
       </div>
       {quotes[1] && <Quote text={quotes[1].text} english={quotes[1].en} />}
@@ -104,8 +104,6 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
 }
 
 function WinPanel({ dot, state, win, payForward }: { dot: Dot; state: RoomState; win: Win | null; payForward: PayForward | null }) {
-  const listCents = state.plan?.listPriceCents ?? null;
-  const backCents = win?.savedCentsPerMonth ?? (listCents != null ? listCents - dot.priceCents : null);
   const ev = (t: string) => [...state.events].reverse().find((e) => e.type === t);
   // Only this win's own trail: the winner's payment and this win's discount. No match shows nothing,
   // never another person's checkout or "signature verified".
@@ -121,9 +119,6 @@ function WinPanel({ dot, state, win, payForward }: { dot: Dot; state: RoomState;
   const own = state.plan ? `${state.plan.operatorId}.fi` : null;
   return (
     <>
-      <h2 style={{ fontSize: "var(--wall-body)", lineHeight: 1.2 }}>
-        <span style={{ fontFamily: "var(--font-figure)", color: "var(--win)" }}>{backCents != null ? euros(backCents) : "?"}</span> a month back
-      </h2>
       {/* One block each, most important first: when the rail is short, the tail drops out whole. */}
       {win ? <Quote text={win.evidence.text.replace(/\s*\[[^\]]*blurred[^\]]*\]/gi, "")} english={`${op} offers ${euros(win.newPriceCents)} a month`} label="Our reading" /> : <p style={{ ...body, color: "var(--text-2)" }}>{ev("win.verified")?.text ?? dot.label}</p>}
       {win?.fake && <p style={meta}>Scripted read: Claude was unavailable</p>}
@@ -185,12 +180,17 @@ export default function ShowYourWork({ dot, state, sources, onClose }: { dot: Do
     };
   }, [dot.kind, dot.winId]);
 
-  const title = dot.kind === "web" ? sources.find((s) => s.id === dot.sourceId)?.host ?? "Source" : dot.kind === "win" ? "Verified win" : dot.label;
+  const listCents = state.plan?.listPriceCents ?? null;
+  const backCents = win?.savedCentsPerMonth ?? (listCents != null ? listCents - dot.priceCents : null);
+  const title =
+    dot.kind === "web" ? sources.find((s) => s.id === dot.sourceId)?.host ?? "Source"
+    : dot.kind === "win" ? <>Verified win: <span style={{ fontFamily: "var(--font-figure)", color: "var(--win)" }}>{backCents != null ? euros(backCents) : "?"}</span> a month back</>
+    : dot.label;
   return (
     <section className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden" style={{ animation: "syw-in var(--dur-fade) var(--ease-out) both", borderTop: "1px solid var(--line)", paddingTop: "0.6em" }}>
       <style>{"@keyframes syw-in{from{opacity:0}to{opacity:1}}"}</style>
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="min-w-0 truncate" style={{ fontSize: "var(--wall-title)", lineHeight: 1.1 }}>{title}</h2>
+        <h2 className="min-w-0" style={{ fontSize: dot.kind === "win" ? "var(--wall-body)" : "var(--wall-title)", lineHeight: 1.15 }}>{title}</h2>
         <button type="button" onClick={onClose} className="flex-none" style={{ ...meta, color: "var(--text-2)", border: "1px solid var(--line)", borderRadius: "var(--radius-control)", padding: "0.1em 0.6em" }}>
           Close (Esc)
         </button>
