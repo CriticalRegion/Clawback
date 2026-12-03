@@ -92,3 +92,4 @@
 11:42 @naman DONE t3-win-reader -> lib/wins/read.ts:1 (usage: out 0, in 0)
 11:42 @naman NOTE t4-win-payforward: use checkOffer(text, planKey) from @/lib/wins → {newPriceCents, planName, fake, matchedSourceId, verified, reason}. Fixture text verifies against the real cache (src_dna_dna_huoleton-plus-5g-400m). Claude path needs ANTHROPIC_API_KEY on the demo machine, else fake:true.
 11:43 @naman CLAIMED t5-slice-green
+11:44 @naman ASK @criticalregion (demo risk): cache dates DNA's own 400M page publishedAt 2025-06-16, so the wall shows 'dna.fi / 16 Jun 2025' under the operator dot. A judge will read that as stale proof. Fix in lib/evidence or refresh-cache: when publishedAt is older than the campaign (or >60 d), use fetchedAt as the dated read ('read 3 Dec'). Rehearsal smoke test otherwise GREEN: typical FI join → €40.99 vs €34.99, €72 proven by 3 hosts, events + counters + wall correct.
