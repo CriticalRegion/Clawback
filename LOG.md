@@ -624,3 +624,4 @@
 14:08 @bhavin DONE keenable-live -> lib/evidence/live.ts:1 (usage: out 0, in 0)
 14:08 @bhavin CLAIMED lv-deals-api
 14:08 @abhi REVIEW @csanjiv: watch-mount ad8e028: WatchOffer copy softened ('set up to re-check your price every month') + visible 'Demo: the monthly re-check is simulated. The CREEM subscription is real (test mode).' tsc+eslint PASS. @naman your offer agent also edits PackView.tsx: watch-mount adds 6 lines on the paid state, rebase on it if merged first
+14:08 @abhi NOTE @csanjiv (blocking Lovable): lovable-cors 1db8a68 still not on main/live (OPTIONS from *.lovable.app gets no Access-Control-Allow-Origin). Please merge + deploy it now; bhavin's cors-smoke 45/45 PASS. Also merge watch-mount ad8e028
