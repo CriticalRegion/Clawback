@@ -23,8 +23,8 @@ export interface RedisLike {
   sadd(key: string, ...members: string[]): Promise<unknown>;
   scard(key: string): Promise<number>;
   hset(key: string, field: string, value: string): Promise<unknown>;
-  hgetall(key: string): Promise<Record<string, string>>;
-  lrange(key: string, start: number, stop: number): Promise<string[]>;
+  /** One atomic call: [participants, wins, winOwners] as flat [field, value, …] arrays, the events list, seq ("" when unset), legacy blob ("" when unset). */
+  readRoom(keys: string[]): Promise<[string[], string[], string[], string[], string, string]>;
   /** Atomically: seq = max(INCR seq, floor + 1); push `{"id":"ev_<seq>", ...evJson}` to the list; keep the last `max`. Returns the pushed JSON. */
   pushEvent(seqKey: string, listKey: string, evJson: string, floor: number, max: number): Promise<string>;
   /** Atomically raise the counter to at least `floor`. */
@@ -43,6 +43,10 @@ local ev = '{"id":"' .. string.format('ev_%04d', n) .. '",' .. string.sub(ARGV[1
 redis.call('RPUSH', KEYS[2], ev)
 redis.call('LTRIM', KEYS[2], -tonumber(ARGV[3]), -1)
 return ev`;
+// KEYS: participants, wins, winOwners, events, seq, legacy blob. One round trip and one command per wall/phone poll.
+const READ_ROOM = `
+return { redis.call('HGETALL', KEYS[1]), redis.call('HGETALL', KEYS[2]), redis.call('HGETALL', KEYS[3]),
+  redis.call('LRANGE', KEYS[4], 0, -1), redis.call('GET', KEYS[5]) or '', redis.call('GET', KEYS[6]) or '' }`;
 const RAISE_SEQ = `
 local c = tonumber(redis.call('GET', KEYS[1]) or '0')
 if c < tonumber(ARGV[1]) then redis.call('SET', KEYS[1], ARGV[1]) end
@@ -55,10 +59,15 @@ interface LegacyRoomJson {
   events: RoomEvent[];
   seq: number;
 }
-const parseLegacy = (s: string | null): LegacyRoomJson | null => (s ? (JSON.parse(s) as LegacyRoomJson) : null);
+const parseLegacy = (s: string | null | undefined): LegacyRoomJson | null => (s ? (JSON.parse(s) as LegacyRoomJson) : null);
 
-const parseMap = <T>(h: Record<string, string> | null): [string, T][] =>
-  Object.entries(h ?? {}).map(([k, v]) => [k, (typeof v === "string" ? JSON.parse(v) : v) as T]);
+/** Flat [field, value, …] (HGETALL reply) → entries. */
+const pairs = (flat: string[] | null): [string, string][] => {
+  const out: [string, string][] = [];
+  for (let i = 0; flat && i + 1 < flat.length; i += 2) out.push([String(flat[i]), String(flat[i + 1])]);
+  return out;
+};
+const parseMap = <T>(flat: string[] | null): [string, T][] => pairs(flat).map(([k, v]) => [k, JSON.parse(v) as T]);
 
 export function upstashFromEnv(): RedisLike | null {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL; // KV_* = names the Vercel Marketplace injects
@@ -72,15 +81,7 @@ export function upstashFromEnv(): RedisLike | null {
     sadd: (k, ...m) => r.sadd(k, m[0], ...m.slice(1)),
     scard: (k) => r.scard(k),
     hset: (k, f, v) => r.hset(k, { [f]: v }),
-    hgetall: async (k) => {
-      // String mode returns the raw [field, value, field, value, …] reply; normalise to an object either way.
-      const h = (await r.hgetall(k)) as unknown;
-      if (!Array.isArray(h)) return (h as Record<string, string> | null) ?? {};
-      const o: Record<string, string> = {};
-      for (let i = 0; i + 1 < h.length; i += 2) o[String(h[i])] = String(h[i + 1]);
-      return o;
-    },
-    lrange: (k, a, b) => r.lrange<string>(k, a, b),
+    readRoom: async (keys) => (await r.eval(READ_ROOM, keys, [])) as [string[], string[], string[], string[], string, string],
     pushEvent: async (sk, lk, ev, floor, max) => String(await r.eval(PUSH_EVENT, [sk, lk], [ev, String(floor), String(max)])),
     raiseSeq: (sk, floor) => r.eval(RAISE_SEQ, [sk], [String(floor)]),
   };
@@ -95,23 +96,19 @@ export class RedisBackend implements Backend {
   private k(roomId: string, part: string) { return `${P}room:${roomId}:${part}`; }
 
   async room(roomId: string): Promise<RoomData> {
-    const [ps, ws, wo, evs, seq, legacyS] = await Promise.all([
-      this.redis.hgetall(this.k(roomId, "participants")),
-      this.redis.hgetall(this.k(roomId, "wins")),
-      this.redis.hgetall(this.k(roomId, "winOwners")),
-      this.redis.lrange(this.k(roomId, "events"), 0, -1),
-      this.redis.get(this.k(roomId, "seq")),
-      this.redis.get(`${P}room:${roomId}`),
+    const [ps, ws, wo, evs, seq, legacyS] = await this.redis.readRoom([
+      this.k(roomId, "participants"), this.k(roomId, "wins"), this.k(roomId, "winOwners"),
+      this.k(roomId, "events"), this.k(roomId, "seq"), `${P}room:${roomId}`,
     ]);
     const legacy = parseLegacy(legacyS);
     const r = emptyRoom();
     // Legacy entries first; per-key writes override them.
     r.participants = new Map([...(legacy?.participants ?? []), ...parseMap<Participant>(ps)]);
     r.wins = new Map([...(legacy?.wins ?? []), ...parseMap<Win>(ws)]);
-    r.winOwners = new Map([...(legacy?.winOwners ?? []), ...Object.entries(wo ?? {})]);
+    r.winOwners = new Map([...(legacy?.winOwners ?? []), ...pairs(wo)]);
     // New ids are always above the legacy seq (pushEvent floor), so legacy events come first.
-    r.events = [...(legacy?.events ?? []), ...evs.map((s) => (typeof s === "string" ? JSON.parse(s) : s) as RoomEvent)];
-    r.seq = Math.max(Number(seq ?? 0), legacy?.seq ?? 0);
+    r.events = [...(legacy?.events ?? []), ...(evs ?? []).map((s) => JSON.parse(s) as RoomEvent)];
+    r.seq = Math.max(Number(seq || 0), legacy?.seq ?? 0);
     if (legacy) this.floors.set(roomId, Math.max(this.floors.get(roomId) ?? 0, legacy.seq));
     return r;
   }

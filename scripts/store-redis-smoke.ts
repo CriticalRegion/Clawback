@@ -1,6 +1,6 @@
 /**
  * Proves lib/store's Redis path with no network: an in-process fake implements the RedisLike subset
- * (get / set NX PX / del / sadd / scard / hset / hgetall / lrange + the two Lua scripts) with a little async latency, and two stores share it like two
+ * (get / set NX PX / del / sadd / scard / hset + the three Lua scripts) with a little async latency, and two stores share it like two
  * serverless instances would share Upstash.
  * Run: npx tsx scripts/store-redis-smoke.ts   (exits 1 on the first failed check)
  */
@@ -33,8 +33,11 @@ class FakeRedis {
     return ks.length;
   }
   async hset(k: string, f: string, v: string) { await this.tick(); const h = this.hashes.get(k) ?? new Map(); h.set(f, v); this.hashes.set(k, h); return 1; }
-  async hgetall(k: string) { await this.tick(); return Object.fromEntries(this.hashes.get(k) ?? []); }
-  async lrange(k: string, a: number, b: number) { await this.tick(); const l = this.lists.get(k) ?? []; return l.slice(a, b === -1 ? undefined : b + 1); }
+  async readRoom(ks: string[]): Promise<[string[], string[], string[], string[], string, string]> {
+    await this.tick();
+    const flat = (k: string) => [...(this.hashes.get(k) ?? [])].flat();
+    return [flat(ks[0]), flat(ks[1]), flat(ks[2]), [...(this.lists.get(ks[3]) ?? [])], this.kv.get(ks[4]) ?? "", this.kv.get(ks[5]) ?? ""];
+  }
   // In-process equivalents of the Lua scripts in lib/store/redis.ts (one tick = one atomic call).
   async pushEvent(sk: string, lk: string, ev: string, floor: number, max: number) {
     await this.tick();
