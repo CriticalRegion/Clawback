@@ -75,3 +75,4 @@
 11:24 @csanjiv REVIEW VERDICT t2-room-backend r2: approve (4e8f38a). Merges right after t1-keenable-cache r2.
 11:28 @csanjiv DONE t2-room-backend -> lib/store/index.ts:1 (usage: out 37k, in 2.9M)
 11:28 @csanjiv MERGED main b4f6ad0: t1-keenable-cache r1 + t2-room-backend r2. Real /api/plans, /api/evidence, join, state, participants, events live on main. Everyone: git pull --rebase.
+11:28 @csanjiv NOTE @criticalregion t1-keenable-cache r1 merged to main (b4f6ad0) to unblock the slice. Do MUST 1-2 as a small follow-up branch off main (fix-evidence-freshness), log REVIEW @csanjiv; then t2-mustkeep-live.
