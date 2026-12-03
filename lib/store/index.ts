@@ -116,23 +116,39 @@ class ClawbackStore implements Store {
         sourceId: s.id, participantId: null, winId: null,
       });
     }
-    for (const p of participants.filter((x) => x.planKey === focusPlanKey)) {
-      dots.push({
-        id: `d_${p.id}`, kind: "you", priceCents: p.youPayCents, label: p.label,
-        sourceId: null, participantId: p.id, winId: null,
-      });
-    }
-    for (const w of verified.filter((x) => x.planKey === focusPlanKey)) {
-      dots.push({
-        id: `d_${w.id}`, kind: "win", priceCents: w.newPriceCents, label: w.label,
-        sourceId: w.matchedSourceId, participantId: null, winId: w.id,
-      });
-    }
-
     // Campaign months per plan from the evidence (computeGap is pure over the cached sources).
     const months = new Map<PlanKey, number>();
     for (const w of verified) {
       if (!months.has(w.planKey)) months.set(w.planKey, (await computeGap(w.planKey, w.newPriceCents)).months || 12);
+    }
+    const clawedCents = (w: Win) => w.savedCentsPerMonth * (months.get(w.planKey) ?? 12);
+
+    // A participant's own verified win (same plan) replaces their red dot in place: the claw lands on THEIR dot.
+    const ownWin = new Map<string, Win>();
+    for (const w of verified) {
+      const owner = r.winOwners.get(w.id);
+      const p = owner ? r.participants.get(owner) : undefined;
+      if (p && p.planKey === w.planKey && !ownWin.has(p.id)) ownWin.set(p.id, w);
+    }
+    for (const p of participants.filter((x) => x.planKey === focusPlanKey)) {
+      const w = ownWin.get(p.id);
+      dots.push(w
+        ? {
+            id: `d_${w.id}`, kind: "win", priceCents: w.newPriceCents,
+            label: `${p.label} · ${eurShort(clawedCents(w))} back${/\bdemo\b/i.test(w.label) ? " (demo offer)" : ""}`,
+            sourceId: w.matchedSourceId, participantId: p.id, winId: w.id,
+          }
+        : {
+            id: `d_${p.id}`, kind: "you", priceCents: p.youPayCents, label: p.label,
+            sourceId: null, participantId: p.id, winId: null,
+          });
+    }
+    const owned = new Set([...ownWin.values()].map((w) => w.id));
+    for (const w of verified.filter((x) => x.planKey === focusPlanKey && !owned.has(x.id))) {
+      dots.push({
+        id: `d_${w.id}`, kind: "win", priceCents: w.newPriceCents, label: w.label,
+        sourceId: w.matchedSourceId, participantId: null, winId: w.id,
+      });
     }
 
     const events = opts.since ? r.events.filter((e) => e.id > opts.since!) : r.events;
@@ -143,8 +159,9 @@ class ClawbackStore implements Store {
       dots,
       participants,
       counters: {
-        loyaltyTaxYearCents: participants.reduce((s, p) => s + p.gap.monthlyGapCents * 12, 0),
-        clawedBackCents: verified.reduce((s, w) => s + w.savedCentsPerMonth * (months.get(w.planKey) ?? 12), 0),
+        // A participant whose own win landed no longer pays the loyalty tax: it moves to "Clawed back".
+        loyaltyTaxYearCents: participants.reduce((s, p) => s + (ownWin.has(p.id) ? 0 : p.gap.monthlyGapCents * 12), 0),
+        clawedBackCents: verified.reduce((s, w) => s + clawedCents(w), 0),
         paidForwardCount: wins.reduce((s, w) => s + (w.payForward?.redeemCount ?? 0), 0),
       },
       events: events.slice(-MAX_EVENTS),

@@ -10,6 +10,11 @@ import { euros, ladderDomain, ladderTicks, yForCents } from "./ladderLayout";
 // The SVG is sized in real pixels (ResizeObserver), so wall font tokens render at their true size.
 
 const KIND_RANK: Record<Dot["kind"], number> = { web: 0, you: 1, win: 2 };
+/** A participant's own win: their dot turns gold in a person's column (same width as their red dot, so the claw lands
+ *  where it stood), placed after the people still paying, where its label to the right has room. */
+const ownWin = (d: Dot) => d.kind === "win" && Boolean(d.participantId);
+const column = (d: Dot): Dot["kind"] => (ownWin(d) ? "you" : d.kind);
+const rank = (d: Dot) => (ownWin(d) ? 1.5 : KIND_RANK[d.kind]);
 
 export interface GapInfo {
   dotId: string;            // the newest red dot
@@ -70,8 +75,9 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
   const FIRST_COL = AXIS_X + 110;
   const LAST_COL = LADDER_W - 220; // room for the gap caption right of the newest red dot
   const ordered = [...dots].sort((a, b) => {
-    const k = KIND_RANK[a.kind] - KIND_RANK[b.kind];
+    const k = rank(a) - rank(b);
     if (k !== 0) return k;
+    if (a.kind !== "web" || b.kind !== "web") return 0; // people keep their join order
     const ownA = a.sourceId && operatorOwnSourceIds?.has(a.sourceId) ? 0 : 1;
     const ownB = b.sourceId && operatorOwnSourceIds?.has(b.sourceId) ? 0 : 1;
     return ownA - ownB;
@@ -83,7 +89,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
   // Column widths by kind (web labels are hostnames, the longest), scaled down to fit; if they still
   // crowd, every other web label drops two lines so hostnames never overlap.
   const WANT: Record<Dot["kind"], number> = { web: 230, you: 120, win: 300 };
-  const raw = ordered.map((d) => WANT[d.kind]);
+  const raw = ordered.map((d) => WANT[column(d)]);
   const total = raw.slice(1).reduce((a, b) => a + b, 0);
   const scale = Math.min(1, (LAST_COL - FIRST_COL) / Math.max(1, total));
   const xs: number[] = [];
@@ -165,7 +171,13 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
                 {euros(d.priceCents)}
               </text>
             )}
-            {d.kind !== "you" && <text x={x} y={y + 54 + (stagger && (webIndex.get(d.id) ?? 0) % 2 === 1 ? 56 : 0)} textAnchor="middle" style={{ fontFamily: "var(--font-text)", fontSize: "var(--wall-meta)" }} fill={d.kind === "web" ? "var(--text-2)" : "var(--win)"}>
+            {ownWin(d) && (
+              <text x={x + 36} y={y + 9} fill="var(--win)" style={{ fontFamily: "var(--font-text)", fontSize: "var(--wall-meta)" }}>
+                <tspan x={x + 36}>{l1}</tspan>
+                {l2 && <tspan x={x + 36} dy="1.25em" fill="var(--text-3)">{l2}</tspan>}
+              </text>
+            )}
+            {d.kind !== "you" && !ownWin(d) && <text x={x} y={y + 54 + (stagger && (webIndex.get(d.id) ?? 0) % 2 === 1 ? 56 : 0)} textAnchor="middle" style={{ fontFamily: "var(--font-text)", fontSize: "var(--wall-meta)" }} fill={d.kind === "web" ? "var(--text-2)" : "var(--win)"}>
               {d.kind === "win" ? (
                 <>
                   <tspan x={x}>{l1}</tspan>
