@@ -34,6 +34,8 @@ export async function POST(req: Request) {
   if (Date.now() - hour.start > 3_600_000) hour = { start: Date.now(), n: 0 };
   if (++hour.n > HOURLY_CAP) return errorResponse(429, "the live search budget for this hour is used up: try again later", "bad_request");
   const result = await findAnything(query, period);
+  // Keenable busy (hourly cap, timeout): say so, and don't cache it, so the next try reads again.
+  if (result.searchFailed) return errorResponse(503, "Keenable is busy right now: nothing was read, try again in a minute", "keenable_error");
   if (cache.size > 500) cache.clear();
   cache.set(key, { at: Date.now(), body: result });
   return Response.json(answer(result, period, you));

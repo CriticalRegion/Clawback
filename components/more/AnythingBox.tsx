@@ -5,7 +5,13 @@ import type { AnythingAnswer, AnythingOffer, Period } from "@/lib/anything";
 // "What do you pay for?": POST /api/anything → the lowest price Keenable found today in your period, each price a quote
 // copied from the page (checked word for word in code), the gap in gold, and a 3-line message asking for that price.
 
-const EXAMPLES = ["Netflix", "Dyson V15", "gym membership Helsinki", "DNA 5G 400M"];
+const EXAMPLES = ["Netflix", "Spotify Premium", "Dyson V15", "iPhone 15 128GB"];
+// One tap runs a search we tested against real pages (and scripts/anything-warm.mjs keeps them cached before a demo).
+const TRY: { label: string; query: string; period: Period }[] = [
+  { label: "Netflix", query: "Netflix", period: "month" },
+  { label: "Spotify", query: "Spotify Premium", period: "month" },
+  { label: "Dyson V15", query: "Dyson V15", period: "once" },
+];
 const PERIODS: { id: Period; label: string; per: string }[] = [
   { id: "month", label: "a month", per: "a month" },
   { id: "year", label: "a year", per: "a year" },
@@ -82,19 +88,22 @@ export default function AnythingBox() {
     return () => clearInterval(t);
   }, [query]);
 
-  async function run(e?: FormEvent) {
+  async function run(e?: FormEvent, pick?: { query: string; period: Period }) {
     e?.preventDefault();
-    const q = query.trim().replace(/\s+/g, " ");
+    const q = (pick?.query ?? query).trim().replace(/\s+/g, " ");
+    const per = pick?.period ?? period;
     if (q.length < 2 || priceBad || busy) return qRef.current?.focus();
+    if (pick) { setQuery(pick.query); setPeriod(pick.period); }
     setSt({ s: "busy", query: q });
     try {
       const r = await fetch("/api/anything", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ query: q, period, ...(you && !Number.isNaN(you) ? { youPayCents: you } : {}) }),
+        body: JSON.stringify({ query: q, period: per, ...(you && !Number.isNaN(you) ? { youPayCents: you } : {}) }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       if (r.status === 429) return setSt({ s: "error", text: "Too many live searches from this network right now. Try again in a minute.", retry: true });
+      if (r.status === 503) return setSt({ s: "error", text: "Keenable is busy right now, so nothing was read and nothing was guessed. Try again in a minute.", retry: true });
       if (!r.ok) return setSt({ s: "error", text: "That search didn't go through. Type what you pay for in 2 to 120 characters.", retry: false });
       setSt({ s: "done", data: (await r.json()) as AnythingAnswer });
     } catch {
@@ -115,6 +124,7 @@ export default function AnythingBox() {
             onChange={(e) => setQuery(e.target.value)}
             className="mt-2 h-14 w-full rounded-control border border-text-3 bg-surface px-3 text-body text-text outline-none placeholder:text-text-3 focus:border-scan focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan"
           />
+          <TryRow disabled={busy} onPick={(t) => run(undefined, t)} />
         </div>
         <div>
           <label htmlFor={pId} className="block text-meta text-text-2">You pay (optional)</label>
@@ -154,7 +164,7 @@ export default function AnythingBox() {
             )}
           </div>
         )}
-        {st.s === "done" && <Result data={st.data} />}
+        {st.s === "done" && <Result data={st.data} onPick={(t) => run(undefined, t)} />}
       </div>
 
       <p className="mt-5 text-meta text-text-3">
@@ -164,15 +174,34 @@ export default function AnythingBox() {
   );
 }
 
+function TryRow({ onPick, disabled }: { onPick: (t: { query: string; period: Period }) => void; disabled?: boolean }) {
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-2">
+      <span className="text-meta text-text-2">Try:</span>
+      {TRY.map((t) => (
+        <button key={t.query} type="button" disabled={disabled} onClick={() => onPick(t)}
+          className={`min-h-11 rounded-chip border border-line px-3 text-small text-text disabled:opacity-60 ${FOCUS}`}>
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const STAGES = [
+  { at: 0, text: (q: string) => <>Keenable is searching the web for &ldquo;{q}&rdquo;&hellip;</> },
+  { at: 1500, text: () => <>Keenable is reading up to 5 pages; each price is named, then its quote is checked on the page&hellip;</> },
+  { at: 8000, text: () => <>Some shop pages are slow. We stop waiting at 5 s per page and show only what we could check&hellip;</> },
+];
 function Skeleton({ query }: { query: string }) {
-  const [reading, setReading] = useState(false);
+  const [stage, setStage] = useState(0);
   useEffect(() => {
-    const t = setTimeout(() => setReading(true), 1500);
-    return () => clearTimeout(t);
+    const ts = STAGES.slice(1).map((s, i) => setTimeout(() => setStage(i + 1), s.at));
+    return () => ts.forEach(clearTimeout);
   }, []);
   return (
     <div className="mt-5">
-      <p className="text-small text-scan">{!reading ? <>Keenable is searching the web for &ldquo;{query}&rdquo;&hellip;</> : <>Keenable is reading up to 5 pages; Claude names each price, code checks every quote&hellip;</>}</p>
+      <p className="text-small text-scan">{STAGES[stage].text(query)}</p>
       <div className="mt-3 animate-pulse rounded-sheet border border-line px-4 py-4 motion-reduce:animate-none">
         <div className="h-3 w-28 rounded-chip bg-surface-2" />
         <div className="mt-3 h-10 w-40 rounded-control bg-surface-2" />
@@ -204,14 +233,14 @@ function Offer({ o, rank }: { o: AnythingOffer; rank?: number }) {
   );
 }
 
-function Result({ data }: { data: AnythingAnswer }) {
+function Result({ data, onPick }: { data: AnythingAnswer; onPick: (t: { query: string; period: Period }) => void }) {
   const [copied, setCopied] = useState(false);
   const best = data.best ? data.offers[data.best.index] : undefined;
   const per = PERIODS.find((p) => p.id === data.period)?.per ?? "";
   const meta = (
     <p className="mt-4 text-meta text-text-3">
       {data.mock ? "MOCKED Keenable (local test data, not real shops). " : ""}
-      Keenable found {data.searched} pages; read {data.fetched} live in {(data.ms / 1000).toFixed(1)} s. A price only shows when its quote is on the page word for word.
+      Keenable found {data.searched} {data.searched === 1 ? "page" : "pages"}; read {data.fetched} live in {(data.ms / 1000).toFixed(1)} s. A price only shows when its quote is on the page word for word.
     </p>
   );
 
@@ -219,8 +248,9 @@ function Result({ data }: { data: AnythingAnswer }) {
     return (
       <>
         <p className="mt-5 rounded-control border border-line px-4 py-3 text-small text-text-2">
-          No page with a euro price we could check word for word for &ldquo;{data.query}&rdquo;. Nothing was guessed. Try the exact name, like &ldquo;Spotify Premium&rdquo; or &ldquo;Dyson V15 Detect&rdquo;.
+          No page with a euro price we could check word for word for &ldquo;{data.query}&rdquo;. Nothing was guessed. Try the exact product or plan name, or one of these.
         </p>
+        <TryRow onPick={onPick} />
         {meta}
       </>
     );

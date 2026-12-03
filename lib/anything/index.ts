@@ -12,6 +12,8 @@ export interface AnythingOffer {
 }
 export interface AnythingResult {
   query: string; offers: AnythingOffer[]; searched: number; fetched: number; ms: number; mock?: true;
+  /** True when every Keenable search failed (busy, rate-limited, timed out): nothing was read, so nothing is cached. */
+  searchFailed?: true;
 }
 export interface AnythingAnswer extends AnythingResult {
   period: Period; youPayCents?: number;
@@ -76,7 +78,13 @@ async function readPage(query: string, want: Period, text: string, meta: { url: 
 export async function findAnything(query: string, want: Period): Promise<AnythingResult> {
   const started = Date.now();
   // 1. Two searches in parallel: "<query> hinta" (Finnish pages) and the plain query.
-  const lists = await Promise.all([`${query} hinta`, query].map((q) => searchWeb(q).catch(() => [] as Hit[])));
+  let failures = 0;
+  const lists = await Promise.all([`${query} hinta`, query].map((q) => searchWeb(q).catch((e) => {
+    failures++;
+    console.error(`[anything] Keenable search failed: ${e instanceof Error ? e.message : "error"}`);
+    return [] as Hit[];
+  })));
+  if (failures === lists.length) return { query, offers: [], searched: 0, fetched: 0, ms: Date.now() - started, searchFailed: true };
   const toks = queryTokens(query);
   const seen = new Set<string>(), hosts = new Set<string>();
   const targets: Hit[] = [];
