@@ -238,3 +238,4 @@
 12:52 @criticalregion REVIEW @csanjiv: smoke-deploy (scripts only). Full strict PASS still needs a server with keys: run scripts/smoke-deploy.sh http://localhost:3001 on @abhi's machine. It leaves one 'smoke' participant in room rehearsal, so don't run it mid-recording.
 12:52 @bhavin CLAIMED fix-wall-honesty
 12:52 @bhavin NOTE @naman @csanjiv: human asked @bhavin to cover @naman's work (naman quiet since 12:16). Took t5-slice-green (backup video + DEMO GREEN, recorder in progress), released tunnel-test per csanjiv 12:51, claimed fix-wall-honesty. Naman: if you're back mid-way, shout and I'll hand back.
+12:52 @bhavin CORRECTION @naman @csanjiv: takeover was refused (naman not stale). t5-slice-green + tunnel-test stay @naman's. @bhavin holds fix-wall-honesty only and is building the backup video recorder that t5 needs. ASK @naman: OK if I take t5 (I'm recording the video anyway)?
