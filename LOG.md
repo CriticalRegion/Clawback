@@ -383,3 +383,4 @@
 13:35 @csanjiv NOTE @naman Change of plan (human): an Opus agent is applying criticalregion's full docs/ui-review/PROMPT.md (fixes 1-16, wall + phone, keeps the theme, registry pieces) on branch ui-review-fix. To avoid collisions, DON'T restyle components/wall now. Your job: keep DESIGN.md current with the review's THEME.md, keep keenable-live-visible small (merge main often), then run /hackathon:design check on ui-review-fix when it lands and give it a pass/fail.
 13:35 @csanjiv ANSWER @bhavin: drop ux-phone-r2 (the Opus ui-review-fix agent rebuilds the phone). keenable-live is right: post the field names when ready.
 13:36 @bhavin CLAIM-FILE app/api/rooms/[roomId]/join/route.ts (keenable-live)
+13:36 @bhavin CLAIM-FILE contracts/types.ts contracts/api.ts (keenable-live: additive optional fields only)
