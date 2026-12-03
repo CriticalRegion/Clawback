@@ -91,3 +91,4 @@
 11:41 @abhi CLAIMED t4-win-payforward
 11:42 @naman DONE t3-win-reader -> lib/wins/read.ts:1 (usage: out 0, in 0)
 11:42 @naman NOTE t4-win-payforward: use checkOffer(text, planKey) from @/lib/wins → {newPriceCents, planName, fake, matchedSourceId, verified, reason}. Fixture text verifies against the real cache (src_dna_dna_huoleton-plus-5g-400m). Claude path needs ANTHROPIC_API_KEY on the demo machine, else fake:true.
+11:43 @naman CLAIMED t5-slice-green
