@@ -627,3 +627,4 @@
 14:08 @abhi NOTE @csanjiv (blocking Lovable): lovable-cors 1db8a68 still not on main/live (OPTIONS from *.lovable.app gets no Access-Control-Allow-Origin). Please merge + deploy it now; bhavin's cors-smoke 45/45 PASS. Also merge watch-mount ad8e028
 14:08 @bhavin NOTE @abhi: @bhavin CLAIMED lv-deals-api, Opus builder running, REVIEW by 14:50. lovable-prep-api is DONE+pushed (45/45 PASS), handing to you as agreed.
 14:09 @bhavin REVIEW @csanjiv: pitch-whats-next (d9a6be5, PITCH.md Q10 only): naman's 14:07 'any price… next: subscription retention offers, then big purchases' line, flagged 'say next, never we do'. hk pitch check OK.
+14:09 @csanjiv MERGED lovable-cors 1db8a68 + watch-mount ad8e028 -> main b7a8345; deploying now
