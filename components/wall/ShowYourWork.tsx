@@ -2,6 +2,7 @@
 import { BadgeCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Dot, PayForward, PriceSource, RoomState, Win } from "@/contracts/types";
+import { pageDateIsOld } from "@/lib/evidence/dates";
 import { euros } from "./ladderLayout";
 
 // Show-your-work (DESIGN.md, Screen 1): replaces the rail when the presenter taps a dot. The ladder stays.
@@ -58,7 +59,10 @@ function Chip({ children }: { children: React.ReactNode }) {
 function WebPanel({ source, state }: { source: PriceSource | null; state: RoomState }) {
   if (!source) return <p style={body}>Loading the source…</p>;
   const live = [...state.events].reverse().find((e) => e.keenable?.mode === "LIVE" && e.keenable.host === source.host)?.keenable;
-  const quotes = Object.values(source.verbatim).filter(Boolean) as string[];
+  // The price quote first; the live cache repeats one sentence under several fields, so dedupe.
+  const ORDER = ["campaignPriceCents", "campaignMonths", "priceAfterCents", "bindingMonths", "euDataGb", "speedMbps"];
+  const keys = Object.keys(source.verbatim).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
+  const quotes = [...new Set(keys.map((k) => source.verbatim[k as keyof typeof source.verbatim]).filter((q): q is string => Boolean(q)))];
   return (
     <>
       <div>
@@ -78,8 +82,12 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
         </div>
       )}
       <div className="flex flex-col gap-1" style={{ ...body, color: "var(--text-2)" }}>
-        <span>Published {fmtDate(source.publishedAt)}</span>
         <span>Read {fmtDate(source.fetchedAt, true)}</span>
+        {pageDateIsOld(source) ? (
+          <span style={meta}>The page itself is dated {fmtDate(source.publishedAt)}; the price on it is today&apos;s</span>
+        ) : (
+          <span>Published {fmtDate(source.publishedAt)}</span>
+        )}
       </div>
       <div className="flex flex-col gap-3">
         {quotes.map((q) => (

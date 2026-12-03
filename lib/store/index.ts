@@ -9,6 +9,7 @@ import type {
   Dot, Gift, OperatorId, Participant, PayForward, PlanKey, PlanOption, PriceSource, ProofPack, RoomEvent, RoomState, Win,
 } from "@/contracts/types";
 import { computeGap, getSources, listPlans } from "@/lib/evidence";
+import { priceDate } from "@/lib/evidence/dates";
 
 /** Rooms that exist. `demo` is the stage; `rehearsal` is for tests. Anything else is a 404 at the route. */
 export const ROOM_IDS = ["demo", "rehearsal"] as const;
@@ -54,15 +55,16 @@ function room(roomId: string): RoomData {
 
 const evId = (n: number) => `ev_${String(n).padStart(4, "0")}`;
 
-/** "dna.fi · 3 Dec" (year added when not this year); undated pages say so. */
+/** "dna.fi · 3 Dec" (year added when not this year); "dna.fi · read 3 Dec" when the page's own date is
+ *  missing or older than the price it shows (lib/evidence/dates.ts). */
 function webDotLabel(s: PriceSource): string {
-  if (!s.publishedAt) return `${s.host} · date not stated`;
-  const d = new Date(s.publishedAt);
+  const pd = priceDate(s);
+  const d = new Date(pd.iso);
   const sameYear = d.getUTCFullYear() === new Date().getUTCFullYear();
   const date = d.toLocaleDateString("en-GB", {
     day: "numeric", month: "short", ...(sameYear ? {} : { year: "numeric" }), timeZone: "Europe/Helsinki",
   });
-  return `${s.host} · ${date}`;
+  return `${s.host} · ${pd.read ? "read " : ""}${date}`;
 }
 
 async function findPlan(planKey: PlanKey): Promise<PlanOption | null> {

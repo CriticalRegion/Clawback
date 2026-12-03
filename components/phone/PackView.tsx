@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClientEventRequest, PackResponse, ParticipantResponse } from "@/contracts/api";
 import type { PriceSource, ProofPack } from "@/contracts/types";
-import { OPERATOR_NAMES, formatDate, formatEur, planOperator } from "@/components/phone/GapCard";
+import { OPERATOR_NAMES, formatEur, planOperator, sourceDate } from "@/components/phone/GapCard";
 import { BadgeCheckIcon, CopyIcon, ExternalLinkIcon } from "@/components/phone/PackIcons";
 
 type Load = { status: "loading" } | { status: "error" } | { status: "ok"; pack: ProofPack };
@@ -45,7 +45,7 @@ function ProofList({ sources, operatorName }: { sources: PriceSource[]; operator
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="text-small font-medium text-text">{s.host}</span>
-                  <span className="text-meta text-text-2">{formatDate(s.publishedAt)}</span>
+                  <span className="text-meta text-text-2">{sourceDate(s)}</span>
                 </span>
                 {s.isOperatorOwn && <span className="block text-meta text-text-2">{operatorName}&apos;s own price page</span>}
                 <span className="mt-1 block text-small text-text">

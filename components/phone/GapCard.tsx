@@ -1,4 +1,5 @@
 import type { Participant, PriceSource } from "@/contracts/types";
+import { priceDate } from "@/lib/evidence/dates";
 
 export const OPERATOR_NAMES: Record<string, string> = {
   dna: "DNA",
@@ -22,6 +23,13 @@ export function formatDate(iso: string | null): string {
   const m = iso?.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return "date not stated";
   return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+}
+
+/** The date that vouches for a source's price: "29 Nov 2026", or "read 3 Dec 2026" when the page's own
+ *  date is missing or older than the price (lib/evidence/dates.ts). */
+export function sourceDate(s: Pick<PriceSource, "publishedAt" | "fetchedAt">): string {
+  const pd = priceDate(s);
+  return `${pd.read ? "read " : ""}${formatDate(pd.iso)}`;
 }
 
 /** "12:05" as written in the ISO string. */
@@ -97,7 +105,7 @@ function Sources({ sources, operatorName }: { sources: PriceSource[]; operatorNa
             >
               <span className="flex items-baseline justify-between gap-3">
                 <span className="text-small font-medium text-text">{s.host}</span>
-                <span className="text-meta text-text-2">{formatDate(s.publishedAt)}</span>
+                <span className="text-meta text-text-2">{sourceDate(s)}</span>
               </span>
               {s.isOperatorOwn && (
                 <span className="block text-meta text-text-2">{operatorName}&apos;s own price page</span>

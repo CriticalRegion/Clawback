@@ -1,0 +1,31 @@
+// Which date vouches for a price (pure, safe to import from client components).
+//
+// Keenable's published date is the page's own date. A price page that is edited in place (DNA's own
+// page says 16 Jun 2025 while showing today's campaign) would look stale, although we read the price on
+// it today. So: when the page date is more than STALE_DAYS older than our read, or missing, the date we
+// show is the day we read it, labelled "read". Otherwise the publish date stands.
+import type { PriceSource } from "@/contracts/types";
+
+export const STALE_DAYS = 60;
+
+export interface PriceDate {
+  iso: string;
+  /** true → this is when we read the page (fetchedAt), not when it was published */
+  read: boolean;
+}
+
+export function priceDate(s: Pick<PriceSource, "publishedAt" | "fetchedAt">): PriceDate {
+  if (s.publishedAt) {
+    const pub = Date.parse(s.publishedAt);
+    const got = Date.parse(s.fetchedAt);
+    if (Number.isFinite(pub) && Number.isFinite(got) && got - pub <= STALE_DAYS * 86_400_000) {
+      return { iso: s.publishedAt, read: false };
+    }
+  }
+  return { iso: s.fetchedAt, read: true };
+}
+
+/** True when the page carries a date older than the price it shows (worth a quiet note, never the headline). */
+export function pageDateIsOld(s: Pick<PriceSource, "publishedAt" | "fetchedAt">): boolean {
+  return Boolean(s.publishedAt) && priceDate(s).read;
+}
