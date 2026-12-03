@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { errorResponse, readJson } from "@/lib/fixtures";
 import { computeGap, getSources, listPlans } from "@/lib/evidence";
 import { emit, eur, eurShort, getStore, giftFor, isValidRoom, operatorName, typicalPlan } from "@/lib/store";
@@ -40,24 +41,27 @@ export async function POST(req: Request, { params }: { params: Promise<{ roomId:
   };
   await store.saveParticipant(participant);
 
-  const op = operatorName(plan.planKey);
-  await emit({
-    roomId, type: "participant.joined", participantId: participant.id,
-    text: `${label} joined: ${op} ${plan.planName} at ${eur(youPayCents)}`,
-  });
-  const src = (await getSources(plan.planKey)).find((s) => gap.sourceIds.includes(s.id))
-    ?? (await getSources(plan.planKey))[0];
-  await emit({
-    roomId, type: "gap.proved", participantId: participant.id,
-    text: !gap.proven
-      ? gap.headline
-      : gap.monthlyGapCents === 0
-        ? `No gap: ${op} sells it to new customers for ${eur(gap.newCustomerPriceCents)}, the same or more`
-        : `${op} sells it to new customers for ${eur(gap.newCustomerPriceCents)}: ${eurShort(gap.totalGapCents)} over the campaign`,
-    amountCents: gap.totalGapCents,
-    ...(src && {
-      keenable: { call: src.keenableCall, host: src.host, latencyMs: src.latencyMs ?? 0, mode: src.mode, url: src.url },
-    }),
+  // The wall feed lines go out after the response (Vercel waitUntil): the phone gets its gap without waiting on two more Redis writes.
+  after(async () => {
+    const op = operatorName(plan.planKey);
+    await emit({
+      roomId, type: "participant.joined", participantId: participant.id,
+      text: `${label} joined: ${op} ${plan.planName} at ${eur(youPayCents)}`,
+    });
+    const src = (await getSources(plan.planKey)).find((s) => gap.sourceIds.includes(s.id))
+      ?? (await getSources(plan.planKey))[0];
+    await emit({
+      roomId, type: "gap.proved", participantId: participant.id,
+      text: !gap.proven
+        ? gap.headline
+        : gap.monthlyGapCents === 0
+          ? `No gap: ${op} sells it to new customers for ${eur(gap.newCustomerPriceCents)}, the same or more`
+          : `${op} sells it to new customers for ${eur(gap.newCustomerPriceCents)}: ${eurShort(gap.totalGapCents)} over the campaign`,
+      amountCents: gap.totalGapCents,
+      ...(src && {
+        keenable: { call: src.keenableCall, host: src.host, latencyMs: src.latencyMs ?? 0, mode: src.mode, url: src.url },
+      }),
+    });
   });
 
   const res: JoinResponse = { participant, gift: await giftFor(roomId, plan.planKey, participant) };
