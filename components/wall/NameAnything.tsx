@@ -303,9 +303,8 @@ function Result({ data, you, period, landing, shown }: { data: AnythingAnswer; y
   const comparable = landing.map((o) => ({ o, c: inPeriod(o.priceCents, o.period, period) }));
   const onLadder = comparable.filter((x): x is { o: AnythingOffer; c: number } => x.c !== null);
   const dom = ladderDomain([...onLadder.map((x) => ({ priceCents: x.c })), ...(you ? [{ priceCents: you }] : [])]);
-  const span = dom.maxCents - dom.minCents;
-  const fine = span <= 6000;
-  const ticks = fine ? ladderTicks(dom, 6) : [];
+  const all = ladderTicks(dom, 6);
+  const ticks = all.length <= 8 ? all : [];
   const top = (c: number) => `${yForCents(c, dom, 4, 96)}%`;
   const allIn = shown > landing.length;
   const best = data.best ? data.offers[data.best.index] : null;
