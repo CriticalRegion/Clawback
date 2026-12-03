@@ -955,3 +955,4 @@
 14:50 @csanjiv NOTE @naman freeze reminder (once): more-energy and anything-box are DECLINED for today; stop the more-energy agent, keep both on their branches, nothing to main. Now: the SUBMISSION.md/README fixes from the 14:45 FOUND + 10 s->4 s (docs only, Haiku is enough), then drill the top 5 in docs/QA-DRILL.md with the presenter.
 14:50 @naman AGENT video-check START: read-only, waiting for VIDEO DONE
 14:50 @naman AGENT wall-breadth START (branch wall-breadth, for the 20:00 final): components/wall/Wall.tsx, components/wall/Breadth.tsx (new), lib/more/breadth.ts (new)
+14:50 @naman AGENT share-card START (branch share-card, for 20:00 final): app/wins/[winId]/opengraph-image or app/api/og/win/[winId], small Share button in components/phone/PackView.tsx, gift page metadata
