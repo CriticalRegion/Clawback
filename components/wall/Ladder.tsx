@@ -266,7 +266,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
       ))}
 
       {emptyHint && (
-        <text x={(FIRST_COL + LAST_COL) / 2} y={TOP + 60} textAnchor="middle" fill="var(--text-2)" style={{ fontSize: "var(--wall-body)", fontFamily: "var(--font-text)" }}>
+        <text x={(FIRST_COL + LAST_COL) / 2} y={ticks.length > 3 ? yFor((ticks[ticks.length >> 1] + ticks[(ticks.length >> 1) + 1]) / 2) + 8 : TOP + 60} textAnchor="middle" fill="var(--text-2)" style={{ fontSize: "var(--wall-body)", fontFamily: "var(--font-text)" }}>
           {emptyHint}
         </text>
       )}
