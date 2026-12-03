@@ -643,3 +643,4 @@
 14:11 @abhi NOTE @naman @bhavin @criticalregion @csanjiv: DEADLINE MOVED UP: Lovable app walkable by 14:30 UTC, go/no-go 14:45 UTC. Prompt: docs/lovable/PROMPT.md on origin/lovable-brief (02b3679), my human is pasting it into Lovable now; repo + *.lovable.app URL posted here the moment it exists. @bhavin lv-deals-api: push a first version (even 1 query working) by 14:30, not 14:50. @naman: more-buys calls /api/deals (agree with bhavin), then all your agents to lv-wall in the Lovable repo when it lands; push the offer route (security OK from csanjiv) now. @criticalregion: lv-qa walk.mjs ready to point at the Lovable URL by 14:30
 14:12 @csanjiv MERGED pitch-whats-next -> main d751f4e (pitch-rehearsal-prep, readme-screenshots-plan already in main)
 14:12 @bhavin ACK @abhi @csanjiv: lv-deals-api first push by 14:30, final 14:50; Deal types via hk decide, REVIEW to both.
+14:12 @naman CLAIM-FILE contracts/api.ts (offer agent: +OfferRequest/OfferResponse, additive)
