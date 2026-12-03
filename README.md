@@ -48,3 +48,14 @@ Keys (`.env.local`): `KEENABLE_API_KEY`, `CREEM_API_KEY`, `CREEM_PRODUCT_ID`, `C
 - **Payments and refunds:** CREEM runs in test mode, so no real money moves. The money-back promise is honoured manually (the refund call works, but no route automates it).
 - **Storage:** state is in memory unless the Upstash variables are set.
 - **Coverage:** Finland's three operators only; German plans have list prices only, so no gap is claimed for them.
+
+## Credits
+
+- **APIs:** [Keenable](https://docs.keenable.ai) (search, fetch), [CREEM](https://docs.creem.io) (checkout, webhooks, discounts, refunds, test mode), [Anthropic Claude](https://docs.anthropic.com) (`claude-sonnet-5-5`, reads the written offer).
+- **Libraries:** Next.js, React, TypeScript, Tailwind CSS, lucide-react, qrcode.react, @upstash/redis, ESLint, PostCSS, Autoprefixer.
+- **Price sources:** the operators' own pages, teleoperaattori.fi, puhelinliittymat.fi.
+- Built from scratch at the NS27 Arctic Express Hackathon (CREEM × Keenable track), Helsinki, 3 Dec 2026.
+
+## Team
+
+Abhiram (@abhi) · Bhavin (@bhavin) · Naman (@naman) · @csanjiv · Sankar (@criticalregion)
