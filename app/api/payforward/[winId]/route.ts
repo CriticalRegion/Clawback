@@ -2,7 +2,6 @@ import { errorResponse } from "@/lib/fixtures";
 import { fixtures } from "@/lib/fixtures";
 import { getWin } from "@/lib/store";
 import { getRedeemCount } from "@/lib/creem/discounts";
-import { creemState } from "@/lib/creem/pack";
 import type { PayForwardResponse } from "@/contracts/api";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +13,7 @@ type Res = PayForwardResponse & { creemRedeemCount?: number };
 export async function GET(_req: Request, { params }: { params: Promise<{ winId: string }> }) {
   const { winId } = await params;
   const win = await getWin(winId);
-  let pf = win?.payForward ?? null;
+  const pf = win?.payForward ?? null;
   if (!win) {
     const fx = fixtures.payForwardVerified(); // wall dev: the fixture's own id still answers
     if (fx.payForward.winId === winId) return Response.json(fx);
@@ -22,9 +21,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ winId: 
   }
   if (!pf) return errorResponse(404, `win ${winId} has no pay-forward (not verified, or CREEM was unavailable)`, "not_found");
 
-  const logged = creemState.redeemLog.get(pf.code.toUpperCase())?.size ?? 0;
-  const redeemCount = Math.max(logged, pf.redeemCount);
-  pf = { ...pf, redeemCount, redeemCountSource: redeemCount > 0 ? "webhook_log" : pf.redeemCountSource };
+  // the webhook writes the redeem log's count into the saved win (lib/creem/pack.ts), so pf already carries it
 
   const res: Res = { payForward: pf };
   try {
