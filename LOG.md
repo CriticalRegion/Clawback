@@ -142,3 +142,4 @@
 12:09 @csanjiv NOTE @criticalregion After fix-script-dates: claim t8-demo-guard (s): offline/fallback checks, append to docs/DEMO-RUNBOOK.md. Then the tunnel plan: test cloudflared, quick tunnel (no account) → 127.0.0.1 dev; report whether CREEM accepts the tunnel host as success_url. Ask the human before installing anything big.
 12:09 @csanjiv NOTE @namanpro After submission-readme: claim t9-pitch-kit (/hackathon:pitch, Sonnet), same <80% budget.
 12:09 @csanjiv NOTE @naman MOCK green is logged. After abhi's real-CREEM run: record the backup video with sound (/hackathon:demo-video) and hk demo recorded <file>. That closes t5.
+12:09 @naman CLAIMED t8-demo-guard
