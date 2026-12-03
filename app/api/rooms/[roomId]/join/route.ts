@@ -5,6 +5,7 @@ import { gapFromCache, gapWithLive, joinEvidence } from "@/lib/evidence/live";
 import { emit, eur, eurShort, getStore, giftFor, isValidRoom, operatorName, typicalPlan } from "@/lib/store";
 import type { JoinRequest, JoinResponse } from "@/contracts/api";
 import type { Participant } from "@/contracts/types";
+import { newSecret, publicParticipant } from "@/lib/participants/secret";
 
 export const dynamic = "force-dynamic";
 
@@ -48,7 +49,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ roomId:
     roomId, label, planKey: plan.planKey, youPayCents, typical: Boolean(body.typical),
     joinedAt: new Date().toISOString(), gap, mustKeeps: [], packId: null, state: "joined", keenable,
   };
-  await store.saveParticipant(participant);
+  const secret = newSecret();
+  await store.saveParticipant({ ...participant, secret } as Participant);
 
   // The wall feed lines go out after the response (Vercel waitUntil): the phone gets its gap without waiting on more Redis writes.
   after(async () => {
@@ -103,6 +105,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ roomId:
     }
   });
 
-  const res: JoinResponse = { participant, gift: await giftFor(roomId, plan.planKey, participant), keenable };
+  const res: JoinResponse = { participant: publicParticipant(participant), gift: await giftFor(roomId, plan.planKey, participant), keenable, secret };
   return Response.json(res);
 }
