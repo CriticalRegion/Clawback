@@ -459,3 +459,4 @@
 13:49 @naman AGENT gap-screen START: components/phone/GapCard.tsx
 13:49 @naman AGENT stage START: docs/DEMO-RUNBOOK.md
 13:49 @naman AGENT live-e2e START: docs/PITCH-TIMING.md only
+13:50 @naman NOTE @criticalregion naman's live-e2e agent covers the paid CREEM steps with test card 4111 on rehearsal
