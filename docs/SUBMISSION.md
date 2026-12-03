@@ -20,7 +20,7 @@ The proof pack costs 20% of the gap, at most €29 (€14.40 here), paid through
 
 On the paid pack, "Got an offer?" takes the operator's reply you pasted. Claude reads it, code checks it against the operator's own price, and a verified offer plays the claw on the wall: your red dot drops to gold ("€72 back") and CREEM mints a single-use code, so the next proof is free. Our demo offer is written by the team and labelled "demo offer".
 
-Phone plans come first. The same engine also runs as a preview on perks a university email already gives (`/more/perks`, read with Keenable today); subscriptions and big purchases are next. Packs for those are not on sale yet.
+Phone plans come first. The same engine also runs on subscriptions and on perks a university email already gives (`/more/subscriptions`, `/more/perks`): previews read with Keenable today, with packs not on sale yet. Big purchases are next.
 
 ## How we used CREEM
 
@@ -32,12 +32,13 @@ Phone plans come first. The same engine also runs as a preview on perks a univer
 
 ## How we used Keenable
 
-- **Search and fetch on an allowlist:** operator pages and comparison sites (dna.fi, teleoperaattori.fi, puhelinliittymat.fi, telekom.de, teltarif.de); each price is kept with a verbatim quote, the page's date and the time we read it (`scripts/refresh-cache.ts`, `lib/evidence/`).
+- **Search and fetch on an allowlist:** operator pages and comparison sites (dna.fi, telia.fi, teleoperaattori.fi, puhelinliittymat.fi, telekom.de, teltarif.de); each price is kept with a verbatim quote, the page's date and the time we read it (`scripts/refresh-cache.ts`, `lib/evidence/`).
 - **Proof rule in code:** a gap counts only when at least two hosts quote the same new-customer price with a stated campaign length; an old third-party page is shown but not counted, while the operator's own page, edited in place, counts from the day we read it (`computeGap` in `lib/evidence/index.ts`, `lib/evidence/dates.ts`).
-- **Cache and one live read:** 43 reads across 22 plans, refreshed on 3 Dec and labelled `REPLAY` on the wall (the phone says "cached 12:51"); one page is re-read live by itself when the first person joins (the "Check live" button re-runs it): the wall shows a cyan ring and "live 0.6 s" on that dot and a `KEENABLE LIVE` tag in the feed, and it falls back to the cache if Keenable doesn't answer (`data/cache/evidence.json`, `app/api/evidence/live/route.ts`, `components/wall/LiveCheck.tsx`, `components/wall/Ladder.tsx`).
+- **Cache, plus a live read on every join:** 44 reads across 22 plans on 6 hosts, refreshed on 3 Dec (15:46 Helsinki) and labelled `REPLAY` on the wall (the phone says "cached 15:46"); separately from each join's own live read, the wall re-reads one page live by itself when the first person joins (the "Check live" button re-runs it): the wall shows a cyan ring and "live 0.6 s" on that dot and a `KEENABLE LIVE` tag in the feed, and it falls back to the cache if Keenable doesn't answer (`data/cache/evidence.json`, `app/api/evidence/live/route.ts`, `components/wall/LiveCheck.tsx`, `components/wall/Ladder.tsx`).
 - **Live on every join:** each join tries a live Keenable search and fetch within 2.8 s; a slower read lands later as a wall event, and any failure falls back to the cache, labelled `REPLAY` (`lib/evidence/live.ts`, `app/api/rooms/[roomId]/join/route.ts`).
 - **Must-keeps:** fetched plan terms (EU data allowance, contract length) drop offers that break what the customer needs, with a plain-English reason and the clause quoted; the wall feed tags these lines `MUST-KEEP` (`lib/evidence/mustkeep.ts`, `components/wall/Wall.tsx`).
 
+- **The /more subscriptions preview:** `/more/subscriptions` is one worked example for Spotify, Adobe Creative Cloud and ChatGPT Plus, read with Keenable fetch only (`max_age_hours: 0`): 15 quoted sources on 11 pages. 7 are official price pages (spotify.com, adobe.com, openai.com) and 8 are people's reports of retention offers on reddit.com. Code drops any source whose quote is not verbatim in the fetched page (`dropped` in the JSON lists 2 that failed: a Spotify Duo quote and a ChatGPT Pro page that returned 429). Savings are computed only from official prices; reports are counted as what others got, never turned into euros. Served from `data/more/subscriptions.json`; "Check live" re-reads one official page (6 s) (`scripts/more/subscriptions.mjs`, `data/more/subscriptions.json`, `app/api/more/subscriptions/route.ts`, `components/more/subscriptions/SubsPicker.tsx`).
 - **The /more perks preview:** `/more/perks` is one worked example read with Keenable fetch only (no search, `max_age_hours: 0`): 14 verbatim quotes from 11 official pages on 8 hosts (spotify.com, notion.com, education.github.com, docs.github.com, microsoft.com, support.jetbrains.com, help.figma.com, ecb.europa.eu for the USD rate), for 3 proven perks (Spotify Student, Notion Education, GitHub Student Pack) and 3 more listed. Code checks that each quote is a verbatim substring of the page and that every number sits in its quote. The page is served from `data/more/perks.json` (labelled `REPLAY`), and each perk has a "Check live" button that re-fetches its page once (6 s) and checks the quote is still there (`scripts/more/perks.mjs`, `data/more/perks.json`, `app/api/more/perks/route.ts`, `components/more/perks/PerksPicker.tsx`).
 
 ## Sponsor tech
@@ -46,7 +47,7 @@ What each sponsor does in the code on `main`, and where the demo shows it.
 
 | Beat | Sponsor | What it does | Code |
 |---|---|---|---|
-| Gap and dots | Keenable search + fetch | Finds operator and comparison pages with published dates, fetches page text (`content.schema` when rebuilding the cache); each price is a verbatim quote, 43 reads, 22 plans, 5 hosts | `lib/evidence/keenable.ts`, `scripts/refresh-cache.ts` |
+| Gap and dots | Keenable search + fetch | Finds operator and comparison pages with published dates, fetches page text (`content.schema` when rebuilding the cache); each price is a verbatim quote, 44 reads, 22 plans, 6 hosts | `lib/evidence/keenable.ts`, `scripts/refresh-cache.ts` |
 | Live join | Keenable search + fetch | Every join tries one live search and fetch of the plan's price pages within 2.8 s, shows the time it took, and falls back to the cache labelled REPLAY (`KEENABLE_LIVE_JOIN=0` or "Use saved prices" always use the cache) | `lib/evidence/live.ts` (`JOIN_BUDGET_MS`), `app/api/rooms/[roomId]/join/route.ts` |
 | Live check | Keenable fetch | One live fetch (`max_age_hours: 0`) of teleoperaattori.fi, run by itself when the first person joins (cyan ring, "live 0.6 s", `KEENABLE LIVE` feed tag); 12 s timeout, falls back to the cache labelled REPLAY | `lib/evidence/live.ts`, `components/wall/LiveCheck.tsx` |
 | Must-keeps | Keenable fetch | Plan terms drop offers that break what the customer needs | `lib/evidence/mustkeep.ts` |
@@ -71,7 +72,7 @@ One Next.js 15 app (TypeScript, Tailwind) serves the phone screens (`/join`, `/p
 - Clawback Watch (EUR 2.99/month) is a real CREEM test subscription, but the monthly re-check is simulated: no cron, no mail (`lib/creem/watch.ts`).
 - The 30-day money-back is a promise honoured by hand; the claw rescuing a red dot is a demonstration of the mechanism, not a claim that DNA pays anything.
 - DNA's own page carries an old date (16 Jun 2025) because DNA edits it in place; the phone shows "read 3 Dec 2026" with "page dated 16 Jun 2025; the price on it is today's", and the quoted €34.99 is what we read on it that day.
-- Beyond phone plans only the perks preview exists (`/more/perks`): it is preview-only, no CREEM checkout, "packs not on sale yet"; its figures are public list prices read from official pages (`app/more/perks/page.tsx`). Subscriptions and big purchases are not built.
+- Beyond phone plans, `/more/subscriptions` and `/more/perks` are previews: no CREEM checkout, "packs not on sale yet" (`app/more/subscriptions/page.tsx`, `app/more/perks/page.tsx`); figures are public prices read from official pages, and the retention-offer reports are anonymous Reddit posts, counted not proven. Big purchases are not built (the index shows "next").
 - Finland's operators only; German plans are not proven (only list prices, no dated new-customer price), so no gap is claimed there: the phone says "We can't prove what Telekom charges new customers for your plan yet" and "No dated sources found for this plan yet".
 
 ## What's next
@@ -84,7 +85,7 @@ Next.js, React, TypeScript, Tailwind CSS, lucide-react, qrcode.react, @upstash/r
 
 ## Links
 
-- **Repo:** https://github.com/CriticalRegion/Clawback (private at 13:51 UTC: a human must make it public before 18:00)
+- **Repo:** https://github.com/CriticalRegion/Clawback (must be public by 18:00: human action)
 - **Video (2 min, YouTube):** _paste the link once the backup video is recorded and uploaded_
 - **Live URL:** https://clawback-theta.vercel.app (wall `/wall/demo`, phone `/join?room=demo`; CREEM test mode, `docs/DEPLOY.md`)
 

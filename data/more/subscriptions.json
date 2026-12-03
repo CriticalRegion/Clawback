@@ -1,6 +1,6 @@
 {
   "category": "subscriptions",
-  "readAt": "2026-12-03T14:21:19.542Z",
+  "readAt": "2026-12-03T14:20:45.794Z",
   "since": "2025-12-03",
   "subs": [
     {
@@ -14,6 +14,9 @@
         "label": "Premium Individual",
         "cents": 1299
       },
+      "savingCentsPerYear": 6600,
+      "savingCurrency": "EUR",
+      "savingOptionId": "spotify-student",
       "options": [
         {
           "id": "spotify-student",
@@ -32,11 +35,13 @@
         {
           "source": "r-spotify-winback",
           "got": "2 months for $6.99 by email, after cancelling",
+          "short": "2 months for $6.99",
           "offer": true
         },
         {
           "source": "r-spotify-nextfree",
           "got": "the next month free",
+          "short": "a free month",
           "offer": true
         }
       ],
@@ -46,13 +51,13 @@
       "flow": {
         "path": "spotify.com → Account → Manage your subscription → Cancel subscription",
         "steps": [
-          "If a student or Duo price fits you, switch plans first: that saving is on Spotify's own page.",
+          "If a cheaper plan above fits you, switch first: that saving is on Spotify's own page.",
           "Otherwise cancel at the end of a paid month. Premium runs until the period ends.",
           "Watch your email: people report win-back offers arriving after they cancelled."
         ],
         "say": [
           "Hi, I'd like to cancel Spotify Premium. I pay €12.99 a month and it's too much for what I use.",
-          "2 people posted in the last 12 months that they got 2 months for $6.99 by email or the next month free when they went to cancel. Is there an offer like that on my account before I go?",
+          "2 people posted in the last 12 months that they got 2 months for $6.99 or a free month when they cancelled or tried to. Is there an offer like that on my account before I go?",
           "If not, please move me to Premium Student at €7.49 a month, the price on your own page."
         ]
       },
@@ -126,6 +131,9 @@
         "label": "Creative Cloud Pro, regular price",
         "cents": 8225
       },
+      "savingCentsPerYear": 68592,
+      "savingCurrency": "EUR",
+      "savingOptionId": "adobe-photo",
       "options": [
         {
           "id": "adobe-photo",
@@ -169,16 +177,19 @@
         {
           "source": "r-adobe-photoshop",
           "got": "3 free months, from the cancel button",
+          "short": "3 free months",
           "offer": true
         },
         {
           "source": "r-adobe-france",
           "got": "three free months (EU, France)",
+          "short": "3 free months",
           "offer": true
         },
         {
           "source": "r-adobe-june",
           "got": "+3 months free to stay",
+          "short": "3 free months",
           "offer": true
         },
         {
@@ -199,7 +210,7 @@
         ],
         "say": [
           "Hi, I'd like to cancel Adobe Creative Cloud Pro. I pay €82.25 a month and it's too much for what I use.",
-          "3 people posted in the last 12 months that they got 3 free months or three free months or +3 months free to stay when they went to cancel. Is there an offer like that on my account before I go?",
+          "3 people posted in the last 12 months that they got 3 free months when they cancelled or tried to. Is there an offer like that on my account before I go?",
           "If not, please move me to Photography plan (Photoshop + Lightroom) at €25.09 a month, the price on your own page."
         ]
       },
@@ -313,6 +324,9 @@
         "label": "Plus",
         "cents": 2000
       },
+      "savingCentsPerYear": 14400,
+      "savingCurrency": "USD",
+      "savingOptionId": "chatgpt-go",
       "options": [
         {
           "id": "chatgpt-go",
@@ -331,11 +345,13 @@
         {
           "source": "r-gpt-steps",
           "got": "a free month (and two friends too)",
+          "short": "a free month",
           "offer": true
         },
         {
           "source": "r-gpt-pause",
           "got": "a free month, from a 'please stay' offer",
+          "short": "a free month",
           "offer": true
         }
       ],
@@ -351,7 +367,7 @@
         ],
         "say": [
           "Hi, I'd like to cancel ChatGPT Plus. I pay $20 a month and it's too much for what I use.",
-          "2 people posted in the last 12 months that they got a free month when they went to cancel. Is there an offer like that on my account before I go?",
+          "2 people posted in the last 12 months that they got a free month when they cancelled or tried to. Is there an offer like that on my account before I go?",
           "If not, please move me to ChatGPT Go at $8 a month, the price on your own page."
         ]
       },
@@ -413,7 +429,7 @@
     }
   ],
   "dropped": [
-    "spotify-duo: quote not found in 6 reads: \"Duo 18,49€ kuukaudessa…\"",
-    "r-gpt-pro: Keenable returned no page (fetch 429)"
+    "spotify-duo: Keenable returned no page (undefined)",
+    "r-gpt-pro: Keenable returned no page (undefined)"
   ]
 }

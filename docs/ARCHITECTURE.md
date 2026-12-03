@@ -18,8 +18,8 @@ flowchart LR
     live["Live check<br/>/api/evidence/live<br/>runs once on the first join"]
     pay["Pack and payment<br/>/api/packs/checkout<br/>/api/packs/:id<br/>/api/creem/webhook"]
     win["Win and pay-forward<br/>/api/wins (admin token)<br/>/api/participants/:id/offer (paid pack)<br/>/api/payforward/:winId"]
-    more["/more/perks preview<br/>/api/more/perks<br/>cached read, Check live"]
-    moreData[("data/more/perks.json")]
+    more["/more previews (not on sale)<br/>/api/more/subscriptions<br/>/api/more/perks<br/>cached read, Check live"]
+    moreData[("data/more/*.json")]
     evidence["lib/evidence<br/>parse, prove, script"]
     store["lib/store<br/>memory, or Upstash Redis"]
     cache[("data/cache/evidence.json")]
@@ -77,7 +77,9 @@ flowchart LR
 | Pay-forward | `POST /v1/discounts`: 100% off, one redemption, 30 days, limited to the proof pack product | `lib/creem/discounts.ts` |
 | Redeem count | The number shown comes from our own webhook and poll log; CREEM's `redeem_count` is returned beside it as a cross-check | `lib/creem/pack.ts`, `app/api/payforward/[winId]/route.ts` |
 
-### /more perks preview (not on sale)
+### /more previews (not on sale)
+
+`/more/subscriptions` does the same for Spotify, Adobe Creative Cloud and ChatGPT Plus: 15 quoted sources on 11 pages (official price pages on spotify.com, adobe.com, openai.com; people's retention-offer reports on reddit.com), failed quotes dropped, savings from official prices only, `GET`/`POST /api/more/subscriptions` for the cached read and "Check live" (6 s). (`scripts/more/subscriptions.mjs`, `data/more/subscriptions.json`, `app/api/more/subscriptions/route.ts`, `components/more/subscriptions/SubsPicker.tsx`)
 
 `/more/perks` is a preview of the same engine on perks a university email already gives. `scripts/more/perks.mjs` fetches 11 official pages with Keenable (`max_age_hours: 0`), checks in code that every quote is verbatim and every number is inside its quote, and writes `data/more/perks.json`; `GET /api/more/perks` serves it labelled `REPLAY`, and `POST /api/more/perks` re-fetches one page (6 s) for "Check live". No model, no CREEM, no pack on sale. (`app/more/perks/page.tsx`, `components/more/perks/PerksPicker.tsx`, `app/api/more/perks/route.ts`)
 
@@ -91,7 +93,7 @@ The monthly re-check is a FAKE demo stub: only the CREEM subscription checkout a
 |---|---|---|
 | Finding pages | Search per allowed host, limited to recently published results | `scripts/refresh-cache.ts`, `lib/evidence/keenable.ts` |
 | Reading pages | Fetch with `max_age_hours: 0`; prices and terms are parsed from the page text by deterministic code, each with a verbatim quote | `lib/evidence/keenable.ts`, `lib/evidence/parse.ts` |
-| What the demo reads | The cache written by the refresh script (43 reads, 22 plans, 5 hosts, refreshed 3 Dec 12:51), labelled `REPLAY` on the wall and "cached 12:51" on the phone | `data/cache/evidence.json`, `lib/evidence/index.ts` |
+| What the demo reads | The cache written by the refresh script (44 reads, 22 plans, 6 hosts, refreshed 3 Dec 15:46 Helsinki), labelled `REPLAY` on the wall and "cached 15:46" on the phone | `data/cache/evidence.json`, `lib/evidence/index.ts` |
 | One live check | It runs by itself when the first person joins, and the "Check live" button re-runs it. It calls `POST /api/evidence/live`, which re-reads one page (teleoperaattori.fi) with a 12 s limit and falls back to the cache, labelled `REPLAY`. A real live read shows a cyan ring, its time and a `KEENABLE LIVE` feed tag | `components/wall/LiveCheck.tsx`, `app/api/evidence/live/route.ts`, `lib/evidence/live.ts` |
 | Dates | An old third-party page does not count as proof; the operator's own price page counts and is shown with the date we read it | `lib/evidence/dates.ts` |
 

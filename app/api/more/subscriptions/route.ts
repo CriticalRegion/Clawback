@@ -22,8 +22,10 @@ export async function POST(req: Request) {
     const still = text.includes(norm(quote));
     const priceSeen = text.includes(sub.youPay.price);
     return NextResponse.json({ mode: "LIVE", latencyMs, still, priceSeen, price: sub.youPay.price, url: src.url });
-  } catch {
-    return NextResponse.json({ mode: "REPLAY", reason: "timeout", readAt: data.readAt });
+  } catch (e) {
+    const name = (e as Error)?.name;
+    const reason = name === "TimeoutError" || name === "AbortError" ? "timeout" : /\b429\b/.test(String((e as Error)?.message)) ? "busy" : "error";
+    return NextResponse.json({ mode: "REPLAY", reason, readAt: data.readAt });
   }
 }
 
