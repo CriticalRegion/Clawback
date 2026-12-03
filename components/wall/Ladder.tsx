@@ -113,6 +113,28 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
   const nextX = gapX === null ? LADDER_W : Math.min(LADDER_W, ...ordered.map((d) => xById.get(d.id)!).filter((x) => x > gapX + 1).map((x) => x - 40));
   const capRight = gapX !== null && gapX + 26 + 270 <= nextX;
   const capX = gapX === null ? 0 : capRight ? gapX + 26 : gapX - 26;
+  // Its place: halfway down the red line, unless another dot sits under the two lines there (people at different
+  // prices); then just above the fair-price rung, then just under the red dot, then slid left past those dots.
+  const cap = (() => {
+    const mid = gapDot && gap ? (yFor(gapDot.priceCents) + yFor(gap.fairPriceCents)) / 2 : 0;
+    if (!gap || !gapDot || gapX === null) return { x: capX, y: mid };
+    const top = yFor(gapDot.priceCents), rung = yFor(gap.fairPriceCents);
+    const hits = (x: number, y: number) => {
+      const [x0, x1] = capRight ? [x, x + 270] : [x - 270, x];
+      return ordered.filter((d) => {
+        if (d.id === gapDot.id || hiddenDotIds?.has(d.id)) return false;
+        const dx = xById.get(d.id)!, dy = yFor(d.priceCents);
+        return dx + 30 > x0 && dx - 30 < x1 && dy + 30 > y - 34 && dy - 30 < y + 48;
+      });
+    };
+    const y = [mid, rung - 56, top + 64].find((c) => hits(capX, c).length === 0);
+    if (y !== undefined) return { x: capX, y };
+    if (!capRight) {
+      const slid = Math.min(...hits(capX, mid).map((d) => xById.get(d.id)!)) - 44;
+      if (slid - 270 > AXIS_X && hits(slid, mid).length === 0) return { x: slid, y: mid };
+    }
+    return { x: capX, y: mid };
+  })();
 
   return (
     <svg width={LADDER_W} height={LADDER_H} viewBox={`0 0 ${LADDER_W} ${LADDER_H}`} className="block" style={{ overflow: "visible" }} role="img" aria-label="Price ladder, euros per month">
@@ -131,9 +153,9 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
         <g>
           <line x1={FIRST_COL - 40} x2={gapX} y1={yFor(gap.fairPriceCents)} y2={yFor(gap.fairPriceCents)} stroke="var(--web)" strokeWidth={2} strokeDasharray="8 8" />
           <line x1={gapX} x2={gapX} y1={yFor(gapDot.priceCents) + 20} y2={yFor(gap.fairPriceCents)} stroke="var(--you)" strokeWidth={4} />
-          <text x={capX} textAnchor={capRight ? "start" : "end"} y={(yFor(gapDot.priceCents) + yFor(gap.fairPriceCents)) / 2} style={{ fontFamily: "var(--font-figure)" }}>
+          <text x={cap.x} textAnchor={capRight ? "start" : "end"} y={cap.y} style={{ fontFamily: "var(--font-figure)" }}>
             <tspan fill="var(--you)" style={{ fontSize: "var(--wall-body)" }}>{euros(gap.monthlyGapCents)} a month</tspan>
-            <tspan x={capX} dy="1.4em" fill="var(--you)" style={{ fontSize: "var(--wall-meta)" }}>
+            <tspan x={cap.x} dy="1.4em" fill="var(--you)" style={{ fontSize: "var(--wall-meta)" }}>
               {euros(gap.totalGapCents, { whole: true })} over {gap.months} months
             </tspan>
           </text>
