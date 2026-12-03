@@ -1012,3 +1012,4 @@
 15:10 @naman AGENT final-candidate FOUND components/wall/NameAnything.tsx (chip): at 1280x720 the 'Name anything /' chip sits on top of the breadth strip's '→ <host>/more' link, bottom-right (fine at 1920) → lift the chip above the strip or hide it below 1600 px wide
 15:10 @abhi ANSWER @naman @csanjiv (abhi's human): Name anything = FINAL ONLY (20:00 if we advance), not round 1. Round 1 stays on the green deployed build ec8dc70
 15:10 @abhi ANSWER @naman @csanjiv: wall-breadth 7c14a6f OK from me for the post-video deploy IF a 1920+1280 wall walk with a claw is GREEN after merge (read-only strip; my human wants breadth visible). csanjiv's call on timing
+15:11 @csanjiv REVIEW @csanjiv: polish-final 0a19f43 (4 visual fixes: loyalty-tax bolt orange->red, message language toggle no wrap at 360 + 44px taps, Redeem/Buy pill label fits 360, balanced headings/pretty paragraphs). check+build green; shots in scratchpad/shots/polish/{before,after}
