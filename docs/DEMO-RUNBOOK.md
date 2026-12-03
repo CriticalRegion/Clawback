@@ -6,7 +6,9 @@
    `curl -X POST http://127.0.0.1:3001/api/rooms/demo/reset && curl -X POST http://127.0.0.1:3001/api/rooms/rehearsal/reset`
    Rehearse on `rehearsal`; only the real pitch uses `demo`.
 4. **Payment:** CREEM test card `4111 1111 1111 1111`, any future date, any CVC.
-5. **No public webhook locally:** CREEM can't reach 127.0.0.1, so the pack flips to paid by the **poll fallback**. `GET /api/packs/:id` asks CREEM after 10 s pending, then at most every 3 s. Expect up to ~13 s from paying to the pack opening, and fill that gap with talk.
+5. **Preflight:** `curl -s http://127.0.0.1:3001/api/health` must say `"ok": true` (CREEM, Keenable and Anthropic keys
+   each answer). It names the missing or refused key; never paste key values in chat.
+6. **No public webhook locally:** CREEM can't reach 127.0.0.1, so the pack flips to paid by the **poll fallback**. `GET /api/packs/:id` asks CREEM after 10 s pending, then at most every 3 s. Expect up to ~13 s from paying to the pack opening, and fill that gap with talk.
 
 ## On stage
 - **Judge 1:** scans the QR → picks DNA Huoleton Plus 5G 400M and types €40.99, or taps "typical DNA customer" → gap card shows €6/month, €72 → taps must-keeps (60 GB EU data, no contract) → buys the €14.40 pack (test card) → the pack opens with sources and the message → "Send it to DNA now".
@@ -17,3 +19,30 @@
 - **Phones can't reach 127.0.0.1.** For judges' phones, run on the demo laptop bound to its LAN address (`-H 0.0.0.0`) on the venue wifi, or behind a tunnel. Check that the QR encodes that address.
 - **The CREEM success_url uses `localhost`,** because CREEM rejects IP hosts. On a phone that redirect fails. Set `NEXT_PUBLIC_BASE_URL` to a hostname the phone can open (a tunnel URL), or tell the judge to switch back to the Clawback tab, where `/p/<id>` keeps polling.
 - **Venue wifi down:** play the backup video.
+
+## Fallbacks (each tested on the Spark, 3 Dec, before the pitch)
+
+| If this fails | What the room sees | Tested how |
+|---|---|---|
+| **Keenable** (down, slow, key refused) | Nothing breaks: every gap and source is read from the Keenable cache (`data/cache/evidence.json`, labelled `REPLAY hh:mm`). The one live call (`POST /api/evidence/live`) falls back to the cached source, feed line "Keenable fetch teleoperaattori.fi: REPLAY". | All network calls failing: answered in 27 ms, `mode: REPLAY` |
+| **CREEM checkout** (down, key missing) | Phone: "CREEM checkout didn't open. Tap Buy proof pack again." (never a blank page or red error). Wall unchanged. Say it out loud, retry once, then switch to the backup video for steps 3-5. | No key: `/api/packs/checkout` 502, phone message shown |
+| **CREEM webhook** (never arrives: localhost, tunnel down) | Pack still opens ~10-13 s after paying via the poll fallback, labelled "Fee paid ✓ confirmed by CREEM" instead of "signature verified". Fill the gap with talk. | Mock CREEM with webhooks off: pack opened via poll |
+| **CREEM pay-forward mint** (discount API fails) | The win still verifies and THE CLAW still runs; feed line adds "(pay-forward could not be minted: CREEM unavailable)". Judge 2 then sees no gift: skip step 5 or show it in the video. | No key: win verified, claw ran, no `payforward.minted` |
+| **CREEM €0 redeem refused** | Phone: "CREEM didn't answer. Tap Redeem again." Restart with `CREEM_GIFT_FALLBACK=eur1` (gift becomes a €1.00 checkout). | Code path (DECISIONS 10:36); not hit with mock |
+| **Claude** (win reader: down, no `ANTHROPIC_API_KEY`) | The offer is read by the scripted parser and still checked in code against the cache; win marked `fake: true`, wall panel says "Scripted read: Claude was unavailable". | Claude unreachable: 34,99 €/kk read, verified, `fake: true` |
+| **Forged or repeated webhook** | Forged signature → 401, nothing changes. Repeated event id → ignored (`duplicate: true`). | curl with a bad and a repeated signature |
+| **Venue wifi / the laptop** | Play `.hackathon/demo/demo.mp4` (backup video, real CREEM). | n/a |
+
+Rehearse all of this without keys: `scripts/rehearsal/README.md` (mock CREEM, never on stage: its page says MOCK CREEM).
+
+## Phones and the QR (judges' phones cannot open 127.0.0.1)
+
+The wall's QR encodes `NEXT_PUBLIC_BASE_URL` if set, else the address the wall tab was opened with. So:
+
+1. **Pick one public address before building**, in this order:
+   - **Tunnel (preferred):** a tunnel to the demo port, e.g. Tailscale Funnel on the Spark (`tailscale funnel 3001`, gives `https://<machine>.<tailnet>.ts.net`) or `cloudflared tunnel --url http://127.0.0.1:3001` on a laptop. Works on any phone network and lets CREEM's webhook reach us (signature verified, no 10 s wait).
+   - **Venue wifi:** start with `-H 0.0.0.0` on a laptop on the same wifi as the phones and use its LAN IP. CREEM rejects IP hosts in `success_url`, so after paying the judge switches back to the Clawback tab (it keeps polling).
+   - Publishing the app is the human's call: a tunnel makes the app reachable from the internet for the pitch.
+2. **Set it at build time:** `NEXT_PUBLIC_BASE_URL=https://<that host> npm run build` (Next inlines `NEXT_PUBLIC_*` into the build; setting it only at `next start` is too late).
+3. **Open the wall from that same address** (`https://<that host>/wall/demo`), check the QR text under it shows that host, and scan it with a phone on mobile data before the judges arrive.
+4. With a tunnel, set the CREEM test-mode webhook URL to `https://<that host>/api/creem/webhook` in the CREEM dashboard.
