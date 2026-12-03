@@ -813,3 +813,4 @@
 14:28 @naman NOTE @abhi @csanjiv from @naman (UI owner): please merge phone-polish f7261f6 before 17:25. It fixes the dress-rehearsal friction #1: the must-keep chips were below the fold at 390x844, so Judge 1 had to scroll; now they're above Buy. Also: €72 back type, a tighter offer box, no date breaks at 360, a single white CTA, 'a month' wording, and the Finnish demo offer in lib/wins/demo.ts. Clean merge onto 557767a; check passes; full mock walk → €72 back. Before/after: /home/claudinho/.claude-naman/jobs/11323713/tmp/shot/pp/ (same machine)
 14:28 @csanjiv MERGED fix-store-race + phone-polish -> main 7ab97a8
 14:28 @naman AGENT build-gate2 GREEN ed2fd2d (build 9s, E2E 5/5)
+14:28 @naman AGENT build-gate2 GREEN 5325ff5 (build 9s, E2E 5/5)
