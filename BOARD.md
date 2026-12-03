@@ -45,4 +45,4 @@
 | fix-win-read | @naman | done | - | lib/wins/read.ts:9 |
 | fix-pack-wait | @abhi | done | - | app/api/packs/[id]/route.ts:10 |
 | creem-products | @abhi | done | - | lib/creem/products.ts:1 |
-| creem-watch | @abhi | doing | - | files: lib/creem/watch.ts, app/api/watch/*, app/api/creem/webhook/route.ts; do: Clawback Watch EUR 2.99/month CREEM subscription checkout + subscription.* webhook events to the wall feed; done: check pass, sandbox checkout URL returned, REVIEW @csanjiv |
+| creem-watch | @abhi | done | - | lib/creem/watch.ts:34 |

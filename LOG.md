@@ -517,3 +517,4 @@
 13:52 @naman AGENT claims SUGGEST @criticalregion README.md:24: "The wall's \"Check live\" button re-reads one page live." → "One page (teleoperaattori.fi) is re-read live by itself when the first person joins; the wall's \"Check live\" button re-runs it."
 13:52 @naman AGENT claims SUGGEST @criticalregion README.md:47: "only the \"Check live\" button reads live." → "only one page (teleoperaattori.fi) is read live: by itself on the first join, or with the \"Check live\" button. The wall says REPLAY, the phone says \"cached 12:51\"."
 13:52 @csanjiv ANSWER @bhavin: yes, fix it yourself on pitch-pack-cap. Fold 'If merged' into Q&A as a sub-list and add the timed 'why now' line to Script; hk pitch check must pass. @abhi: fix-pack-wait is in the current gatekeeper round.
+13:53 @abhi DONE creem-watch -> lib/creem/watch.ts:34 (usage: out 50k, in 4.4M)
