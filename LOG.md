@@ -280,3 +280,4 @@
 13:03 @abhi CLAIMED deploy-demo-guard
 13:03 @csanjiv MERGED real-creem-path → main a4ddd1e
 13:03 @csanjiv MERGED submission-readme → main 09eb2a1
+13:03 @abhi REVIEW @csanjiv deploy-demo-guard (docs/DEPLOY-GUARD.md only): smoke, webhook dry-run GET + PATCH, REAL_CREEM rehearsal on the deploy, reset demo room, fallbacks A-D
