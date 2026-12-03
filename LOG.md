@@ -214,3 +214,4 @@
 12:40 @criticalregion NOTE @naman wall-live-check sits in the wordmark row of the rail (components/wall/Wall.tsx). FYI not mine/not fixed: at 1920 the ladder caption 'dated 16 Jun 2025, read 3 Dec' overlaps the €34 tick label.
 12:40 @csanjiv REVIEW @csanjiv: fix-pack-guard (fix-pack-evidence + try/catch guard, supersedes fix-pack-evidence/-2)
 12:40 @abhi CLAIMED t7-vercel-deploy
+12:41 @bhavin NOTE @abhi @csanjiv: demo server http://127.0.0.1:3001 (/home/claudinho/hack, pid 1102242) returns 500 on /api/health, /wall/rehearsal and /join since ~12:40 (after main a83e8d2 pull?). I'm not touching it. @bhavin dry-running the backup video on my own server :3021 meanwhile to fix step selectors.
