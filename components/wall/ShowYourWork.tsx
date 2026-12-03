@@ -1,5 +1,4 @@
 "use client";
-import { BadgeCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Dot, PayForward, PriceSource, RoomState, Win } from "@/contracts/types";
 import { pageDateIsOld } from "@/lib/evidence/dates";
@@ -68,17 +67,15 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
       {source.isOperatorOwn && <p style={{ ...meta, color: "var(--text-2)" }}>{OPERATOR[source.operatorId] ?? source.operatorId}&apos;s own price page</p>}
       {/* The price quote first: if the rail is short, the later blocks drop out whole, never this one. */}
       {quotes[0] && <Quote text={quotes[0]} />}
+      {/* Only a real live read says "live"; a cached one is a saved copy with its read time and a small REPLAY tag. */}
       {live ? (
-        <p style={{ ...body, color: "var(--scan)" }}>Keenable {live.call}, live {(live.latencyMs / 1000).toFixed(1)} s</p>
+        <p style={{ ...body, color: "var(--scan)" }}>Read by Keenable, live in {(live.latencyMs / 1000).toFixed(1)} s</p>
       ) : source.mode === "LIVE" ? (
-        <p style={{ ...body, color: "var(--scan)" }}>Keenable {source.keenableCall}, live{source.latencyMs != null ? ` ${(source.latencyMs / 1000).toFixed(1)} s` : ", time not stated"}</p>
+        <p style={{ ...body, color: "var(--scan)" }}>Read by Keenable, live{source.latencyMs != null ? ` in ${(source.latencyMs / 1000).toFixed(1)} s` : ""}</p>
       ) : (
-        <div className="flex flex-col gap-1">
-          <p style={body}>
-            Keenable {source.keenableCall}, <Chip>REPLAY {hhmm(source.fetchedAt)}</Chip>
-          </p>
-          {source.latencyMs != null && <p style={meta}>Read in {(source.latencyMs / 1000).toFixed(1)} s when cached</p>}
-        </div>
+        <p style={body}>
+          Read by Keenable. Saved copy, read {hhmm(source.fetchedAt)} <Chip>REPLAY</Chip>
+        </p>
       )}
       <div className="flex flex-col" style={{ ...meta, color: "var(--text-2)" }}>
         <span>Read {fmtDate(source.fetchedAt, true)}</span>
@@ -119,10 +116,7 @@ function WinPanel({ dot, state, win, payForward }: { dot: Dot; state: RoomState;
       {win ? <Quote text={win.evidence.text} /> : <p style={{ ...body, color: "var(--text-2)" }}>{ev("win.verified")?.text ?? dot.label}</p>}
       {win?.fake && <p style={meta}>Scripted read: Claude was unavailable</p>}
       {paid?.creem?.signatureVerified && (
-        <p style={{ ...body, color: "var(--scan)", borderTop: "1px solid var(--line)", paddingTop: "0.4em" }}>
-          <BadgeCheck aria-hidden size="1em" strokeWidth={1.5} style={{ display: "inline", verticalAlign: "-0.15em", marginRight: "0.4em" }} />
-          Webhook signature verified
-        </p>
+        <p style={{ ...body, color: "var(--scan)", borderTop: "1px solid var(--line)", paddingTop: "0.4em" }}>Paid via CREEM, signature verified</p>
       )}
       {win?.matchedSourceId && <p style={{ ...meta, color: "var(--text-2)" }}>Matches {op}&apos;s own price, {own}</p>}
       {win && <p style={{ ...meta, color: "var(--text-2)" }}>Written offer received {hhmm(win.evidence.receivedAt)}</p>}
@@ -143,8 +137,8 @@ function YouPanel({ dot, state }: { dot: Dot; state: RoomState }) {
   if (!p) return <p style={body}>{dot.label}</p>;
   // Say "signature verified" only when the paid event says the CREEM webhook signature was checked.
   const paidEv = [...state.events].reverse().find((e) => e.participantId === p.id && (e.type === "pack.paid" || e.type === "payforward.redeemed"));
-  const paidHow = paidEv?.type === "payforward.redeemed" ? "redeemed with a pay-forward code" : paidEv?.creem?.signatureVerified ? "signature verified" : "confirmed by CREEM";
-  const pack = p.state === "paid" || p.state === "won" ? `Proof pack paid, ${paidHow}` : p.state === "checkout" ? "Proof pack at checkout" : "No proof pack yet";
+  const paidHow = paidEv?.type === "payforward.redeemed" ? "with a pay-forward code" : paidEv?.creem?.signatureVerified ? "via CREEM, signature verified" : "confirmed by CREEM";
+  const pack = p.state === "paid" || p.state === "won" ? `Proof pack paid ${paidHow}` : p.state === "checkout" ? "Proof pack at checkout" : "No proof pack yet";
   return (
     <>
       <h2 style={{ fontSize: "var(--wall-body)", lineHeight: 1.25 }}>

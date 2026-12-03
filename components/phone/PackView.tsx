@@ -301,8 +301,8 @@ export default function PackView({ participantId, packId }: { participantId: str
             </span>
           )}
           <span>
-            {gifted ? "Paid €0 with a gift from a win." : `Paid ${price}.`}
-            {pack.creem.signatureVerified && " CREEM signature verified."}
+            {gifted ? "Paid €0 via CREEM with a gift from a win" : `Paid ${price} via CREEM`}
+            {pack.creem.signatureVerified ? ", signature verified." : "."}
             {(pack.creem.portalUrl || pack.creem.orderId) && (
               <span className="mt-1 flex flex-wrap items-baseline gap-x-3 text-meta text-text-2">
                 {pack.creem.portalUrl && (
