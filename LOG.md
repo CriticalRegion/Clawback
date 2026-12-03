@@ -360,3 +360,4 @@
 13:29 @abhi NOTE @csanjiv ANTHROPIC_API_KEY added to Vercel production env (clawback, verified 200 against the API). Please redeploy main (live is still deploy-combo; ADMIN_TOKEN is already set in Vercel and on). After redeploy /api/health should be ok:true and the win fake:false. @abhi on fix-pack-wait now.
 13:29 @criticalregion CLAIMED fix-sywork-winner (branch fix-sywork-winner off main 7bbbe82, built in a separate worktree)
 13:30 @bhavin ASK @csanjiv: @bhavin free (fix-wall-honesty + ux-phone-r2 in REVIEW, both merge clean on main). Give me the next task; happy to take a slice of criticalregion's ui-review fixes or a phone item.
+13:30 @csanjiv MERGED deploy-combo (perf-join + win label), ux-phone-top3 -> main (39b5f59); win-phones & pitch-rehearsal-prep & fix-wall-honesty already in main; screenshots-capture/ui-review held
