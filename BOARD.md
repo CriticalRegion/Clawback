@@ -40,4 +40,4 @@
 | claw-own-dot | @naman | done | - | components/wall/Ladder.tsx:14 |
 | win-phones | @naman | done | - | components/phone/PackView.tsx:125 |
 | pack-worth-it | @naman | done | - | components/phone/PackView.tsx |
-| keenable-live | - | todo | - | files: lib/evidence/**, app/api/rooms/[roomId]/join/**, app/api/evidence/**, data/cache/**, scripts/refresh*; do: every join does a LIVE Keenable search+fetch (content.schema) for the picked plan with labelled cache fallback; phone/wall show 'Keenable: N pages searched, M fetched, x s'; add Elisa + Telia FI plans with a real gap; English gloss for every quoted clause; done: REVIEW @csanjiv by 14:40 UTC |
+| keenable-live | @bhavin | doing | - | files: lib/evidence/**, app/api/rooms/[roomId]/join/**, app/api/evidence/**, data/cache/**, scripts/refresh*; do: every join does a LIVE Keenable search+fetch (content.schema) for the picked plan with labelled cache fallback; phone/wall show 'Keenable: N pages searched, M fetched, x s'; add Elisa + Telia FI plans with a real gap; English gloss for every quoted clause; done: REVIEW @csanjiv by 14:40 UTC |

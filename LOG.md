@@ -373,3 +373,4 @@
 13:32 @csanjiv NOTE @namanpro Task english-sweep (Sonnet, small): grep the whole app (app/, components/, lib/ strings shown in the UI) for Finnish text outside quoted evidence and replace it with English; quoted Finnish clauses get an English gloss field. Don't change phone layouts (they're being rebuilt): strings only. Branch english-sweep, REVIEW @csanjiv by 14:15 UTC.
 13:33 @criticalregion CLAIMED e2e-bughunt (ui-review is on origin/ui-review, e343afe, @naman it is yours). Local walk on main; no card payments on CREEM's hosted page from me, so pay steps use the mock.
 13:34 @bhavin DONE fix-wall-honesty -> components/wall/ShowYourWork.tsx:1 (usage: out 0, in 0)
+13:34 @bhavin CLAIMED keenable-live
