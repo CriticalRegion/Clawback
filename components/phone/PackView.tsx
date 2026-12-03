@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClientEventRequest, OfferRequest, OfferResponse, PackResponse, ParticipantResponse, PlansResponse } from "@/contracts/api";
 import type { Participant, PriceSource, ProofPack } from "@/contracts/types";
-import { OPERATOR_NAMES, formatEur, planOperator, quotedFigure, sourceDate } from "@/components/phone/GapCard";
+import { OPERATOR_NAMES, Translation, englishOf, formatEur, planOperator, quotedFigure, sourceDate } from "@/components/phone/GapCard";
 import WatchOffer from "@/components/phone/WatchOffer";
 import { BadgeCheckIcon, CopyIcon, ExternalLinkIcon } from "@/components/phone/PackIcons";
 
@@ -91,7 +91,10 @@ function ProofList({ sources, operatorName }: { sources: PriceSource[]; operator
                 {s.isOperatorOwn && <span className="block text-meta text-text-2">{operatorName}&apos;s own price page</span>}
                 <span className="mt-1 block text-small text-text">
                   {s.verbatim.campaignPriceCents ? (
-                    <Quote text={s.verbatim.campaignPriceCents} />
+                    <>
+                      <Quote text={s.verbatim.campaignPriceCents} />
+                      <Translation text={englishOf(s, "campaignPriceCents")} className="mt-1" />
+                    </>
                   ) : (
                     <span className="text-text-3">price not stated</span>
                   )}
@@ -167,7 +170,7 @@ export default function PackView({ participantId, packId }: { participantId: str
   // The room id for the send event comes from the participant; polling it also tells this phone when its own win
   // lands (state "won": the wall's claw just turned this person's dot gold).
   // The message in the operator's language (Finnish for FI plans) unless the person switches to English.
-  const [english, setEnglish] = useState(false);
+  const [english, setEnglish] = useState(true); // English first; Finnish is one tap away for sending to a Finnish operator
   const [wonCents, setWonCents] = useState<number | null>(null);
   const [me, setMe] = useState<Participant | null>(null);
   const [offerText, setOfferText] = useState("");
@@ -364,8 +367,8 @@ export default function PackView({ participantId, packId }: { participantId: str
             </span>
           )}
           <span>
-            {gifted ? "Paid €0 with a gift from a win." : `Paid ${price}.`}
-            {pack.creem.signatureVerified && " CREEM signature verified."}
+            {gifted ? "Paid €0 via CREEM with a gift from a win" : `Paid ${price} via CREEM`}
+            {pack.creem.signatureVerified ? ", signature verified." : "."}
             {(pack.creem.portalUrl || pack.creem.orderId) && (
               <span className="mt-1 flex flex-wrap items-baseline gap-x-3 text-meta text-text-2">
                 {pack.creem.portalUrl && (

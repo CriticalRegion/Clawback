@@ -73,9 +73,12 @@ export default function GiftHero({
 
       {parts?.rest && <p className="mt-3 text-body text-text-2">{parts.rest}</p>}
 
-      <h2 className="mt-6 text-body font-medium text-text">Their written offer</h2>
+      <div className="mt-6 flex items-baseline justify-between gap-3">
+        <h2 className="text-body font-medium text-text">Their written offer</h2>
+        {offer.demo && <span className="rounded-chip border border-line px-2 text-meta text-text-2">Demo offer</span>}
+      </div>
       <blockquote className="mt-3 rounded-sheet border-l-4 border-win bg-surface px-4 py-3 text-body text-text">
-        {offer.quote && <span lang="fi" className="block">{offer.quote}</span>}
+        {offer.quote && <span lang="fi" className="block">&ldquo;{offer.quote.replace(/\s*\[[^\]]*blurred[^\]]*\]/gi, "")}&rdquo;</span>}
         <span className={offer.quote ? "mt-2 block text-small text-text-2" : "block"}>{offer.english}</span>
       </blockquote>
       {offer.demo && <p className="mt-2 text-meta text-text-3">Demo offer, written by the Clawback team.</p>}

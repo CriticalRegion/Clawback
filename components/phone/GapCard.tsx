@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { Participant, PriceSource } from "@/contracts/types";
-import { dateLabel, pageDateIsOld, priceDate } from "@/lib/evidence/dates";
+import type { Participant, PlanTerms, PriceSource } from "@/contracts/types";
+import { pageDateIsOld, priceDate } from "@/lib/evidence/dates";
 
 export const OPERATOR_NAMES: Record<string, string> = {
   dna: "DNA",
@@ -28,7 +28,10 @@ export function formatDate(iso: string | null): string {
 
 /** "29 Nov 2026", or "dated 16 Jun 2025, read 3 Dec 2026" for an old page (lib/evidence/dates.ts). */
 export function sourceDate(s: Pick<PriceSource, "publishedAt" | "fetchedAt" | "isOperatorOwn">): string {
-  return dateLabel(s, formatDate);
+  // The day we read it first; the page's own date second, only when it is a different day.
+  const read = `Read ${formatDate(s.fetchedAt)}`;
+  const page = s.publishedAt ? formatDate(s.publishedAt) : null;
+  return page && page !== formatDate(s.fetchedAt) ? `${read}, page dated ${page}` : read;
 }
 
 /** "12:05" Helsinki time, the same clock the wall shows, whatever the phone's own time zone. */
@@ -37,12 +40,12 @@ export function clock(iso: string): string {
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Helsinki" });
 }
 
-/** The honesty tag: "cached 12:05" (white, hairline chip; REPLAY mode, kept on the wall's show-your-work panel) or "live 1.8 s" (cyan). */
+/** The honesty tag: "Saved copy, read 12:05" (white, hairline chip; REPLAY mode, kept on the wall's show-your-work panel) or "live 1.8 s" (cyan). */
 export function HonestyTag({ source }: { source: PriceSource }) {
   if (source.mode === "REPLAY") {
     return (
       <span className="inline-block rounded-chip border border-line px-2 text-meta text-text-2">
-        cached {clock(source.fetchedAt)}
+        Saved copy, read {clock(source.fetchedAt)}
       </span>
     );
   }
@@ -87,6 +90,22 @@ export function quotedFigure(text: string): RegExpMatchArray | null {
   );
 }
 
+/** The English line for a verbatim quote, when the evidence carries one (PriceSource.english, from keenable-live). */
+export function englishOf(s: PriceSource, field: keyof PlanTerms): string | null {
+  return (s as PriceSource & { english?: Partial<Record<keyof PlanTerms, string>> }).english?.[field] ?? null;
+}
+
+/** "Translation: …" under a quote; renders nothing when there is no English for it. */
+export function Translation({ text, className = "" }: { text: string | null; className?: string }) {
+  if (!text) return null;
+  return (
+    <span lang="en" className={`block text-meta text-text-2 ${className}`}>
+      <span className="text-text-3">Translation: </span>
+      {text}
+    </span>
+  );
+}
+
 function QuoteLine({ text }: { text: string | undefined }) {
   if (!text) return <span className="text-small text-text-3">price not stated</span>;
   const m = quotedFigure(text);
@@ -122,11 +141,6 @@ function Headline({ text }: { text: string }) {
       )}
     </p>
   );
-}
-
-/** The English gloss of the quote (PriceSource.english, from keenable-live); absent on older data. */
-function englishOf(s: PriceSource): string | undefined {
-  return (s as PriceSource & { english?: Record<string, string | undefined> }).english?.campaignPriceCents;
 }
 
 function Sources({ sources, operatorName, keenableNote }: { sources: PriceSource[]; operatorName: string; keenableNote?: string }) {
@@ -168,12 +182,8 @@ function Sources({ sources, operatorName, keenableNote }: { sources: PriceSource
                 )}
                 <span className="mt-1 block">
                   <QuoteLine text={s.verbatim.campaignPriceCents} />
+                  <Translation text={englishOf(s, "campaignPriceCents")} className="mt-1" />
                 </span>
-                {englishOf(s) && (
-                  <span lang="en" className="mt-1 block text-meta text-text-2">
-                    In English: {englishOf(s)}
-                  </span>
-                )}
                 <span className="mt-2 block">
                   <KeenableRead source={s} />
                 </span>

@@ -34,7 +34,8 @@ export function useRoomState(roomId: string, fixture: string | null, everyMs = 1
         if (!alive) return;
         fails.current += 1;
         if (fails.current === 1) setLostAt(new Date().toISOString());
-        setStatus((s) => (s === "loading" && fails.current >= 3 ? "error" : s === "ok" || s === "stale" ? "stale" : s));
+        // One slow or failed poll is not a lost room (a cold route compiling, a wifi blip): say so after three in a row.
+        if (fails.current >= 3) setStatus((s) => (s === "loading" || s === "error" ? "error" : "stale"));
       }
     };
     const id = setInterval(tick, everyMs);
