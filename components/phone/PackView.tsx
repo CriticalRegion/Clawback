@@ -122,17 +122,27 @@ export default function PackView({ participantId, packId }: { participantId: str
     return () => clearTimeout(t);
   }, [done]);
 
-  // The room id for the send event comes from the participant.
+  // The room id for the send event comes from the participant; polling it also tells this phone when its own win
+  // lands (state "won": the wall's claw just turned this person's dot gold).
+  const [wonCents, setWonCents] = useState<number | null>(null);
   useEffect(() => {
     let alive = true;
-    fetch(`/api/participants/${encodeURIComponent(participantId)}`)
-      .then((r) => (r.ok ? (r.json() as Promise<ParticipantResponse>) : null))
-      .then((d) => alive && d && setRoomId(d.participant.roomId))
-      .catch(() => undefined);
+    const read = () =>
+      fetch(`/api/participants/${encodeURIComponent(participantId)}`, { cache: "no-store" })
+        .then((r) => (r.ok ? (r.json() as Promise<ParticipantResponse>) : null))
+        .then((d) => {
+          if (!alive || !d) return;
+          setRoomId(d.participant.roomId);
+          if (d.participant.state === "won") setWonCents(d.participant.gap.totalGapCents);
+        })
+        .catch(() => undefined);
+    void read();
+    const t = setInterval(() => wonCents === null && void read(), 3000);
     return () => {
       alive = false;
+      clearInterval(t);
     };
-  }, [participantId]);
+  }, [participantId, wonCents]);
 
   const back = (
     <a href={`/p/${encodeURIComponent(participantId)}`} className="mt-8 inline-block min-h-12 py-3 text-small text-text-2 underline decoration-line underline-offset-4">
@@ -232,6 +242,16 @@ export default function PackView({ participantId, packId }: { participantId: str
 
   return (
     <>
+      {wonCents !== null && (
+        <section aria-live="polite" className="mb-8 rounded-sheet border-l-4 border-win bg-surface px-4 py-4">
+          <p className="font-figure text-figure-s font-medium text-win">
+            {wonCents % 100 === 0 ? `€${wonCents / 100}` : formatEur(wonCents)} back
+          </p>
+          <p className="mt-2 text-body text-text">
+            Your written offer matches {operatorName}&apos;s own price. Your win just paid for the next person&apos;s proof.
+          </p>
+        </section>
+      )}
       <h1 className="text-head font-medium text-text">Your proof pack</h1>
       {planName && <p className="mt-1 text-body text-text-2">{planName}</p>}
 

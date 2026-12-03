@@ -8,11 +8,11 @@ import { CheckoutError, startCheckout } from "@/components/phone/PackCheckout";
 const BUTTON =
   "flex min-h-14 w-full items-center justify-center rounded-control bg-text px-4 text-body font-medium text-ink disabled:opacity-60";
 
-/** "Someone on your plan just won €6/month. Their win paid for your proof." → lead, amount, rest. */
-function splitHeadline(text: string): { lead: string; amount: string; rest: string } | null {
-  const m = text.match(/^([\s\S]*?)(€\d+(?:[.,]\d+)?)\/month\.?\s*([\s\S]*)$/);
+/** "Someone on your plan just won €72 back. Their win paid for your proof." (or "€6/month.") → lead, amount, unit, rest. */
+function splitHeadline(text: string): { lead: string; amount: string; unit: string; rest: string } | null {
+  const m = text.match(/^([\s\S]*?)(€\d+(?:[.,]\d+)?)(\/month| back)\.?\s*([\s\S]*)$/);
   if (!m) return null;
-  return { lead: m[1].trim(), amount: m[2], rest: m[3].trim() };
+  return { lead: m[1].trim(), amount: m[2], unit: m[3] === "/month" ? " a month" : " back", rest: m[4].trim() };
 }
 
 /**
@@ -53,7 +53,7 @@ export default function GiftHero({
       {parts ? (
         <h1 id="gift-h" className="text-title text-text">
           {parts.lead}
-          <span className="mt-2 block font-figure text-figure-s font-medium text-win">{parts.amount}<span className="font-text text-title font-normal text-text"> a month</span></span>
+          <span className="mt-2 block font-figure text-figure-s font-medium text-win">{parts.amount}<span className="font-text text-title font-normal text-text">{parts.unit}</span></span>
         </h1>
       ) : (
         <h1 id="gift-h" className="text-title text-text">
@@ -61,7 +61,7 @@ export default function GiftHero({
         </h1>
       )}
 
-      <h2 className="mt-6 text-body font-medium text-text">Here&apos;s what they sent</h2>
+      <h2 className="mt-6 text-body font-medium text-text">Their written offer</h2>
       <blockquote className="mt-3 rounded-sheet border-l-4 border-win bg-surface px-4 py-3 text-body text-text">
         {gift.winSummary}
       </blockquote>

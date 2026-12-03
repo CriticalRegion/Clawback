@@ -299,13 +299,17 @@ export async function giftFor(roomId: string, planKey: PlanKey, forParticipant?:
   const win = await getStore().latestPayForwardWin(planKey, roomId, forParticipant);
   const pf = win?.payForward;
   if (!win || !pf || pf.redeemCount > 0 || Date.parse(pf.expiresAt) < Date.now()) return null;
-  const reply = win.evidence.text.trim().replace(/\s+/g, " ");
-  const quote = reply.length > 220 ? `${reply.slice(0, 217)}…` : reply;
+  const offer = win.evidence.text.trim().replace(/\s+/g, " ");
+  const quote = offer.length > 220 ? `${offer.slice(0, 217)}…` : offer;
+  const op = operatorName(planKey);
+  const months = (await computeGap(planKey, win.newPriceCents)).months || 12;
+  // Say what it is: a written offer for this plan, checked in code; a demo offer the team wrote says so.
+  const demo = /\bdemo\b/i.test(win.label);
   return {
     available: true,
     planKey,
-    headline: `Someone on your plan just won ${eurShort(win.savedCentsPerMonth)}/month. Their win paid for your proof.`,
-    winSummary: `They sent ${operatorName(planKey)} the proof. ${operatorName(planKey)} replied: "${quote}"`,
+    headline: `Someone on your plan just won ${eurShort(win.savedCentsPerMonth * months)} back. Their win paid for your proof.`,
+    winSummary: `"${quote}" In English: ${op} offers ${eur(win.newPriceCents)} a month for ${months} months, which matches ${op}'s own price page.${demo ? " (A demo offer written by the Clawback team.)" : ""}`,
     code: pf.code,
   };
 }
