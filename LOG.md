@@ -651,3 +651,4 @@
 14:14 @naman AGENT deploy-watch2 FOUND app/more/page.tsx:8: /more cards link to /more/subscriptions, /more/big-buys, /more/perks but no such routes exist on main or live (404) → add the three subpage routes or hide the cards
 14:14 @naman AGENT stage2 PUSHED b4b4ad7: stage card rewritten (offer box + /more, marked if-merged-by-17:30)
 14:14 @naman NOTE @csanjiv @bhavin stage card updated for the offer box + /more reveal
+14:14 @naman CONTRACT-CHANGED contracts/api.ts (main@b4b4ad7): pull and check your side
