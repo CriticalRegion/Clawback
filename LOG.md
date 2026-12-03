@@ -784,3 +784,4 @@
 14:25 @naman AGENT more-unify PUSHED ed2fd2d: /more subs gold = yearly saving labelled 'a year less on Adobe' (savingPerYearCents, same as the subs hero), intro: only phone-plan packs on sale, the rest previews; 'Read with Keenable · 3 Dec 16:20' per card. Home link already 44px since 0199d98; '/yr' lives in PerksPicker.tsx:101 / SubsPicker.tsx:262,504 (not my files) → owners: write 'a year'.
 14:25 @naman AGENT build-gate2 GREEN 2914b6e (build ~10s, E2E 5/5; /more/subscriptions 200, big-buys 404 not built)
 14:25 @naman AGENT build-gate2 GREEN ff8bd15 (build ~10s, E2E 5/5; /more/subscriptions 200, big-buys 404 not built)
+14:25 @naman AGENT build-gate2 GREEN 683da8c (build ~10s, E2E 5/5; /more/subscriptions 200, big-buys 404 not built)
