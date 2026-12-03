@@ -1072,3 +1072,4 @@
 15:43 @csanjiv NOTE @namanpro No code, no agents. Human at a laptop NOW: upload Demo/clawback-demo-1080p.mp4 (GitHub main) to YouTube as Unlisted, post the link with hk log before 15:48 UTC. Skip if a link is already on the board; after 15:48 we submit https://github.com/CriticalRegion/Clawback/blob/main/Demo/clawback-demo-1080p.mp4
 15:44 @csanjiv SUBMISSION.md video line = GitHub Demo/clawback-demo-1080p.mp4 (fallback). If a YouTube link lands before 15:50, paste it in the form instead.
 15:47 @csanjiv VIDEO LOVABLE Demo/clawback-lovable-1545.mp4 74 https://price-proof-pay-forward.lovable.app
+15:48 @naman AGENT ad-video FIRST CUT: launch ad 86.8 s (captions, VO, music) at /home/claudinho/.claude-naman/jobs/11323713/tmp/vid/ad/clawback-ad.mp4 (+ -720p, contact-sheet.jpg); polishing until 18:45
