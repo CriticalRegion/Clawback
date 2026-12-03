@@ -1,7 +1,7 @@
 import { errorResponse, readJson } from "@/lib/fixtures";
 import { emit, eur, eurShort, getStore, giftFor } from "@/lib/store";
-import { CreemError, createCheckout, productId } from "@/lib/creem/client";
-import { baseUrl, creemState, requestIdFor } from "@/lib/creem/pack";
+import { CreemError, createCheckout } from "@/lib/creem/client";
+import { baseUrl, creemState, requestIdFor, resolveCheckoutProduct } from "@/lib/creem/pack";
 import type { CheckoutRequest, CheckoutResponse } from "@/contracts/api";
 import type { ProofPack } from "@/contracts/types";
 
@@ -56,14 +56,18 @@ export async function POST(req: Request) {
   };
 
   try {
+    // Own CREEM product at the pack's real price when we can make one; else the shared product + custom_price.
+    const prod = await resolveCheckoutProduct(priceCents, { discounted: discountCode !== null && !oneEuro });
     const checkout = await createCheckout({
-      product_id: productId(),
+      product_id: prod.productId,
       request_id: requestIdFor(pack),
-      ...(discountCode === null || oneEuro ? { custom_price: priceCents } : { discount_code: discountCode }),
+      ...(prod.customPrice !== undefined ? { custom_price: prod.customPrice } : {}),
+      ...(discountCode !== null && !oneEuro ? { discount_code: discountCode } : {}),
       success_url: `${baseUrl()}/p/${encodeURIComponent(participant.id)}/pack?pack=${encodeURIComponent(pack.id)}`,
       metadata: { packId: pack.id, participantId: participant.id, roomId: participant.roomId },
     });
     if (!checkout.checkout_url) throw new CreemError("CREEM returned no checkout_url", 502, null);
+    if (prod.ownProductId) pack.creem.productId = prod.ownProductId;
     pack.creem.checkoutId = checkout.id;
     pack.creem.checkoutUrl = checkout.checkout_url;
   } catch (e) {
