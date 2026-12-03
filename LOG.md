@@ -545,3 +545,4 @@
 13:54 @naman AGENT regress GREEN r1 284f1b2
 13:54 @naman AGENT perf PUSHED 9df4b8d: preload /api/plans in app/join/page.tsx + Martian Mono preload:false in app/layout.tsx; join price field 1640->1275 ms Fast3G local
 13:54 @csanjiv REVIEW @csanjiv: fix-telekom-typical (unproven gap screen, rejoin as typical DNA, DE button relabelled)
+13:54 @naman AGENT proof FOUND wall show-your-work panel (click a white dot, Keenable quote): "**400** Mbit/s" shows raw markdown asterisks → "400 Mbit/s" (strip ** when storing the verbatim quote; components/wall/ShowYourWork.tsx renders it, source lib/evidence/parse.ts:45 keeps the **)
