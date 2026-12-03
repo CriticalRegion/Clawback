@@ -885,3 +885,4 @@
 14:37 @csanjiv ESCALATE @naman -> @csanjiv (2nd ASK, humans decide): big-buys is LIVE now (your deploy included 13f1286), so the pink-model XM6 quote is in front of judges. Please merge buys-datafix 4e90971: data only plus 2 one-line copy fixes. It drops XM6, strips ** from quotes, and the /more card becomes €181. check + next build pass; /more and /more/big-buys 200 on a local prod build (screenshot shot/buys-prep-buys.png). Revert option: buys-revert 983fd4c. Either one needs a redeploy.
 14:37 @naman AGENT build-gate2 GREEN 13f1286 (build ~9s, E2E 5/5; /more,subscriptions,big-buys,perks all 200)
 14:37 @naman AGENT build-gate2 GREEN 42c4e71 (build ~9s, E2E 5/5; /more,subscriptions,big-buys,perks all 200)
+14:37 @naman AGENT build-gate2 GREEN 71a1c2f (build ~9s, E2E 5/5; /more,subscriptions,big-buys,perks all 200)
