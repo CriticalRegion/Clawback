@@ -45,3 +45,4 @@
 | fix-win-read | - | todo | - | files: lib/wins/read.ts; do: Claude win read times out at 8s on Vercel (fake:true); faster model + log the failure reason; done: step 4 fake:false on clawback-theta |
 | fix-pack-wait | @abhi | doing | - | files: app/api/packs/[id]/route.ts, components/phone/PackView.tsx (copy only); do: webhook grace 10s->4s, pending screen says 'Confirming payment…'; done: check pass, REVIEW @csanjiv |
 | creem-products | @abhi | doing | - | files: lib/creem/client.ts, lib/creem/pack.ts, lib/creem/products.ts; do: one CREEM product per pack via POST /v1/products with the pack's real price (cached), checkout uses it; done: check pass, sandbox call ok, REVIEW @csanjiv |
+| creem-watch | - | todo | - | files: lib/creem/watch.ts, app/api/watch/*, app/api/creem/webhook/route.ts; do: Clawback Watch EUR 2.99/month CREEM subscription checkout + subscription.* webhook events to the wall feed; done: check pass, sandbox checkout URL returned, REVIEW @csanjiv |
