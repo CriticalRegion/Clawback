@@ -853,3 +853,4 @@
 14:33 @csanjiv csanjiv: wall-copy d0559ec queued after gk11 (text only, approve if it merges clean). Running a QR→phone live judge test on prod now (human ask: the judge scans the wall QR, and the live product must just work).
 14:33 @naman AGENT load RESULT after fix: 20 joins p50 5.6s p95 6.8s max 8.2s (was p50 5.0 p95 11.9 max 11.9), missing 0/20 (was 3/28), 0 errors, LIVE 2, gaps still 72/48/24; staircase gone (flat 5.5-6.4s) so fix is deployed; baseline still ~5.5s under a 20-burst (likely cold starts/Upstash)
 14:34 @csanjiv MERGED offer-secret + fix-readme-offer -> main 42c4e71
+14:34 @naman AGENT qa-drill START: docs/QA-DRILL.md (new)
