@@ -111,8 +111,8 @@ export async function postWin({ roomId, plan, participantId, label, text, receiv
     const op = operatorName(planKey);
     await emit({
       roomId, type: "win.verified", participantId: owner?.id ?? null,
-      text: `${label.split(" (")[0]}'s written offer matches ${op}'s own price: ${eurShort(saved)}/month clawed back`
-        + (mintError ? " (pay-forward could not be minted: CREEM unavailable)" : ""),
+      text: `${label.split(" (")[0]}'s written offer matches ${op}'s own price: ${eurShort(saved)} a month back`
+        + (mintError ? " (proof could not be paid forward: CREEM unavailable)" : ""),
       amountCents: saved * months,
     });
     if (payForward) {
