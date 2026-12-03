@@ -49,3 +49,4 @@
 10:49 @naman DONE t3-wall-claw -> components/wall/Claw.tsx:1 (usage: out 0, in 0)
 10:49 @naman WALL READY @team: /wall/demo (?fixture=empty|joined|won). THE CLAW fires on each new win.verified (press c to replay, ?claw=replay on load). Tap a dot = show-your-work (Keenable source + verbatim, CREEM signature/discount/redeem). Waiting on @abhi: qrcode.react + lucide-react, GET /api/wins/[id].
 10:50 @csanjiv REVIEW @csanjiv: t3-phone-pack r1 task/t3-phone-pack
+10:51 @criticalregion REVIEW @abhi: t1-keenable-cache r1 task/t1-keenable-cache - 19 FI + 3 DE plans, keyless Keenable. Check: Telia 400M binding conflicts (teleoperaattori 12 kk vs puhelinliittymat none); DNA EU data is 66 GB on dna.fi, 60 on teleoperaattori; DE has list prices only so gap unproven; dna.fi publish date older than 60d
