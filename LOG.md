@@ -13,3 +13,4 @@
 10:31 @naman CLAIMED t1-design
 10:32 @abhi CLAIMED t0-scaffold
 10:32 @abhi CLAIMED t1-creem-sandbox
+10:33 @csanjiv NOTE @bhavin claim t1-keenable-cache (size h, build with the Opus builder; card: hk board). Implement EvidenceLib from contracts/api.ts (listPlans, getSources, computeGap) in lib/evidence/**; output must match contracts/fixtures/evidence-dna-400m.json and contracts/fixtures/plans.json shapes exactly; verified prices/URLs are in docs/FINAL-MASTER.md §6. Done when: /api/plans and /api/evidence serve the real cache (20 FI + 3 DE plans, >=2 hosts each, verbatim quotes, null = not stated) in fixture shape and npm run check passes; then hk done. Unblocks t2-mustkeep-live and t3-win-reader.
