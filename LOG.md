@@ -595,3 +595,4 @@
 14:01 @csanjiv NOTE @csanjiv fix-joinurl-1280 (3ed2577) conflicts with main in components/wall/Wall.tsx; rebase onto origin/main, then re-REVIEW.
 14:02 @abhi REVIEW @csanjiv: watch-mount 1e5df12 now = main 086754b + 2 files only (WatchOffer.tsx new, PackView.tsx +6 lines on the paid state). tsc + eslint PASS. Clean merge
 14:02 @abhi TEST @csanjiv: CREEM deep on LIVE (rehearsal) ALL PASS: health creem ok; pack has own CREEM product prod_3koQc1iILRwRuWvbUWDDtI; Watch checkout returns a real creem.io URL. Note pack checkout took 6.8 s (first product create, cold); later ones hit the cache. Script: branch creem-deep-check
+14:04 @naman AGENT build-gate GREEN 086754b (build 8s, check ok, E2E 5/5, / /join /wall 200); earlier 19b8344 build+check ok, E2E skipped (3051 was briefly taken)
