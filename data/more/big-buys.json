@@ -17,7 +17,7 @@
     "ok": true,
     "url": "https://sony.fi/electronics/pantakuulokkeet/wh-1000xm5/specifications",
     "host": "sony.fi",
-    "quote": "WH-1000XM5 SVH **420,00 €** (sis. ALV)",
+    "quote": "WH-1000XM5 SVH 420,00 € (sis. ALV)",
     "priceCents": 42000,
     "readAt": "2026-12-03T14:19:56.344Z",
     "latencyMs": 7216,
@@ -82,91 +82,6 @@
     "hosts": [
      "power.fi",
      "gigantti.fi"
-    ]
-   }
-  },
-  {
-   "lowest": {
-    "host": "hintaopas.fi",
-    "priceCents": 33900,
-    "sources": 0,
-    "comparison": true
-   },
-   "id": "sony-wh-1000xm6-black",
-   "name": "Sony WH-1000XM6 headphones, black",
-   "variant": "WH-1000XM6 (black, EAN 4548736162617)",
-   "query": "Sony WH-1000XM6",
-   "stickerLabel": "Sony Finland recommended retail price (SVH, VAT incl.)",
-   "sticker": {
-    "ok": true,
-    "url": "https://sony.fi/electronics/pantakuulokkeet/wh-1000xm6/specifications",
-    "host": "sony.fi",
-    "quote": "WH1000XM6P.CE7 Vaaleanpunainen SVH 470,00€ (sis. ALV)",
-    "priceCents": 47000,
-    "readAt": "2026-12-03T14:20:35.430Z",
-    "latencyMs": 7570,
-    "pageDate": null,
-    "kind": "sticker",
-    "number": "470,00"
-   },
-   "shops": [
-    {
-     "ok": true,
-     "url": "https://hintaopas.fi/product.php?p=13508897",
-     "host": "hintaopas.fi",
-     "quote": "halvin hinta juuri nyt on 339,00 €",
-     "priceCents": 33900,
-     "readAt": "2026-12-03T14:20:46.980Z",
-     "latencyMs": 6215,
-     "pageDate": null,
-     "kind": "shop",
-     "number": "339,00",
-     "comparison": true
-    },
-    {
-     "ok": true,
-     "url": "https://power.fi/tv-ja-audio/kuulokkeet/langattomat-kuulokkeet/sony-wh-1000xm6-langattomat-vastamelukuulokkeet-musta/p-4091500",
-     "host": "power.fi",
-     "quote": "Brand: Sony Price: 439 EUR SKU: 4091500",
-     "priceCents": 43900,
-     "readAt": "2026-12-03T14:20:36.365Z",
-     "latencyMs": 935,
-     "pageDate": null,
-     "kind": "shop",
-     "number": "439"
-    },
-    {
-     "ok": true,
-     "url": "https://gigantti.fi/product/tv-aani-ja-alykoti/kuulokkeet-ja-tarvikkeet/kuulokkeet/sony-wh-1000xm6-langattomat-around-ear-kuulokkeet-musta/921132",
-     "host": "gigantti.fi",
-     "quote": "Brand: Sony Price: 439 EUR SKU: 921132",
-     "priceCents": 43900,
-     "readAt": "2026-12-03T14:20:40.765Z",
-     "latencyMs": 4400,
-     "pageDate": null,
-     "kind": "shop",
-     "number": "439"
-    },
-    {
-     "ok": true,
-     "url": "https://verkkokauppa.com/fi/product/986497/Sony-WH-1000XM6-vastamelukuulokkeet-musta",
-     "host": "verkkokauppa.com",
-     "quote": "Hinta 439,00 €",
-     "priceCents": 43900,
-     "readAt": "2026-12-03T14:21:00.804Z",
-     "latencyMs": 13823,
-     "pageDate": null,
-     "kind": "shop",
-     "number": "439,00"
-    }
-   ],
-   "proven": {
-    "priceCents": 43900,
-    "savingCents": 3100,
-    "hosts": [
-     "power.fi",
-     "gigantti.fi",
-     "verkkokauppa.com"
     ]
    }
   }
