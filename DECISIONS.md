@@ -11,3 +11,4 @@
 11:52 @csanjiv mustkeep: conflicting hosts → offer dropped with both verbatim quotes ('Pages disagree. A vs B'); supersedes 'not stated' for clauses
 11:55 @csanjiv contract: WinRequest.participantId? + PayForwardResponse.creemRedeemCount? (additive, t4)
 11:56 @csanjiv lib/evidence dates/proof: @criticalregion's fix-live-hero + fix-page-dates go first (owner of lib/evidence). @naman: don't push countsAsProof; rebase after and keep only non-overlapping changes (quotedFigure UI).
+12:00 @csanjiv demo: one local Node server (in-memory store, 127.0.0.1), no Vercel for now; t6-deploy stays merged-but-off (no UPSTASH env)
