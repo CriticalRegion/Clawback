@@ -215,7 +215,7 @@ export default function PackView({ participantId, packId }: { participantId: str
     return (
       <>
         <h1 className="text-head font-medium text-text">
-          {paidNoContents ? "Payment confirmed" : `Waiting for CREEM to confirm ${price}`}
+          {paidNoContents ? "Payment confirmed" : `Confirming payment with CREEM (${price})…`}
         </h1>
         {!paidNoContents && (
           <p className="mt-3 text-body text-text">

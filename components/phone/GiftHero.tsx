@@ -15,6 +15,15 @@ function splitHeadline(text: string): { lead: string; amount: string; unit: stri
   return { lead: m[1].trim(), amount: m[2], unit: m[3] === "/month" ? " a month" : " back", rest: m[4].trim() };
 }
 
+/** `"<their words>" In English: <gloss> (A demo offer written by the Clawback team.)` → the three parts; whole text if it doesn't fit. */
+function splitSummary(text: string): { quote: string; english: string; demo: boolean } {
+  const demo = /\(A demo offer[^)]*\)\s*$/i.test(text);
+  const body = text.replace(/\s*\(A demo offer[^)]*\)\s*$/i, "").trim();
+  const m = body.match(/^"([\s\S]*?)"\s*In English:\s*([\s\S]+)$/);
+  if (!m) return { quote: "", english: body, demo };
+  return { quote: m[1].trim(), english: `In English: ${m[2].trim()}`, demo };
+}
+
 /**
  * Gift state of screen 2 (DESIGN.md): a verified win on this plan paid for this person's proof pack.
  * Gold only on the win amount and the rule beside the quote. `onUsed` fires when the code no longer works.
@@ -32,6 +41,7 @@ export default function GiftHero({
   const [busy, setBusy] = useState(false);
   const [retry, setRetry] = useState(false);
   const parts = splitHeadline(gift.headline);
+  const offer = splitSummary(gift.winSummary);
 
   async function redeem() {
     if (!gift.code) return;
@@ -61,21 +71,24 @@ export default function GiftHero({
         </h1>
       )}
 
+      {parts?.rest && <p className="mt-3 text-body text-text-2">{parts.rest}</p>}
+
       <h2 className="mt-6 text-body font-medium text-text">Their written offer</h2>
       <blockquote className="mt-3 rounded-sheet border-l-4 border-win bg-surface px-4 py-3 text-body text-text">
-        {gift.winSummary}
+        {offer.quote && <span lang="fi" className="block">{offer.quote}</span>}
+        <span className={offer.quote ? "mt-2 block text-small text-text-2" : "block"}>{offer.english}</span>
       </blockquote>
-      {parts?.rest && <p className="mt-4 text-body text-text">{parts.rest}</p>}
+      {offer.demo && <p className="mt-2 text-meta text-text-3">Demo offer, written by the Clawback team.</p>}
 
       {gift.code ? (
         <>
-          <button type="button" onClick={() => void redeem()} disabled={busy} className={`${BUTTON} mt-6`}>
-            {busy ? "Redeeming with CREEM" : "Redeem your proof pack, €0"}
+          <button type="button" onClick={() => void redeem()} disabled={busy} aria-busy={busy} className={`${BUTTON} mt-6`}>
+            {busy ? "Opening CREEM checkout" : "Redeem your proof pack, €0"}
           </button>
           <p role="status" className="sr-only">
-            {busy ? "Redeeming with CREEM" : ""}
+            {busy ? "Opening CREEM checkout" : ""}
           </p>
-          <p className="mt-3 text-meta text-text-3">Single-use, from their win</p>
+          <p className="mt-3 text-meta text-text-3">A CREEM 100% code, single use. You pay €0.</p>
           {retry && (
             <p role="alert" className="mt-3 text-small text-text">
               CREEM didn&apos;t answer. Tap Redeem again.

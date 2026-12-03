@@ -58,6 +58,8 @@ export interface PriceSource {
   terms: PlanTerms;
   /** Exact substrings from the page that contain each number we show. Field → quote. */
   verbatim: Partial<Record<keyof PlanTerms, string>>;
+  /** English gloss of each `verbatim` quote (same keys). Show it under the quote; the quote stays the proof. */
+  english?: Partial<Record<keyof PlanTerms, string>>;
   mode: EvidenceMode;
   latencyMs: number | null;     // Keenable call latency when mode = LIVE (or the latency recorded when cached)
   keenableCall: "search" | "fetch";
@@ -81,10 +83,12 @@ export interface OfferCheck {
   failed: {
     mustKeep: MustKeepId;
     clause: string;
+    /** English gloss of `clause` (quotes glossed, hosts kept). */
+    english?: string;
     /** Plain-English why, e.g. "Only 50 GB EU data" (optional: UI falls back to clause). */
     reason?: string;
-    /** Verbatim page quotes behind the reason (several when pages disagree; none when not stated). */
-    quotes?: { host: string; text: string }[];
+    /** Verbatim page quotes behind the reason (several when pages disagree; none when not stated); english = gloss of text. */
+    quotes?: { host: string; text: string; english?: string }[];
   } | null;
 }
 
@@ -102,6 +106,19 @@ export interface Gap {
   headline: string;             // "DNA sells your exact plan to new customers for €6.00 less a month today"
 }
 
+/** What Keenable did for one join: a live search + fetch for the picked plan, or the cache when that failed. */
+export interface KeenableStats {
+  mode: EvidenceMode;        // LIVE only when the gap's price was read by this join's own fetch; else REPLAY (cache)
+  searched: number;          // pages Keenable search returned for the plan
+  fetched: number;           // pages Keenable fetch read live (max_age_hours 0)
+  parsed: number;            // fetched pages where the plan's terms were read and every quote checked
+  latencyMs: number;         // the live part (search and fetch run in parallel)
+  cachedAt: string | null;   // REPLAY: when the cache was built (show "REPLAY hh:mm"); null when LIVE
+  text: string;              // "Keenable: 6 pages searched, 3 fetched, 2.1 s" | "Keenable too slow: cached proof (REPLAY 10:51)"
+  note?: string;             // e.g. "Live page says €35.99, cache said €34.99: showing the live price"
+  liveSourceIds: string[];   // PriceSource ids re-read live in this join
+}
+
 export interface Participant {
   id: string;              // "p_…"
   roomId: string;          // "demo" on stage; "rehearsal" for tests (never the demo room)
@@ -114,6 +131,7 @@ export interface Participant {
   mustKeeps: MustKeepId[];
   packId: string | null;
   state: "joined" | "checkout" | "paid" | "won";
+  keenable?: KeenableStats; // set by the join (absent on participants stored before keenable-live)
 }
 
 export type PackStatus = "pending" | "paid" | "refunded";
@@ -217,7 +235,10 @@ export interface RoomEvent {
   type: EventType;
   participantId: string | null;
   text: string;            // one human line for the feed
-  keenable?: { call: "search" | "fetch"; host: string; latencyMs: number; mode: EvidenceMode; url: string };
+  keenable?: {
+    call: "search" | "fetch"; host: string; latencyMs: number; mode: EvidenceMode; url: string;
+    searched?: number; fetched?: number; // a join's live check: pages searched / fetched
+  };
   creem?: { kind: "checkout" | "webhook" | "discount" | "redeem"; id: string; signatureVerified?: boolean; redeemCount?: number };
   amountCents?: number;
 }

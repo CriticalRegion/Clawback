@@ -1,5 +1,6 @@
 // Thin Keenable client. With KEENABLE_API_KEY it uses the keyed endpoints; without it, the keyless /public ones.
-const BASE = "https://api.keenable.ai/v1";
+// KEENABLE_BASE_URL overrides the API base (e.g. an unreachable one to rehearse the REPLAY fallback).
+const base = () => process.env.KEENABLE_BASE_URL || "https://api.keenable.ai/v1";
 
 export interface SearchHit { url: string; title?: string; published_at?: string }
 export interface FetchedPage {
@@ -17,16 +18,16 @@ async function call<T>(path: "search" | "fetch", body: unknown, timeoutMs: numbe
   const headers: Record<string, string> = { "Content-Type": "application/json", "X-Keenable-Title": "clawback" };
   if (key) headers["X-API-Key"] = key;
   const started = Date.now();
-  const res = await fetch(`${BASE}/${path}${key ? "" : "/public"}`, {
+  const res = await fetch(`${base()}/${path}${key ? "" : "/public"}`, {
     method: "POST", headers, body: JSON.stringify(body), signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) throw new Error(`keenable ${path} ${res.status}: ${(await res.text()).slice(0, 300)}`);
   return { data: (await res.json()) as T, latencyMs: Date.now() - started };
 }
 
-export async function search(query: string, site: string, publishedAfter: string): Promise<SearchHit[]> {
+export async function search(query: string, site: string, publishedAfter?: string, timeoutMs = 30_000): Promise<SearchHit[]> {
   const { data } = await call<{ results?: SearchHit[] }>(
-    "search", { query, site, published_after: publishedAfter, max_results: 20 }, 30_000);
+    "search", { query, site, ...(publishedAfter ? { published_after: publishedAfter } : {}), max_results: 20 }, timeoutMs);
   return data.results ?? [];
 }
 

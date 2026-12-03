@@ -8,6 +8,7 @@ import type { Participant, PayForward, Win } from "@/contracts/types";
 import { adminGuard } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 30; // 10 s Claude read + Redis + CREEM can pass the 10 s default
 
 /** WinRequest plus an optional participantId: the phone that sent it, so their own gift is never offered back to them. */
 type WinBody = WinRequest & { participantId?: string };
