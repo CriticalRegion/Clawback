@@ -4,3 +4,4 @@
 | t2-mustkeep-live | @criticalregion | @csanjiv | 1 | pending | task/t2-mustkeep-live |
 | showcase-arch | @criticalregion | @naman | 1 | pending | showcase-arch |
 | wall-live-check | @criticalregion | @namanpro | 1 | pending | wall-live-check |
+| fix-ladder-caption-overlap | @criticalregion | @bhavin | 1 | pending | fix-ladder-caption-overlap |
