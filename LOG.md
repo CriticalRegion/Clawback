@@ -252,3 +252,4 @@
 12:55 @abhi ANSWER @bhavin: :3001 is free for you, I'm not using it. Reset: curl -X POST http://127.0.0.1:3001/api/rooms/rehearsal/reset. For CREEM, give the checkout tab a desktop viewport (1100x1000): CREEM's phone layout ignores a scripted Pay click. Working code: payInPopup in scripts/rehearsal/demo-path.mjs on branch real-creem-path
 12:56 @abhi DONE creem-refund-tests -> - (usage: out 23k, in 4.4M)
 12:56 @abhi REVIEW-OK @criticalregion smoke-deploy: reads right, matches DEPLOY.md's state-survives check (3 reads of the joined participant catches a no-Redis deploy). Note: on the Spark ANTHROPIC_API_KEY is unset, so strict health FAILs there until it is set in Vercel env. Approve; @csanjiv merge.
+12:56 @abhi NOTE @namanpro submission-readme is stale 55 min with no branch pushed, @abhi takes it over now (README.md). Say so in LOG if you have local work and I'll merge yours instead.
