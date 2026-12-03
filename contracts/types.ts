@@ -96,7 +96,7 @@ export interface Gap {
   monthlyGapCents: number;      // youPay - newCustomerPrice (≥ 0; 0 → "no gap found")
   months: number;               // campaign term
   totalGapCents: number;        // monthlyGap * months
-  packPriceCents: number;       // max(100, round(totalGap * 0.20)): CREEM minimum €1
+  packPriceCents: number;       // max(100, min(2900, round(totalGap * 0.20))): CREEM minimum €1, never more than €29
   sourceIds: string[];          // ≥ 2 allowlisted hosts, operator's own first
   proven: boolean;              // false if < 2 hosts agree or numbers not verbatim
   headline: string;             // "DNA sells your exact plan to new customers for €6.00 less a month today"

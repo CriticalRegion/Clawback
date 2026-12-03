@@ -80,7 +80,7 @@ export async function computeGap(planKey: PlanKey, youPayCents: number): Promise
   return {
     // Unproven: newCustomerPriceCents is a placeholder equal to what you pay (the type has no null).
     planKey, youPayCents, newCustomerPriceCents: proven ? price : youPayCents, monthlyGapCents: monthly, months,
-    totalGapCents: total, packPriceCents: Math.max(100, Math.round(total * 0.2)),
+    totalGapCents: total, packPriceCents: Math.max(100, Math.min(2900, Math.round(total * 0.2))),
     sourceIds: agreeing.map((s) => s.id), proven, headline,
   };
 }
