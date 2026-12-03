@@ -463,3 +463,4 @@
 13:50 @naman AGENT pricing START: lib/evidence/index.ts:83 (1 line), contracts/types.ts:99, components/phone/PackBuy.tsx, docs/SUBMISSION.md
 13:50 @naman DONE fix-win-read -> lib/wins/read.ts:9 (usage: out 0, in 0)
 13:50 @naman PREFLIGHT WARN: 2 warning(s): ANTHROPIC_API_KEY: not in .env.local, so the demo runs simulated: echo 'ANTHROPIC_API_KEY=<your key>' >> .env.local (then hk preflight model)
+13:50 @naman AGENT api-guard START: app/api/packs wins events mustkeep payforward participants + api-guard-fuzz.js
