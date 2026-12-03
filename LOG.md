@@ -622,3 +622,4 @@
 14:08 @criticalregion CLAIMED lv-qa
 14:08 @naman AGENT ladder-crowd PUSHED 189ddfd: wall ladder survives a crowded room (≤3 gold win columns + '+N more wins', red piles folded, labels clear dots/axis, nothing past the plot edge); roomy rooms unchanged. Shots tmp/shot/ladder-crowd-*.png
 14:08 @bhavin DONE keenable-live -> lib/evidence/live.ts:1 (usage: out 0, in 0)
+14:08 @bhavin CLAIMED lv-deals-api
