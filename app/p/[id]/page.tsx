@@ -72,9 +72,10 @@ export default function ParticipantPage({ params }: { params: Promise<{ id: stri
     body = (
       <>
         {giftLive && <GiftHero participant={p} gift={gift} onUsed={() => setGiftFailed(true)} />}
-        <GapCard participant={p} planName={planName} sources={sources} />
-        {canBuy && <MustKeep participantId={p.id} />}
-        <PackBuy participant={p} giftFailed={giftFailed} hidden={giftLive} />
+        <GapCard participant={p} planName={planName} sources={sources}>
+          <PackBuy participant={p} giftFailed={giftFailed} hidden={giftLive} />
+          {canBuy && <MustKeep participantId={p.id} />}
+        </GapCard>
       </>
     );
   } else if (view.status === "loading") {
