@@ -1,27 +1,30 @@
 # Stage card, 18:15 (live: https://clawback-theta.vercel.app, room `demo`)
 
-**Who:** Presenter = talks and holds the wall. Poster = @csanjiv or @abhi (they hold `ADMIN_TOKEN`; naman's side never posts or resets). Judge 1 and Judge 2 use their own phones.
-`H=https://clawback-theta.vercel.app; T=<ADMIN_TOKEN>` (shell on the poster's laptop, token never on screen).
+**Roles:** Presenter = talks, holds the wall. Judge 1 = pays and wins (own phone). Judge 2 = redeems the gift (own phone). Judge 3, or the presenter's phone on the projector = the /more reveal. Teammate (@csanjiv or @abhi) = holds `ADMIN_TOKEN`, resets, is the backup poster; never on screen.
+`H=https://clawback-theta.vercel.app; T=<ADMIN_TOKEN>` (teammate's shell).
 
-| When | Step | Check |
+**2-min pre-flight (18:11):** (1) `curl -s $H/api/health` says `"ok":true` (creem, keenable, anthropic). (2) `$H/wall/demo` fullscreen on the projector. (3) Scan the wall QR with a phone: it opens `/join?room=demo`. (4) `$H/more` opens on a phone, then tap one card (if merged by 17:30). (5) Backup video `.hackathon/demo/demo.mp4` open on the presenter laptop. (6) Teammate has `T` in the shell.
+
+| When | Who, exact taps | Check |
 |---|---|---|
-| 18:13 (-2 min) | Poster resets: `curl -sS -X POST -H "x-admin-token: $T" $H/api/rooms/demo/reset` | `{"ok":true,"roomId":"demo"}` (401 = wrong token) |
-| 18:13 | Wall on `$H/wall/demo` (projector, fullscreen); scan the QR once with a phone | phone opens `/join?room=demo` |
-| 0:00 | Judge 1: DNA Huoleton Plus 5G 400M, price 40,99 | gap card EUR 6/mo, EUR 72 |
-| 0:20 | Judge 1 taps the must-keeps, then Buy EUR 14.40 (CREEM test card 4111 1111 1111 1111, 12/30, 123; the phone shows it) | pack opens after CREEM confirms |
-| 0:44 | Poster posts the win AS Judge 1, one command: `ADMIN_TOKEN=$T node scripts/post-win.mjs --room demo` (rehearse with `--room rehearsal`; `--dry-run` prints the request, `--who "Judge 1"` picks another label). It prints who it picked, then `verified=true`, the EUR and the pay-forward code; non-zero exit + the server's error on failure | claw moves Judge 1's dot to 34,99, EUR 72 back; say "a demo offer written by the Clawback team". Do not run it twice |
+| 18:13 | Teammate resets: `curl -sS -X POST -H "x-admin-token: $T" $H/api/rooms/demo/reset` | `{"ok":true,"roomId":"demo"}` (401 = wrong token). Never post test wins to `demo` after this |
+| 0:00 | Judge 1 scans the QR, picks DNA Huoleton Plus 5G 400M, price 40,99 | gap card EUR 6/mo, EUR 72 |
+| 0:20 | Judge 1 taps the must-keeps, then Buy EUR 14.40 (CREEM test card 4111 1111 1111 1111, 12/30, 123) | pack opens ~10-13 s after paying |
+| 0:44 | Presenter says "a demo offer we wrote, DNA did not send this". Judge 1 scrolls to "Got an offer from DNA?" and taps "Use the demo offer" (box fills, "Reading your offer..."), if merged by 17:30 | claw lands on Judge 1's own dot at 34,99, EUR 72 back; phone turns gold |
 | 0:54 | Judge 2 scans, gift screen, Redeem (EUR 0) | wall "Proof paid forward 0 -> 1" |
+| 1:05 | Judge 3 (or presenter phone mirrored) opens `$H/more`, taps Your subscriptions, Big purchases or Perks (if merged by 17:30); say "phone plans first, same engine on any price: next, not shipped" | page shows a Keenable read with source and date; these packs are not on sale yet |
 
-Do not post test wins to `demo` after the reset (any price at or below the quote is accepted).
+**Backup win (offer box fails or Judge 1 is stuck):** teammate runs `ADMIN_TOKEN=$T node scripts/post-win.mjs --room demo` (picks Judge 1, prints `verified=true`, EUR, code; `--dry-run` shows the request). Run it once only: a repeat returns the first win. Say the same line, "a demo offer we wrote".
 
 **If it fails, do this**
-- Keenable slow or down: nothing to do, the page says REPLAY hh:mm (cached proof); keep talking.
-- CREEM checkout slow: keep talking; the pack flips on the poll fallback, about 10-13 s after paying (no webhook wait needed). Phone says "CREEM checkout didn't open": tap Buy again once, else video.
-- Win read slow: it is Haiku with a 10 s budget; on timeout it falls back to the scripted read (wall says "Scripted read: Claude was unavailable") and the claw still runs. Do not post twice (a repeat returns the first win).
-- Redeem refused: say so, show step 5 in the video.
-- Wifi dead or Vercel down: play `.hackathon/demo/demo.mp4` (116 s, offline copy on the presenter laptop).
+- Offer box says "Not verified" or errors, or no box: teammate runs the backup win above. Do not tap the demo button twice (429 within 5 s, one win each).
+- Win read slow: Haiku has 10 s; on timeout it falls back to the scripted read (wall: "Scripted read: Claude was unavailable") and the claw still runs.
+- /more page slow or Keenable down: the cached read shows REPLAY hh:mm; keep talking. A sub-page 404 (not merged): stay on `/more`, read its three cards aloud.
+- CREEM checkout slow: keep talking, the pack flips by the poll fallback. "CREEM checkout didn't open": tap Buy once more, else video.
+- Redeem refused: say so, show the gift step in the video.
+- Wifi dead or Vercel down: play `.hackathon/demo/demo.mp4` (116 s, offline).
 
-Verified: GET `/`, `/wall/demo`, `/join?room=demo`, `/api/health`, `/api/plans`, `/api/rooms/demo/state` all 200 on live (health: creem, keenable, anthropic ok); reset/wins shapes read from code, POSTs not called on Vercel. `hk demo-guard` fails only on local keys (not the live run); video PASS.
+Verified with GET on live: `/`, `/wall/demo`, `/join?room=demo`, `/api/health`, `/api/rooms/demo/state`, `/more` all 200. `/more/subscriptions`, `/more/big-buys`, `/more/perks` were 404 at 14:15 (not merged yet). Offer route and reset/wins shapes read from code, POSTs not called on Vercel.
 
 # Demo runbook (local server, in-memory store, CREEM test mode)
 
