@@ -674,3 +674,4 @@
 14:16 @naman AGENT sec2 FOUND app/api/participants/[id]/offer/route.ts:38: unverified offers never dedupe (only win dots count), so a paid phone can save a 4 KB Win into the room blob + one Claude call every 5 s forever → cap unverified tries per participant (e.g. counter key, max 5) or don't saveWin unverified from this route NOTE @naman
 14:16 @naman AGENT sec2 OK POST /api/wins: lib/wins/post.ts refactor 61231b3 keeps adminGuard first, MAX_TEXT, the per-owner lock and existing-win dedupe (existing → 200 same as before)
 14:16 @naman AGENT more-perks FOUND lib/evidence/script.ts:69: uncommitted edit breaks tsc (string|null to string) and blocks every push → owner fix or revert
+14:16 @naman AGENT more-a11y OK /more/subscriptions
