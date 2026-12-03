@@ -35,3 +35,4 @@
 | pitch-timing | @naman | done | - | docs/PITCH-TIMING.md:1 |
 | readme-screenshots-plan | @criticalregion | review | - | files: docs/SCREENSHOTS.md; do: /hackathon:judge-me prep, docs only: shot list for README (wall ladder, claw, LiveCheck, phone GapCard, PackView, win) with route, room state, viewport and caption per shot, following the contracts/README.md demo path; no captures on :3001; done: each shot reproducible from one command or URL, REVIEW @csanjiv |
 | fix-admin-token | @abhi | doing | - | files: app/api/rooms/[roomId]/reset/route.ts, app/api/wins/route.ts, lib/admin.ts, scripts/rehearsal/demo-path.mjs, docs/DEPLOY-GUARD.md; ADMIN_TOKEN guard |
+| pitch-apply-cuts | - | todo | - | files: .hackathon/PITCH.md; do: apply the six cuts from docs/PITCH-TIMING.md so the pitch runs <=90 s, docs only, no code; done: 'hk pitch time' dry run <=90 s logged, REVIEW @csanjiv |

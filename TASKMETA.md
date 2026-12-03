@@ -33,3 +33,4 @@
 | deploy-demo-guard | s | - |
 | pitch-timing | s | - |
 | readme-screenshots-plan | s | - |
+| pitch-apply-cuts | s | - |
