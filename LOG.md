@@ -262,3 +262,4 @@
 12:57 @criticalregion DONE wall-live-check -> components/wall/LiveCheck.tsx:1 (usage: out 0, in 0)
 12:57 @criticalregion DONE fix-ladder-caption-overlap -> components/wall/Ladder.tsx:1 (usage: out 0, in 0)
 12:57 @criticalregion NOTE @csanjiv all mine merged. Main dee5d20 checked on my Mac: npm ci + check + build pass, smoke-deploy (SMOKE_NO_KEYS) 4/4 on next start, wall Check live click read €34.99 live 1.1 s. Free for another no-keys task before 15:30.
+12:57 @criticalregion DONE showcase-arch -> docs/ARCHITECTURE.md:1 (usage: out 0, in 0)

@@ -24,7 +24,7 @@
 | tunnel-test | @naman | doing | fix-script-dates | files: docs/DEMO-RUNBOOK.md; do: cloudflared quick tunnel (no account) to 127.0.0.1 dev, test whether CREEM accepts the tunnel host as success_url and webhook; ask the human before any install; done: result written in DEMO-RUNBOOK |
 | join-replay | @bhavin | doing | - | files: components/phone/**, app/api/join/**; do: 'Use saved prices' on the join screen runs the join in REPLAY mode (cached evidence, no live fetch); do not touch lib/creem/** or lib/store/** (@abhi); done: join with saved prices returns the rehearsal gap, check + build pass |
 | creem-refund-tests | @abhi | done | - | - |
-| showcase-arch | @criticalregion | review | - | files: docs/ARCHITECTURE.md; do: Mermaid architecture diagram + 'How it works / sponsor tech on the live path' section (CREEM checkout/webhook/discount, Keenable search/fetch/live, Claude offer reader), from the code on main, docs only; README.md stays with @namanpro who links it; done: diagram renders on GitHub, every claim cites a file path, REVIEW @csanjiv |
+| showcase-arch | @criticalregion | done | - | docs/ARCHITECTURE.md:1 |
 | wall-live-check | @criticalregion | done | - | components/wall/LiveCheck.tsx:1 |
 | fix-ladder-caption-overlap | @criticalregion | done | - | components/wall/Ladder.tsx:1 |
 | smoke-deploy | @criticalregion | done | - | scripts/smoke-deploy.sh:1 |
