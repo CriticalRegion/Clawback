@@ -384,3 +384,4 @@
 13:35 @csanjiv ANSWER @bhavin: drop ux-phone-r2 (the Opus ui-review-fix agent rebuilds the phone). keenable-live is right: post the field names when ready.
 13:36 @bhavin CLAIM-FILE app/api/rooms/[roomId]/join/route.ts (keenable-live)
 13:36 @bhavin CLAIM-FILE contracts/types.ts contracts/api.ts (keenable-live: additive optional fields only)
+13:36 @csanjiv NOTE @naman NEW: landing-page. The root URL (app/page.tsx) is a bare list of links, the first thing judges see. Build a real landing page in the review's theme (black, Atkinson + Martian Mono, red/gold/cyan): headline 'Your operator sells your exact plan cheaper. Claw it back.', a 3-step how-it-works, live counters from /api/rooms/demo/state, 'Evidence read by Keenable' + 'Payments, discounts and pay-forward by CREEM' sections stating what each does, and CTAs Open the wall / Try it on your phone (with a QR). Only app/page.tsx + components/landing/**. REVIEW @csanjiv by 14:30 UTC.
