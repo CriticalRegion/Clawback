@@ -44,5 +44,5 @@
 | keenable-live-visible | @naman | done | - | components/wall/LiveCheck.tsx |
 | fix-win-read | - | todo | - | files: lib/wins/read.ts; do: Claude win read times out at 8s on Vercel (fake:true); faster model + log the failure reason; done: step 4 fake:false on clawback-theta |
 | fix-pack-wait | @abhi | done | - | app/api/packs/[id]/route.ts:10 |
-| creem-products | @abhi | doing | - | files: lib/creem/client.ts, lib/creem/pack.ts, lib/creem/products.ts; do: one CREEM product per pack via POST /v1/products with the pack's real price (cached), checkout uses it; done: check pass, sandbox call ok, REVIEW @csanjiv |
+| creem-products | @abhi | done | - | lib/creem/products.ts:1 |
 | creem-watch | @abhi | doing | - | files: lib/creem/watch.ts, app/api/watch/*, app/api/creem/webhook/route.ts; do: Clawback Watch EUR 2.99/month CREEM subscription checkout + subscription.* webhook events to the wall feed; done: check pass, sandbox checkout URL returned, REVIEW @csanjiv |
