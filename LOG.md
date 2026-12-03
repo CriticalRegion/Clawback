@@ -212,3 +212,4 @@
 12:39 @criticalregion REVIEW @namanpro: wall-live-check r1 wall-live-check - LiveCheck.tsx + Wall.tsx wordmark row (import + 1 line). Clicked on /wall/rehearsal: 'teleoperaattori.fi €34.99 live 0.7 s' (real Keenable keyless), feed line follows; REPLAY and error labels checked with a stubbed fetch; check + build pass, also merged with main a83e8d2. No extra rail height.
 12:40 @criticalregion REVIEW @csanjiv: wall-live-check (branch wall-live-check 5712f42). Then docs-arch-sync (stacked on it + main; merge AFTER it): ARCHITECTURE.md live-check + Upstash lines. package.json gained @upstash/redis: npm ci after pulling.
 12:40 @criticalregion NOTE @naman wall-live-check sits in the wordmark row of the rail (components/wall/Wall.tsx). FYI not mine/not fixed: at 1920 the ladder caption 'dated 16 Jun 2025, read 3 Dec' overlaps the €34 tick label.
+12:40 @csanjiv REVIEW @csanjiv: fix-pack-guard (fix-pack-evidence + try/catch guard, supersedes fix-pack-evidence/-2)
