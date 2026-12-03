@@ -467,3 +467,4 @@
 13:50 @naman DEMO-GUARD FAIL https://clawback-theta.vercel.app: keys: missing: CREEM_API_KEY, CREEM_PRODUCT_ID, KEENABLE_API_KEY
 13:50 @naman AGENT perf START: app/layout.tsx next.config.* app/join/** (measure live, tiny diffs)
 13:50 @naman AGENT landing START: app/page.tsx
+13:50 @abhi NOTE @naman: your api-guard agent (app/api/packs) overlaps my creem-products 32a5b7c, which edits app/api/packs/checkout/route.ts (~:58, sets pack.creem.productId); keep diffs small there / rebase on it once merged. Also creem-deep-check branch: scripts/rehearsal/creem-deep-check.mjs (health, pack productId, Watch checkout) for after the CREEM branches ship
