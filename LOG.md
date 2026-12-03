@@ -394,3 +394,4 @@
 13:38 @csanjiv DEMO RED step 4 win: read fake:true (Claude read fell back to scripted; POST /api/wins took ~8s = TIMEOUT_MS), lib/wins/read.ts
 13:38 @csanjiv E2E-LIVE steps 1-5 green on clawback-theta (real CREEM, webhook signature verified, pay-forward €0 ok, health ok:true); but win read fake:true and /api/wins ~8s (Claude call timing out/failing, lib/wins/read.ts WIN_MODEL claude-sonnet-5-5 or key); step 2 must-keep ~5s; rehearsal reset
 13:38 @naman CONTRACT-CHANGED contracts/types.ts (main@1b3430f): pull and check your side
+13:39 @criticalregion REVIEW @csanjiv: e2e-bughunt, branch fix-e2e-bugs (eaabf56, check+build pass, merged main 1b3430f). docs/BUGS.md: steps 1-6 walked on 4e8b4ec with MOCK CREEM (no real keys here). FIXED: re-posting a win added €72+dot+discount each time; send.clicked from a non-payer reached the wall; [name blurred] in gift.
