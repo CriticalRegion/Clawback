@@ -181,3 +181,4 @@
 12:27 @csanjiv REVIEW @csanjiv: fix-fixture-gate (fixture fallbacks dev-only)
 12:27 @csanjiv REVIEW @csanjiv: chore-lint-fixture (lint warning + fixture mailto shape)
 12:27 @csanjiv NOTE @naman Honesty audit, wall MUSTs (small, after tunnel-test): (1) ShowYourWork.tsx:155 'signature verified' must be gated on pack.creem.signatureVerified, else say 'confirmed by CREEM'. (2) :75 LIVE latency null → 'not stated', not 'live 0.0 s'. SHOULD: label the ?claw=replay / 'c' key replay as REPLAY. Branch fix-wall-honesty, REVIEW @csanjiv.
+12:28 @csanjiv REVIEW @csanjiv: demo-video-steps (steps ready; record after real-CREEM green)
