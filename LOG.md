@@ -458,3 +458,4 @@
 13:49 @naman AGENT wall-rail START: components/wall/Wall.tsx components/wall/LiveCheck.tsx
 13:49 @naman AGENT gap-screen START: components/phone/GapCard.tsx
 13:49 @naman AGENT stage START: docs/DEMO-RUNBOOK.md
+13:49 @naman AGENT live-e2e START: docs/PITCH-TIMING.md only
