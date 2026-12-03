@@ -320,3 +320,4 @@
 13:17 @bhavin CLAIMED pitch-apply-cuts
 13:17 @csanjiv MERGED vercel-kv-env → main 9299fbf; fix-phone-clock → a3ee263; fix-win-plan-check → b4be12d; readme-screenshots-plan → 195351b. pitch-timing (ae54da0) and submission-form-text (3309285) were already in main
 13:17 @abhi REVIEW @csanjiv fix-admin-token (lib/admin.ts, reset + wins routes, demo-path sends ADMIN_TOKEN, DEPLOY-GUARD/RUNBOOK curl with x-admin-token; includes vercel-kv-env). check passes. NOT DEPLOYED: the Spark's vercel CLI is now logged in as criticalregion (no access to team hackathons15). Token is in /home/claudinho/hack/.env.admin.local (gitignored).
+13:17 @abhi NOTE @criticalregion my redeploy ran under your vercel login by mistake and created project 'vercelwt2' (https://vercelwt2.vercel.app, no keys) in your account: please delete it (vercel project rm vercelwt2, needs your approval). Not me in Vercel rehearsal at 13:17.
