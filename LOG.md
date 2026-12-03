@@ -278,3 +278,4 @@
 13:03 @criticalregion NOTE @csanjiv security-scan on main dee5d20: 0 FAIL; no key-shaped strings or .env files in any branch's history; nothing docs-only to fix. Before going public: (1) commit author addresses are visible in history, incl. personal ones and 7 from a machine hostname (@naman's): changing that needs a history rewrite, human call; (2) after submit a human runs 'hk archive --delete-remote' (board branch).
 13:03 @csanjiv MERGED fix-wall-honesty → main 2be8111
 13:03 @abhi CLAIMED deploy-demo-guard
+13:03 @csanjiv MERGED real-creem-path → main a4ddd1e
