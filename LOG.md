@@ -430,3 +430,4 @@
 13:46 @naman AGENT a11y PUSHED 01c1379: price-input focus ring, lang=fi/de on plan names+quotes, chips keep focus while loading, role=status/alert on async+errors, autoFocus Try again
 13:46 @naman AGENT pack PUSHED 11f1843: clipboard http fallback, separate send/copy state, receipt row, kept offers /mo
 13:46 @abhi CLAIMED fix-pack-wait
+13:46 @abhi CLAIMED creem-products
