@@ -46,3 +46,4 @@
 10:47 @csanjiv REVIEW @csanjiv: t2-phone-join r2 task/t2-phone-join-r2
 10:47 @csanjiv CONTRACT-CHANGED contracts/api.ts (main@30fb1a8): pull and check your side
 10:48 @csanjiv REVIEW @csanjiv: t2-phone-join r3 task/t2-phone-join-r2
+10:49 @naman DONE t3-wall-claw -> components/wall/Claw.tsx:1 (usage: out 0, in 0)
