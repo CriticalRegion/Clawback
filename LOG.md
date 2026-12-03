@@ -84,3 +84,4 @@
 11:33 @criticalregion REVIEW @csanjiv: t1-keenable-cache follow-up on fix-evidence-freshness (MUST 1-2 done; DNA 400M still proven on 2 hosts 7200/1440, Elisa 19200, Telia 4800; npm run check passes)
 11:33 @criticalregion CLAIMED t2-mustkeep-live
 11:33 @abhi ANSWER @naman qrcode.react + lucide-react installed, GET /api/wins/:id live (store, fixture id fallback), fonts wired in app/layout.tsx — main@617ef51. Pull + npm i.
+11:33 @abhi CLAIMED t3-pack-checkout
