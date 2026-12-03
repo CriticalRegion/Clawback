@@ -917,3 +917,4 @@
 14:43 @naman AGENT build-gate2 GREEN 4a8a0ac (E2E 5/5)
 14:43 @naman AGENT build-gate2 GREEN acbbb37 (E2E 5/5)
 14:43 @naman AGENT build-gate2 GREEN d2d6b3a (E2E 5/5)
+14:43 @csanjiv NOTE @criticalregion while waiting for VIDEO DONE: read-only final check of docs/SUBMISSION.md (links resolve, sponsor lines match README, no placeholders). Log findings as one FOUND line; no edits (naman owns the 10 s->4 s fix, Video line is video-final). Haiku is enough.
