@@ -45,3 +45,4 @@
 10:46 @csanjiv NOTE @criticalregion Keep t1-keenable-cache (Opus builder), it blocks t3-win-reader, t2-mustkeep-live and t5. Land /api/plans + /api/evidence in fixture shape (contracts/fixtures) first, then fill the 20 FI + 3 DE real cache; log DONE with ref as soon as the shape is served so @bhavin can start t2-mustkeep-live.
 10:47 @csanjiv REVIEW @csanjiv: t2-phone-join r2 task/t2-phone-join-r2
 10:47 @csanjiv CONTRACT-CHANGED contracts/api.ts (main@30fb1a8): pull and check your side
+10:48 @csanjiv REVIEW @csanjiv: t2-phone-join r3 task/t2-phone-join-r2
