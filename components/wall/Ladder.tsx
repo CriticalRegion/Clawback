@@ -39,6 +39,8 @@ export interface LadderProps {
   selectedId?: string | null;
   fadedDotIds?: Set<string>;
   emptyHint?: string | null;
+  /** What new customers pay today (the operator's own page): written large on its rung. */
+  fairPriceCents?: number | null;
   /** Extra prices the axis must include (the claw's grab price). */
   domainExtraCents?: number[];
   onSelect?: (dot: Dot) => void;
@@ -70,7 +72,7 @@ export default function Ladder(props: LadderProps) {
   );
 }
 
-function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead, hiddenDotIds, selectedId, fadedDotIds, emptyHint, onSelect, children, w: LADDER_W, h: LADDER_H }: LadderProps & { w: number; h: number }) {
+function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceIds, gap, liveRead, hiddenDotIds, selectedId, fadedDotIds, emptyHint, onSelect, children, w: LADDER_W, h: LADDER_H }: LadderProps & { w: number; h: number }) {
   const TOP = 40;
   const BOTTOM = LADDER_H - 130; // two label lines under the lowest dot
   const AXIS_X = 90;
@@ -163,6 +165,13 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
             </tspan>
           </text>
         </g>
+      )}
+
+      {/* the price new customers pay, written on its rung */}
+      {fairPriceCents != null && (
+        <text x={AXIS_X + 24} y={yFor(fairPriceCents) - 46} fill="var(--web)" style={{ fontSize: "var(--wall-title)", fontFamily: "var(--font-text)" }}>
+          New customers pay <tspan style={{ fontFamily: "var(--font-figure)" }}>{euros(fairPriceCents)}</tspan>
+        </text>
       )}
 
       {/* dots */}

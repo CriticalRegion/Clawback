@@ -121,6 +121,13 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   // The QR stays big enough for the next judge to scan; show-your-work gets the full rail back.
   const compact = (state?.participants.length ?? 0) > 0 && !selected;
   const gap = state ? newestGap(state) : null;
+  // The new-customer price: from the newest gap, else the operator's own page, else the cheapest web price.
+  const fairPriceCents = useMemo(() => {
+    if (gap) return gap.fairPriceCents;
+    const web = state?.dots.filter((d) => d.kind === "web") ?? [];
+    const own = web.find((d) => d.sourceId && sources.some((s) => s.id === d.sourceId && s.isOperatorOwn));
+    return own?.priceCents ?? (web.length ? Math.min(...web.map((d) => d.priceCents)) : null);
+  }, [gap, state, sources]);
   const joinUrl = `/join?room=${encodeURIComponent(roomId)}`;
   // The QR must open on a phone: NEXT_PUBLIC_BASE_URL (the deployed URL) beats this tab's origin.
   const [origin, setOrigin] = useState<string | null>(null);
@@ -164,6 +171,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
             operatorOwnSourceIds={operatorOwn}
             liveRead={liveRead}
             gap={gap}
+            fairPriceCents={fairPriceCents}
             emptyHint={emptyHint}
             hiddenDotIds={hidden}
             selectedId={selected?.id ?? null}
