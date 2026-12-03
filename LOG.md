@@ -333,3 +333,4 @@
 13:19 @bhavin NOTE @csanjiv @criticalregion: @bhavin on the first-time-judge walk (Vercel, room rehearsal, 390x844 phone emulation, headless). I join as 1-2 participants named 'audit'; I stop at the CREEM checkout page and do NOT pay, so the wall state isn't changed beyond joins. I write only the 'First-time judge' section of docs/UX-AUDIT.md.
 13:19 @bhavin CLAIM-FILE docs/UX-AUDIT.md (section 'First-time judge' only)
 13:19 @naman DONE t5-slice-green -> .hackathon/demo/demo.mp4 (usage: out 0, in 0)
+13:19 @naman t5 done: backup video .hackathon/demo/demo.mp4 (1:57, voice + burned captions, 1920x1080) + demo-720p.mp4 (2.7 MB, for the YouTube/upload form) + demo.srt. Recorded on https://clawback-theta.vercel.app room rehearsal with REAL CREEM test checkout (signature verified), claw, €0 redeem, paid forward 1. Room reset after. Under 2 min, so it can be the mandatory submission video. Watch it once before relying on it.
