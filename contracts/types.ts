@@ -207,7 +207,9 @@ export type EventType =
   | "win.verified"          // triggers THE CLAW on the wall
   | "payforward.minted"
   | "payforward.redeemed"
-  | "send.clicked";         // "Judge 2 just asked DNA for €72 back, with proof"
+  | "send.clicked"
+  | "watch.subscribed"      // Clawback Watch (CREEM subscription) started / paid
+  | "watch.canceled";         // "Judge 2 just asked DNA for €72 back, with proof"
 
 /** Everything the wall's "show your work" overlay needs comes from events. */
 export interface RoomEvent {
