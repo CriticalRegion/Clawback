@@ -18,6 +18,34 @@ Example from the demo: DNA Huoleton Plus 5G 400M costs a long-time customer €4
 
 The pitch script, Q&A and backup-video shots are in [`.hackathon/PITCH.md`](.hackathon/PITCH.md). The stage checklist and fallbacks are in [`docs/DEMO-RUNBOOK.md`](docs/DEMO-RUNBOOK.md).
 
+## Screenshots
+
+Taken on 3 Dec 2026 from the live deploy, room `rehearsal`, CREEM test mode. The written offer is a demo offer. Shot numbers follow [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md).
+
+![Wall: three dated price pages at €34.99, a QR code and counters at zero](docs/screenshots/01-wall-ladder.png)
+
+**1.** What new customers pay today, from three dated pages.
+
+<img src="docs/screenshots/02-gap.png" width="390" alt="Phone: new customers pay €34.99, you pay €40.99, €72 over the campaign, three quoted sources">
+
+**2.** Your operator sells your exact plan to new customers for less.
+
+![Wall: a red dot at €40.99, €6.00 a month above the quoted price, and a live re-read of one source](docs/screenshots/03-wall-live-check.png)
+
+**3.** Your price lands on the ladder; one source is re-read live with Keenable.
+
+<img src="docs/screenshots/04-must-keep.png" width="390" alt="Phone: both must-keeps on, two offers kept and two dropped with the quoted clause">
+
+**4.** Offers that break what you need drop out, with the page's own words.
+
+![Wall: a gold dot at €34.99 and €72 clawed back](docs/screenshots/06-claw.png)
+
+**6.** A written offer, checked against a quoted price: the claw brings you down to it. (Demo offer.)
+
+<img src="docs/screenshots/08-gift.png" width="390" alt="Phone: someone on your plan just won €6 a month, redeem your proof pack for €0">
+
+**8.** One win pays for the next person's proof.
+
 ## Sponsor tech on the live path
 
 - **CREEM:** test checkout with the fee set per person (`custom_price`), `creem-signature` HMAC webhook with a 10 s poll fallback, 100%-off single-use pay-forward discounts, and `redeem_count` read back.
