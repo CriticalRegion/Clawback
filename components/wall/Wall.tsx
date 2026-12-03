@@ -177,26 +177,27 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
       </section>
 
       <aside className="flex min-h-0 flex-col gap-4">
+        {/* Wordmark, plan and the QR stay put; a tapped dot's proof opens between them. */}
+        <div className="flex items-center justify-between gap-4" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} autoRun={(state?.participants.length ?? 0) > 0} />}</div>
+        <h1 style={{ fontSize: selected ? "var(--wall-body)" : "var(--wall-title)", lineHeight: 1.15, color: "var(--text)" }}>
+          {state?.plan ? `${OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} ${state.plan.planName}` : " "}
+        </h1>
         {selected && state ? (
           <ShowYourWork key={selected.id} dot={selected} state={state} sources={sources} onClose={() => setSelected(null)} />
         ) : (
-          <>
-            <div className="flex items-center justify-between gap-4" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} autoRun={(state?.participants.length ?? 0) > 0} />}</div>
-            <h1 style={{ fontSize: "var(--wall-title)", lineHeight: 1.15, color: "var(--text)" }}>
-              {state?.plan ? `${OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} ${state.plan.planName}` : " "}
-            </h1>
-            <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>€/month, sold today</div>
-            <div className="mt-auto flex flex-col gap-3">
-              <div style={{ width: "min(max(240px, 30%), 30vh)" }}>
-                {origin && (
-                  <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={{ width: "100%", height: "auto", display: "block" }} />
-                )}
-              </div>
-              <div style={{ fontSize: "var(--wall-body)", color: "var(--text)" }}>Scan to check your plan</div>
-              <div style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>{shortUrl}</div>
-            </div>
-          </>
+          <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>€/month, sold today</div>
         )}
+        <div className={selected ? "mt-auto flex items-center gap-4" : "mt-auto flex flex-col gap-3"}>
+          <div style={{ width: selected ? "min(12vh, 140px)" : "min(max(240px, 30%), 30vh)", flex: "none" }}>
+            {origin && (
+              <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={{ width: "100%", height: "auto", display: "block" }} />
+            )}
+          </div>
+          <div className="flex min-w-0 flex-col gap-1">
+            <div style={{ fontSize: "var(--wall-body)", color: "var(--text)" }}>Scan to check your plan</div>
+            <div className="break-all" style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>{shortUrl}</div>
+          </div>
+        </div>
       </aside>
 
       <Feed live={status === "ok"} lines={feedLines} />
