@@ -141,7 +141,7 @@ export function inPeriod(cents: number, from: Period | null, to: Period): number
 const VARIANTS = ["family", "perhe", "duo", "trial", "kokeilu", "business", "yritys", "kids", "lapsi", "senior", "refurbished", "kunnostettu", "used", "kaytetty"];
 const FOREIGN_TLD = /\.(?!fi$|eu$)[a-z]{2}$/;
 export function comparable(o: AnythingOffer, query: string, student = false): boolean {
-  if (o.student && !student) return false;
+  if ((o.student || STUDENT_RE.test(`${o.productName} ${o.quote}`)) && !student) return false;
   const host = o.host.toLowerCase();
   if (FOREIGN_TLD.test(host)) return false;
   const hay = compact(`${o.productName} ${o.quote} ${o.url}`);
