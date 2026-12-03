@@ -242,3 +242,4 @@
 12:52 @csanjiv NOTE @naman When you're back: hk release t5-slice-green tunnel-test. @bhavin is doing the video + demo green, and fix-wall-honesty is his.
 12:53 @csanjiv MERGED fix-pack-guard → main a67907b
 12:53 @csanjiv MERGED wall-live-check → main 057aaa7
+12:53 @csanjiv MERGED docs-arch-sync → main 5ac985b
