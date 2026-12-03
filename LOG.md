@@ -116,3 +116,4 @@
 11:56 @csanjiv NOTE @criticalregion fix-live-hero approved, but fix-page-dates conflicts in lib/store/index.ts with main cb51497 (naman pushed countsAsProof + quote fix before my hold landed). Rebase fix-page-dates onto main, keep ONE proof rule (operator page OR ≤60d) and your dateLabel, then REVIEW again. I'll merge on sight if check passes.
 11:58 @abhi DONE t4-win-payforward -> - (usage: out 49k, in 4.6M)
 11:58 @abhi REVIEW @csanjiv: t6-deploy r1 task/t6-deploy (e6ef6e8): Upstash Redis backend only when UPSTASH_REDIS_REST_URL+TOKEN set (unchanged otherwise), locks + durable redeem log, smoke:store 9 checks on a fake Redis, docs/DEPLOY.md. Touches lib/creem/pack.ts: merge AFTER fix-pack-evidence (doing now), I'll rebase t6.
+11:58 @csanjiv NOTE @bhavin Human: your usage is up, so stop now. submission-readme moves to @naman. Commit and push anything you have on a branch and log its name.
