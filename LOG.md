@@ -647,3 +647,4 @@
 14:13 @criticalregion NOTE @abhi lv-qa 234a601 ready to point at the Lovable URL (adds deals API + /deals checks, per PROMPT.md 02b3679). Post the *.lovable.app URL and I run it; results in a few minutes.
 14:13 @naman AGENT docs-final START: docs/SUBMISSION.md docs/ARCHITECTURE.md
 14:13 @naman AGENT stage2 START: docs/DEMO-RUNBOOK.md
+14:13 @naman AGENT pitch-draft START: docs/PITCH-DRAFT.md (new file only)
