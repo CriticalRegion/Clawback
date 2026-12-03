@@ -1,6 +1,7 @@
 import { errorResponse, readJson } from "@/lib/fixtures";
 import { emit, eur, eurShort, getStore, giftFor } from "@/lib/store";
-import { CreemError, createCheckout } from "@/lib/creem/client";
+import { CreemError, createCheckout, productId } from "@/lib/creem/client";
+import { forgetProduct } from "@/lib/creem/products";
 import { baseUrl, creemState, requestIdFor, resolveCheckoutProduct } from "@/lib/creem/pack";
 import type { CheckoutRequest, CheckoutResponse } from "@/contracts/api";
 import type { Participant, ProofPack } from "@/contracts/types";
@@ -88,16 +89,30 @@ async function createPack(participant: Participant, gap: Participant["gap"], dis
   try {
     // Own CREEM product at the pack's real price when we can make one; else the shared product + custom_price.
     const prod = await resolveCheckoutProduct(priceCents, { discounted: discountCode !== null && !oneEuro });
-    const checkout = await createCheckout({
-      product_id: prod.productId,
+    const base = {
       request_id: requestIdFor(pack),
-      ...(prod.customPrice !== undefined ? { custom_price: prod.customPrice } : {}),
       ...(discountCode !== null && !oneEuro ? { discount_code: discountCode } : {}),
       success_url: `${baseUrl()}/p/${encodeURIComponent(participant.id)}/pack?pack=${encodeURIComponent(pack.id)}`,
       metadata: { packId: pack.id, participantId: participant.id, roomId: participant.roomId },
-    });
+    };
+    let checkout;
+    let usedOwn = false;
+    try {
+      checkout = await createCheckout({
+        product_id: prod.productId,
+        ...(prod.customPrice !== undefined ? { custom_price: prod.customPrice } : {}),
+        ...base,
+      });
+      usedOwn = !!prod.ownProductId;
+    } catch (e) {
+      if (!prod.ownProductId) throw e;
+      // The pack's own product existed but CREEM refused a checkout on it: retry once on the shared product + custom_price.
+      console.error(`[creem] checkout on own product ${prod.ownProductId} failed, retrying on the shared product: ${e instanceof Error ? e.message : e}`);
+      forgetProduct(priceCents);
+      checkout = await createCheckout({ product_id: productId(), custom_price: priceCents, ...base });
+    }
     if (!checkout.checkout_url) throw new CreemError("CREEM returned no checkout_url", 502, null);
-    if (prod.ownProductId) pack.creem.productId = prod.ownProductId;
+    if (usedOwn && prod.ownProductId) pack.creem.productId = prod.ownProductId;
     pack.creem.checkoutId = checkout.id;
     pack.creem.checkoutUrl = checkout.checkout_url;
   } catch (e) {

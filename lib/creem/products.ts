@@ -39,3 +39,8 @@ export function getOrCreateProduct(priceCents: number, name = "Clawback proof pa
   cache.set(priceCents, p);
   return p;
 }
+
+/** Drop a cached product id whose checkout CREEM refused, so the next checkout re-resolves it. */
+export function forgetProduct(priceCents: number): void {
+  cache.delete(priceCents);
+}
