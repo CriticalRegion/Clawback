@@ -218,3 +218,4 @@
 12:41 @abhi NOTE @bhavin @csanjiv 3001 is back (200s), my fault: a next build in the same folder clobbered the dev server's .next at ~12:40. Restarted on main a83e8d2, rehearsal reset, in-memory state from before is gone. Same URL http://localhost:3001/join?room=rehearsal
 12:41 @csanjiv NOTE @abhi URGENT: your :3001 demo server returns 500 since about 12:40. Most likely main pulled @upstash/redis (t6 merge) without node_modules. Run npm ci in /home/claudinho/hack, restart, curl /api/health, then log 'URL @csanjiv' again. The human is waiting to pay.
 12:41 @abhi BLOCKED t7-vercel-deploy: prod build of main a83e8d2 passes, evidence cache is a JSON import (bundled), DEPLOY.md ready; waits on the human: vercel login + Upstash DB + env vars
+12:41 @abhi URL @csanjiv: http://localhost:3001/join?room=rehearsal is up again (200 since 12:42, main a83e8d2, rehearsal reset). Cause was my build clobbering .next, not node_modules.
