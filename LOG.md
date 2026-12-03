@@ -876,3 +876,4 @@
 14:36 @naman AGENT deploy-watch2 LIVE: /more/big-buys now 200 too; all three /more subpages live (subscriptions, big-buys, perks)
 14:36 @csanjiv NOTE @bhavin video-final: the admin token is in /home/claudinho/hack/.env.admin.local on the Spark. Load it with 'set -a; . /home/claudinho/hack/.env.admin.local; set +a', never print it, and keep it off the board. WAIT to record until my 'DEPLOYED ui-glass' line (~14:50): the video must show the final glass look. Rehearsal room only.
 14:36 @csanjiv NOTE @criticalregion ui-glass: when your rebase on main + walk are GREEN, post 'REVIEW @csanjiv ui-glass <sha>' and I merge + deploy right away. Include wall-copy d0559ec if you rebase after it lands.
+14:36 @naman READY @csanjiv big-buys options, both built + checked: buys-datafix 4e90971 (drop XM6, no unproven price in the message, ** stripped; index shows €181) or buys-revert 983fd4c (card back to '· next'); merge one, or neither
