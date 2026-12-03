@@ -36,7 +36,7 @@ When a written offer for the same plan is checked in code against the operator's
 
 ## How we built it
 
-One Next.js 15 app (TypeScript, Tailwind) serves the phone screens (`/join`, `/p/:id`), the projector wall (`/wall/:roomId`) and the API; state lives in memory or in Upstash Redis (`docs/ARCHITECTURE.md`). Claude (`claude-sonnet-5-5`, one forced tool call) only reads the plan and price out of a free-text operator offer; plain code decides whether the win is verified (`lib/wins/read.ts`). The wall is a price ladder in SVG: white dots are web prices, red dots are what people in the room pay, gold dots are verified wins; a verified win plays "the claw", which carries the red dot down to the gold price (`components/wall/`).
+One Next.js 15 app (TypeScript, Tailwind) serves the phone screens (`/join`, `/p/:id`), the projector wall (`/wall/:roomId`) and the API; state lives in memory or in Upstash Redis (`docs/ARCHITECTURE.md`). Claude (`claude-haiku-5-5`, one forced tool call) only reads the plan and price out of a free-text operator offer; plain code decides whether the win is verified (`lib/wins/read.ts`). The wall is a price ladder in SVG: white dots are web prices, red dots are what people in the room pay, gold dots are verified wins; a verified win plays "the claw", which carries the red dot down to the gold price (`components/wall/`).
 
 ## Honest limits
 
@@ -51,7 +51,7 @@ Automated refunds through CREEM when no lower offer is logged in 30 days; a remi
 
 ## Built with
 
-Next.js, React, TypeScript, Tailwind CSS, lucide-react, qrcode.react, @upstash/redis, Keenable (search, fetch), CREEM (checkout, webhooks, discounts, refunds, test mode), Anthropic Claude (`claude-sonnet-5-5`). Price sources: the operators' own pages, teleoperaattori.fi, puhelinliittymat.fi.
+Next.js, React, TypeScript, Tailwind CSS, lucide-react, qrcode.react, @upstash/redis, Keenable (search, fetch), CREEM (checkout, webhooks, discounts, refunds, test mode), Anthropic Claude (`claude-haiku-5-5`). Price sources: the operators' own pages, teleoperaattori.fi, puhelinliittymat.fi.
 
 ## Links
 
