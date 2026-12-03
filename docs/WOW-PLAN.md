@@ -1,0 +1,50 @@
+# X-RAY: how we make it a wow and qualify for the final
+
+Read with docs/FINAL-MASTER.md. 3 Dec 2026, ~13:00 EET. No new idea: everything below uses what we already have.
+
+## Where we stand
+Blind panel on the plan: mean 62/100 (CTO 56, infra 64, VC 60, hands-on 59, tired judge 72). Everyone kept it; nobody would remember it tomorrow yet. The two weakest feelings: "it's a comparison number" and "the CREEM part is a coupon". To qualify we must be top of an 8-team room, which means **one moment the judges repeat at dinner**.
+
+## The 5 upgrades (priority order)
+
+### 1. Prove it works: our own results from today (biggest lever)
+Before 15:00 each of us (and anyone we can message: flatmates, family) sends their operator X-RAY's proof pack through the operator's chat or email: "New customers get my exact plan for €X today (links). Please match it."
+- Open the pitch with the result: **"This morning five of us sent X-RAY's proof to our operators. Three said yes: €216 a year back, in four hours."** (use the real numbers, whatever they are; "2 of 5" is still a stark, true number).
+- Show one real chat screenshot (names blurred) as the gold dot's evidence.
+- Why it scores: business (people actually get money), demo (a real outcome, not a mock), creativity (nobody else will have results from the same day).
+
+### 2. Every judge gets their own number, including the Berlin judges
+- Finland (cached, VERIFIED): DNA Huoleton Plus 5G 400M new customers €34.99 for 12 months vs list €40.99.
+- **Add Germany, 3 plans.** Keenable today: Telekom MagentaMobil M is €49.95/month on the tariff page, and during **Magenta Black Days (18 Nov - 7 Dec 2026, i.e. right now)** new customers get unlimited for an effective €39.95 (netz-trends.de 21 Nov, golem.de 20 Nov, teltarif.de 22 Nov). A judge on Telekom sees: **"Telekom is selling your plan to new customers this week for €10 a month less. Offer ends Sunday."** Timely, true, personal.
+- Bring back the room number, honestly: **"Loyalty tax in this room: €X/year"** = the sum of the gaps of the judges who actually joined (each one their own plan). It is a live, true number that grows as phones join.
+
+### 3. Make the climax human, not a coupon
+Judge 2's phone should not say "100% off". It should say:
+> "Someone on your plan just won €6/month. Here's the exact message they sent, and DNA's reply. Their win paid for your proof."
+The CREEM mechanics stay (the win mints the single-use pack for the next person; redemptions read back), but the judge feels **a stranger's win landing in their hand**. Say the tagline right after.
+
+### 4. "Show your work" for the CTO and the infra engineer (3 seconds, big score gain)
+Tap any dot → overlay: the Keenable call, latency ("1.8 s live"), the page with the price highlighted verbatim, the date. Tap the gold seal → the CREEM webhook with "signature verified", the checkout id, the minted discount id and its redeem_count. Technical (11-14/20 today) and integration (12-14/20) are where the panel was lowest; this is the cheapest fix.
+
+### 5. The operator's own page is the hero evidence
+Lead the evidence with **the operator's own price page or PDF** (dna.fi price PDF, telekom.de tariff page), then the comparison sites. Line: **"We're not quoting a blog. We're quoting DNA."** It's the strongest proof and the hardest to argue with.
+
+## New 90 seconds
+
+| Time | Beat |
+|---|---|
+| 0-12 s | "This morning five of us sent X-RAY's proof to our operators. Three said yes: €216 a year back, in four hours." Real chat screenshot. |
+| 12-30 s | Judges scan. Each phone: "[Operator] sells your exact plan to new customers for €X less today" (FI or DE). Wall: red dots + **"Loyalty tax in this room: €X/year"** climbing. |
+| 30-42 s | One judge taps must-keeps; cheaper plans that drop EU data or add a contract fall away with the clause. DNA's own price page stays. Tap a dot: "Keenable, live 1.8 s, verbatim". |
+| 42-58 s | That judge buys their proof pack (20% of their gap) with 4111. Signed webhook: "Fee paid ✓". The pack opens with the message to send. |
+| 58-78 s | A teammate's real win from this morning seals: the red dot falls into the gold. Judge 2's phone: "Someone on your plan just won. Here's what they sent. Their win paid for your proof." Judge 2 taps; the wall: **"Proof paid forward: 0 → 1"**. |
+| 78-90 s | "One person gets a better price. The next person walks in with proof." |
+
+## Cut to make room
+Beam and shatter animations (unless solid by 15:30), the Yle line (moves to Q&A as backup), the refund guarantee on stage (Q&A only), any third screen.
+
+## Who does what extra
+- Everyone, now: send the proof to your own operator; screenshot replies; count.
+- Keenable owner: add 3 German plans (Telekom MagentaMobil M, Vodafone GigaMobil M, O2 Mobile M) to the cache, operator page first.
+- CREEM owner: expose the webhook/discount data for the "show your work" overlay.
+- UI owner: room loyalty-tax number, tap-to-inspect overlay, the gift screen copy.
