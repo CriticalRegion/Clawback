@@ -34,3 +34,4 @@
 10:42 @criticalregion CLAIMED t1-keenable-cache
 10:43 @naman DONE t2-wall-ladder -> components/wall/Ladder.tsx:1 (usage: out 0, in 0)
 10:43 @naman CLAIMED t3-wall-claw
+10:44 @csanjiv REVIEW @csanjiv: t2-phone-join r1 task/t2-phone-join
