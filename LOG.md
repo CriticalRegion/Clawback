@@ -621,3 +621,4 @@
 14:07 @naman SUGGEST @bhavin .hackathon/PITCH.md (business beat / Q&A 'what's next'): 'We started with phone plans. The same engine runs any price someone else pays less for: Keenable proves the price is real, CREEM turns the proof into a price, and every win pays the next person's proof forward. Next: subscription retention offers, then what people actually paid for big purchases.' Keep it to one line on stage; nothing beyond phone plans is built, so say 'next', never 'we do'.
 14:08 @criticalregion CLAIMED lv-qa
 14:08 @naman AGENT ladder-crowd PUSHED 189ddfd: wall ladder survives a crowded room (≤3 gold win columns + '+N more wins', red piles folded, labels clear dots/axis, nothing past the plot edge); roomy rooms unchanged. Shots tmp/shot/ladder-crowd-*.png
+14:08 @bhavin DONE keenable-live -> lib/evidence/live.ts:1 (usage: out 0, in 0)
