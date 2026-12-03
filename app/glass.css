@@ -1,4 +1,4 @@
-/* "Glass" theme: charcoal, frosted cards, large radii, one orange accent (the team's smart-home reference).
+/* "Glass" theme: charcoal, frosted cards, large radii, an orange action pill; red (--you) and gold (--win) carry meaning (the team's smart-home reference).
    A pure override layer on top of globals.css: delete the import in app/layout.tsx to get the black board back.
    No data, copy or layout logic lives here. */
 
@@ -209,7 +209,7 @@ main.grid.h-screen > section.col-span-2 > div.grid > div.flex-col:last-child::af
   background-size: 52%;
 }
 main.grid.h-screen > section.col-span-2 > div.grid > div.grid > div.flex-col:nth-child(1)::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6b2c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4f3f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E");
 }
 main.grid.h-screen > section.col-span-2 > div.grid > div.grid > div.flex-col:nth-child(2)::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc457' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7v6h6'/%3E%3Cpath d='M21 17a9 9 0 0 0-15-6.7L3 13'/%3E%3C/svg%3E");
@@ -317,4 +317,19 @@ section[aria-labelledby="proof-h"] a span.items-baseline {
 main button.rounded-control.text-left,
 main button.border-line.rounded-control.text-left {
   border-radius: 22px;
+}
+
+/* No orphaned last words: balanced headings, pretty paragraphs. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+/* Narrow phones: give the pill label room so "€0" / prices never drop to a line of their own. */
+@media (max-width: 380px) {
+  main .bg-text.text-ink.w-full {
+    padding-left: 56px;
+    padding-right: 16px;
+  }
 }

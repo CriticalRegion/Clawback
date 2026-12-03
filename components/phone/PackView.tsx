@@ -464,19 +464,19 @@ export default function PackView({ participantId, packId }: { participantId: str
       <ProofList sources={c.sources} operatorName={operatorName} />
 
       <section aria-labelledby="msg-h" className="mt-8">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 id="msg-h" className="text-body font-medium text-text">
+        <div className="flex items-center justify-between gap-2">
+          <h2 id="msg-h" className="shrink-0 whitespace-nowrap text-body font-medium text-text">
             The message
           </h2>
           {c.scriptLocal && (
-            <div role="group" aria-label="Message language" className="flex gap-1 text-small">
+            <div role="group" aria-label="Message language" className="flex shrink-0 gap-0.5 text-small">
               {([["Suomeksi", false], ["In English", true]] as const).map(([name, en]) => (
                 <button
                   key={name}
                   type="button"
                   aria-pressed={english === en}
                   onClick={() => setEnglish(en)}
-                  className={`min-h-10 rounded-control px-3 ${english === en ? "bg-surface text-text" : "text-text-2"}`}
+                  className={`min-h-11 whitespace-nowrap rounded-control px-2.5 ${english === en ? "bg-surface text-text" : "text-text-2"}`}
                 >
                   {name}
                 </button>
