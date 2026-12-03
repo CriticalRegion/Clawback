@@ -1,20 +1,30 @@
-// In-memory Store (contracts/api.ts `Store`). Module-level state held on globalThis so it survives Next HMR
-// and is shared by every route handler in the same server process.
+// Store (contracts/api.ts `Store`) plus the room helpers the routes share.
+// In-memory, held on globalThis so it survives Next HMR and is shared by every route handler in one server process.
 //
 // TODO(upstash): when UPSTASH_REDIS_REST_URL is set (Vercel, serverless: no shared memory between invocations),
-// return a Redis-backed Store from `getStore()` instead. Same interface; keep one JSON blob per room
-// (key `room:<id>`) plus `participant:<id>`, `pack:<id>`, `win:<id>`. No dependency is added yet.
+// return a Redis-backed Store from `getStore()` instead. Same interface; one JSON blob per room
+// (key `room:<id>`) plus `participant:<id>`, `pack:<id>`, `win:<id>`. Not built yet: run one Node server for the demo.
 import type { Store } from "@/contracts/api";
 import type {
-  Dot, Participant, PayForward, PlanKey, ProofPack, RoomEvent, RoomState, Win,
+  Dot, Gift, OperatorId, Participant, PayForward, PlanKey, PlanOption, PriceSource, ProofPack, RoomEvent, RoomState, Win,
 } from "@/contracts/types";
-import { fixtures } from "@/lib/fixtures";
+import { computeGap, getSources, listPlans } from "@/lib/evidence";
 
 /** Rooms that exist. `demo` is the stage; `rehearsal` is for tests. Anything else is a 404 at the route. */
 export const ROOM_IDS = ["demo", "rehearsal"] as const;
 export const isValidRoom = (id: string): boolean => (ROOM_IDS as readonly string[]).includes(id);
 
 const MAX_EVENTS = 50;
+
+export const OPERATOR_NAMES: Record<OperatorId, string> = {
+  dna: "DNA", elisa: "Elisa", telia: "Telia", telekom: "Telekom", vodafone: "Vodafone", o2: "O2",
+};
+export const operatorName = (planKey: PlanKey): string =>
+  OPERATOR_NAMES[planKey.split(":")[1] as OperatorId] ?? "your operator";
+
+/** €40.99 for prices; €72 when whole euros (totals), else €72.50. */
+export const eur = (cents: number): string => `€${(cents / 100).toFixed(2)}`;
+export const eurShort = (cents: number): string => (cents % 100 === 0 ? `€${cents / 100}` : eur(cents));
 
 interface RoomData {
   participants: Map<string, Participant>;
@@ -28,7 +38,7 @@ interface Db {
   packs: Map<string, ProofPack>;
 }
 
-const g = globalThis as unknown as { __clawbackDb?: Db };
+const g = globalThis as unknown as { __clawbackDb?: Db; __clawbackStore?: MemoryStore };
 const db: Db = (g.__clawbackDb ??= { rooms: new Map(), packs: new Map() });
 
 function room(roomId: string): RoomData {
@@ -42,36 +52,72 @@ function room(roomId: string): RoomData {
 
 const evId = (n: number) => `ev_${String(n).padStart(4, "0")}`;
 
+/** "dna.fi · 3 Dec" (year added when not this year); undated pages say so. */
+function webDotLabel(s: PriceSource): string {
+  if (!s.publishedAt) return `${s.host} · date not stated`;
+  const d = new Date(s.publishedAt);
+  const sameYear = d.getUTCFullYear() === new Date().getUTCFullYear();
+  const date = d.toLocaleDateString("en-GB", {
+    day: "numeric", month: "short", ...(sameYear ? {} : { year: "numeric" }), timeZone: "Europe/Helsinki",
+  });
+  return `${s.host} · ${date}`;
+}
+
+async function findPlan(planKey: PlanKey): Promise<PlanOption | null> {
+  return (await listPlans()).find((p) => p.planKey === planKey) ?? null;
+}
+
+export async function typicalPlan(country: "FI" | "DE" = "FI"): Promise<PlanOption | null> {
+  return (await listPlans(country)).find((p) => p.typical) ?? null;
+}
+
+export interface RoomStateOptions {
+  /** ?plan= : the plan the ladder shows. Ignored when unknown. */
+  plan?: string | null;
+  /** ?since=<eventId> : only events after this id. */
+  since?: string | null;
+}
+
 class MemoryStore implements Store {
-  async getRoom(roomId: string): Promise<RoomState> {
+  async getRoom(roomId: string, opts: RoomStateOptions = {}): Promise<RoomState> {
     const r = room(roomId);
-    const base = fixtures.roomEmpty(); // the empty-room shape: plan + the web dots from cached evidence
-    const participants = [...r.participants.values()];
+    const participants = [...r.participants.values()].sort((a, b) => a.joinedAt.localeCompare(b.joinedAt));
     const wins = [...r.wins.values()];
-    const first = participants[0];
+    const verified = wins.filter((w) => w.verified);
 
-    const focusPlanKey = first?.planKey ?? base.focusPlanKey;
-    // One cached plan today (DNA 400M); TODO: look up the joiner's plan from the evidence cache once it has several.
-    const plan = base.plan;
+    const requested = opts.plan ? await findPlan(opts.plan) : null;
+    const focusPlanKey = requested?.planKey ?? participants[0]?.planKey ?? (await typicalPlan("FI"))?.planKey ?? "";
+    const plan = requested ?? (focusPlanKey ? await findPlan(focusPlanKey) : null);
 
-    const dots: Dot[] = base.dots.filter((d) => d.kind === "web");
-    for (const p of participants) {
+    const dots: Dot[] = [];
+    for (const s of focusPlanKey ? await getSources(focusPlanKey) : []) {
+      if (s.terms.campaignPriceCents === null) continue;
+      dots.push({
+        id: `d_${s.id}`, kind: "web", priceCents: s.terms.campaignPriceCents, label: webDotLabel(s),
+        sourceId: s.id, participantId: null, winId: null,
+      });
+    }
+    for (const p of participants.filter((x) => x.planKey === focusPlanKey)) {
       dots.push({
         id: `d_${p.id}`, kind: "you", priceCents: p.youPayCents, label: p.label,
         sourceId: null, participantId: p.id, winId: null,
       });
     }
-    for (const w of wins.filter((x) => x.verified)) {
+    for (const w of verified.filter((x) => x.planKey === focusPlanKey)) {
       dots.push({
         id: `d_${w.id}`, kind: "win", priceCents: w.newPriceCents, label: w.label,
         sourceId: w.matchedSourceId, participantId: null, winId: w.id,
       });
     }
 
-    const monthsFor = (planKey: PlanKey) =>
-      participants.find((p) => p.planKey === planKey)?.gap.months ?? 12;
+    // Campaign months per plan from the evidence (computeGap is pure over the cached sources).
+    const months = new Map<PlanKey, number>();
+    for (const w of verified) {
+      if (!months.has(w.planKey)) months.set(w.planKey, (await computeGap(w.planKey, w.newPriceCents)).months || 12);
+    }
 
-    return {
+    const events = opts.since ? r.events.filter((e) => e.id > opts.since!) : r.events;
+    return structuredClone({
       roomId,
       focusPlanKey,
       plan,
@@ -79,13 +125,13 @@ class MemoryStore implements Store {
       participants,
       counters: {
         loyaltyTaxYearCents: participants.reduce((s, p) => s + p.gap.monthlyGapCents * 12, 0),
-        clawedBackCents: wins.filter((w) => w.verified).reduce((s, w) => s + w.savedCentsPerMonth * monthsFor(w.planKey), 0),
+        clawedBackCents: verified.reduce((s, w) => s + w.savedCentsPerMonth * (months.get(w.planKey) ?? 12), 0),
         paidForwardCount: wins.reduce((s, w) => s + (w.payForward?.redeemCount ?? 0), 0),
       },
-      events: r.events.slice(-MAX_EVENTS),
+      events: events.slice(-MAX_EVENTS),
       lastEventId: r.events.length ? r.events[r.events.length - 1].id : null,
       serverTime: new Date().toISOString(),
-    };
+    });
   }
 
   async saveParticipant(p: Participant): Promise<void> {
@@ -98,6 +144,10 @@ class MemoryStore implements Store {
       if (p) return structuredClone(p);
     }
     return null;
+  }
+
+  async countParticipants(roomId: string): Promise<number> {
+    return room(roomId).participants.size;
   }
 
   async savePack(p: ProofPack): Promise<void> {
@@ -113,14 +163,29 @@ class MemoryStore implements Store {
     room(w.roomId).wins.set(w.id, structuredClone(w));
   }
 
-  async latestPayForward(planKey: PlanKey): Promise<PayForward | null> {
-    let latest: PayForward | null = null;
+  async getWin(id: string): Promise<Win | null> {
     for (const r of db.rooms.values()) {
+      const w = r.wins.get(id);
+      if (w) return structuredClone(w);
+    }
+    return null;
+  }
+
+  /** The newest win carrying a pay-forward for this plan (optionally only in one room). */
+  async latestPayForwardWin(planKey: PlanKey, roomId?: string): Promise<Win | null> {
+    let latest: Win | null = null;
+    const rooms = roomId ? [room(roomId)] : [...db.rooms.values()];
+    for (const r of rooms) {
       for (const w of r.wins.values()) {
-        if (w.payForward && w.payForward.planKey === planKey) latest = w.payForward; // Map keeps insertion order
+        if (w.payForward?.planKey !== planKey) continue;
+        if (!latest || w.evidence.receivedAt >= latest.evidence.receivedAt) latest = w;
       }
     }
     return latest ? structuredClone(latest) : null;
+  }
+
+  async latestPayForward(planKey: PlanKey, roomId?: string): Promise<PayForward | null> {
+    return (await this.latestPayForwardWin(planKey, roomId))?.payForward ?? null;
   }
 
   async emit(e: Omit<RoomEvent, "id" | "at">): Promise<RoomEvent> {
@@ -128,7 +193,7 @@ class MemoryStore implements Store {
     r.seq += 1;
     const ev: RoomEvent = { ...e, id: evId(r.seq), at: new Date().toISOString() };
     r.events.push(ev);
-    if (r.events.length > 200) r.events.splice(0, r.events.length - 200); // ids stay monotonic; cap memory
+    if (r.events.length > MAX_EVENTS) r.events.splice(0, r.events.length - MAX_EVENTS); // ids stay monotonic
     return structuredClone(ev);
   }
 
@@ -140,9 +205,35 @@ class MemoryStore implements Store {
   }
 }
 
-const g2 = globalThis as unknown as { __clawbackStore?: Store };
+export type AppStore = MemoryStore;
 
-/** The one Store instance. TODO(upstash): pick the Redis store here when UPSTASH_REDIS_REST_URL is set. */
-export function getStore(): Store {
-  return (g2.__clawbackStore ??= new MemoryStore());
+/** The one Store instance (contracts `Store` plus helpers: getWin, latestPayForwardWin, countParticipants). */
+export function getStore(): AppStore {
+  return (g.__clawbackStore ??= new MemoryStore());
+}
+
+// Convenience re-exports for other routes (packs, wins, creem webhook).
+export const savePack = (p: ProofPack) => getStore().savePack(p);
+export const getPack = (id: string) => getStore().getPack(id);
+export const saveWin = (w: Win) => getStore().saveWin(w);
+export const getWin = (id: string) => getStore().getWin(id);
+export const saveParticipant = (p: Participant) => getStore().saveParticipant(p);
+export const getParticipant = (id: string) => getStore().getParticipant(id);
+export const latestPayForward = (planKey: PlanKey, roomId?: string) => getStore().latestPayForward(planKey, roomId);
+export const emit = (e: Omit<RoomEvent, "id" | "at">) => getStore().emit(e);
+
+/** A pay-forward waiting on this plan in this room: unredeemed and unexpired. Null otherwise. */
+export async function giftFor(roomId: string, planKey: PlanKey): Promise<Gift | null> {
+  const win = await getStore().latestPayForwardWin(planKey, roomId);
+  const pf = win?.payForward;
+  if (!win || !pf || pf.redeemCount > 0 || Date.parse(pf.expiresAt) < Date.now()) return null;
+  const reply = win.evidence.text.trim().replace(/\s+/g, " ");
+  const quote = reply.length > 220 ? `${reply.slice(0, 217)}…` : reply;
+  return {
+    available: true,
+    planKey,
+    headline: `Someone on your plan just won ${eurShort(win.savedCentsPerMonth)}/month. Their win paid for your proof.`,
+    winSummary: `They sent ${operatorName(planKey)} the proof. ${operatorName(planKey)} replied: "${quote}"`,
+    code: pf.code,
+  };
 }
