@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { MustKeepRequest, MustKeepResponse } from "@/contracts/api";
 import type { MustKeepId, OfferCheck } from "@/contracts/types";
 import { hostLang, operatorLang } from "@/components/phone/lang";
+import { UNTRANSLATED, glossClause } from "@/lib/evidence/english";
 import { OPERATOR_NAMES, Translation, formatEur } from "@/components/phone/GapCard";
 
 const CHIPS: { id: MustKeepId; label: string }[] = [
@@ -12,6 +13,12 @@ const CHIPS: { id: MustKeepId; label: string }[] = [
 ];
 
 type Result = { status: "idle" } | { status: "loading" } | { status: "error" } | { status: "ok"; data: MustKeepResponse };
+
+/** English for one quoted clause (our fixed gloss list); none when it would repeat the quote or still has Finnish. */
+function englishFor(text: string): string | null {
+  const g = glossClause(text);
+  return g && g.toLowerCase() !== text.trim().toLowerCase() && !UNTRANSLATED.test(g) ? g : null;
+}
 
 function OfferRow({ offer }: { offer: OfferCheck }) {
   const dropped = !offer.kept;
@@ -40,14 +47,18 @@ function OfferRow({ offer }: { offer: OfferCheck }) {
               {offer.failed.quotes.map((q, i) => (
                 <span key={i} className="block">
                   {q.host}{" "}
-                  <span lang={hostLang(q.host)}>
+                  <span lang={hostLang(q.host)} className="text-text-2">
                     &ldquo;{q.text}&rdquo;
                   </span>
+                  <Translation text={englishFor(q.text)} />
                 </span>
               ))}
             </p>
           )}
-          <Translation text={(offer.failed as { english?: string }).english ?? null} className="mt-0.5" />
+          {/* No quotes listed (e.g. "not stated"): the whole clause's English, if it says more than the reason. */}
+          {!offer.failed.quotes?.length && offer.failed.english && offer.failed.english !== offer.failed.reason && (
+            <Translation text={offer.failed.english} className="mt-0.5" />
+          )}
         </>
       ) : (
         <p className="mt-1 text-meta text-text-2">Keeps what you need</p>
