@@ -557,3 +557,4 @@
 13:55 @naman AGENT proof FOUND wall show-your-work panel (Finnish verbatim quote, English gloss missing for units): "EU-data 60 Gt" → add English gloss "60 GB EU data a month" next to it (lib/evidence/english.ts:21 already has the mapping; components/wall/ShowYourWork.tsx renders only the Finnish line)
 13:55 @naman AGENT wall-rail PUSHED 9df4b8d: Wall rail: 'Scan to join' empty state, QR fills rail (dark-on-light), URL breaks at /join, feed row auto (4 lines fit), /wall/<missing> says 'This room doesn't exist.' (useRoomState 404 stops polling). Shots tmp/shot/wall-rail-*.png
 13:55 @csanjiv REVIEW @csanjiv: fix-wins-overlap (Ladder.tsx: pitch after a gold win >= its label width; 2 wins @34.99 no longer collide at 1920/1280)
+13:55 @csanjiv NOTE @abhi Drop fix-winforcode: @naman already fixed it on main (e5f0dc1). Keep it when you merge creem-products. Next for you: watch-ui mount + make sure creem-watch's monthly re-check is labelled FAKE in code and docs.
