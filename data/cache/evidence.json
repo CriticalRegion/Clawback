@@ -1,0 +1,1286 @@
+{
+ "refreshedAt": "2026-12-03T10:51:19.905Z",
+ "sources": [
+  {
+   "id": "src_dna_dna_huoleton-plus-20m",
+   "planKey": "FI:dna:huoleton-plus-20m",
+   "operatorId": "dna",
+   "host": "dna.fi",
+   "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe",
+   "title": "Puhelinliittymät - Edulliset liittymät netistä | DNA",
+   "publishedAt": "2025-06-16T05:23:00Z",
+   "fetchedAt": "2026-12-03T10:50:42.902Z",
+   "isOperatorOwn": true,
+   "terms": {
+    "planName": "Huoleton Plus 20M",
+    "campaignPriceCents": 2699,
+    "campaignMonths": 12,
+    "priceAfterCents": 3099,
+    "bindingMonths": 0,
+    "euDataGb": 50,
+    "speedMbps": 20
+   },
+   "verbatim": {
+    "speedMbps": "Netin maksiminopeus 20 Mbit/s",
+    "euDataGb": "EU Data 50 Gt/kk",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignPriceCents": "26,99 €/kk/12 kk",
+    "campaignMonths": "26,99 €/kk/12 kk",
+    "priceAfterCents": "Jatkossa 30,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_dna_dna_huoleton-plus-5g-400m",
+   "planKey": "FI:dna:huoleton-plus-5g-400m",
+   "operatorId": "dna",
+   "host": "dna.fi",
+   "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe",
+   "title": "Puhelinliittymät - Edulliset liittymät netistä | DNA",
+   "publishedAt": "2025-06-16T05:23:00Z",
+   "fetchedAt": "2026-12-03T10:50:42.902Z",
+   "isOperatorOwn": true,
+   "terms": {
+    "planName": "Huoleton Plus 5G 400M",
+    "campaignPriceCents": 3499,
+    "campaignMonths": 12,
+    "priceAfterCents": 4099,
+    "bindingMonths": 0,
+    "euDataGb": 66,
+    "speedMbps": 400
+   },
+   "verbatim": {
+    "speedMbps": "Netin maksiminopeus 400 Mbit/s",
+    "euDataGb": "EU Data 66 Gt/kk",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignPriceCents": "34,99 €/kk/12 kk",
+    "campaignMonths": "34,99 €/kk/12 kk",
+    "priceAfterCents": "Jatkossa 40,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_dna_dna_huoleton-plus-mini",
+   "planKey": "FI:dna:huoleton-plus-mini",
+   "operatorId": "dna",
+   "host": "dna.fi",
+   "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe",
+   "title": "Puhelinliittymät - Edulliset liittymät netistä | DNA",
+   "publishedAt": "2025-06-16T05:23:00Z",
+   "fetchedAt": "2026-12-03T10:50:42.902Z",
+   "isOperatorOwn": true,
+   "terms": {
+    "planName": "Huoleton Plus Mini",
+    "campaignPriceCents": null,
+    "campaignMonths": null,
+    "priceAfterCents": 1999,
+    "bindingMonths": 0,
+    "euDataGb": 32,
+    "speedMbps": 10
+   },
+   "verbatim": {
+    "speedMbps": "Netin maksiminopeus 10 Mbit/s",
+    "euDataGb": "EU Data 32 Gt/kk",
+    "bindingMonths": "Ei määräaikaa",
+    "priceAfterCents": "\n19,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_dna_dna_huoleton-plus-5g-600m",
+   "planKey": "FI:dna:huoleton-plus-5g-600m",
+   "operatorId": "dna",
+   "host": "dna.fi",
+   "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe",
+   "title": "Puhelinliittymät - Edulliset liittymät netistä | DNA",
+   "publishedAt": "2025-06-16T05:23:00Z",
+   "fetchedAt": "2026-12-03T10:50:42.902Z",
+   "isOperatorOwn": true,
+   "terms": {
+    "planName": "Huoleton Plus 5G 600M",
+    "campaignPriceCents": 3899,
+    "campaignMonths": 12,
+    "priceAfterCents": 4599,
+    "bindingMonths": 0,
+    "euDataGb": 74,
+    "speedMbps": 600
+   },
+   "verbatim": {
+    "speedMbps": "Netin maksiminopeus 600 Mbit/s",
+    "euDataGb": "EU Data 74 Gt/kk",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignPriceCents": "38,99 €/kk/12 kk",
+    "campaignMonths": "38,99 €/kk/12 kk",
+    "priceAfterCents": "Jatkossa 45,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_dna_dna_huoleton-plus-5g-1000m",
+   "planKey": "FI:dna:huoleton-plus-5g-1000m",
+   "operatorId": "dna",
+   "host": "dna.fi",
+   "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe",
+   "title": "Puhelinliittymät - Edulliset liittymät netistä | DNA",
+   "publishedAt": "2025-06-16T05:23:00Z",
+   "fetchedAt": "2026-12-03T10:50:42.902Z",
+   "isOperatorOwn": true,
+   "terms": {
+    "planName": "Huoleton Plus 5G 1000M",
+    "campaignPriceCents": 4899,
+    "campaignMonths": 12,
+    "priceAfterCents": 5099,
+    "bindingMonths": 0,
+    "euDataGb": 82,
+    "speedMbps": 1000
+   },
+   "verbatim": {
+    "speedMbps": "Netin maksiminopeus 1000 Mbit/s",
+    "euDataGb": "EU Data 82 Gt/kk",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignPriceCents": "48,99 €/kk/12 kk",
+    "campaignMonths": "48,99 €/kk/12 kk",
+    "priceAfterCents": "Jatkossa 50,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_dna_huoleton-plus-mini",
+   "planKey": "FI:dna:huoleton-plus-mini",
+   "operatorId": "dna",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton Plus Mini",
+    "campaignPriceCents": null,
+    "campaignMonths": null,
+    "priceAfterCents": 1999,
+    "bindingMonths": 0,
+    "euDataGb": 29,
+    "speedMbps": 10
+   },
+   "verbatim": {
+    "speedMbps": "**10** Mbit/s",
+    "euDataGb": "EU-data 29 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "priceAfterCents": "| Kuukausimaksu | 19,99 €/kk |"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_elisa_mini-10m",
+   "planKey": "FI:elisa:mini-10m",
+   "operatorId": "elisa",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Mini 10M Liittymäturva",
+    "campaignPriceCents": null,
+    "campaignMonths": null,
+    "priceAfterCents": 2099,
+    "bindingMonths": 0,
+    "euDataGb": 32,
+    "speedMbps": 10
+   },
+   "verbatim": {
+    "speedMbps": "**10** Mbit/s",
+    "euDataGb": "EU-data 32 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "priceAfterCents": "| Kuukausimaksu | 20,99 €/kk |"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_telia_saasto-4g-20m",
+   "planKey": "FI:telia:saasto-4g-20m",
+   "operatorId": "telia",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Säästö 4G 20M",
+    "campaignPriceCents": null,
+    "campaignMonths": null,
+    "priceAfterCents": 2199,
+    "bindingMonths": 0,
+    "euDataGb": 34,
+    "speedMbps": 20
+   },
+   "verbatim": {
+    "speedMbps": "**20** Mbit/s",
+    "euDataGb": "EU-data 34 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "priceAfterCents": "| Kuukausimaksu | 21,99 €/kk |"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_telia_rehti-4g-50m",
+   "planKey": "FI:telia:rehti-4g-50m",
+   "operatorId": "telia",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Rehti 4G 50M",
+    "campaignPriceCents": 2799,
+    "campaignMonths": 12,
+    "priceAfterCents": 2999,
+    "bindingMonths": 0,
+    "euDataGb": 48,
+    "speedMbps": 50
+   },
+   "verbatim": {
+    "speedMbps": "**50** Mbit/s",
+    "euDataGb": "EU-data 48 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignMonths": "Ensimmäiset 12 kk 27,99 €/kk, sitten 29,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk 27,99 €/kk, sitten 29,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 12 kk 27,99 €/kk, sitten 29,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_dna_huoleton-plus-20m",
+   "planKey": "FI:dna:huoleton-plus-20m",
+   "operatorId": "dna",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton Plus 20M",
+    "campaignPriceCents": 2699,
+    "campaignMonths": 12,
+    "priceAfterCents": 3099,
+    "bindingMonths": 0,
+    "euDataGb": 45,
+    "speedMbps": 20
+   },
+   "verbatim": {
+    "speedMbps": "**20** Mbit/s",
+    "euDataGb": "EU-data 45 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignMonths": "Ensimmäiset 12 kk 26,99 €/kk, sitten 30,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk 26,99 €/kk, sitten 30,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 12 kk 26,99 €/kk, sitten 30,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_elisa_huoleton-20m",
+   "planKey": "FI:elisa:huoleton-20m",
+   "operatorId": "elisa",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton 20M Liittymäturva",
+    "campaignPriceCents": 2799,
+    "campaignMonths": 12,
+    "priceAfterCents": 3099,
+    "bindingMonths": 0,
+    "euDataGb": 45,
+    "speedMbps": 20
+   },
+   "verbatim": {
+    "speedMbps": "**20** Mbit/s",
+    "euDataGb": "EU-data 45 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignMonths": "Ensimmäiset 12 kk 27,99 €/kk, sitten 30,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk 27,99 €/kk, sitten 30,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 12 kk 27,99 €/kk, sitten 30,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_telia_rehti-4g-150m",
+   "planKey": "FI:telia:rehti-4g-150m",
+   "operatorId": "telia",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Rehti 4G 150M",
+    "campaignPriceCents": null,
+    "campaignMonths": null,
+    "priceAfterCents": 3299,
+    "bindingMonths": 0,
+    "euDataGb": 53,
+    "speedMbps": 150
+   },
+   "verbatim": {
+    "speedMbps": "**150** Mbit/s",
+    "euDataGb": "EU-data 53 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "priceAfterCents": "| Kuukausimaksu | 32,99 €/kk |"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_elisa_huoleton-150m",
+   "planKey": "FI:elisa:huoleton-150m",
+   "operatorId": "elisa",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton 150M Liittymäturva",
+    "campaignPriceCents": 3399,
+    "campaignMonths": 12,
+    "priceAfterCents": 3599,
+    "bindingMonths": 0,
+    "euDataGb": 53,
+    "speedMbps": 150
+   },
+   "verbatim": {
+    "speedMbps": "**150** Mbit/s",
+    "euDataGb": "EU-data 53 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignMonths": "Ensimmäiset 12 kk 33,99 €/kk, sitten 35,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk 33,99 €/kk, sitten 35,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 12 kk 33,99 €/kk, sitten 35,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_telia_rehti-5g-400m",
+   "planKey": "FI:telia:rehti-5g-400m",
+   "operatorId": "telia",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Rehti 5G 400M",
+    "campaignPriceCents": 3499,
+    "campaignMonths": 12,
+    "priceAfterCents": 3899,
+    "bindingMonths": 12,
+    "euDataGb": 63,
+    "speedMbps": 400
+   },
+   "verbatim": {
+    "speedMbps": "**400** Mbit/s",
+    "euDataGb": "EU-data 63 Gt",
+    "bindingMonths": "12 kk määräaika",
+    "campaignMonths": "Ensimmäiset 12 kk 34,99 €/kk, sitten 38,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk 34,99 €/kk, sitten 38,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 12 kk 34,99 €/kk, sitten 38,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_dna_huoleton-plus-5g-400m",
+   "planKey": "FI:dna:huoleton-plus-5g-400m",
+   "operatorId": "dna",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton Plus 5G 400M",
+    "campaignPriceCents": 3499,
+    "campaignMonths": 12,
+    "priceAfterCents": 4099,
+    "bindingMonths": 0,
+    "euDataGb": 60,
+    "speedMbps": 400
+   },
+   "verbatim": {
+    "speedMbps": "**400** Mbit/s",
+    "euDataGb": "EU-data 60 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignMonths": "Ensimmäiset 12 kk 34,99 €/kk, sitten 40,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk 34,99 €/kk, sitten 40,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 12 kk 34,99 €/kk, sitten 40,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_elisa_5g-plus-400m",
+   "planKey": "FI:elisa:5g-plus-400m",
+   "operatorId": "elisa",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton 5G+ 400M Liittymäturva",
+    "campaignPriceCents": 3499,
+    "campaignMonths": 24,
+    "priceAfterCents": 4299,
+    "bindingMonths": 0,
+    "euDataGb": 63,
+    "speedMbps": 400
+   },
+   "verbatim": {
+    "speedMbps": "**400** Mbit/s",
+    "euDataGb": "EU-data 63 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignMonths": "Ensimmäiset 24 kk 34,99 €/kk, sitten 42,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 24 kk 34,99 €/kk, sitten 42,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 24 kk 34,99 €/kk, sitten 42,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_telia_rehti-5g-600m",
+   "planKey": "FI:telia:rehti-5g-600m",
+   "operatorId": "telia",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Rehti 5G 600M",
+    "campaignPriceCents": 3899,
+    "campaignMonths": 12,
+    "priceAfterCents": 4499,
+    "bindingMonths": 12,
+    "euDataGb": 72,
+    "speedMbps": 600
+   },
+   "verbatim": {
+    "speedMbps": "**600** Mbit/s",
+    "euDataGb": "EU-data 72 Gt",
+    "bindingMonths": "12 kk määräaika",
+    "campaignMonths": "Ensimmäiset 12 kk 38,99 €/kk, sitten 44,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk 38,99 €/kk, sitten 44,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 12 kk 38,99 €/kk, sitten 44,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_dna_huoleton-plus-5g-600m",
+   "planKey": "FI:dna:huoleton-plus-5g-600m",
+   "operatorId": "dna",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton Plus 5G 600M",
+    "campaignPriceCents": 3899,
+    "campaignMonths": 12,
+    "priceAfterCents": 4599,
+    "bindingMonths": 0,
+    "euDataGb": 67,
+    "speedMbps": 600
+   },
+   "verbatim": {
+    "speedMbps": "**600** Mbit/s",
+    "euDataGb": "EU-data 67 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignMonths": "Ensimmäiset 12 kk 38,99 €/kk, sitten 45,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk 38,99 €/kk, sitten 45,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 12 kk 38,99 €/kk, sitten 45,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_elisa_huoleton-5g-plus-600m",
+   "planKey": "FI:elisa:huoleton-5g-plus-600m",
+   "operatorId": "elisa",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton 5G+ 600M Liittymäturva",
+    "campaignPriceCents": 3899,
+    "campaignMonths": 24,
+    "priceAfterCents": 4599,
+    "bindingMonths": 0,
+    "euDataGb": 67,
+    "speedMbps": 600
+   },
+   "verbatim": {
+    "speedMbps": "**600** Mbit/s",
+    "euDataGb": "EU-data 67 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignMonths": "Ensimmäiset 24 kk 38,99 €/kk, sitten 45,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 24 kk 38,99 €/kk, sitten 45,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 24 kk 38,99 €/kk, sitten 45,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_telia_rehti-5g-1000m",
+   "planKey": "FI:telia:rehti-5g-1000m",
+   "operatorId": "telia",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Rehti 5G 1000M",
+    "campaignPriceCents": 4899,
+    "campaignMonths": 12,
+    "priceAfterCents": 4999,
+    "bindingMonths": 12,
+    "euDataGb": 80,
+    "speedMbps": 1000
+   },
+   "verbatim": {
+    "speedMbps": "**1000** Mbit/s",
+    "euDataGb": "EU-data 80 Gt",
+    "bindingMonths": "12 kk määräaika",
+    "campaignMonths": "Ensimmäiset 12 kk 48,99 €/kk, sitten 49,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk 48,99 €/kk, sitten 49,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 12 kk 48,99 €/kk, sitten 49,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_dna_huoleton-plus-5g-1000m",
+   "planKey": "FI:dna:huoleton-plus-5g-1000m",
+   "operatorId": "dna",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton Plus 5G 1000M",
+    "campaignPriceCents": 4899,
+    "campaignMonths": 12,
+    "priceAfterCents": 5099,
+    "bindingMonths": 0,
+    "euDataGb": 74,
+    "speedMbps": 1000
+   },
+   "verbatim": {
+    "speedMbps": "**1000** Mbit/s",
+    "euDataGb": "EU-data 74 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignMonths": "Ensimmäiset 12 kk 48,99 €/kk, sitten 50,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk 48,99 €/kk, sitten 50,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 12 kk 48,99 €/kk, sitten 50,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_elisa_huoleton-5g-plus-1000m",
+   "planKey": "FI:elisa:huoleton-5g-plus-1000m",
+   "operatorId": "elisa",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton 5G+ 1000M Liittymäturva",
+    "campaignPriceCents": 5099,
+    "campaignMonths": 24,
+    "priceAfterCents": 5399,
+    "bindingMonths": 0,
+    "euDataGb": 79,
+    "speedMbps": 1000
+   },
+   "verbatim": {
+    "speedMbps": "**1000** Mbit/s",
+    "euDataGb": "EU-data 79 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "campaignMonths": "Ensimmäiset 24 kk 50,99 €/kk, sitten 53,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 24 kk 50,99 €/kk, sitten 53,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 24 kk 50,99 €/kk, sitten 53,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_telia_rehti-premium",
+   "planKey": "FI:telia:rehti-premium",
+   "operatorId": "telia",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Rehti Premium",
+    "campaignPriceCents": 5899,
+    "campaignMonths": 12,
+    "priceAfterCents": 5999,
+    "bindingMonths": 12,
+    "euDataGb": 100,
+    "speedMbps": 1200
+   },
+   "verbatim": {
+    "speedMbps": "**1200** Mbit/s",
+    "euDataGb": "EU-data 100 Gt",
+    "bindingMonths": "12 kk määräaika",
+    "campaignMonths": "Ensimmäiset 12 kk 58,99 €/kk, sitten 59,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk 58,99 €/kk, sitten 59,99 €/kk",
+    "priceAfterCents": "Ensimmäiset 12 kk 58,99 €/kk, sitten 59,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teleoperaattori_elisa_premium-55g",
+   "planKey": "FI:elisa:premium-55g",
+   "operatorId": "elisa",
+   "host": "teleoperaattori.fi",
+   "url": "https://teleoperaattori.fi/puhelinliittymat",
+   "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
+   "publishedAt": "2026-12-03T04:27:18Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Premium 5.5G Liittymäturva",
+    "campaignPriceCents": null,
+    "campaignMonths": null,
+    "priceAfterCents": 6000,
+    "bindingMonths": 0,
+    "euDataGb": 150,
+    "speedMbps": 2000
+   },
+   "verbatim": {
+    "speedMbps": "**2000** Mbit/s",
+    "euDataGb": "EU-data 150 Gt",
+    "bindingMonths": "Ei määräaikaa",
+    "priceAfterCents": "| Kuukausimaksu | 60,00 €/kk |"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_telekom_telekom_magentamobil-m",
+   "planKey": "DE:telekom:magentamobil-m",
+   "operatorId": "telekom",
+   "host": "telekom.de",
+   "url": "https://www.telekom.de/agb/downloads/56627.pdf",
+   "title": "Preisliste Mobilfunktarife Telefonieren & Surfen (Privatkunden) 08.09.2026 Version: 2",
+   "publishedAt": "2026-10-14T12:59:02Z",
+   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "isOperatorOwn": true,
+   "terms": {
+    "planName": "MagentaMobil M",
+    "campaignPriceCents": null,
+    "campaignMonths": null,
+    "priceAfterCents": 4995,
+    "bindingMonths": null,
+    "euDataGb": null,
+    "speedMbps": null
+   },
+   "verbatim": {
+    "priceAfterCents": "Monatlicher Grundpreis ohne\nSmartphone\n29,95 39,95 49,95 59,95 84,95"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teltarif_telekom_magentamobil-m",
+   "planKey": "DE:telekom:magentamobil-m",
+   "operatorId": "telekom",
+   "host": "teltarif.de",
+   "url": "https://www.teltarif.de/a/tmobile/magentamobil-m.html",
+   "title": "Telekom: MagentaMobil M - Alle Tarifdetails auf teltarif.de!",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-03T10:50:42.905Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "MagentaMobil M",
+    "campaignPriceCents": null,
+    "campaignMonths": null,
+    "priceAfterCents": 4995,
+    "bindingMonths": null,
+    "euDataGb": null,
+    "speedMbps": 300
+   },
+   "verbatim": {
+    "priceAfterCents": "| MagentaMobil M | 5G, Vertrag, 300 MBit/s, Vierfach-Flatrate, eSIM | 49,95 |",
+    "speedMbps": "300 MBit/s"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teltarif_vodafone_gigamobil-m",
+   "planKey": "DE:vodafone:gigamobil-m",
+   "operatorId": "vodafone",
+   "host": "teltarif.de",
+   "url": "https://www.teltarif.de/a/vodafone/gigamobil-m-06-2026.html",
+   "title": "Vodafone: GigaMobil M - Alle Tarifdetails auf teltarif.de!",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-03T10:50:42.905Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "GigaMobil M",
+    "campaignPriceCents": null,
+    "campaignMonths": null,
+    "priceAfterCents": 4999,
+    "bindingMonths": null,
+    "euDataGb": null,
+    "speedMbps": null
+   },
+   "verbatim": {
+    "priceAfterCents": "| GigaMobil M | nur noch für Bestandskunden, Dreifachflat, 100 GB Internet | 49,99 |"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 6392,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_teltarif_o2_mobile-m",
+   "planKey": "DE:o2:mobile-m",
+   "operatorId": "o2",
+   "host": "teltarif.de",
+   "url": "https://www.teltarif.de/a/o2/mobile-m-06-2026.html",
+   "title": "Telefónica: Mobile M - Alle Tarifdetails auf teltarif.de!",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-03T10:50:44.558Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "O2 Mobile M",
+    "campaignPriceCents": null,
+    "campaignMonths": null,
+    "priceAfterCents": 1999,
+    "bindingMonths": null,
+    "euDataGb": null,
+    "speedMbps": null
+   },
+   "verbatim": {
+    "priceAfterCents": "| Mobile M | nur noch für Bestandskunden, 50 GB Highspeed-Volumen | 19,99 |"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 1653,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_dna_huoleton-plus-mini",
+   "planKey": "FI:dna:huoleton-plus-mini",
+   "operatorId": "dna",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/dna/huoleton-plus-mini",
+   "title": "DNA Huoleton Plus Mini — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-29T00:00:06Z",
+   "fetchedAt": "2026-12-03T10:50:44.560Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton Plus Mini",
+    "campaignPriceCents": 1999,
+    "campaignMonths": null,
+    "priceAfterCents": null,
+    "bindingMonths": 0,
+    "euDataGb": 32,
+    "speedMbps": 10
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 10 Mbit/s",
+    "euDataGb": "**EU-roaming** 32 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Kuukausihinta 19,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 1653,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_dna_huoleton-plus-20m",
+   "planKey": "FI:dna:huoleton-plus-20m",
+   "operatorId": "dna",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/dna/huoleton-plus-20m",
+   "title": "DNA Huoleton Plus 20M — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-29T00:00:06Z",
+   "fetchedAt": "2026-12-03T10:50:44.560Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton Plus 20M",
+    "campaignPriceCents": 2699,
+    "campaignMonths": null,
+    "priceAfterCents": null,
+    "bindingMonths": 0,
+    "euDataGb": 50,
+    "speedMbps": 20
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 20 Mbit/s",
+    "euDataGb": "**EU-roaming** 50 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Hinta 26,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 1653,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_dna_huoleton-plus-5g-400m",
+   "planKey": "FI:dna:huoleton-plus-5g-400m",
+   "operatorId": "dna",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/dna/huoleton-plus-5g-400m",
+   "title": "DNA Huoleton Plus 5G 400M — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-29T00:00:06Z",
+   "fetchedAt": "2026-12-03T10:50:44.560Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton Plus 5G 400M",
+    "campaignPriceCents": 3499,
+    "campaignMonths": 12,
+    "priceAfterCents": 4099,
+    "bindingMonths": 0,
+    "euDataGb": 66,
+    "speedMbps": 400
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 400 Mbit/s",
+    "euDataGb": "**EU-roaming** 66 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Kampanjahinta 34,99 €/kk on voimassa 12 kuukautta, minkä jälkeen kuukausihinta nousee 40,99 euroon",
+    "campaignMonths": "Kampanjahinta 34,99 €/kk on voimassa 12 kuukautta, minkä jälkeen kuukausihinta nousee 40,99 euroon",
+    "priceAfterCents": "minkä jälkeen kuukausihinta nousee 40,99 euroon"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 1653,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_dna_huoleton-plus-5g-600m",
+   "planKey": "FI:dna:huoleton-plus-5g-600m",
+   "operatorId": "dna",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/dna/huoleton-plus-5g-600m",
+   "title": "DNA Huoleton Plus 5G 600M — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-29T00:00:06Z",
+   "fetchedAt": "2026-12-03T10:50:44.560Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton Plus 5G 600M",
+    "campaignPriceCents": 3899,
+    "campaignMonths": 12,
+    "priceAfterCents": 4599,
+    "bindingMonths": 0,
+    "euDataGb": 74,
+    "speedMbps": 600
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 600 Mbit/s",
+    "euDataGb": "**EU-roaming** 74 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignMonths": "Ensimmäiset 12 kk: 38,99 €/kk",
+    "campaignPriceCents": "Ensimmäiset 12 kk: 38,99 €/kk",
+    "priceAfterCents": "kuukaudesta eteenpäin: 45,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 1653,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_dna_huoleton-plus-5g-1000m",
+   "planKey": "FI:dna:huoleton-plus-5g-1000m",
+   "operatorId": "dna",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/dna/huoleton-plus-5g-1000m",
+   "title": "DNA Huoleton Plus 5G 1000M — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-15T00:00:07Z",
+   "fetchedAt": "2026-12-03T10:50:46.822Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton Plus 5G 1000M",
+    "campaignPriceCents": 4899,
+    "campaignMonths": 12,
+    "priceAfterCents": 5099,
+    "bindingMonths": 0,
+    "euDataGb": 82,
+    "speedMbps": 1000
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 1000 Mbit/s",
+    "euDataGb": "**EU-roaming** 82 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Kampanjahinta 48,99 €/kk on voimassa 12 kuukautta, minkä jälkeen kuukausimaksu nousee 50,99 euroon",
+    "campaignMonths": "Kampanjahinta 48,99 €/kk on voimassa 12 kuukautta, minkä jälkeen kuukausimaksu nousee 50,99 euroon",
+    "priceAfterCents": "minkä jälkeen kuukausimaksu nousee 50,99 euroon"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 2262,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_elisa_huoleton-20m",
+   "planKey": "FI:elisa:huoleton-20m",
+   "operatorId": "elisa",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/elisa/huoleton-20m-liittymaturva",
+   "title": "Elisa Huoleton 20M Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-15T00:00:56Z",
+   "fetchedAt": "2026-12-03T10:50:46.823Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton 20M Liittymäturva",
+    "campaignPriceCents": 2799,
+    "campaignMonths": null,
+    "priceAfterCents": null,
+    "bindingMonths": 0,
+    "euDataGb": 45,
+    "speedMbps": 20
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 20 Mbit/s",
+    "euDataGb": "**EU-roaming** 45 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Kuukausihinta on 27,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 2262,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_elisa_huoleton-150m",
+   "planKey": "FI:elisa:huoleton-150m",
+   "operatorId": "elisa",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/elisa/huoleton-150m-liittymaturva",
+   "title": "Elisa Huoleton 150M Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-15T00:00:56Z",
+   "fetchedAt": "2026-12-03T10:50:46.823Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton 150M Liittymäturva",
+    "campaignPriceCents": 3399,
+    "campaignMonths": null,
+    "priceAfterCents": null,
+    "bindingMonths": 0,
+    "euDataGb": 53,
+    "speedMbps": 150
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 150 Mbit/s",
+    "euDataGb": "**EU-roaming** 53 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Kuukausihinta 33,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 2262,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_elisa_5g-plus-400m",
+   "planKey": "FI:elisa:5g-plus-400m",
+   "operatorId": "elisa",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/elisa/huoleton-5g-400m-liittymaturva",
+   "title": "Elisa Huoleton 5G+ 400M Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-15T00:00:56Z",
+   "fetchedAt": "2026-12-03T10:50:46.823Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton 5G+ 400M Liittymäturva",
+    "campaignPriceCents": 3499,
+    "campaignMonths": null,
+    "priceAfterCents": null,
+    "bindingMonths": 0,
+    "euDataGb": 63,
+    "speedMbps": 400
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 400 Mbit/s",
+    "euDataGb": "**EU-roaming** 63 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Hinta 34,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 2262,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_elisa_huoleton-5g-plus-600m",
+   "planKey": "FI:elisa:huoleton-5g-plus-600m",
+   "operatorId": "elisa",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/elisa/huoleton-5g-600m-liittymaturva",
+   "title": "Elisa Huoleton 5G+ 600M Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-15T00:00:56Z",
+   "fetchedAt": "2026-12-03T10:50:49.454Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton 5G+ 600M Liittymäturva",
+    "campaignPriceCents": 3899,
+    "campaignMonths": 24,
+    "priceAfterCents": null,
+    "bindingMonths": 0,
+    "euDataGb": 67,
+    "speedMbps": 600
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 600 Mbit/s",
+    "euDataGb": "**EU-roaming** 67 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Kampanjahinta 38,99 €/kk on voimassa 24 kuukautta, minkä jälkeen hinta voi muuttua",
+    "campaignMonths": "Kampanjahinta 38,99 €/kk on voimassa 24 kuukautta, minkä jälkeen hinta voi muuttua"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 2631,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_elisa_huoleton-5g-plus-1000m",
+   "planKey": "FI:elisa:huoleton-5g-plus-1000m",
+   "operatorId": "elisa",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/elisa/huoleton-5g-1000m-liittymaturva",
+   "title": "Elisa Huoleton 5G+ 1000M Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-15T00:00:56Z",
+   "fetchedAt": "2026-12-03T10:50:49.454Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Huoleton 5G+ 1000M Liittymäturva",
+    "campaignPriceCents": 5099,
+    "campaignMonths": null,
+    "priceAfterCents": null,
+    "bindingMonths": 0,
+    "euDataGb": 79,
+    "speedMbps": 1000
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 1000 Mbit/s",
+    "euDataGb": "**EU-roaming** 79 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Hinta 50,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 2631,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_elisa_premium-55g",
+   "planKey": "FI:elisa:premium-55g",
+   "operatorId": "elisa",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/elisa/premium-55g-liittymaturva",
+   "title": "Elisa Premium 5.5G Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-15T00:00:56Z",
+   "fetchedAt": "2026-12-03T10:50:49.454Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Premium 5.5G Liittymäturva",
+    "campaignPriceCents": 6000,
+    "campaignMonths": null,
+    "priceAfterCents": null,
+    "bindingMonths": 0,
+    "euDataGb": 150,
+    "speedMbps": 2000
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 2000 Mbit/s",
+    "euDataGb": "**EU-roaming** 150 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Hinta 60 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 2631,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_telia_rehti-4g-50m",
+   "planKey": "FI:telia:rehti-4g-50m",
+   "operatorId": "telia",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/telia/rehti-4g-50m",
+   "title": "Telia Rehti 4G 50M — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-29T00:00:10Z",
+   "fetchedAt": "2026-12-03T10:50:49.454Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Rehti 4G 50M",
+    "campaignPriceCents": 2799,
+    "campaignMonths": null,
+    "priceAfterCents": null,
+    "bindingMonths": 0,
+    "euDataGb": 48,
+    "speedMbps": 50
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 50 Mbit/s",
+    "euDataGb": "**EU-roaming** 48 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Kuukausihinta on 27,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 2631,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_telia_rehti-5g-400m",
+   "planKey": "FI:telia:rehti-5g-400m",
+   "operatorId": "telia",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/telia/rehti-5g-400m",
+   "title": "Telia Rehti 5G 400M — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-29T00:00:10Z",
+   "fetchedAt": "2026-12-03T10:51:19.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Rehti 5G 400M",
+    "campaignPriceCents": 3499,
+    "campaignMonths": 12,
+    "priceAfterCents": 3899,
+    "bindingMonths": 0,
+    "euDataGb": 63,
+    "speedMbps": 400
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 400 Mbit/s",
+    "euDataGb": "**EU-roaming** 63 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "kampanjahinta 34,99 €/kk on sidottu 12 kuukauden tarjousjaksoon",
+    "campaignMonths": "kampanjahinta 34,99 €/kk on sidottu 12 kuukauden tarjousjaksoon",
+    "priceAfterCents": "Sen jälkeen listahinta nousee 38,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 30448,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_telia_rehti-5g-600m",
+   "planKey": "FI:telia:rehti-5g-600m",
+   "operatorId": "telia",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/telia/rehti-5g-600m",
+   "title": "Telia Rehti 5G 600M — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-29T00:00:10Z",
+   "fetchedAt": "2026-12-03T10:51:19.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Rehti 5G 600M",
+    "campaignPriceCents": 3899,
+    "campaignMonths": null,
+    "priceAfterCents": null,
+    "bindingMonths": 0,
+    "euDataGb": 72,
+    "speedMbps": 600
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 600 Mbit/s",
+    "euDataGb": "**EU-roaming** 72 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Kuukausihinta on 38,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 30448,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_puhelinliittymat_telia_rehti-5g-1000m",
+   "planKey": "FI:telia:rehti-5g-1000m",
+   "operatorId": "telia",
+   "host": "puhelinliittymat.fi",
+   "url": "https://puhelinliittymat.fi/operaattorit/telia/rehti-5g-1000m",
+   "title": "Telia Rehti 5G 1000M — hinta ja tiedot — Vertaile puhelinliittymiä",
+   "publishedAt": "2026-11-01T00:00:10Z",
+   "fetchedAt": "2026-12-03T10:51:19.904Z",
+   "isOperatorOwn": false,
+   "terms": {
+    "planName": "Rehti 5G 1000M",
+    "campaignPriceCents": 4899,
+    "campaignMonths": null,
+    "priceAfterCents": null,
+    "bindingMonths": 0,
+    "euDataGb": 80,
+    "speedMbps": 1000
+   },
+   "verbatim": {
+    "speedMbps": "**Nopeus** 1000 Mbit/s",
+    "euDataGb": "**EU-roaming** 80 GB/kk",
+    "bindingMonths": "**Sopimus** Ei määräaikaa",
+    "campaignPriceCents": "Hinta 48,99 €/kk"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 30448,
+   "keenableCall": "fetch"
+  }
+ ]
+}

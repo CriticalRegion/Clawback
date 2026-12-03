@@ -1,9 +1,7 @@
-import { fixtures } from "@/lib/fixtures";
+import { plansResponse } from "@/lib/evidence";
 
-// FIXTURE: plans.json (owner @bhavin replaces with lib/evidence listPlans). ?country=FI|DE filters.
+// GET /api/plans?country=FI|DE: plans from the Keenable cache (REPLAY).
 export async function GET(req: Request) {
-  const res = fixtures.plans();
   const country = new URL(req.url).searchParams.get("country");
-  if (country === "FI" || country === "DE") res.plans = res.plans.filter((p) => p.country === country);
-  return Response.json(res);
+  return Response.json(await plansResponse(country === "FI" || country === "DE" ? country : undefined));
 }
