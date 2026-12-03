@@ -299,7 +299,7 @@ export async function giftFor(roomId: string, planKey: PlanKey, forParticipant?:
   const win = await getStore().latestPayForwardWin(planKey, roomId, forParticipant);
   const pf = win?.payForward;
   if (!win || !pf || pf.redeemCount > 0 || Date.parse(pf.expiresAt) < Date.now()) return null;
-  const offer = win.evidence.text.trim().replace(/\s+/g, " ");
+  const offer = win.evidence.text.replace(/\[[^\]]*blurred[^\]]*\]/gi, "").trim().replace(/\s+/g, " ");
   const quote = offer.length > 220 ? `${offer.slice(0, 217)}…` : offer;
   const op = operatorName(planKey);
   const months = (await computeGap(planKey, win.newPriceCents)).months || 12;
