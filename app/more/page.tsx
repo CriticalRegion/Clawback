@@ -3,44 +3,12 @@ import AnythingBox from "@/components/more/AnythingBox";
 import perks from "@/data/more/perks.json";
 import subs from "@/data/more/subscriptions.json";
 import buys from "@/data/more/big-buys.json";
-import energy from "@/data/more/energy.json";
-import { headlineGap, type EnergyData } from "@/lib/more/energy";
+import { buysSaved, energy, energyGap, euros, perksYear, readStamp, subsBest } from "@/lib/more/breadth";
 
 // Beyond phone plans: the same engine (Keenable proves a price is real, CREEM turns the proof into a price, a win pays
-// the next person's proof forward) on three more kinds of price. Each page is one worked example read with Keenable
-// today; packs for these are not on sale yet, and every page says so.
-
-/** Perks headline, read from the JSON at build time: the same sum the perks page leads with (official € prices only;
- *  US$-converted perks stay out of the total). */
-const perksYear = perks.options
-  .filter((o) => o.annualEur != null && !o.annualApprox)
-  .reduce((a, o) => a + (o.annualEur ?? 0), 0);
-
-/** Subscriptions headline: the biggest yearly saving (savingPerYearCents = what you pay minus the cheaper option, x12) with
- *  an official € price, worded like the subscriptions page hero ("a year less"), never a bare price. */
-const subsBest = subs.subs
-  .flatMap((s) => s.options.map((o) => ({ name: s.name.split(" ")[0], cur: o.currency, cents: o.savingPerYearCents })))
-  .filter((o) => o.cur === "EUR" && typeof o.cents === "number" && o.cents > 0)
-  .sort((a, b) => (b.cents ?? 0) - (a.cents ?? 0))[0];
-
-/** "3 Dec 16:15" in Helsinki time, as on every other screen (GapCard's readStamp lives in a client module). */
-function readStamp(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "";
-  const p = Object.fromEntries(
-    new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Helsinki" })
-      .formatToParts(d)
-      .map((x) => [x.type, x.value]),
-  );
-  return `${p.day} ${p.month} ${p.hour}:${p.minute}`;
-}
-
-/** Big buys headline: the big-buys page's own hero, the sum of proven savings (two shops at or below, same model). */
-const buysSaved = buys.items.reduce((a, i) => a + (i.proven?.savingCents ?? 0), 0);
-/** Electricity headline: the biggest yearly gap at 5,000 kWh from a verified open-ended (default) price to the cheapest
- *  verified new-customer offer, both quoted from the sellers' own pages. */
-const energyGap = headlineGap(energy as unknown as EnergyData, 5000);
-const euros = (cents: number) => (cents % 100 === 0 ? `€${cents / 100}` : `€${(cents / 100).toFixed(2)}`);
+// the next person's proof forward) on more kinds of price. Each page is one worked example, read with Keenable or
+// straight from the official page (each page says which); packs for these are not on sale yet, and every page says so.
+// The headline figures live in lib/more/breadth.ts (the wall's "Same engine, other prices" strip shows the same ones).
 
 type Card = {
   href: string;
