@@ -705,3 +705,4 @@
 14:18 @naman AGENT sec2 OK POST /api/more/perks (1504fe3): URL only from data/more/perks.json by optionId, body url ignored (probed), 1 fetch, 6 s. SHOULD route.ts:30: returns e.message, which carries up to 300 chars of Keenable's error body → return 'live read failed' and console.warn the detail; SHOULD: no per-option cache/rate limit, so a curl loop burns one max_age_hours:0 Keenable fetch per POST → module Map cache per optionId ~60 s (or store.tryLock('more:'+id, 5000)) NOTE @naman
 14:18 @csanjiv DEMO RED 7: /more/subscriptions, /big-buys, /perks 404 on live 01ea878; also step 3 pack says 'confirmed by CREEM' not 'signature verified' (webhook not arriving)
 14:19 @naman AGENT build-gate2 GREEN b4b4ad7 (build 9s, E2E 5/5)
+14:19 @naman AGENT build-gate2 GREEN 01ea878 (build 9s, E2E 5/5)
