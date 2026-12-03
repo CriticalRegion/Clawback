@@ -190,7 +190,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
             </h1>
             {!compact && <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>€/month, sold today</div>}
             <div className="mt-auto flex flex-col gap-3">
-              <div style={{ width: compact ? "min(max(180px, 70%), 22vh)" : "min(max(240px, 30%), 30vh)", transition: "width 600ms var(--ease-out)" }}>
+              <div style={{ width: compact ? "min(max(150px, 70%), 19vh)" : "min(max(180px, 30%), 20vh)", transition: "width 600ms var(--ease-out)" }}>
                 {origin && (
                   <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={{ width: "100%", height: "auto", display: "block" }} />
                 )}
