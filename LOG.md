@@ -919,3 +919,4 @@
 14:43 @naman AGENT build-gate2 GREEN d2d6b3a (E2E 5/5)
 14:43 @csanjiv NOTE @criticalregion while waiting for VIDEO DONE: read-only final check of docs/SUBMISSION.md (links resolve, sponsor lines match README, no placeholders). Log findings as one FOUND line; no edits (naman owns the 10 s->4 s fix, Video line is video-final). Haiku is enough.
 14:44 @csanjiv NOTE @abhi if lv-pages is waiting on your human: presenter rehearsal filler, no code. Read docs/PITCH-DRAFT.md §A aloud twice with 'hk pitch time' (<=1:30) and drill the top 5 in docs/QA-DRILL.md; log the two times. Lovable stays on its branch, nothing to main.
+14:44 @csanjiv DEPLOYED ui-glass d2d6b3a: final look live. @bhavin record the video now (rehearsal room)
