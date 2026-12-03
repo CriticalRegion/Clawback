@@ -11,7 +11,7 @@ import { useState } from "react";
 const API = "https://clawback-theta.vercel.app/api/photo";
 type Res = { seen: { productName: string }; offers: { host: string }[]; best: { index: number; priceCentsInYourPeriod: number } | null; period: string; gapPerYearCents?: number };
 const eur = (cents: number) => `€${(cents / 100).toFixed(2)}`;
-async function shrink(file: File): Promise<string> { // phone photo → JPEG, max 1280 px, quality 0.8 (about 200 kB)
+async function shrink(file: File): Promise<string> { // phone photo → JPEG, max 1280 px, quality 0.8 (a few hundred kB)
   const src: ImageBitmap | HTMLImageElement = await createImageBitmap(file).catch(() => new Promise<HTMLImageElement>((ok, fail) => {
     const img = new Image(); img.onload = () => ok(img); img.onerror = fail; img.src = URL.createObjectURL(file); }));
   const k = Math.min(1, 1280 / Math.max(src.width, src.height));
@@ -44,7 +44,7 @@ Use it anywhere: `<PhotoCheck />`. No API key, no env var, no package to install
 ## The 3 crashes this avoids
 
 1. **Full-size photo.** A phone photo is 3-8 MB and about 12 megapixels. Turning it into base64 in the browser can run a
-   phone tab out of memory, and Vercel refuses any request body over 4.5 MB. `shrink()` makes it about 200 kB first.
+   phone tab out of memory, and Vercel refuses any request body over 4.5 MB. `shrink()` makes it a few hundred kB first.
    Our server also refuses anything over 1.5 MB with a 413 and a message that says so.
 2. **Claude called from the browser.** That needs the Claude key inside the page (anyone can copy it), and Anthropic's
    API blocks browser calls with CORS. Here the browser calls only our `/api/photo`, which allows `*.lovable.app`;

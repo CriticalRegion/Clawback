@@ -63,7 +63,7 @@ function Chip({ o }: { o: AnythingOffer }) {
   return <>{live} <span className="inline-block rounded-chip border border-win px-2 text-win">Student price</span></>;
 }
 
-/** A phone photo (often 4000 px, 3-8 MB) → a JPEG data URL at most 1280 px on its long side, quality 0.8 (about 200 kB). */
+/** A phone photo (often 4000 px, 3-8 MB) → a JPEG data URL at most 1280 px on its long side, quality 0.8 (a few hundred kB). */
 async function shrink(file: File): Promise<string> {
   let src: ImageBitmap | HTMLImageElement;
   try {
