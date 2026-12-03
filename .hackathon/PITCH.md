@@ -12,7 +12,8 @@ Every beat names the sponsor doing the work on screen. Words per beat are kept a
 - 0:32-0:44 Buy, CREEM: Judge 1 taps "Buy proof pack for €14.40"; presenter fills test card 4111 1111 1111 1111 while saying: "CREEM priced this checkout for this person: 20% of €72, €14.40." Then: "CREEM verified the signature, and the pack opens." They tap "Send it to DNA now"; the wall shows "Judge 1 just asked DNA for €72 back, with proof". (On localhost CREEM's checkout is polled after 10 s: keep talking.)
 - 0:44-0:54 The win (THE CLAW), teammate posts it by API: "A written offer for the same plan, a demo one we wrote." Code checks it against the price Keenable read on DNA's own page; the claw sets the red dot down gold at €34.99; "Clawed back" counts to €72. Say: "CREEM minted a 100% code from that win." (Say "a real DNA reply" only if confirmed.)
 - 0:54-1:04 Judge 2, CREEM discount: already joined during checkout; taps Redeem, presenter types e-mail and name. Say: "Someone on your plan just won and paid for your proof. That is a CREEM 100% code, single use, €0 checkout." The wall ticks "Proof paid forward 0 → 1", counted from CREEM's checkout events.
-- 1:04-1:15 The ask: "Keenable proves the gap, CREEM takes the €14.40 and pays it forward. DNA sells this plan for €34.99 today. Put us through, and by the final there will be more real wins on the wall."
+- 1:04-1:12 Why now: "DNA sells this plan for €34.99 to new customers today, and Keenable lets us prove that per plan, dated and quoted, for cents a day."
+- 1:12-1:20 The ask: "Keenable proves the gap, CREEM takes the €14.40 and pays it forward. Put us through, and by the final there will be more real wins on the wall."
 
 ## Q&A
 1. Q: Why would DNA give money back because of a €14.40 pack? A: The pack doesn't ask for a favour: it shows DNA's own page selling your exact plan for €34.99 today, dated and quoted, plus the message to send; and if no lower offer comes within 30 days, we refund the €14.40 by hand in the CREEM dashboard. (We have no proven real case yet unless the team confirms the written offer is a real DNA reply; otherwise say the gold dot is a demo win.)
@@ -36,6 +37,10 @@ Not built (room to grow is judged):
 - More operators and countries: how we'd add it: add hosts to the allowlist and plans to the refresh script; the gap logic is per plan, not per country.
 - Sending the message for the customer: how we'd add it: today it's a mailto with the script; next is the operator's own contact form, still sent by the customer.
 
+If merged (not in main today: do not say on stage unless the branch is merged and checked):
+- bhavin keenable-live: a live Keenable search + fetch on every join. Today only one live fetch runs, on the first join.
+- abhi creem-deep: CREEM products, a customer portal link and a EUR 2.99/month "Clawback Watch" subscription. Today there is one one-time product; no portal link, no subscription.
+
 ## Commercial line
 The customer pays 20% of the proven gap, at most €29 (€14.40 to claim €72 on DNA Huoleton Plus 5G 400M), money-back if no lower offer arrives in 30 days (refunded by hand in the CREEM dashboard today), with CREEM as merchant of record; evidence costs per plan, not per user (about $1-2 a day for 20-50 plans, estimate).
 
@@ -48,7 +53,3 @@ The customer pays 20% of the proven gap, at most €29 (€14.40 to claim €72 
 6. Wall: THE CLAW grabs the red dot at €40.99 and sets it down gold at €34.99; Clawed back counts to €72. Said: "A written offer for the same plan, a demo one, checked in code against DNA's own price."
 7. Second phone: gift screen, Redeem €0, pack opens; wall Proof paid forward 0 → 1. Said: "Every win pays for the next person's proof."
 8. Wall, final state. Said: "Clawback. Your operator sells your exact plan cheaper. Claw it back."
-
-## If merged (not in main today: do not say on stage unless the branch is merged and checked)
-- bhavin keenable-live: a live Keenable search + fetch on every join. Today only one live fetch runs, on the first join.
-- abhi creem-deep: CREEM products, a customer portal link and a EUR 2.99/month "Clawback Watch" subscription. Today there is one one-time product; no portal link, no subscription.
