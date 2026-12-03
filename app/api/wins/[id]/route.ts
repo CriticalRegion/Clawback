@@ -7,7 +7,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   const win = await getWin(id);
   if (win) return Response.json({ win } satisfies WinResponse);
-  const fx = fixtures.winVerified();
-  if (fx.win.id === id) return Response.json(fx);
+  // FIXTURE (dev only)
+  if (process.env.NODE_ENV !== "production") {
+    const fx = fixtures.winVerified();
+    if (fx.win.id === id) return Response.json(fx);
+  }
   return errorResponse(404, `win ${id} not found`, "not_found");
 }

@@ -16,8 +16,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ winId: 
   const win = await getWin(winId);
   let pf = win?.payForward ?? null;
   if (!win) {
-    const fx = fixtures.payForwardVerified(); // wall dev: the fixture's own id still answers
-    if (fx.payForward.winId === winId) return Response.json(fx);
+    // FIXTURE (dev only): the fixture's own id still answers for wall dev
+    if (process.env.NODE_ENV !== "production") {
+      const fx = fixtures.payForwardVerified();
+      if (fx.payForward.winId === winId) return Response.json(fx);
+    }
     return errorResponse(404, `win ${winId} not found`, "not_found");
   }
   if (!pf) return errorResponse(404, `win ${winId} has no pay-forward (not verified, or CREEM was unavailable)`, "not_found");
