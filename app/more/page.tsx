@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AnythingBox from "@/components/more/AnythingBox";
 import perks from "@/data/more/perks.json";
 import subs from "@/data/more/subscriptions.json";
 import buys from "@/data/more/big-buys.json";
@@ -129,6 +130,10 @@ export default function More() {
       <p className="mt-4 rounded-control border border-line px-4 py-3 text-small text-text-2">
         Preview: the pages below run the same Keenable check on other prices. Proof packs for them are not on sale yet.
       </p>
+
+      <div className="mt-8">
+        <AnythingBox />
+      </div>
 
       <ul className="mt-8 flex flex-col gap-3">
         {CARDS.map((c) => (
