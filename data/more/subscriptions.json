@@ -14,6 +14,9 @@
         "label": "Premium Individual",
         "cents": 1299
       },
+      "savingCentsPerYear": 6600,
+      "savingCurrency": "EUR",
+      "savingOptionId": "spotify-student",
       "options": [
         {
           "id": "spotify-student",
@@ -128,6 +131,9 @@
         "label": "Creative Cloud Pro, regular price",
         "cents": 8225
       },
+      "savingCentsPerYear": 68592,
+      "savingCurrency": "EUR",
+      "savingOptionId": "adobe-photo",
       "options": [
         {
           "id": "adobe-photo",
@@ -318,6 +324,9 @@
         "label": "Plus",
         "cents": 2000
       },
+      "savingCentsPerYear": 14400,
+      "savingCurrency": "USD",
+      "savingOptionId": "chatgpt-go",
       "options": [
         {
           "id": "chatgpt-go",

@@ -236,6 +236,8 @@ async function main() {
     out.subs.push({
       id: sub.id, name: sub.name, who: sub.who,
       youPay: { ...sub.youPay, cents: payCents },
+      // The best saving from an official price, per year, in the page's own currency (null when none is proven).
+      savingCentsPerYear: best?.savingPerYearCents ?? null, savingCurrency: best?.currency ?? null, savingOptionId: best?.id ?? null,
       options, reports, offers, nothing: reports.length - offers,
       provenReports: reports.length >= 2,
       flow: { ...sub.flow, say },
