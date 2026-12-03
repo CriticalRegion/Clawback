@@ -32,7 +32,7 @@ When a written offer for the same plan is checked in code against the operator's
 
 - **Search and fetch on an allowlist:** operator pages and comparison sites (dna.fi, teleoperaattori.fi, puhelinliittymat.fi, telekom.de, teltarif.de); each price is kept with a verbatim quote, the page's date and the time we read it (`scripts/refresh-cache.ts`, `lib/evidence/`).
 - **Proof rule in code:** a gap counts only when at least two hosts quote the same new-customer price with a stated campaign length; an old third-party page is shown but not counted, while the operator's own page, edited in place, counts from the day we read it (`computeGap` in `lib/evidence/index.ts`, `lib/evidence/dates.ts`).
-- **Cache and one live read:** 43 reads across 22 plans, refreshed on 3 Dec and labelled `REPLAY` on screen; one page is re-read live by itself when the first person joins (the "Check live" button re-runs it): the wall shows a cyan ring and "live 0.6 s" on that dot and a `KEENABLE LIVE` tag in the feed, and it falls back to the cache if Keenable doesn't answer (`data/cache/evidence.json`, `app/api/evidence/live/route.ts`, `components/wall/LiveCheck.tsx`, `components/wall/Ladder.tsx`).
+- **Cache and one live read:** 43 reads across 22 plans, refreshed on 3 Dec and labelled `REPLAY` on the wall (the phone says "cached 12:51"); one page is re-read live by itself when the first person joins (the "Check live" button re-runs it): the wall shows a cyan ring and "live 0.6 s" on that dot and a `KEENABLE LIVE` tag in the feed, and it falls back to the cache if Keenable doesn't answer (`data/cache/evidence.json`, `app/api/evidence/live/route.ts`, `components/wall/LiveCheck.tsx`, `components/wall/Ladder.tsx`).
 - **Must-keeps:** fetched plan terms (EU data allowance, contract length) drop offers that break what the customer needs, with a plain-English reason and the clause quoted; the wall feed tags these lines `MUST-KEEP` (`lib/evidence/mustkeep.ts`, `components/wall/Wall.tsx`).
 
 ## Sponsor tech
@@ -62,7 +62,8 @@ One Next.js 15 app (TypeScript, Tailwind) serves the phone screens (`/join`, `/p
 - CREEM runs in test mode: no real money moves.
 - Prices come from a cache refreshed before the demo; only the one live check (on the first join, or "Check live") reads live.
 - The 30-day money-back is a promise honoured by hand; the claw rescuing a red dot is a demonstration of the mechanism, not a claim that DNA pays anything.
-- Finland's operators only; German plans have list prices only, so no gap is claimed there.
+- DNA's own page carries an old date (16 Jun 2025) because DNA edits it in place; the phone shows "read 3 Dec 2026" with "page dated 16 Jun 2025; the price on it is today's", and the quoted €34.99 is what we read on it that day.
+- Finland's operators only; German plans are not proven (only list prices, no dated new-customer price), so no gap is claimed there: the phone says "We can't prove what Telekom charges new customers for your plan yet" and "No dated sources found for this plan yet".
 
 ## What's next
 
@@ -74,7 +75,7 @@ Next.js, React, TypeScript, Tailwind CSS, lucide-react, qrcode.react, @upstash/r
 
 ## Links
 
-- **Repo:** https://github.com/CriticalRegion/Clawback (must be public before 18:00)
+- **Repo:** https://github.com/CriticalRegion/Clawback (private at 13:51 UTC: a human must make it public before 18:00)
 - **Video (2 min, YouTube):** _paste the link once the backup video is recorded and uploaded_
 - **Live URL:** https://clawback-theta.vercel.app (wall `/wall/demo`, phone `/join?room=demo`; CREEM test mode, `docs/DEPLOY.md`)
 
