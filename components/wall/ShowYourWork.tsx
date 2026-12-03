@@ -72,7 +72,7 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
       {live ? (
         <p style={{ ...body, color: "var(--scan)" }}>Keenable {live.call}, live {(live.latencyMs / 1000).toFixed(1)} s</p>
       ) : source.mode === "LIVE" ? (
-        <p style={{ ...body, color: "var(--scan)" }}>Keenable {source.keenableCall}, live {((source.latencyMs ?? 0) / 1000).toFixed(1)} s</p>
+        <p style={{ ...body, color: "var(--scan)" }}>Keenable {source.keenableCall}, live{source.latencyMs != null ? ` ${(source.latencyMs / 1000).toFixed(1)} s` : ", time not stated"}</p>
       ) : (
         <div className="flex flex-col gap-1">
           <p style={body}>
@@ -152,7 +152,10 @@ function YouPanel({ dot, state }: { dot: Dot; state: RoomState }) {
   const p = state.participants.find((x) => x.id === dot.participantId);
   const op = state.plan ? OPERATOR[state.plan.operatorId] ?? state.plan.operatorId : "The operator";
   if (!p) return <p style={body}>{dot.label}</p>;
-  const pack = p.state === "paid" || p.state === "won" ? "Proof pack paid, signature verified" : p.state === "checkout" ? "Proof pack at checkout" : "No proof pack yet";
+  // Say "signature verified" only when the paid event says the CREEM webhook signature was checked.
+  const paidEv = [...state.events].reverse().find((e) => e.participantId === p.id && (e.type === "pack.paid" || e.type === "payforward.redeemed"));
+  const paidHow = paidEv?.type === "payforward.redeemed" ? "redeemed with a pay-forward code" : paidEv?.creem?.signatureVerified ? "signature verified" : "confirmed by CREEM";
+  const pack = p.state === "paid" || p.state === "won" ? `Proof pack paid, ${paidHow}` : p.state === "checkout" ? "Proof pack at checkout" : "No proof pack yet";
   return (
     <>
       <h2 style={{ fontSize: "var(--wall-title)", lineHeight: 1.15 }}>
