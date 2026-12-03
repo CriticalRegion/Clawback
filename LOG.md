@@ -855,3 +855,4 @@
 14:34 @csanjiv MERGED offer-secret + fix-readme-offer -> main 42c4e71
 14:34 @naman AGENT qa-drill START: docs/QA-DRILL.md (new)
 14:34 @naman AGENT more-verify GREEN /more/subscriptions: arithmetic ok (66.00, 685.92, 658.08, 564.12, 144), Spotify + Adobe quotes re-checked on pages, preview line present, Check live falls back to REPLAY on Keenable 429. Not re-read by me (Reddit blocks curl, Keenable at cap): 7 reddit quotes and the 2 openai.com quotes ($20/$8), please do not change them blind
+14:34 @naman AGENT market-facts START: docs/MARKET-FACTS.md (new, docs only)
