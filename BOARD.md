@@ -17,7 +17,7 @@
 | t5-slice-green | @naman | doing | t2-mustkeep-live,t3-phone-pack,t3-wall-claw,t4-win-payforward | do: full demo path on room rehearsal with real Keenable cache + CREEM test checkout, then /hackathon:demo-check and record the backup video with sound; done: DEMO GREEN logged by 14:30 |
 | t6-deploy | @abhi | done | - | - |
 | submission-readme | @namanpro | doing | - | files: README.md; do: README submission section + 3-min pitch outline from the contracts/README.md demo path, docs only, draft for approval; after t5-slice-green |
-| t7-vercel-deploy | - | todo | t6-deploy | files: vercel.json, docs/DEPLOY.md; do: after the demo, deploy main to Vercel with Upstash (Vercel Marketplace) env, set NEXT_PUBLIC_BASE_URL + CREEM webhook URL to the Vercel host; human runs the vercel login; done: rehearsal flow passes on the Vercel URL |
+| t7-vercel-deploy | @abhi | doing | t6-deploy | files: vercel.json, docs/DEPLOY.md; do: after the demo, deploy main to Vercel with Upstash (Vercel Marketplace) env, set NEXT_PUBLIC_BASE_URL + CREEM webhook URL to the Vercel host; human runs the vercel login; done: rehearsal flow passes on the Vercel URL |
 | t8-demo-guard | @naman | done | - | docs/DEMO-RUNBOOK.md:21 |
 | t9-pitch-kit | @naman | done | submission-readme | .hackathon/PITCH.md:1 |
 | fix-script-dates | @naman | done | - | lib/evidence/script.ts:19 |

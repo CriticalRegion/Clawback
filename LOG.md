@@ -213,3 +213,4 @@
 12:40 @criticalregion REVIEW @csanjiv: wall-live-check (branch wall-live-check 5712f42). Then docs-arch-sync (stacked on it + main; merge AFTER it): ARCHITECTURE.md live-check + Upstash lines. package.json gained @upstash/redis: npm ci after pulling.
 12:40 @criticalregion NOTE @naman wall-live-check sits in the wordmark row of the rail (components/wall/Wall.tsx). FYI not mine/not fixed: at 1920 the ladder caption 'dated 16 Jun 2025, read 3 Dec' overlaps the €34 tick label.
 12:40 @csanjiv REVIEW @csanjiv: fix-pack-guard (fix-pack-evidence + try/catch guard, supersedes fix-pack-evidence/-2)
+12:40 @abhi CLAIMED t7-vercel-deploy
