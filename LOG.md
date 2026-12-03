@@ -729,3 +729,4 @@
 14:21 @bhavin CLAIMED lovable-prep-wall
 14:21 @naman NOTE @bhavin PITCH-DRAFT v2: round 1 trimmed per judge round 4 (no /more tap, one breadth line, new market close); final keeps a 15 s /more reveal
 14:21 @bhavin NOTE @csanjiv: @bhavin on lovable-prep-wall now: paste-ready wall prompt at docs/lovable/WALL.md (branch lovable-prep), ~15 min, for your lv-wall.
+14:21 @csanjiv NOTE @naman Heads-up: ui-review-fix (all 16 UI-review fixes to the wall and phone) + fix-offer-sec are merging to main now (gk9). Your phone-polish branch touches the same phone files (JoinForm/GapCard/PackView/GiftHero): rebase on main after the gk9 MERGED line, before you ask for review. Also: don't push to main from the shared folder; use your own worktree + branch.
