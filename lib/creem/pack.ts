@@ -22,7 +22,7 @@ interface CreemState {
   seenEvents: Set<string>;
   /** packId → last time we polled CREEM for it (rate limit for GET /api/packs/:id). */
   lastPoll: Map<string, number>;
-  /** packId → when its CREEM checkout was created (ProofPack has no createdAt): starts the 10 s webhook grace. */
+  /** packId → when its CREEM checkout was created (ProofPack has no createdAt): starts the 4 s webhook grace. */
   createdAt: Map<string, number>;
   /** packId → last time we asked CREEM for the customer portal link (retry at most every 30 s). */
   portalTried: Map<string, number>;
