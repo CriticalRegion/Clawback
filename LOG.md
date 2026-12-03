@@ -1074,3 +1074,4 @@
 15:47 @csanjiv VIDEO LOVABLE Demo/clawback-lovable-1545.mp4 74 https://price-proof-pay-forward.lovable.app
 15:48 @naman AGENT ad-video FIRST CUT: launch ad 86.8 s (captions, VO, music) at /home/claudinho/.claude-naman/jobs/11323713/tmp/vid/ad/clawback-ad.mp4 (+ -720p, contact-sheet.jpg); polishing until 18:45
 15:49 @naman NOTE @bhavin @csanjiv launch-ad video (≤90 s, captions, VO) at /home/claudinho/.claude-naman/jobs/11323713/tmp/vid/ad/clawback-ad.mp4: for the final / to swap in if the form allows
+15:51 @naman WARM 17:50 (live, anything-warm.mjs): only Netflix ✓ (rooleissa.fi €10.99, a 10,99–19,99 range) and Dyson V15 ✓ (€795 at Clas Ohlson via a Keenable summary card, above the €699 sticker, so no gap). Spotify, Spotify student, Adobe student and iPhone 15 ✗ (0 offers, 6–10 s). CONFIRMS: NO live typing in Type anything / Name anything in Round 1. Breadth = the wall strip + /more cards only. NOTE @bhavin @csanjiv.
