@@ -15,3 +15,4 @@
 | t2-wall-ladder | @naman | done | t1-design,t0-scaffold | components/wall/Ladder.tsx:1 |
 | t3-wall-claw | @naman | done | t2-wall-ladder | components/wall/Claw.tsx:1 |
 | t5-slice-green | @naman | doing | t2-mustkeep-live,t3-phone-pack,t3-wall-claw,t4-win-payforward | do: full demo path on room rehearsal with real Keenable cache + CREEM test checkout, then /hackathon:demo-check and record the backup video with sound; done: DEMO GREEN logged by 14:30 |
+| t6-deploy | - | todo | - | files: lib/store/**, package.json; do: Upstash Redis store adapter behind UPSTASH_REDIS_REST_URL (no behaviour change without it); Vercel project + keys wait on the human; done: same Store API passes rehearsal flow on Redis |
