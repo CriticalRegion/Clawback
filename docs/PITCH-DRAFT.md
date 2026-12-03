@@ -23,7 +23,7 @@
 | 0:48-0:57 | "DNA writes back. This is a **demo offer we wrote**; DNA did not send it." *(J1 taps)* "Code checks the price. Watch the wall." | J1 scrolls to **Got an offer from DNA?**, taps **Use the demo offer** once. Page jumps to "€72 back" at the top after the read (1-4 s). |
 | 0:57-1:02 | *(silence: 2 s after the claw lands)* | Wall: THE CLAW (3.4 s): red dot to gold at €34.99, loyalty tax drops €144 → €72, Clawed back counts to €72. P points, says nothing. |
 | 1:02-1:10 | "The room's loyalty tax fell by **€72**. **CREEM** minted a single-use code: their win made your proof free." | J2's phone (≤2 s, no reload): "Someone on your plan just won €72 back"; J2 taps **Redeem your proof pack, €0** (new tab, comes back). Don't wait: "Proof paid forward 0 → 1" lands during the next lines. |
-| 1:10-1:16 | "Phone plans first. The same engine works on any price someone else pays less for." | No tap. P holds up own phone (`/more/perks`), puts it away. |
+| 1:10-1:16 | "Same engine on subscriptions, **€685** a year less on Adobe, and on perks your student email already gets, **€180** a year." | No tap. P holds up own phone on `/more` (both gold figures visible), puts it away. |
 | 1:16-1:30 | "Britain's loyalty penalty: £4 billion a year. In this room: **€X**. We earn only when the gap is proven. Every win makes the next one free." | P points at the wall's red **Loyalty tax in this room** and reads it. End on "free" at 1:30. |
 
 **If it fails, say this (round 1)**
@@ -50,7 +50,7 @@
 | 1:18-1:23 | "Claude reads the plan and price; code decides. Watch the wall." | Claude read 1-4 s; page jumps to "€72 back". |
 | 1:23-1:28 | *(silence: 2 s after the claw lands)* | THE CLAW: red dot to gold at €34.99, loyalty tax €144 → €72, Clawed back €72. P points, says nothing. |
 | 1:28-1:37 | "The room's loyalty tax fell by **€72**. **CREEM** minted a single-use 100% code: their win made your proof free." | J2: "Someone on your plan just won €72 back", **Redeem your proof pack, €0** (new tab, comes back). Proof paid forward 0 → 1 lands ~10 s later. |
-| 1:37-1:52 | "Phone plans first. The same engine works on any price someone else pays less for. **€180** a year your student status already saves you, read from the official pages with **Keenable**. Packs not on sale yet." | P's phone on `/more/perks` (mirrored, or handed to a judge): "€180 a year", Spotify €66, Notion €114, REPLAY chips with dates. |
+| 1:37-1:52 | "Phone plans first. The same engine runs on subscriptions, **€685** a year less on Adobe, and on any product you buy. **€180** a year your student status already saves you, read from the official pages with **Keenable**. Packs not on sale yet." | P's phone on `/more/perks` (mirrored, or handed to a judge): "€180 a year", Spotify €66, Notion €114, REPLAY chips with dates. |
 | 1:52-2:01 | "Britain measured the loyalty penalty: £4 billion a year. Nobody measures it here; we measure it per plan, with **Keenable**." | P walks to the wall. |
 | 2:01-2:05 | "Loyalty tax in this room: **€X** a year." | P points at the red figure. |
 | 2:05-2:23 | "Who pays? You do, only for proof: 20% of the gap, money back if it fails. We earn only when the gap is proven. Every win makes the next customer free: that's our acquisition." | Wall stays up: Clawed back €72, Proof paid forward 1. |
