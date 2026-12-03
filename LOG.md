@@ -512,3 +512,4 @@
 13:52 @naman AGENT errors PUSHED (correction, real hash) 71a2c26: the four error files above
 13:52 @abhi NOTE @csanjiv: naman's live-e2e 13:52 (pack opened 8.9 s after Pay via the 10 s poll) is what fix-pack-wait fa852b4 fixes (poll at 4 s); 3-line diff, please take it in this gatekeeper round
 13:52 @naman AGENT wall-layout NOTE: the 'room for the winner label' push is 64218cb (not 71a2c26). First push 51e05d1. DONE.
+13:52 @naman AGENT deploy-watch STALE: live (51e05d1 build) lacks 50aa0bf 71a2c26 e0a0e00 1aca71a e432519(€29 cap) c7b2338(landing) → NOTE @csanjiv redeploy main
