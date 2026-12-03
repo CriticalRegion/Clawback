@@ -72,7 +72,7 @@ flowchart LR
 |---|---|---|
 | Checkout | `POST /v1/checkouts` with the computed fee as `custom_price` and the pack id as `request_id` | `app/api/packs/checkout/route.ts`, `lib/creem/client.ts` |
 | Webhook | `creem-signature` is checked as an HMAC-SHA256 of the raw body, events are deduplicated by id, and `checkout.completed` marks the pack paid | `app/api/creem/webhook/route.ts`, `lib/creem/client.ts` |
-| Fallback when no webhook arrives | After 10 s the pack route reads the checkout from CREEM and marks the pack paid, recorded as `via: "poll"` and not as signature verified | `app/api/packs/[id]/route.ts` |
+| Fallback when no webhook arrives | After 4 s (`WEBHOOK_GRACE_MS`) the pack route reads the checkout from CREEM and marks the pack paid, recorded as `via: "poll"` and not as signature verified | `app/api/packs/[id]/route.ts` |
 | Receipt and ids | A paid pack keeps CREEM's order id and customer id; the route asks CREEM for a customer portal link (the receipt), and a failure there never blocks the pack. The wall feed tags CREEM events with their ids | `app/api/packs/[id]/route.ts`, `lib/creem/client.ts`, `components/phone/PackView.tsx` |
 | Pay-forward | `POST /v1/discounts`: 100% off, one redemption, 30 days, limited to the proof pack product | `lib/creem/discounts.ts` |
 | Redeem count | The number shown comes from our own webhook and poll log; CREEM's `redeem_count` is returned beside it as a cross-check | `lib/creem/pack.ts`, `app/api/payforward/[winId]/route.ts` |
