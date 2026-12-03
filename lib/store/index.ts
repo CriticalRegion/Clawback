@@ -29,6 +29,8 @@ export const eurShort = (cents: number): string => (cents % 100 === 0 ? `€${ce
 interface RoomData {
   participants: Map<string, Participant>;
   wins: Map<string, Win>;
+  /** winId → participantId of the person who won it (Win has no participantId in the contract). */
+  winOwners: Map<string, string>;
   events: RoomEvent[];
   seq: number;
 }
@@ -44,7 +46,7 @@ const db: Db = (g.__clawbackDb ??= { rooms: new Map(), packs: new Map() });
 function room(roomId: string): RoomData {
   let r = db.rooms.get(roomId);
   if (!r) {
-    r = { participants: new Map(), wins: new Map(), events: [], seq: 0 };
+    r = { participants: new Map(), wins: new Map(), winOwners: new Map(), events: [], seq: 0 };
     db.rooms.set(roomId, r);
   }
   return r;
@@ -159,8 +161,20 @@ class MemoryStore implements Store {
     return p ? structuredClone(p) : null;
   }
 
-  async saveWin(w: Win): Promise<void> {
-    room(w.roomId).wins.set(w.id, structuredClone(w));
+  /** ownerParticipantId: who won it, so their own pay-forward is never offered back to them as a gift. */
+  async saveWin(w: Win, ownerParticipantId?: string | null): Promise<void> {
+    const r = room(w.roomId);
+    r.wins.set(w.id, structuredClone(w));
+    if (ownerParticipantId) r.winOwners.set(w.id, ownerParticipantId);
+  }
+
+  /** True when this win is the participant's own: recorded owner, or (no owner recorded) the same label. */
+  private isOwnWin(r: RoomData, w: Win, p: Participant): boolean {
+    const owner = r.winOwners.get(w.id);
+    if (owner) return owner === p.id;
+    const label = p.label.trim().toLowerCase();
+    const wl = w.label.trim().toLowerCase();
+    return wl === label || wl.startsWith(`${label} `) || wl.startsWith(`${label} (`) || wl.startsWith(`${label} ·`);
   }
 
   async getWin(id: string): Promise<Win | null> {
@@ -171,13 +185,14 @@ class MemoryStore implements Store {
     return null;
   }
 
-  /** The newest win carrying a pay-forward for this plan (optionally only in one room). */
-  async latestPayForwardWin(planKey: PlanKey, roomId?: string): Promise<Win | null> {
+  /** The newest win carrying a pay-forward for this plan (optionally only in one room), skipping `exclude`'s own wins. */
+  async latestPayForwardWin(planKey: PlanKey, roomId?: string, exclude?: Participant | null): Promise<Win | null> {
     let latest: Win | null = null;
     const rooms = roomId ? [room(roomId)] : [...db.rooms.values()];
     for (const r of rooms) {
       for (const w of r.wins.values()) {
         if (w.payForward?.planKey !== planKey) continue;
+        if (exclude && this.isOwnWin(r, w, exclude)) continue;
         if (!latest || w.evidence.receivedAt >= latest.evidence.receivedAt) latest = w;
       }
     }
@@ -199,9 +214,10 @@ class MemoryStore implements Store {
 
   async resetRoom(roomId: string): Promise<void> {
     const r = room(roomId);
+    // seq is kept so event ids stay monotonic across resets (?since= pollers never miss new events).
     // Packs belong to participants of this room: drop them too so a rehearsal leaves no residue.
     for (const p of r.participants.values()) if (p.packId) db.packs.delete(p.packId);
-    db.rooms.set(roomId, { participants: new Map(), wins: new Map(), events: [], seq: 0 });
+    db.rooms.set(roomId, { participants: new Map(), wins: new Map(), winOwners: new Map(), events: [], seq: r.seq });
   }
 }
 
@@ -215,16 +231,16 @@ export function getStore(): AppStore {
 // Convenience re-exports for other routes (packs, wins, creem webhook).
 export const savePack = (p: ProofPack) => getStore().savePack(p);
 export const getPack = (id: string) => getStore().getPack(id);
-export const saveWin = (w: Win) => getStore().saveWin(w);
+export const saveWin = (w: Win, ownerParticipantId?: string | null) => getStore().saveWin(w, ownerParticipantId);
 export const getWin = (id: string) => getStore().getWin(id);
 export const saveParticipant = (p: Participant) => getStore().saveParticipant(p);
 export const getParticipant = (id: string) => getStore().getParticipant(id);
 export const latestPayForward = (planKey: PlanKey, roomId?: string) => getStore().latestPayForward(planKey, roomId);
 export const emit = (e: Omit<RoomEvent, "id" | "at">) => getStore().emit(e);
 
-/** A pay-forward waiting on this plan in this room: unredeemed and unexpired. Null otherwise. */
-export async function giftFor(roomId: string, planKey: PlanKey): Promise<Gift | null> {
-  const win = await getStore().latestPayForwardWin(planKey, roomId);
+/** A pay-forward waiting on this plan in this room: unredeemed, unexpired, and not `forParticipant`'s own win. */
+export async function giftFor(roomId: string, planKey: PlanKey, forParticipant?: Participant | null): Promise<Gift | null> {
+  const win = await getStore().latestPayForwardWin(planKey, roomId, forParticipant);
   const pf = win?.payForward;
   if (!win || !pf || pf.redeemCount > 0 || Date.parse(pf.expiresAt) < Date.now()) return null;
   const reply = win.evidence.text.trim().replace(/\s+/g, " ");

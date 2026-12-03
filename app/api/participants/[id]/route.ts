@@ -11,7 +11,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (!participant) return errorResponse(404, `unknown participant '${id}'`, "not_found");
   const gift = participant.state === "paid" || participant.state === "won"
     ? null
-    : await giftFor(participant.roomId, participant.planKey);
+    : await giftFor(participant.roomId, participant.planKey, participant);
   const res: ParticipantResponse = { participant, gift };
   return Response.json(res);
 }

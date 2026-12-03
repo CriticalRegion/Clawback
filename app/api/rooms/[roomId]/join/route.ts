@@ -13,13 +13,14 @@ export async function POST(req: Request, { params }: { params: Promise<{ roomId:
   if (!isValidRoom(roomId)) return errorResponse(404, `unknown room '${roomId}'`, "not_found");
   const body = (await readJson<JoinRequest>(req)) ?? {};
 
+  if (!body.typical && (typeof body.planKey !== "string" || !body.planKey.trim())) {
+    return errorResponse(400, "send planKey (non-empty string) + youPayCents, or typical: true", "bad_request");
+  }
   const plan = body.typical
     ? await typicalPlan(body.country === "DE" ? "DE" : "FI")
-    : typeof body.planKey === "string" ? (await listPlans()).find((p) => p.planKey === body.planKey) ?? null : null;
+    : (await listPlans()).find((p) => p.planKey === body.planKey!.trim()) ?? null;
   if (!plan) {
-    return body.typical || body.planKey
-      ? errorResponse(404, `no cached evidence for plan '${body.planKey ?? body.country ?? "FI"}'`, "not_found")
-      : errorResponse(400, "send planKey + youPayCents, or typical: true", "bad_request");
+    return errorResponse(404, `no cached evidence for plan '${body.typical ? body.country ?? "FI" : body.planKey}'`, "not_found");
   }
   const youPayCents = body.typical ? plan.listPriceCents : body.youPayCents;
   if (typeof youPayCents !== "number" || !Number.isInteger(youPayCents) || youPayCents <= 0 || youPayCents > 100_000) {
@@ -59,6 +60,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ roomId:
     }),
   });
 
-  const res: JoinResponse = { participant, gift: await giftFor(roomId, plan.planKey) };
+  const res: JoinResponse = { participant, gift: await giftFor(roomId, plan.planKey, participant) };
   return Response.json(res);
 }
