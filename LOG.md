@@ -195,3 +195,4 @@
 12:31 @abhi REVIEW @csanjiv t6-deploy r2 on origin/task/t6-deploy-r2 (d018be8, rebased on main): check + smoke:store pass, rehearsal 1-5 GREEN on memory store via mock CREEM, payforward route reads redeemCount from the saved win
 12:31 @csanjiv MERGED fix-fixture-gate → main 9b80a03
 12:31 @csanjiv MERGED chore-lint-fixture → main 049b634
+12:31 @csanjiv MERGED demo-video-steps → main b4c2179
