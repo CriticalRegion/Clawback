@@ -1,0 +1,419 @@
+{
+  "category": "subscriptions",
+  "readAt": "2026-12-03T14:21:19.542Z",
+  "since": "2025-12-03",
+  "subs": [
+    {
+      "id": "spotify",
+      "name": "Spotify Premium",
+      "who": "Premium Individual, paid monthly in Finland",
+      "youPay": {
+        "source": "spotify-fi",
+        "price": "12,99",
+        "currency": "EUR",
+        "label": "Premium Individual",
+        "cents": 1299
+      },
+      "options": [
+        {
+          "id": "spotify-student",
+          "label": "Premium Student",
+          "source": "spotify-student",
+          "price": "7,49",
+          "currency": "EUR",
+          "perPeople": 1,
+          "when": "If you study at an accredited university or college (Spotify checks).",
+          "cents": 749,
+          "eachCents": 749,
+          "savingPerYearCents": 6600
+        }
+      ],
+      "reports": [
+        {
+          "source": "r-spotify-winback",
+          "got": "2 months for $6.99 by email, after cancelling",
+          "offer": true
+        },
+        {
+          "source": "r-spotify-nextfree",
+          "got": "the next month free",
+          "offer": true
+        }
+      ],
+      "offers": 2,
+      "nothing": 0,
+      "provenReports": true,
+      "flow": {
+        "path": "spotify.com → Account → Manage your subscription → Cancel subscription",
+        "steps": [
+          "If a student or Duo price fits you, switch plans first: that saving is on Spotify's own page.",
+          "Otherwise cancel at the end of a paid month. Premium runs until the period ends.",
+          "Watch your email: people report win-back offers arriving after they cancelled."
+        ],
+        "say": [
+          "Hi, I'd like to cancel Spotify Premium. I pay €12.99 a month and it's too much for what I use.",
+          "2 people posted in the last 12 months that they got 2 months for $6.99 by email or the next month free when they went to cancel. Is there an offer like that on my account before I go?",
+          "If not, please move me to Premium Student at €7.49 a month, the price on your own page."
+        ]
+      },
+      "pack": {
+        "savingCents": 6600,
+        "priceCents": 1320
+      },
+      "sources": {
+        "spotify-fi": {
+          "id": "spotify-fi",
+          "kind": "official",
+          "url": "https://www.spotify.com/fi/premium",
+          "host": "spotify.com",
+          "title": "Spotify Premium (Finland) - Kokeile 3 kuukautta hintaan 0 €",
+          "publishedAt": null,
+          "readAt": "2026-12-03T14:18:58.229Z",
+          "latencyMs": 502,
+          "quotes": [
+            "Vain Yksilö-Premium. 3 kuukautta hintaan 0 €, minkä jälkeen 12,99 €/kk."
+          ]
+        },
+        "spotify-student": {
+          "id": "spotify-student",
+          "kind": "official",
+          "url": "https://www.spotify.com/fi/premium",
+          "host": "spotify.com",
+          "title": "Spotify Premium (Finland) - Kokeile 3 kuukautta hintaan 0 €",
+          "publishedAt": null,
+          "readAt": "2026-12-03T14:18:58.229Z",
+          "latencyMs": 502,
+          "quotes": [
+            "1 kuukausi hintaan 0 €, minkä jälkeen 7,49 €/kk. Tarjous on saatavilla vain ehdot täyttävien, hyväksyttyjen korkeakoulujen opiskelijoille."
+          ]
+        },
+        "r-spotify-winback": {
+          "id": "r-spotify-winback",
+          "kind": "report",
+          "url": "https://www.reddit.com/r/truespotify/comments/1uohg0a/does_spotify_send_out_multiple_offers_to_try_and",
+          "host": "reddit.com",
+          "title": "Does spotify send out multiple offers to try and buy u back?",
+          "publishedAt": "2026-07-05T23:52:20Z",
+          "readAt": "2026-12-03T14:19:27.267Z",
+          "latencyMs": 5017,
+          "quotes": [
+            "I canceled my subscription a couple months ago and yesterday spotify a sent me a email offering 2 months for $6.99 and then $12.99/month afterwards."
+          ]
+        },
+        "r-spotify-nextfree": {
+          "id": "r-spotify-nextfree",
+          "kind": "report",
+          "url": "https://www.reddit.com/r/truespotify/comments/1wp2490/spotify_premium_cancelling_immediatley",
+          "host": "reddit.com",
+          "title": "spotify premium cancelling immediatley",
+          "publishedAt": "2026-09-24T13:47:41Z",
+          "readAt": "2026-12-03T14:19:32.686Z",
+          "latencyMs": 4077,
+          "quotes": [
+            "i still obvs kept the premium, then got the next month free from spotify"
+          ]
+        }
+      }
+    },
+    {
+      "id": "adobe",
+      "name": "Adobe Creative Cloud Pro",
+      "who": "Creative Cloud Pro, annual plan billed monthly in Finland",
+      "youPay": {
+        "source": "adobe-fi",
+        "price": "82,25",
+        "currency": "EUR",
+        "label": "Creative Cloud Pro, regular price",
+        "cents": 8225
+      },
+      "options": [
+        {
+          "id": "adobe-photo",
+          "label": "Photography plan (Photoshop + Lightroom)",
+          "source": "adobe-photo",
+          "price": "25,09",
+          "currency": "EUR",
+          "perPeople": 1,
+          "when": "If Photoshop and Lightroom are the apps you actually open.",
+          "cents": 2509,
+          "eachCents": 2509,
+          "savingPerYearCents": 68592
+        },
+        {
+          "id": "adobe-ps",
+          "label": "Photoshop on its own",
+          "source": "adobe-ps",
+          "price": "27,41",
+          "currency": "EUR",
+          "perPeople": 1,
+          "when": "If Photoshop is the only app you use.",
+          "cents": 2741,
+          "eachCents": 2741,
+          "savingPerYearCents": 65808
+        },
+        {
+          "id": "adobe-promo",
+          "label": "Creative Cloud Pro at Adobe's current 'Säästä 57%' price",
+          "source": "adobe-fi",
+          "price": "35,24",
+          "currency": "EUR",
+          "perPeople": 1,
+          "when": "On Adobe's page today. The text we read doesn't say who qualifies or for how long, so we don't count it.",
+          "uncounted": true,
+          "cents": 3524,
+          "eachCents": 3524,
+          "savingPerYearCents": null
+        }
+      ],
+      "reports": [
+        {
+          "source": "r-adobe-photoshop",
+          "got": "3 free months, from the cancel button",
+          "offer": true
+        },
+        {
+          "source": "r-adobe-france",
+          "got": "three free months (EU, France)",
+          "offer": true
+        },
+        {
+          "source": "r-adobe-june",
+          "got": "+3 months free to stay",
+          "offer": true
+        },
+        {
+          "source": "r-adobe-none",
+          "got": "no offer: 'they seem to have removed that option'",
+          "offer": false
+        }
+      ],
+      "offers": 3,
+      "nothing": 1,
+      "provenReports": true,
+      "flow": {
+        "path": "account.adobe.com → Plans → Manage plan → Cancel your plan",
+        "steps": [
+          "Start the cancel flow, pick a reason, and press Next until an offer screen appears.",
+          "Take the offer, or stop there: don't confirm the final cancel on an annual plan, it can trigger an early termination fee.",
+          "No offer? Open the support chat and use the sentences below."
+        ],
+        "say": [
+          "Hi, I'd like to cancel Adobe Creative Cloud Pro. I pay €82.25 a month and it's too much for what I use.",
+          "3 people posted in the last 12 months that they got 3 free months or three free months or +3 months free to stay when they went to cancel. Is there an offer like that on my account before I go?",
+          "If not, please move me to Photography plan (Photoshop + Lightroom) at €25.09 a month, the price on your own page."
+        ]
+      },
+      "pack": {
+        "savingCents": 68592,
+        "priceCents": 2900
+      },
+      "sources": {
+        "adobe-fi": {
+          "id": "adobe-fi",
+          "kind": "official",
+          "url": "https://www.adobe.com/fi/creativecloud/plans.html",
+          "host": "adobe.com",
+          "title": "Adobe Creative Cloud -paketit, hinnoittelu ja jäsenyys",
+          "publishedAt": null,
+          "readAt": "2026-12-03T14:19:37.164Z",
+          "latencyMs": 7919,
+          "quotes": [
+            "Creative Cloud Pro Säästä 57%. Säännöllisesti hintaan 82,25 €/kk Vaihtoehtoisesti hintaan 35,24 €/kksis. ALV:n. Vuosisopimus, laskutetaan kuukausittain"
+          ]
+        },
+        "adobe-photo": {
+          "id": "adobe-photo",
+          "kind": "official",
+          "url": "https://www.adobe.com/fi/creativecloud/plans.html",
+          "host": "adobe.com",
+          "title": "Adobe Creative Cloud -paketit, hinnoittelu ja jäsenyys",
+          "publishedAt": null,
+          "readAt": "2026-12-03T14:19:37.164Z",
+          "latencyMs": 7919,
+          "quotes": [
+            "Valokuvaus 25,09 €/kksis. ALV:n. Vuosisopimus, laskutetaan kuukausittain"
+          ]
+        },
+        "adobe-ps": {
+          "id": "adobe-ps",
+          "kind": "official",
+          "url": "https://www.adobe.com/fi/creativecloud/plans.html",
+          "host": "adobe.com",
+          "title": "Adobe Creative Cloud -paketit, hinnoittelu ja jäsenyys",
+          "publishedAt": null,
+          "readAt": "2026-12-03T14:19:37.164Z",
+          "latencyMs": 7919,
+          "quotes": [
+            "Photoshop 27,41 €/kksis. ALV:n. Vuosisopimus, laskutetaan kuukausittain"
+          ]
+        },
+        "r-adobe-photoshop": {
+          "id": "r-adobe-photoshop",
+          "kind": "report",
+          "url": "https://www.reddit.com/r/photoshop/comments/1rjvx3m/try_cancelling_your_plan_for_amazing_deals",
+          "host": "reddit.com",
+          "title": "Try cancelling your plan for amazing deals!",
+          "publishedAt": "2026-03-03T17:43:01Z",
+          "readAt": "2026-12-03T14:19:45.484Z",
+          "latencyMs": 5370,
+          "quotes": [
+            "initiated a plan cancellation. Lo and behold, behind that process was an offer for 3 free months of my creative cloud service.",
+            "just press the cancel button, next, next, and WOW!"
+          ]
+        },
+        "r-adobe-france": {
+          "id": "r-adobe-france",
+          "kind": "report",
+          "url": "https://www.reddit.com/r/FuckAdobe/comments/1pz3cyk/stuck_in_an_adobe_subscription_loop_sharing_what",
+          "host": "reddit.com",
+          "title": "Stuck in an Adobe subscription loop, sharing what finally helped (EU / France)",
+          "publishedAt": "2025-12-30T00:36:38Z",
+          "readAt": "2026-12-03T14:19:51.256Z",
+          "latencyMs": 4439,
+          "quotes": [
+            "Adobe offered me three free months as a retention offer, while still making it clear that cancelling the subscription would trigger early termination fees."
+          ]
+        },
+        "r-adobe-june": {
+          "id": "r-adobe-june",
+          "kind": "report",
+          "url": "https://www.reddit.com/r/FuckAdobe/comments/1w72ynp/story_time_some_weird_observations_as_i",
+          "host": "reddit.com",
+          "title": "Story time ... Some weird observations as I cancelled/renewed (LR+PS 20GB)",
+          "publishedAt": "2026-09-04T12:26:17Z",
+          "readAt": "2026-12-03T14:19:56.098Z",
+          "latencyMs": 5640,
+          "quotes": [
+            "I went to cancel my Adobe plan (LR+PS 20GB) and was automatically given +3 months free to stay."
+          ]
+        },
+        "r-adobe-none": {
+          "id": "r-adobe-none",
+          "kind": "report",
+          "url": "https://www.reddit.com/r/creativecloud/comments/1w9qbkc/creative_cloud_cancel",
+          "host": "reddit.com",
+          "title": "Creative Cloud Cancel",
+          "publishedAt": "2026-09-07T12:05:07Z",
+          "readAt": "2026-12-03T14:20:02.140Z",
+          "latencyMs": 4657,
+          "quotes": [
+            "Now, they seem to have removed that option completely. Once you cancel, your subscription is simply terminated."
+          ]
+        }
+      }
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT Plus",
+      "who": "ChatGPT Plus, monthly",
+      "youPay": {
+        "source": "openai",
+        "price": "$20",
+        "currency": "USD",
+        "label": "Plus",
+        "cents": 2000
+      },
+      "options": [
+        {
+          "id": "chatgpt-go",
+          "label": "ChatGPT Go",
+          "source": "openai-go",
+          "price": "$8",
+          "currency": "USD",
+          "perPeople": 1,
+          "when": "If Go's limits are enough for you (OpenAI says Go may include ads).",
+          "cents": 800,
+          "eachCents": 800,
+          "savingPerYearCents": 14400
+        }
+      ],
+      "reports": [
+        {
+          "source": "r-gpt-steps",
+          "got": "a free month (and two friends too)",
+          "offer": true
+        },
+        {
+          "source": "r-gpt-pause",
+          "got": "a free month, from a 'please stay' offer",
+          "offer": true
+        }
+      ],
+      "offers": 2,
+      "nothing": 0,
+      "provenReports": true,
+      "flow": {
+        "path": "chatgpt.com → your name → Settings → Account → Manage → Cancel Subscription",
+        "steps": [
+          "On the web (not the app), open Settings → Account → Manage.",
+          "Press Cancel Subscription and wait for the 'please stay' screen before confirming anything.",
+          "If a free month appears, accept it and set a reminder: it renews at the normal price."
+        ],
+        "say": [
+          "Hi, I'd like to cancel ChatGPT Plus. I pay $20 a month and it's too much for what I use.",
+          "2 people posted in the last 12 months that they got a free month when they went to cancel. Is there an offer like that on my account before I go?",
+          "If not, please move me to ChatGPT Go at $8 a month, the price on your own page."
+        ]
+      },
+      "pack": null,
+      "sources": {
+        "openai": {
+          "id": "openai",
+          "kind": "official",
+          "url": "https://openai.com/chatgpt/pricing",
+          "host": "openai.com",
+          "title": "Plans and Pricing | ChatGPT",
+          "publishedAt": null,
+          "readAt": "2026-12-03T14:20:24.300Z",
+          "latencyMs": 14858,
+          "quotes": [
+            "Plus Best for advanced work and productivity $20 / month"
+          ]
+        },
+        "openai-go": {
+          "id": "openai-go",
+          "kind": "official",
+          "url": "https://openai.com/chatgpt/pricing",
+          "host": "openai.com",
+          "title": "Plans and Pricing | ChatGPT",
+          "publishedAt": null,
+          "readAt": "2026-12-03T14:20:24.300Z",
+          "latencyMs": 14858,
+          "quotes": [
+            "Go Best for longer conversations $8 / month"
+          ]
+        },
+        "r-gpt-steps": {
+          "id": "r-gpt-steps",
+          "kind": "report",
+          "url": "https://www.reddit.com/r/artificial/comments/1pgoc3j/get_1_month_of_chatgpt_free_by_cancelling_your",
+          "host": "reddit.com",
+          "title": "Get 1 month of ChatGPT free by \"cancelling\" your paid plan",
+          "publishedAt": "2025-12-07T17:40:26Z",
+          "readAt": "2026-12-03T14:20:39.562Z",
+          "latencyMs": 5831,
+          "quotes": [
+            "I have ChatGPT Plus, and when I tried to cancel it offered me a free month. Worked for two of my friends as well."
+          ]
+        },
+        "r-gpt-pause": {
+          "id": "r-gpt-pause",
+          "kind": "report",
+          "url": "https://www.reddit.com/r/ChatGPT/comments/1taelf9/just_for_fun_try_canceling_your_gpt_plus_plan",
+          "host": "reddit.com",
+          "title": "Just for fun try canceling your GPT Plus plan",
+          "publishedAt": "2026-05-11T19:59:37Z",
+          "readAt": "2026-12-03T14:20:45.794Z",
+          "latencyMs": 6918,
+          "quotes": [
+            "the second I went to cancel, OpenAI popped up with a “please stay” offer and gave me a free month."
+          ]
+        }
+      }
+    }
+  ],
+  "dropped": [
+    "spotify-duo: quote not found in 6 reads: \"Duo 18,49€ kuukaudessa…\"",
+    "r-gpt-pro: Keenable returned no page (fetch 429)"
+  ]
+}
