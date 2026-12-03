@@ -23,16 +23,16 @@ const PHRASES: [RegExp, string | ((...m: string[]) => string)][] = [
   [/EU-roaming (\d+) GB\/kk/gi, (_, n) => `EU roaming ${n} GB a month`],
   [/Nopeus/g, "speed"],
   [/Sopimus/g, "contract:"],
+  [/minkä jälkeen kuukausihinta nousee/gi, "after which the monthly price rises to"],
+  [/minkä jälkeen kuukausimaksu nousee/gi, "after which the monthly fee rises to"],
+  [/Sen jälkeen listahinta nousee/gi, "after that the list price rises to"],
   [/Kuukausimaksu/gi, "monthly fee"],
   [/Kuukausihinta on/gi, "the monthly price is"],
   [/Kuukausihinta/gi, "monthly price"],
   [/Kampanjahinta(?:na)?/gi, "the campaign price"],
   [/on voimassa (\d+) kuukautta/gi, (_, n) => `is valid for ${n} months`],
-  [/minkä jälkeen kuukausihinta nousee/gi, "after which the monthly price rises to"],
-  [/minkä jälkeen kuukausimaksu nousee/gi, "after which the monthly fee rises to"],
   [/minkä jälkeen hinta voi muuttua/gi, "after which the price may change"],
   [/on sidottu (\d+) kuukauden tarjousjaksoon/gi, (_, n) => `is tied to a ${n}-month offer period`],
-  [/Sen jälkeen listahinta nousee/gi, "after that the list price rises to"],
   [/(?:Sen jälkeen|minkä jälkeen)/gi, "after that"],
   [/kuukaudesta eteenpäin:?/gi, "from that month on:"],
   [/Jatkossa/gi, "thereafter"],
@@ -56,7 +56,7 @@ const PHRASES: [RegExp, string | ((...m: string[]) => string)][] = [
 ];
 
 /** Finnish words that must never survive into a gloss (used by the cache check). */
-export const UNTRANSLATED = /[äöå]|\b(?:kk|kuukau\w*|hinta|sitten|jälkeen|määräai\w*|sopimus|nopeus)\b/i;
+export const UNTRANSLATED = /[äöå]|\b(?:kk|kuukau\w*|hinta|sitten|jälkeen|määräai\w*|sopimus|nopeus|nousee|euroon)\b/i;
 
 /** "34,99 €/kk/12 kk" → "€34.99/month for 12 months". Markdown table pipes and bold are dropped. */
 export function glossClause(quote: string): string {

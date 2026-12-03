@@ -91,7 +91,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ roomId:
       const read = await late;
       if (!read.ok) return;
       const landed = await gapWithLive(plan.planKey, youPayCents, read);
-      const first = cached.find((s) => landed.keenable.liveSourceIds.includes(s.id));
+      // Name the live page that states the gap's price, not just the first page that landed.
+      const lid = landed.gap.sourceIds.find((id) => landed.keenable.liveSourceIds.includes(id));
+      const first = cached.find((s) => s.id === lid) ?? cached.find((s) => landed.keenable.liveSourceIds.includes(s.id));
       if (!first || landed.keenable.mode !== "LIVE") return;
       await emit({
         roomId, type: "evidence.live", participantId: participant.id,

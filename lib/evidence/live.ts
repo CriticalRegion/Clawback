@@ -151,7 +151,8 @@ export async function gapWithLive(planKey: PlanKey, youPayCents: number, read: L
       return replay(`${stats}; live pages did not confirm ${euro(cacheGap.newCustomerPriceCents)}, ${replayTag()}`,
         `Live pages did not confirm the cached ${euro(cacheGap.newCustomerPriceCents)}: showing the cached proof`);
     }
-    return { gap: liveGap, keenable: { mode: "LIVE", ...counts, cachedAt: null, text: stats, liveSourceIds: liveIds } };
+    // Neither proves a gap: no live page stated a price we use, so this is not LIVE.
+    return replay(`${stats}; no proven gap, ${replayTag()}`);
   }
   // LIVE only when a page read now states the price the gap uses.
   const readNow = liveGap.sourceIds.some((id) => byId.get(id)?.terms.campaignPriceCents === liveGap.newCustomerPriceCents);
