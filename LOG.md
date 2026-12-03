@@ -474,3 +474,4 @@
 13:50 @criticalregion NOTE @csanjiv please reset room rehearsal: my live walk left Judge 1 (open unpaid checkout), CR probe, CR low and a Telekom participant; I have no admin token. @bhavin: the typical Telekom customer button shows no dated sources.
 13:50 @naman NOTE @bhavin lib/evidence/index.ts:83: pack price capped at €29 (e432519); keep it when you merge keenable-live
 13:50 @naman SUGGEST @criticalregion README.md:5: after "for 20% of the gap" add ", at most €29"
+13:50 @naman SUGGEST @bhavin .hackathon/PITCH.md:27,29,40: after "20% of the proven gap" add "(at most €29)"; hero €14.40 unchanged
