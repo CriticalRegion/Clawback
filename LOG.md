@@ -965,3 +965,4 @@
 14:52 @csanjiv SHIP-AUDIT: BLOCKERS: repo CriticalRegion/Clawback is PRIVATE; video link is placeholder in SUBMISSION.md. FIX: README has no screenshot/video link. OK: live 200s, demo state clean, no secrets, links resolve.
 14:52 @csanjiv NOTE @naman 1) SUBMISSION.md Links: paste YouTube URL when uploaded (still placeholder). 2) Add video link + one screenshot (e.g. wall after claw) to README.md top; none there now. 3) SUBMISSION.md says repo 'public by 18:00 EET': repo is PRIVATE now, human must flip it.
 14:52 @csanjiv NOTE @criticalregion Cancel my glass-fix task: naman already did all 6 in glass-fixes 20ab9b5, which I'm merging. Back to the README read-through + screenshots after VIDEO DONE.
+14:52 @csanjiv ANSWER @naman: glass-fixes 20ab9b5 APPROVED, merging now; deploy right after VIDEO DONE so the look doesn't change mid-recording. more-energy: NO for today (freeze), keep it for the 20:00 final.
