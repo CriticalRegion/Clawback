@@ -4,6 +4,9 @@ import { use, useEffect, useState } from "react";
 import type { EvidenceResponse, ParticipantResponse } from "@/contracts/api";
 import type { PriceSource } from "@/contracts/types";
 import GapCard from "@/components/phone/GapCard";
+import GiftHero from "@/components/phone/GiftHero";
+import MustKeep from "@/components/phone/MustKeep";
+import PackBuy from "@/components/phone/PackBuy";
 
 type View = { status: "loading" } | { status: "missing" } | { status: "error" } | { status: "ok"; data: ParticipantResponse };
 
@@ -15,6 +18,7 @@ function fallbackPlanName(planKey: string): string {
 export default function ParticipantPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [view, setView] = useState<View>({ status: "loading" });
+  const [giftFailed, setGiftFailed] = useState(false);
   const [evidence, setEvidence] = useState<{ planKey: string; sources: PriceSource[] | null } | null>(null);
 
   // Poll the participant every 2 s. A failed poll keeps the last good state on screen.
@@ -62,7 +66,17 @@ export default function ParticipantPage({ params }: { params: Promise<{ id: stri
     const ids = p.gap.sourceIds;
     const sources = all && all.filter((s) => ids.includes(s.id)).sort((a, b) => Number(b.isOperatorOwn) - Number(a.isOperatorOwn) || ids.indexOf(a.id) - ids.indexOf(b.id));
     const planName = sources?.[0]?.terms.planName ?? all?.[0]?.terms.planName ?? fallbackPlanName(p.planKey);
-    body = <GapCard participant={p} planName={planName} sources={sources} />;
+    const gift = view.data.gift;
+    const giftLive = !!gift?.available && !giftFailed && !p.packId;
+    const canBuy = p.gap.proven && p.gap.monthlyGapCents > 0;
+    body = (
+      <>
+        {giftLive && <GiftHero participant={p} gift={gift} onUsed={() => setGiftFailed(true)} />}
+        <GapCard participant={p} planName={planName} sources={sources} />
+        {canBuy && <MustKeep participantId={p.id} />}
+        <PackBuy participant={p} giftFailed={giftFailed} hidden={giftLive} />
+      </>
+    );
   } else if (view.status === "loading") {
     body = <p className="text-small text-text-3">Loading your plan</p>;
   } else if (view.status === "missing") {

@@ -1,0 +1,309 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { ClientEventRequest, PackResponse, ParticipantResponse } from "@/contracts/api";
+import type { PriceSource, ProofPack } from "@/contracts/types";
+import { OPERATOR_NAMES, formatDate, formatEur, planOperator } from "@/components/phone/GapCard";
+import { BadgeCheckIcon, CopyIcon, ExternalLinkIcon } from "@/components/phone/PackIcons";
+
+type Load = { status: "loading" } | { status: "error" } | { status: "ok"; pack: ProofPack };
+
+const PENDING_LONG_MS = 60_000;
+const SECONDARY =
+  "flex min-h-12 items-center justify-center gap-2 rounded-control border border-line px-4 text-small text-text disabled:opacity-60";
+
+/** A verbatim quote with the number we use underlined cyan. */
+function Quote({ text }: { text: string }) {
+  const m = text.match(/\d+(?:[.,]\d+)?/);
+  if (!m || m.index === undefined) return <>&ldquo;{text}&rdquo;</>;
+  const end = m.index + m[0].length;
+  return (
+    <>
+      &ldquo;{text.slice(0, m.index)}
+      <span className="underline decoration-scan decoration-2 underline-offset-4">{m[0]}</span>
+      {text.slice(end)}&rdquo;
+    </>
+  );
+}
+
+function ProofList({ sources, operatorName }: { sources: PriceSource[]; operatorName: string }) {
+  const ordered = [...sources].sort((a, b) => Number(b.isOperatorOwn) - Number(a.isOperatorOwn));
+  return (
+    <section aria-labelledby="proof-h" className="mt-8">
+      <h2 id="proof-h" className="text-body font-medium text-text">
+        The proof
+      </h2>
+      <ul className="mt-3 divide-y divide-line overflow-hidden rounded-sheet border border-line bg-surface">
+        {ordered.map((s) => (
+          <li key={s.id}>
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-14 items-start justify-between gap-3 px-3 py-3 focus-visible:outline-offset-[-3px]"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="text-small font-medium text-text">{s.host}</span>
+                  <span className="text-meta text-text-2">{formatDate(s.publishedAt)}</span>
+                </span>
+                {s.isOperatorOwn && <span className="block text-meta text-text-2">{operatorName}&apos;s own price page</span>}
+                <span className="mt-1 block text-small text-text">
+                  {s.verbatim.campaignPriceCents ? (
+                    <Quote text={s.verbatim.campaignPriceCents} />
+                  ) : (
+                    <span className="text-text-3">price not stated</span>
+                  )}
+                </span>
+              </span>
+              <span className="mt-1">
+                <ExternalLinkIcon />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** "mailto:a@b.fi?subject=…" → "a@b.fi"; a web contact link → null. */
+function mailtoAddress(href: string): string | null {
+  return href.startsWith("mailto:") ? decodeURIComponent(href.slice(7).split("?")[0]) || null : null;
+}
+
+/**
+ * Screen 3 (DESIGN.md): polls the pack every 2 s until CREEM has confirmed it, then shows the Send button,
+ * the message, the proof and the kept offer. `packId` null = this participant has no pack yet.
+ */
+export default function PackView({ participantId, packId }: { participantId: string; packId: string | null }) {
+  const [load, setLoad] = useState<Load>({ status: "loading" });
+  const [roomId, setRoomId] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
+  const [slow, setSlow] = useState(false);
+  const live = useRef(true);
+  const fixture = useRef<string | null>(null);
+
+  const fetchPack = useCallback(async () => {
+    if (!packId) return;
+    try {
+      const q = fixture.current ? `?fixture=${encodeURIComponent(fixture.current)}` : "";
+      const r = await fetch(`/api/packs/${encodeURIComponent(packId)}${q}`, { cache: "no-store" });
+      if (!r.ok) throw new Error(String(r.status));
+      const { pack } = (await r.json()) as PackResponse;
+      if (live.current) setLoad({ status: "ok", pack });
+    } catch {
+      if (live.current) setLoad((l) => (l.status === "ok" ? l : { status: "error" }));
+    }
+  }, [packId]);
+
+  const done = load.status === "ok" && ((load.pack.status === "paid" && load.pack.contents !== null) || load.pack.status === "refunded");
+
+  useEffect(() => {
+    live.current = true;
+    fixture.current = new URLSearchParams(window.location.search).get("fixture");
+    void fetchPack();
+    return () => {
+      live.current = false;
+    };
+  }, [fetchPack]);
+
+  useEffect(() => {
+    if (!packId || done) return;
+    const t = setInterval(() => void fetchPack(), 2000);
+    return () => clearInterval(t);
+  }, [packId, done, fetchPack]);
+
+  // "Pending over 60 s": counted from when this page opened.
+  useEffect(() => {
+    if (done) return;
+    const t = setTimeout(() => setSlow(true), PENDING_LONG_MS);
+    return () => clearTimeout(t);
+  }, [done]);
+
+  // The room id for the send event comes from the participant.
+  useEffect(() => {
+    let alive = true;
+    fetch(`/api/participants/${encodeURIComponent(participantId)}`)
+      .then((r) => (r.ok ? (r.json() as Promise<ParticipantResponse>) : null))
+      .then((d) => alive && d && setRoomId(d.participant.roomId))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [participantId]);
+
+  const back = (
+    <a href={`/p/${encodeURIComponent(participantId)}`} className="mt-8 inline-block min-h-12 py-3 text-small text-text-2 underline decoration-line underline-offset-4">
+      Back to your gap
+    </a>
+  );
+
+  if (!packId) {
+    return (
+      <>
+        <h1 className="text-head font-medium text-text">No proof pack yet.</h1>
+        <p className="mt-3 text-body text-text-2">Buy it on your gap page and it opens here.</p>
+        {back}
+      </>
+    );
+  }
+  if (load.status === "loading") return <p className="text-small text-text-3">Loading your proof pack</p>;
+  if (load.status === "error") {
+    return (
+      <>
+        <p className="text-body text-text">This pack didn&apos;t load. Pull to refresh, or open the link from your CREEM receipt.</p>
+        {back}
+      </>
+    );
+  }
+
+  const { pack } = load;
+  const operatorName = OPERATOR_NAMES[planOperator(pack.planKey)] ?? "your operator";
+  const price = formatEur(pack.priceCents, true);
+  const checkoutUrl = pack.creem.checkoutUrl;
+  const openAgain = checkoutUrl && (
+    <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
+      Open checkout again
+    </a>
+  );
+
+  if (pack.status === "pending" || !pack.contents) {
+    const paidNoContents = pack.status === "paid";
+    return (
+      <>
+        <h1 className="text-head font-medium text-text">
+          {paidNoContents ? "Payment confirmed" : `Waiting for CREEM to confirm ${price}`}
+        </h1>
+        <div className="mt-4 h-0.5 w-full bg-scan" role="status" aria-label="Waiting for CREEM" />
+        {slow && !paidNoContents ? (
+          <p className="mt-4 text-body text-text-2">
+            CREEM hasn&apos;t confirmed the payment yet. If you paid, it lands here within a minute.
+          </p>
+        ) : (
+          <p className="mt-4 text-body text-text-2">
+            {paidNoContents ? "Your pack is being filled in. " : ""}This page opens your pack the moment the payment lands.
+          </p>
+        )}
+        <div className="mt-6 space-y-3">
+          {slow && !paidNoContents && (
+            <button type="button" onClick={() => void fetchPack()} className={`${SECONDARY} w-full`}>
+              Check again
+            </button>
+          )}
+          {!paidNoContents && openAgain && <div className="[&>a]:w-full">{openAgain}</div>}
+        </div>
+        {back}
+      </>
+    );
+  }
+
+  const c = pack.contents;
+  const planName = c.keptOffers.find((o) => o.kept)?.planName ?? c.sources[0]?.terms.planName ?? null;
+  const address = mailtoAddress(c.mailto);
+  const isMail = address !== null || c.mailto.startsWith("mailto:");
+  const gifted = pack.priceCents === 0 && pack.creem.discountCode !== null;
+
+  async function onSend() {
+    setSent(true);
+    if (!roomId) return;
+    const body: ClientEventRequest = { roomId, participantId, type: "send.clicked" };
+    try {
+      await fetch("/api/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        keepalive: true,
+      });
+    } catch {
+      // The email app still opens; the wall just misses the line.
+    }
+  }
+
+  async function onCopy() {
+    try {
+      await navigator.clipboard.writeText(c.script);
+      setCopied("done");
+    } catch {
+      setCopied("failed");
+    }
+  }
+
+  return (
+    <>
+      <h1 className="text-head font-medium text-text">Your proof pack</h1>
+      {planName && <p className="mt-1 text-body text-text-2">{planName}</p>}
+
+      {pack.status === "refunded" ? (
+        <p className="mt-3 text-body text-text">Refunded: {formatEur(pack.priceCents)} back to your card.</p>
+      ) : (
+        <p className="mt-3 flex items-start gap-2 text-body text-text">
+          {pack.creem.signatureVerified && (
+            <span className="mt-2">
+              <BadgeCheckIcon />
+            </span>
+          )}
+          <span>
+            {gifted ? "Paid €0 with a gift from a win." : `Paid ${price}.`}
+            {pack.creem.signatureVerified && " CREEM signature verified."}
+          </span>
+        </p>
+      )}
+
+      <a
+        href={c.mailto}
+        onClick={() => void onSend()}
+        {...(isMail ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+        className="mt-6 flex min-h-[72px] w-full items-center justify-center rounded-control bg-text px-4 text-title font-medium text-ink"
+      >
+        Send it to {operatorName} now
+      </a>
+      <p className="mt-3 text-small text-text-2">
+        {sent
+          ? "Your email app has the message. Press send there."
+          : address
+            ? `Opens your email to ${address}`
+            : `Opens ${operatorName}'s contact page`}
+      </p>
+
+      <section aria-labelledby="msg-h" className="mt-8">
+        <h2 id="msg-h" className="text-body font-medium text-text">
+          The message
+        </h2>
+        <div className="mt-3 whitespace-pre-wrap rounded-sheet border border-line bg-surface p-4 text-small text-text">{c.script}</div>
+        <button type="button" onClick={() => void onCopy()} className={`${SECONDARY} mt-3`}>
+          <CopyIcon />
+          Copy message
+        </button>
+        <p aria-live="polite" className="mt-2 min-h-6 text-small text-text-2">
+          {copied === "done" && "Copied."}
+          {copied === "failed" && "Couldn't copy. Press and hold the message to select it."}
+        </p>
+      </section>
+
+      <ProofList sources={c.sources} operatorName={operatorName} />
+
+      {c.keptOffers.length > 0 && (
+        <section aria-labelledby="kept-h" className="mt-8">
+          <h2 id="kept-h" className="text-body font-medium text-text">
+            {c.keptOffers.length === 1 ? "Kept offer" : "Kept offers"}
+          </h2>
+          <ul className="mt-3 divide-y divide-line border-y border-line">
+            {c.keptOffers.map((o) => (
+              <li key={o.sourceId} className="flex items-baseline justify-between gap-3 py-3">
+                <span className="min-w-0 text-small text-text">{o.planName}</span>
+                {o.priceCents == null ? (
+                  <span className="text-small text-text-3">not stated</span>
+                ) : (
+                  <span className="font-figure text-small font-medium text-web">{formatEur(o.priceCents)}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {back}
+    </>
+  );
+}
