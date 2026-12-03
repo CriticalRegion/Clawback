@@ -121,7 +121,7 @@ export async function recordWatchEvent(event: { id: string; eventType: string; o
     const { roomId, participantId } = target(sub.metadata, str(obj.request_id));
     return emit({
       roomId, type: "watch.subscribed", participantId,
-      text: `Clawback Watch bought: ${eur(WATCH_PRICE_CENTS)}/month, price re-checked monthly`,
+      text: `Clawback Watch started, ${eur(WATCH_PRICE_CENTS)}/month (demo: monthly re-check is simulated)`,
       amountCents: WATCH_PRICE_CENTS,
       creem: { kind: "webhook", id: str(sub.id) ?? str(obj.id) ?? event.id, signatureVerified: true },
     });
@@ -132,13 +132,13 @@ export async function recordWatchEvent(event: { id: string; eventType: string; o
   const { roomId, participantId } = target(sub.metadata, null);
   const creem = { kind: "webhook" as const, id: str(sub.id) ?? event.id, signatureVerified: true };
   if (t === "subscription.canceled") {
-    return emit({ roomId, type: "watch.canceled", participantId, text: "Clawback Watch canceled: no more monthly re-checks", creem });
+    return emit({ roomId, type: "watch.canceled", participantId, text: "Clawback Watch canceled (demo: monthly re-check was simulated)", creem });
   }
   return emit({
     roomId, type: "watch.subscribed", participantId, amountCents: WATCH_PRICE_CENTS, creem,
     text: t === "subscription.paid"
-      ? `Clawback Watch paid ${eur(WATCH_PRICE_CENTS)}: next re-check due`
-      : "Clawback Watch active: price re-checked monthly",
+      ? `Clawback Watch paid ${eur(WATCH_PRICE_CENTS)} (demo: monthly re-check is simulated)`
+      : "Clawback Watch started (demo: monthly re-check is simulated)",
   });
 }
 
