@@ -84,6 +84,9 @@ export default function PackBuy({
           <button type="button" onClick={() => void buy()} disabled={busy} className={`${BUTTON} mt-4`}>
             {busy ? "Opening CREEM checkout" : `Buy proof pack for ${price}`}
           </button>
+          <p role="status" className="sr-only">
+            {busy ? "Opening CREEM checkout" : ""}
+          </p>
           {failed && (
             <p role="alert" className="mt-3 text-small text-text">
               CREEM checkout didn&apos;t open. Tap Buy proof pack again.
