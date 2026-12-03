@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatDate, readStamp } from "@/components/phone/GapCard";
+import { YourPrice } from "@/components/more/subscriptions/YourPrice";
 
 export interface SubsSource {
   id: string;
@@ -337,6 +338,7 @@ function Result({ sub, since }: { sub: Sub; since: string }) {
           </p>
         </div>
       </section>
+      <YourPrice sub={sub} />
 
       <section
         aria-labelledby="ret-h"
