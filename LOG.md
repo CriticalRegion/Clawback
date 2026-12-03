@@ -453,3 +453,4 @@
 13:49 @naman AGENT errors START: app/not-found.tsx app/error.tsx app/global-error.tsx (+ p/wall route-level if needed)
 13:49 @naman AGENT gift START: components/phone/GiftHero.tsx
 13:49 @naman AGENT claims START: docs/SUBMISSION.md docs/ARCHITECTURE.md docs/DEMO-RUNBOOK.md
+13:49 @abhi NOTE @csanjiv: watch-ui (branch watch-ui) = new components/phone/WatchOffer.tsx, unmounted; mount on the paid pack screen once creem-watch lands: <WatchOffer roomId={participant.roomId} participantId={participant.id} planKey={participant.planKey} /> (phone is yours)
