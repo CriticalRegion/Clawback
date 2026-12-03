@@ -1,31 +1,41 @@
-// Which date vouches for a price (pure, safe to import from client components).
+// Which date vouches for a price, and whether a page counts as proof (pure, safe in client components).
 //
-// Keenable's published date is the page's own date. A price page that is edited in place (DNA's own
-// page says 16 Jun 2025 while showing today's campaign) would look stale, although we read the price on
-// it today. So: when the page date is more than STALE_DAYS older than our read, or missing, the date we
-// show is the day we read it, labelled "read". Otherwise the publish date stands.
+// A page counts as proof when it was published at most STALE_DAYS before we read it: an old third-party
+// page can carry an outdated price. The exception is the operator's own price page: it is edited in place
+// (DNA's says 16 Jun 2025 while showing today's campaign), so what we read on it today IS the operator's
+// price today. For it the date we show is the day we read it, labelled "read".
 import type { PriceSource } from "@/contracts/types";
 
 export const STALE_DAYS = 60;
 
+type Dated = Pick<PriceSource, "publishedAt" | "fetchedAt" | "isOperatorOwn">;
+
 export interface PriceDate {
-  iso: string;
+  /** null → the page states no date (and it is not the operator's own page) */
+  iso: string | null;
   /** true → this is when we read the page (fetchedAt), not when it was published */
   read: boolean;
 }
 
-export function priceDate(s: Pick<PriceSource, "publishedAt" | "fetchedAt">): PriceDate {
-  if (s.publishedAt) {
-    const pub = Date.parse(s.publishedAt);
-    const got = Date.parse(s.fetchedAt);
-    if (Number.isFinite(pub) && Number.isFinite(got) && got - pub <= STALE_DAYS * 86_400_000) {
-      return { iso: s.publishedAt, read: false };
-    }
-  }
-  return { iso: s.fetchedAt, read: true };
+function recent(s: Dated): boolean {
+  if (!s.publishedAt) return false;
+  const pub = Date.parse(s.publishedAt);
+  const got = Date.parse(s.fetchedAt);
+  return Number.isFinite(pub) && Number.isFinite(got) && got - pub <= STALE_DAYS * 86_400_000;
 }
 
-/** True when the page carries a date older than the price it shows (worth a quiet note, never the headline). */
-export function pageDateIsOld(s: Pick<PriceSource, "publishedAt" | "fetchedAt">): boolean {
+/** Counts towards a proven gap: a recent page, or the operator's own price page read by us. */
+export function countsAsProof(s: Dated): boolean {
+  return recent(s) || s.isOperatorOwn;
+}
+
+export function priceDate(s: Dated): PriceDate {
+  if (recent(s)) return { iso: s.publishedAt, read: false };
+  if (s.isOperatorOwn) return { iso: s.fetchedAt, read: true };
+  return { iso: s.publishedAt, read: false };
+}
+
+/** True when the page carries a date older than the price we read on it (a quiet note, never the headline). */
+export function pageDateIsOld(s: Dated): boolean {
   return Boolean(s.publishedAt) && priceDate(s).read;
 }

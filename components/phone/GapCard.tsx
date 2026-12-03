@@ -27,7 +27,7 @@ export function formatDate(iso: string | null): string {
 
 /** The date that vouches for a source's price: "29 Nov 2026", or "read 3 Dec 2026" when the page's own
  *  date is missing or older than the price (lib/evidence/dates.ts). */
-export function sourceDate(s: Pick<PriceSource, "publishedAt" | "fetchedAt">): string {
+export function sourceDate(s: Pick<PriceSource, "publishedAt" | "fetchedAt" | "isOperatorOwn">): string {
   const pd = priceDate(s);
   return `${pd.read ? "read " : ""}${formatDate(pd.iso)}`;
 }
@@ -51,10 +51,19 @@ export function HonestyTag({ source }: { source: PriceSource }) {
 }
 
 /** A verbatim quote with the number we use underlined cyan. Null → "not stated". */
+/** The figure to underline in a verbatim quote: the euro price first ("34,99 €/kk", "€34.99", "40,99 euroon"),
+ *  then any decimal amount, then any number. "Ensimmäiset 12 kk 34,99 €/kk" → "34,99 €/kk", not "12". */
+export function quotedFigure(text: string): RegExpMatchArray | null {
+  return (
+    text.match(/€\s?\d+[.,]\d{2}|\d+[.,]\d{2}\s?(?:€(?:\/kk)?|euro\w*)/i) ??
+    text.match(/\d+[.,]\d{2}/) ??
+    text.match(/\d+(?:[.,]\d+)?/)
+  );
+}
+
 function QuoteLine({ text }: { text: string | undefined }) {
   if (!text) return <span className="text-small text-text-3">price not stated</span>;
-  // Underline the €-price first ("12 kk 34,99 €/kk" → 34,99), else the first number.
-  const m = text.match(/\d+(?:[.,]\d+)?(?=\s*€)|(?<=€\s*)\d+(?:[.,]\d+)?/) ?? text.match(/\d+(?:[.,]\d+)?/);
+  const m = quotedFigure(text);
   if (!m || m.index === undefined) return <span className="text-small text-text">&ldquo;{text}&rdquo;</span>;
   const end = m.index + m[0].length;
   return (

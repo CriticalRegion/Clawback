@@ -55,10 +55,11 @@ function room(roomId: string): RoomData {
 
 const evId = (n: number) => `ev_${String(n).padStart(4, "0")}`;
 
-/** "dna.fi · 3 Dec" (year added when not this year); "dna.fi · read 3 Dec" when the page's own date is
- *  missing or older than the price it shows (lib/evidence/dates.ts). */
+/** "dna.fi · 3 Dec" (year added when not this year); the operator's own page with an old page date shows
+ *  "dna.fi · read 3 Dec" (lib/evidence/dates.ts); undated pages say so. */
 function webDotLabel(s: PriceSource): string {
   const pd = priceDate(s);
+  if (!pd.iso) return `${s.host} · date not stated`;
   const d = new Date(pd.iso);
   const sameYear = d.getUTCFullYear() === new Date().getUTCFullYear();
   const date = d.toLocaleDateString("en-GB", {

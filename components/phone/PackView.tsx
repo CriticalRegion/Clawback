@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClientEventRequest, PackResponse, ParticipantResponse } from "@/contracts/api";
 import type { PriceSource, ProofPack } from "@/contracts/types";
-import { OPERATOR_NAMES, formatEur, planOperator, sourceDate } from "@/components/phone/GapCard";
+import { OPERATOR_NAMES, formatEur, planOperator, quotedFigure, sourceDate } from "@/components/phone/GapCard";
 import { BadgeCheckIcon, CopyIcon, ExternalLinkIcon } from "@/components/phone/PackIcons";
 
 type Load = { status: "loading" } | { status: "error" } | { status: "ok"; pack: ProofPack };
@@ -14,7 +14,7 @@ const SECONDARY =
 
 /** A verbatim quote with the number we use underlined cyan. */
 function Quote({ text }: { text: string }) {
-  const m = text.match(/\d+(?:[.,]\d+)?/);
+  const m = quotedFigure(text);
   if (!m || m.index === undefined) return <>&ldquo;{text}&rdquo;</>;
   const end = m.index + m[0].length;
   return (
