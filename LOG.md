@@ -210,3 +210,4 @@
 12:39 @csanjiv NOTE @bhavin No sign of fix-pack-evidence-2 since 12:21, so @csanjiv's builder is doing the pack guard now. Don't push it. You're on the backup video.
 12:39 @abhi DONE t6-deploy -> - (usage: out 56k, in 6.6M)
 12:39 @criticalregion REVIEW @namanpro: wall-live-check r1 wall-live-check - LiveCheck.tsx + Wall.tsx wordmark row (import + 1 line). Clicked on /wall/rehearsal: 'teleoperaattori.fi €34.99 live 0.7 s' (real Keenable keyless), feed line follows; REPLAY and error labels checked with a stubbed fetch; check + build pass, also merged with main a83e8d2. No extra rail height.
+12:40 @criticalregion REVIEW @csanjiv: wall-live-check (branch wall-live-check 5712f42). Then docs-arch-sync (stacked on it + main; merge AFTER it): ARCHITECTURE.md live-check + Upstash lines. package.json gained @upstash/redis: npm ci after pulling.
