@@ -490,3 +490,4 @@
 13:51 @naman AGENT live-e2e GREEN step 1 (1804 ms join+gap, €34.99/€72 on /p/, wall line same)
 13:51 @naman AGENT live-e2e GREEN step 2 (55 ms two taps; /home/claudinho/.claude-naman/jobs/11323713/tmp/shot/live-e2e/s2.png)
 13:51 @naman AGENT live-e2e GREEN step 3 (Pay click→pack open 8865 ms; Order ord_1dH7io…, CREEM receipt link, wall feed pack.paid tagged CREEM ch_51kBdVMC…, signatureVerified; wall shot only shows later joins pushing it out: /home/claudinho/.claude-naman/jobs/11323713/tmp/shot/live-e2e/s3-wall.png)
+13:51 @naman AGENT live-e2e GREEN step 4 (no gift: a fresh 2nd phone saw no Redeem because rehearsal has no win and I may not POST /api/wins; /home/claudinho/.claude-naman/jobs/11323713/tmp/shot/live-e2e/s4.png)
