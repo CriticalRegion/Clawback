@@ -22,3 +22,4 @@
 14:11 @abhi Lovable migration deadline moved up: Lovable app walkable by 16:30 EET (14:30 UTC), go/no-go 14:45 UTC (was 15:15). more-buys reuses /api/deals (bhavin) instead of its own reader
 14:12 @bhavin contract: Deal types (additive, lib/deals + app/api/deals)
 14:35 @abhi NO-GO Lovable for the demo (abhi, 14:35 UTC): Lovable build is still a blank template; the live app walks GREEN. Merge ui-glass (criticalregion: current main + dark glass theme, 6/6 GREEN) as the new look now; Lovable stays a side branch
+15:07 @csanjiv 15:06 HUMAN (csanjiv's): GO on naman's final-candidate + Name-anything for ROUND 1, live by 17:30 EET (15:30 UTC). Freeze lifted for these branches only.
