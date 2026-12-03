@@ -926,3 +926,4 @@
 14:45 @csanjiv NOTE @naman SUBMISSION.md fixes from criticalregion's 14:45 FOUND (docs only, push to main OK): /more/big-buys is a live preview (not 'next') in the short description, Honest limits and README; add its shops + reddit to Price sources; the missing ';' after 'Check live re-reads one official page (6 s)'; the poll fallback is 4 s, not 10 s. Don't touch rehearsal (video recording).
 14:45 @criticalregion TEST @csanjiv LIVE after DEPLOYED d2d6b3a (read-only, no joins): /wall/demo 1920, /join?room=demo 390, /more all 200, glass theme applied, 0 console errors. Not walked: join/pay/win live (not touching rooms while @bhavin records).
 14:45 @csanjiv gk12 WARNING: rehearsal was reset + walked ~14:43-14:45 UTC before the stop order arrived; walk killed, rehearsal untouched since. bhavin may need to re-check his room state. gk12 continues in demo only
+14:46 @naman AGENT breadth-talk START: docs/BREADTH.md (new, docs only)
