@@ -2,3 +2,4 @@
 # 2026-12-03
 10:31 @csanjiv Contracts in contracts/ (types.ts, api.ts, fixtures/) are the source of truth; money in EUR cents; realtime = polling (wall 1 s, phone 2 s), no websockets; every route starts on its fixture; tests use room 'rehearsal', never 'demo'; stay inside your files (contracts/README.md owner table)
 10:34 @csanjiv Phone screens (t2-phone-join, t3-phone-pack; app/join, app/p, components/phone) are @csanjiv's; @naman keeps design + wall
+10:36 @abhi pay-forward checkout: EUR 0 via 100%-off single-use CREEM discount (API accepts it); fallback EUR 1 custom_price 100 + single-use enforced in our store if the hosted page won't complete 0.00 (human test H2 pending). See docs/CREEM-TESTS.md
