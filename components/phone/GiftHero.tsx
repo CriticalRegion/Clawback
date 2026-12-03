@@ -15,6 +15,16 @@ function splitHeadline(text: string): { lead: string; amount: string; unit: stri
   return { lead: m[1].trim(), amount: m[2], unit: m[3] === "/month" ? " a month" : " back", rest: m[4].trim() };
 }
 
+/** The gift's summary is `"<offer, verbatim>" In English: <what it says>.[ (A demo offer written by the Clawback team.)]`:
+ *  split it so the quote, its English and the demo label each get their own line. */
+function splitSummary(text: string): { quote: string; english: string | null; demo: boolean } {
+  const demo = /\(A demo offer written by the Clawback team\.\)/.test(text);
+  const rest = text.replace(/\s*\(A demo offer written by the Clawback team\.\)/, "");
+  const m = rest.match(/^"([\s\S]*)"\s*In English:\s*([\s\S]*)$/);
+  const strip = (s: string) => s.replace(/\s*\[name blurred\]/gi, "").trim();
+  return m ? { quote: strip(m[1]), english: m[2].trim(), demo } : { quote: strip(rest), english: null, demo };
+}
+
 /**
  * Gift state of screen 2 (DESIGN.md): a verified win on this plan paid for this person's proof pack.
  * Gold only on the win amount and the rule beside the quote. `onUsed` fires when the code no longer works.
@@ -32,6 +42,7 @@ export default function GiftHero({
   const [busy, setBusy] = useState(false);
   const [retry, setRetry] = useState(false);
   const parts = splitHeadline(gift.headline);
+  const summary = splitSummary(gift.winSummary);
 
   async function redeem() {
     if (!gift.code) return;
@@ -61,10 +72,20 @@ export default function GiftHero({
         </h1>
       )}
 
-      <h2 className="mt-6 text-body font-medium text-text">Their written offer</h2>
-      <blockquote className="mt-3 rounded-sheet border-l-4 border-win bg-surface px-4 py-3 text-body text-text">
-        {gift.winSummary}
+      <div className="mt-6 flex items-baseline justify-between gap-3">
+        <h2 className="text-body font-medium text-text">Their written offer</h2>
+        {summary.demo && <span className="rounded-chip border border-line px-2 text-meta text-text-2">Demo offer</span>}
+      </div>
+      <blockquote className="mt-3 rounded-sheet border-l-4 border-win bg-surface px-4 py-3">
+        <p lang="fi" className="text-body text-text">&ldquo;{summary.quote}&rdquo;</p>
+        {summary.english && (
+          <p className="mt-2 text-small text-text-2">
+            <span className="text-text-3">In English: </span>
+            {summary.english}
+          </p>
+        )}
       </blockquote>
+      {summary.demo && <p className="mt-2 text-meta text-text-3">The Clawback team wrote this offer for the demo.</p>}
       {parts?.rest && <p className="mt-4 text-body text-text">{parts.rest}</p>}
 
       {gift.code ? (
