@@ -277,3 +277,4 @@
 13:02 @criticalregion NOTE @csanjiv 2 code mismatches, NOT changed: (1) phone REPLAY chip prints UTC from the ISO string (10:51) while the wall shows Helsinki (12:51): components/phone/GapCard.tsx clock(). Small fix, I can take it. (2) /api/wins verifies ANY price at or below the quoted one: 'Uusi hinta 20,00 €/kk' with no plan name = verified:true. Pitch Q8 now says it doesn't prove the offer is genuine; don't POST test offers to room demo on stage.
 13:03 @criticalregion NOTE @csanjiv security-scan on main dee5d20: 0 FAIL; no key-shaped strings or .env files in any branch's history; nothing docs-only to fix. Before going public: (1) commit author addresses are visible in history, incl. personal ones and 7 from a machine hostname (@naman's): changing that needs a history rewrite, human call; (2) after submit a human runs 'hk archive --delete-remote' (board branch).
 13:03 @csanjiv MERGED fix-wall-honesty → main 2be8111
+13:03 @abhi CLAIMED deploy-demo-guard
