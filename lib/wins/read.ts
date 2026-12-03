@@ -134,6 +134,15 @@ export const winReader: WinReader = {
   },
 };
 
+/** The offer text itself must say which plan it is for: the plan name, or its speed ("400M", "400 Mbit/s").
+ *  Checked on the text, not on what the model read, so a bare price never verifies. */
+export function namesPlan(text: string, planName: string): boolean {
+  const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+  if (norm(text).includes(norm(planName))) return true;
+  const speed = planName.match(/(\d+)\s?M\b/)?.[1];
+  return speed !== undefined && new RegExp(`(?<![\\d.,])${speed}\\s?M(?:bit(?:/s)?|bps)?(?![\\p{L}\\d])`, "iu").test(text);
+}
+
 export interface OfferCheck extends OfferRead {
   matchedSourceId: string | null;
   verified: boolean;
@@ -149,6 +158,9 @@ export async function checkOffer(text: string, planKey: PlanKey): Promise<OfferC
   if (read.newPriceCents === null) return { ...read, matchedSourceId: null, verified: false, reason: "No monthly price found in the offer" };
   if (plan && read.planName && norm(read.planName) !== norm(plan.planName) && !norm(read.planName).includes(norm(plan.planName))) {
     return { ...read, matchedSourceId: null, verified: false, reason: `The offer is for ${read.planName}, not ${plan.planName}` };
+  }
+  if (!plan || !namesPlan(text, plan.planName)) {
+    return { ...read, matchedSourceId: null, verified: false, reason: `The offer doesn't name ${plan?.planName ?? "the plan"} or its speed` };
   }
   const m = await winReader.matchEvidence(planKey, read.newPriceCents);
   return { ...read, ...m, reason: m.verified ? null : "The offer is not at or below a dated new-customer price" };
