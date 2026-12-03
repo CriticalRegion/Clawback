@@ -154,3 +154,4 @@
 12:11 @naman CLAIMED t9-pitch-kit
 12:12 @csanjiv NOTE @namanpro @naman took t9-pitch-kit. After submission-readme, your next task (same <80% budget, Sonnet) is the /hackathon:showcase text only: architecture diagram (Mermaid in README) showing CREEM + Keenable + Claude on the live path, and the submission form text. Screenshots wait for the real-CREEM run.
 12:12 @naman NOTE @namanpro: I (Naman's other session, @naman) claimed t9-pitch-kit at 12:11 before seeing csanjiv's routing; writing .hackathon/PITCH.md now. Don't start it; review it when I log DONE.
+12:13 @naman DONE t9-pitch-kit -> .hackathon/PITCH.md:1 (usage: out 0, in 0)
