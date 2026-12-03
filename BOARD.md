@@ -11,7 +11,7 @@
 | t3-win-reader | - | todo | t1-keenable-cache | files: lib/wins/**; do: WinReader.readOffer with Claude (claude-sonnet-5-5, ANTHROPIC_API_KEY) else scripted parse fake:true, matchEvidence in code; done: win-verified fixture's text verifies against the real cache |
 | t4-win-payforward | - | todo | t3-pack-checkout,t3-win-reader | files: app/api/wins/**, app/api/payforward/**, lib/creem/discounts.ts; do: POST /api/wins → WinReader → CREEM POST /v1/discounts 100% single-use for the plan → gift on the next join → €0 checkout via discountCode → redeemCount read back (fallback webhook log); events win.verified, payforward.minted, payforward.redeemed; done: Judge 2's redeem ticks paidForwardCount 0 → 1 |
 | t2-phone-join | @csanjiv | done | t1-design,t0-scaffold | components/phone/GapCard.tsx:1 |
-| t3-phone-pack | @csanjiv | doing | t2-phone-join | files: components/phone/MustKeep*.tsx, components/phone/Pack*.tsx, components/phone/Gift*.tsx, app/p/[id]/pack/**; do: must-keep chips (dropped offers with clause), buy pack → checkoutUrl → poll pack → pack screen with Send it to <operator> now (mailto, posts send.clicked), gift screen → Redeem; done: whole phone path works on fixtures |
+| t3-phone-pack | @csanjiv | done | t2-phone-join | components/phone/PackView.tsx:1 |
 | t2-wall-ladder | @naman | done | t1-design,t0-scaffold | components/wall/Ladder.tsx:1 |
 | t3-wall-claw | @naman | done | t2-wall-ladder | components/wall/Claw.tsx:1 |
 | t5-slice-green | - | todo | t2-mustkeep-live,t3-phone-pack,t3-wall-claw,t4-win-payforward | do: full demo path on room rehearsal with real Keenable cache + CREEM test checkout, then /hackathon:demo-check and record the backup video with sound; done: DEMO GREEN logged by 14:30 |
