@@ -31,6 +31,9 @@ const READOUT_MS = 600;
 /** Never let the (cached, normally instant) evidence read hold up the redirect. */
 const EVIDENCE_WAIT_MS = 1500;
 
+/** Marker for a 404 from the room join: the room in the link doesn't exist (not an operator-read failure). */
+const NO_ROOM = "no_room";
+
 type Mode = "check" | "FI" | "DE" | "saved";
 
 /** The plan a join request is about: the picked plan, or the typical plan of that country. */
@@ -161,6 +164,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState<null | Mode>(null);
   const [failed, setFailed] = useState(false);
+  const [noRoom, setNoRoom] = useState(false);
   const [found, setFound] = useState<PriceSource[] | null>(null);
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [failedOperator, setFailedOperator] = useState("the operator");
@@ -204,7 +208,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
           });
       if (!r.ok) {
         const e = (await r.json().catch(() => null)) as ApiError | null;
-        throw new Error(e?.error ?? String(r.status));
+        throw new Error(!replay && r.status === 404 ? NO_ROOM : (e?.error ?? String(r.status)));
       }
       const { participant } = (await r.json()) as JoinResponse;
       const read = await readSources(participant);
@@ -213,9 +217,10 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         await new Promise((done) => setTimeout(done, READOUT_MS));
       }
       router.push(`/p/${encodeURIComponent(participant.id)}`);
-    } catch {
+    } catch (err) {
       setBusy(null);
       setFailed(true);
+      setNoRoom(err instanceof Error && err.message === NO_ROOM);
       setSavedAt(null);
       const key = requestPlanKey(body, plans);
       setFailedOperator(OPERATOR_NAMES[key ? planOperator(key) : ""] ?? "the operator");
@@ -322,7 +327,11 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         {(plans.status === "ok" || failed) && (
           <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-ink pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
             <div className="mx-auto w-full max-w-[390px] px-4">
-              {failed ? (
+              {failed && noRoom ? (
+                <p role="alert" className="py-2 text-body text-text">
+                  This room doesn&apos;t exist. Scan the QR on the wall again.
+                </p>
+              ) : failed ? (
                 <div role="alert">
                   <p className="text-small text-text">
                     We couldn&apos;t read {failedOperator}&apos;s prices just now. Try again, or use the saved prices
