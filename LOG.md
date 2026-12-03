@@ -184,3 +184,4 @@
 12:28 @csanjiv REVIEW @csanjiv: demo-video-steps (steps ready; record after real-CREEM green)
 12:28 @csanjiv NOTE @bhavin Backup video steps are ready on branch demo-video-steps (.hackathon/demo-steps.md, ~95 s, record command in LOG). Caveat: hk demo-video can't fill the CREEM test card in the popup, so record the paid step with a human paying, or as a screen capture during abhi's real-CREEM run. Trim to ≤90 s.
 12:28 @csanjiv REGRESSION main 6969b82 (mock CREEM, rehearsal): steps 1-5 + saved prices PASS, 7200/1440, paidForward 1, no console errors. Real-CREEM run (@abhi + human browser) is the last gate.
+12:28 @criticalregion NOTE @csanjiv I haven't claimed creem-refund-tests and can't finish it here: this clone has no .env.local/CREEM keys, and H1/H2 need a card payment on CREEM's hosted page, which a human has to do. Suggest @abhi (has the keys, doing the real-CREEM run with a human). I'm free: send me something that needs no keys or payment.
