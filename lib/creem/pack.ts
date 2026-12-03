@@ -42,11 +42,11 @@ export async function buildPackContents(p: Participant): Promise<PackContents> {
   const proven = all.filter((s) => p.gap.sourceIds.includes(s.id));
   const sources = proven.length ? proven : all; // getSources puts the operator's own page first
   try {
-    const [{ script, mailto }, { kept }] = await Promise.all([
+    const [{ script, scriptLocal, mailto }, { kept }] = await Promise.all([
       buildScript(p.planKey, p.gap),
       applyMustKeeps(p.planKey, p.mustKeeps),
     ]);
-    return { sources, script, mailto, keptOffers: kept };
+    return { sources, script, ...(scriptLocal ? { scriptLocal } : {}), mailto, keptOffers: kept };
   } catch (err) {
     // A paid pack must never throw on the webhook/poll path: ship a plain script from the gap numbers and sources.
     console.error(`[pack] buildScript/applyMustKeeps failed for ${p.planKey}, using fallback script`, err);

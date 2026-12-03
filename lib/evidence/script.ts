@@ -32,17 +32,43 @@ const when = (s: PriceSource): string => {
 };
 const cite = (s: PriceSource) => `- ${s.host}${s.isOperatorOwn ? " (your own page)" : ""}, ${when(s)}: ${s.url}`;
 
-export async function buildScript(planKey: PlanKey, gap: Gap): Promise<{ script: string; mailto: string }> {
+// Finnish for Finnish operators: their customer service answers in Finnish first.
+const euroFi = (cents: number) => `${(cents / 100).toFixed(2).replace(".", ",")} €/kk`;
+const dateFi = (iso: string) => {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "päiväys puuttuu" : d.toLocaleDateString("fi-FI", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Helsinki" });
+};
+const whenFi = (s: PriceSource): string => {
+  const pd = priceDate(s);
+  if (pd.read) return `luettu ${dateFi(s.fetchedAt)}`;
+  return `${pd.iso ? `julkaistu ${dateFi(pd.iso)}` : "päiväys puuttuu"}, luettu ${dateFi(s.fetchedAt)}`;
+};
+const citeFi = (s: PriceSource) => `- ${s.host}${s.isOperatorOwn ? " (oma sivunne)" : ""}, ${whenFi(s)}: ${s.url}`;
+
+export async function buildScript(planKey: PlanKey, gap: Gap): Promise<{ script: string; scriptLocal?: string; mailto: string }> {
   if (!gap.proven || gap.monthlyGapCents === 0) throw new Error(`no proven gap for ${planKey}`);
   const sources = (await getSources(planKey)).filter((s) => gap.sourceIds.includes(s.id));
   const op = OPERATORS[sources[0].operatorId];
+  const plan = sources[0].terms.planName;
+  // What new customers pay after the campaign, from the operator's own page if it says: we ask for the same months.
+  const after = (sources.find((s) => s.isOperatorOwn) ?? sources[0]).terms.priceAfterCents;
   const script = [
     `Hello ${op.name},`,
     "",
-    `I'm on ${sources[0].terms.planName} and pay ${euro(gap.youPayCents)} a month. You sell the same plan to new customers for ${euro(gap.newCustomerPriceCents)} a month for ${gap.months} months:`,
+    `I'm on ${plan} and pay ${euro(gap.youPayCents)} a month. You sell the same plan to new customers for ${euro(gap.newCustomerPriceCents)} a month for ${gap.months} months${after ? ` (then ${euro(after)})` : ""}:`,
     ...sources.map(cite),
     "",
-    "Please match it for my plan. Thank you.",
+    `Please give me the same ${gap.months}-month price on my plan. Thank you.`,
   ].join("\n");
-  return { script, mailto: op.contactUrl };
+  const scriptLocal = planKey.startsWith("FI:")
+    ? [
+        `Hei ${op.name},`,
+        "",
+        `Minulla on liittymä ${plan}, ja maksan siitä ${euroFi(gap.youPayCents)}. Myytte samaa liittymää uusille asiakkaille hintaan ${euroFi(gap.newCustomerPriceCents)} ${gap.months} kuukauden ajan${after ? ` (sen jälkeen ${euroFi(after)})` : ""}:`,
+        ...sources.map(citeFi),
+        "",
+        `Pyydän samaa ${gap.months} kuukauden hintaa myös omaan liittymääni. Kiitos!`,
+      ].join("\n")
+    : undefined;
+  return { script, scriptLocal, mailto: op.contactUrl };
 }

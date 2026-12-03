@@ -133,6 +133,7 @@ export interface ProofPack {
 export interface PackContents {
   sources: PriceSource[];  // operator's own first
   script: string;          // the message to send, filled with plan, prices, dates, links
+  scriptLocal?: string;    // the same message in the operator's language (Finnish for FI plans); absent → only English
   mailto: string;          // "mailto:…?subject=…&body=…" (or contactUrl when no email)
   keptOffers: OfferCheck[];
 }

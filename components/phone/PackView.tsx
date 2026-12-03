@@ -124,6 +124,8 @@ export default function PackView({ participantId, packId }: { participantId: str
 
   // The room id for the send event comes from the participant; polling it also tells this phone when its own win
   // lands (state "won": the wall's claw just turned this person's dot gold).
+  // The message in the operator's language (Finnish for FI plans) unless the person switches to English.
+  const [english, setEnglish] = useState(false);
   const [wonCents, setWonCents] = useState<number | null>(null);
   useEffect(() => {
     let alive = true;
@@ -214,6 +216,7 @@ export default function PackView({ participantId, packId }: { participantId: str
   const address = mailtoAddress(c.mailto);
   const isMail = address !== null || c.mailto.startsWith("mailto:");
   const gifted = pack.priceCents === 0 && pack.creem.discountCode !== null;
+  const message = !english && c.scriptLocal ? c.scriptLocal : c.script;
 
   async function onSend() {
     setSent(true);
@@ -233,7 +236,7 @@ export default function PackView({ participantId, packId }: { participantId: str
 
   async function onCopy() {
     try {
-      await navigator.clipboard.writeText(c.script);
+      await navigator.clipboard.writeText(message);
       setCopied("done");
     } catch {
       setCopied("failed");
@@ -287,11 +290,30 @@ export default function PackView({ participantId, packId }: { participantId: str
             : `Opens ${operatorName}'s contact page`}
       </p>
 
+      <ProofList sources={c.sources} operatorName={operatorName} />
+
       <section aria-labelledby="msg-h" className="mt-8">
-        <h2 id="msg-h" className="text-body font-medium text-text">
-          The message
-        </h2>
-        <div className="mt-3 whitespace-pre-wrap rounded-sheet border border-line bg-surface p-4 text-small text-text">{c.script}</div>
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="msg-h" className="text-body font-medium text-text">
+            The message
+          </h2>
+          {c.scriptLocal && (
+            <div role="group" aria-label="Message language" className="flex gap-1 text-small">
+              {([["Suomeksi", false], ["In English", true]] as const).map(([name, en]) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={english === en}
+                  onClick={() => setEnglish(en)}
+                  className={`min-h-10 rounded-control px-3 ${english === en ? "bg-surface text-text" : "text-text-2"}`}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div lang={!english && c.scriptLocal ? "fi" : "en"} className="mt-3 whitespace-pre-wrap rounded-sheet border border-line bg-surface p-4 text-small text-text [overflow-wrap:anywhere]">{message}</div>
         <button type="button" onClick={() => void onCopy()} className={`${SECONDARY} mt-3`}>
           <CopyIcon />
           Copy message
@@ -301,8 +323,6 @@ export default function PackView({ participantId, packId }: { participantId: str
           {copied === "failed" && "Couldn't copy. Press and hold the message to select it."}
         </p>
       </section>
-
-      <ProofList sources={c.sources} operatorName={operatorName} />
 
       {c.keptOffers.length > 0 && (
         <section aria-labelledby="kept-h" className="mt-8">
