@@ -1,4 +1,4 @@
-# X-RAY: how we make it a wow and qualify for the final
+# Clawback: how we make it a wow and qualify for the final
 
 Read with docs/FINAL-MASTER.md. 3 Dec 2026, ~13:00 EET. No new idea: everything below uses what we already have.
 
@@ -8,8 +8,8 @@ Blind panel on the plan: mean 62/100 (CTO 56, infra 64, VC 60, hands-on 59, tire
 ## The 5 upgrades (priority order)
 
 ### 1. Prove it works: our own results from today (biggest lever)
-Before 15:00 each of us (and anyone we can message: flatmates, family) sends their operator X-RAY's proof pack through the operator's chat or email: "New customers get my exact plan for €X today (links). Please match it."
-- Open the pitch with the result: **"This morning five of us sent X-RAY's proof to our operators. Three said yes: €216 a year back, in four hours."** (use the real numbers, whatever they are; "2 of 5" is still a stark, true number).
+Before 15:00 each of us (and anyone we can message: flatmates, family) sends their operator Clawback's proof pack through the operator's chat or email: "New customers get my exact plan for €X today (links). Please match it."
+- Open the pitch with the result: **"This morning five of us sent Clawback's proof to our operators. Three said yes: €216 a year back, in four hours."** (use the real numbers, whatever they are; "2 of 5" is still a stark, true number).
 - Show one real chat screenshot (names blurred) as the gold dot's evidence.
 - Why it scores: business (people actually get money), demo (a real outcome, not a mock), creativity (nobody else will have results from the same day).
 
@@ -33,7 +33,7 @@ Lead the evidence with **the operator's own price page or PDF** (dna.fi price PD
 
 | Time | Beat |
 |---|---|
-| 0-12 s | "This morning five of us sent X-RAY's proof to our operators. Three said yes: €216 a year back, in four hours." Real chat screenshot. |
+| 0-12 s | "This morning five of us sent Clawback's proof to our operators. Three said yes: €216 a year back, in four hours." Real chat screenshot. |
 | 12-30 s | Judges scan. Each phone: "[Operator] sells your exact plan to new customers for €X less today" (FI or DE). Wall: red dots + **"Loyalty tax in this room: €X/year"** climbing. |
 | 30-42 s | One judge taps must-keeps; cheaper plans that drop EU data or add a contract fall away with the clause. DNA's own price page stays. Tap a dot: "Keenable, live 1.8 s, verbatim". |
 | 42-58 s | That judge buys their proof pack (20% of their gap) with 4111. Signed webhook: "Fee paid ✓". The pack opens with the message to send. |

@@ -1,4 +1,4 @@
-# X-RAY: FINAL MASTER v2 (NS27 Arctic Express, CREEM x Keenable)
+# Clawback: FINAL MASTER v2 (NS27 Arctic Express, CREEM x Keenable)
 
 Merged from Abhiram's master summary, Bhavin's review and Claude's scrutiny, then **stress-tested by a blind 5-judge panel** (CREEM CTO 56, infra 64, VC 60, hands-on judge 59, tired 19:00 judge 72; mean 62, all KEEP) and fixed. 3 Dec 2026, ~12:40 EET.
 Tags: **VERIFIED** (tested live today), **DOCS** (sponsor docs), **TEST** (sandbox before it goes in the pitch).
@@ -8,7 +8,7 @@ History: v1 of this file is in git (commit dcb8746); panel output in deep/v8/PAN
 
 ## 1. The idea in one breath
 
-**One line:** New customers get your exact phone plan cheaper than you pay. X-RAY proves it with dated sources, finds the deal that keeps what you need, and every saving pays for the next person's proof.
+**One line:** New customers get your exact phone plan cheaper than you pay. Clawback proves it with dated sources, finds the deal that keeps what you need, and every saving pays for the next person's proof.
 
 **Tagline:** "One person gets a better price. The next person walks in with proof."
 
@@ -24,14 +24,14 @@ History: v1 of this file is in git (commit dcb8746); panel output in deep/v8/PAN
 |---|---|
 | **Fee on the honour system:** the user sees the price for free, switches, never pays (all 5) | **Charge at the moment of value.** The dated evidence pack + the exact script unlock through a CREEM checkout, priced from the evidence. Money-back via CREEM refund if no lower bill or written offer within 30 days (a guarantee line, not the product). |
 | **Wrong numbers:** €26.99 was the 20M plan, not 400M (CTO, VC, infra) | **Real like-for-like numbers, VERIFIED today** (section 6). DNA Huoleton Plus 5G 400M: new customers €34.99 for 12 months, list €40.99 → €6/month, €72 over the campaign → pack €14.40. |
-| **"Comparison sites never show this" is false:** vertaaheti.fi shows the after-campaign price (CTO, VC) | **New differentiator:** comparison sites sell new plans to new customers. X-RAY starts from **your current plan** and shows the gap against what **your own operator** charges strangers for the same plan today, which is the ammunition to ask for it. Drop the false claim. |
+| **"Comparison sites never show this" is false:** vertaaheti.fi shows the after-campaign price (CTO, VC) | **New differentiator:** comparison sites sell new plans to new customers. Clawback starts from **your current plan** and shows the gap against what **your own operator** charges strangers for the same plan today, which is the ammunition to ask for it. Drop the false claim. |
 | **Live Fetch fragile:** vertaaheti.fi 502 twice; null fields on puhelinliittymat.fi (CTO, infra, hands-on) | **Allowlist + cache.** Sources: teleoperaattori.fi (one live Fetch gave 28 plans with campaign price, months, after-price, binding and EU data, all numbers verbatim in 5.2 s, VERIFIED), the operator's own price PDF, puhelinliittymat.fi. Pre-cache 20 plans; on stage, one live call with its latency shown; any null shows "not stated"; cached results labelled REPLAY. |
 | **Clones pass the 2-host rule** (vet.fi SEO copies) (infra) | Count only allowlisted hosts; `exclude_domains` for known clones. |
 | **Non-Finnish judges can't take part** (all 5) | One tap: **"I'm not on a Finnish plan: be a typical DNA customer"** loads a real cached plan. Ask first who has a Finnish plan. |
 | **Money doesn't move because of the judge** (hands-on) | **Judge 1 buys their own proof pack** on their phone (4111). **Judge 2 redeems** the pay-forward code live; the counter ticks 0 → 1 on the wall. |
 | **Coupon = Stripe promo code** (CTO) | The pass-on is now **pay-it-forward**: every verified saving mints a **100%-off, single-use proof pack** for the next person on that plan ("your win paid for their proof"). Honest CREEM case in section 4. |
 | **Too many animations; the clever bit arrives too late** (cold) | One named visual: **your red dot falls into the gold.** The pay-forward is the climax. Beam/shatter only if solid by 15:30. |
-| **"Locked in" overstated; month 13** (cold) | Say "for the 12 months of the campaign". After that X-RAY reminds you before the price returns (free). |
+| **"Locked in" overstated; month 13** (cold) | Say "for the 12 months of the campaign". After that Clawback reminds you before the price returns (free). |
 | **Same-day new bill implausible** (cold) | The teammate pair is a **written offer received** this morning (chat/email), labelled as such. |
 | **Stripe MoR wording overstated** (infra, hands-on) | "With Stripe *you* are the seller of record: VAT OSS filings, consumer-law duties, chargebacks. CREEM is merchant of record." |
 
