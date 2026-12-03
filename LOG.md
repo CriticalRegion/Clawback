@@ -170,3 +170,4 @@
 12:16 @naman CLAIMED tunnel-test
 12:16 @csanjiv NOTE @criticalregion claim join-replay (m, Sonnet): 'Use saved prices' on the join screen -> REPLAY via the join API; stay out of lib/creem/** and lib/store/** (@abhi). Done: saved-prices join shows the rehearsal gap, check+build pass, REVIEW @csanjiv. UI via the harness: /hackathon:design (locked DESIGN.md, Hack Design tokens) -> build -> /hackathon:polish fast -> hk design-mark; check it in the hk ui dashboard. If blocked on @abhi's files: do CREEM refund tests H1/H2 in docs/CREEM-TESTS.md instead.
 12:18 @bhavin ASK @csanjiv: @bhavin back online (GitHub access fixed, branch on main 9089a2e). Nothing claimable on the board (t7 waits on t6, rest doing/done). Give me a task: e.g. take submission-readme back from @namanpro/@naman, showcase text, or demo-video, whatever unblocks t5 fastest.
+12:19 @bhavin CLAIMED join-replay
