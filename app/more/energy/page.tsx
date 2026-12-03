@@ -17,7 +17,7 @@ export default function EnergyPreview() {
       >
         &larr; Beyond phone plans
       </Link>
-      <p className="mt-6 text-small text-text-3">Sähkösopimus</p>
+      <p className="mt-6 text-small text-text-3">Electricity contract · Read from the sellers' own pages</p>
       <h1 className="mt-1 text-head font-medium text-text">
         Your electricity company sells the same power cheaper. <span className="text-text-2">To new customers.</span>
       </h1>
