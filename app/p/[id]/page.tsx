@@ -108,8 +108,8 @@ export default function ParticipantPage({ params }: { params: Promise<{ id: stri
       <>
         {giftLive && <GiftHero participant={p} gift={gift} onUsed={() => setGiftFailed(true)} />}
         <GapCard participant={p} planName={planName} sources={sources}>
-          <PackBuy participant={p} giftFailed={giftFailed} hidden={giftLive} />
           {canBuy && <MustKeep participantId={p.id} />}
+          <PackBuy participant={p} giftFailed={giftFailed} hidden={giftLive} />
         </GapCard>
       </>
     );
