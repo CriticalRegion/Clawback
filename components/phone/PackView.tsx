@@ -12,6 +12,34 @@ const PENDING_LONG_MS = 30_000;
 const SECONDARY =
   "flex min-h-12 items-center justify-center gap-2 rounded-control border border-line px-4 text-small text-text disabled:opacity-60";
 
+/** Copy text; falls back to a hidden textarea + execCommand where navigator.clipboard needs https (plain-http LAN). */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to the legacy path
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.setAttribute("aria-hidden", "true");
+  ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+  document.body.appendChild(ta);
+  try {
+    ta.focus({ preventScroll: true });
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    document.body.removeChild(ta);
+  }
+}
+
 /** A verbatim quote with the number we use underlined cyan. */
 function Quote({ text }: { text: string }) {
   const m = quotedFigure(text);
@@ -80,7 +108,8 @@ export default function PackView({ participantId, packId }: { participantId: str
   const [load, setLoad] = useState<Load>({ status: "loading" });
   const [roomId, setRoomId] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
-  const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
+  const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle"); // the "Copy message" button
+  const [sendCopy, setSendCopy] = useState<"idle" | "done" | "failed">("idle"); // copy-on-send for contact pages
   const [slow, setSlow] = useState(false);
   const live = useRef(true);
   const fixture = useRef<string | null>(null);
@@ -227,12 +256,7 @@ export default function PackView({ participantId, packId }: { participantId: str
     setSent(true);
     if (!isMail) {
       // A web contact page has no message in it: copy it so it can be pasted into the form.
-      try {
-        await navigator.clipboard.writeText(message);
-        setCopied("done");
-      } catch {
-        setCopied("failed");
-      }
+      setSendCopy((await copyText(message)) ? "done" : "failed");
     }
     if (!roomId) return;
     const body: ClientEventRequest = { roomId, participantId, type: "send.clicked" };
@@ -249,12 +273,7 @@ export default function PackView({ participantId, packId }: { participantId: str
   }
 
   async function onCopy() {
-    try {
-      await navigator.clipboard.writeText(message);
-      setCopied("done");
-    } catch {
-      setCopied("failed");
-    }
+    setCopied((await copyText(message)) ? "done" : "failed");
   }
 
   return (
@@ -285,14 +304,13 @@ export default function PackView({ participantId, packId }: { participantId: str
             {gifted ? "Paid €0 with a gift from a win." : `Paid ${price}.`}
             {pack.creem.signatureVerified && " CREEM signature verified."}
             {(pack.creem.portalUrl || pack.creem.orderId) && (
-              <span className="mt-1 block text-small text-text-2">
+              <span className="mt-1 flex flex-wrap items-baseline gap-x-3 text-meta text-text-2">
                 {pack.creem.portalUrl && (
-                  <a href={pack.creem.portalUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                  <a href={pack.creem.portalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center underline underline-offset-4">
                     CREEM receipt
                   </a>
                 )}
-                {pack.creem.portalUrl && pack.creem.orderId && " · "}
-                {pack.creem.orderId && <span className="text-meta">Order {pack.creem.orderId}</span>}
+                {pack.creem.orderId && <span className="whitespace-nowrap">Order {pack.creem.orderId}</span>}
               </span>
             )}
           </span>
@@ -311,7 +329,7 @@ export default function PackView({ participantId, packId }: { participantId: str
         {sent
           ? isMail
             ? "Your email app has the message. Press send there."
-            : copied === "failed"
+            : sendCopy === "failed"
               ? `Copy the message below and paste it into ${operatorName}'s contact form.`
               : `Message copied. Paste it into ${operatorName}'s contact form.`
           : address
@@ -356,7 +374,7 @@ export default function PackView({ participantId, packId }: { participantId: str
       {c.keptOffers.length > 0 && (
         <section aria-labelledby="kept-h" className="mt-8">
           <h2 id="kept-h" className="text-body font-medium text-text">
-            {c.keptOffers.length === 1 ? "Kept offer" : "Kept offers"}
+            {c.keptOffers.length === 1 ? "Offer you kept" : "Offers you kept"}
           </h2>
           <ul className="mt-3 divide-y divide-line border-y border-line">
             {c.keptOffers.map((o) => (
@@ -368,7 +386,10 @@ export default function PackView({ participantId, packId }: { participantId: str
                 {o.priceCents == null ? (
                   <span className="text-small text-text-3">not stated</span>
                 ) : (
-                  <span className="font-figure text-small font-medium text-web">{formatEur(o.priceCents)}</span>
+                  <span className="shrink-0 font-figure text-small font-medium text-web">
+                    {formatEur(o.priceCents)}
+                    <span className="ml-1 font-sans text-meta font-normal text-text-2">/mo</span>
+                  </span>
                 )}
               </li>
             ))}
