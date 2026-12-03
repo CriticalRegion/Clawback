@@ -172,12 +172,12 @@ main.grid.h-screen.overflow-hidden {
   gap: 1.1vw !important;
   grid-template-rows: auto minmax(0, 1fr) auto !important;
 }
-/* Counters: three glass stat cards with an icon, like "Energy use" and "Storage". */
-main.grid.h-screen > section.col-span-2 > div {
+/* Counters: glass stat cards with an icon, like "Energy use" and "Storage". The empty-room invitation is one card. */
+main.grid.h-screen > section.col-span-2 div.grid {
   gap: 1.1vw;
   align-items: stretch;
 }
-main.grid.h-screen > section.col-span-2 > div > div {
+main.grid.h-screen > section.col-span-2 div.flex-col.gap-3 {
   position: relative;
   gap: 0.4vw;
   padding: 1vw 1.5vw 1.2vw;
@@ -188,7 +188,9 @@ main.grid.h-screen > section.col-span-2 > div > div {
   -webkit-backdrop-filter: blur(26px);
   backdrop-filter: blur(26px);
 }
-main.grid.h-screen > section.col-span-2 > div > div::after {
+main.grid.h-screen > section.col-span-2 > div.grid > div.grid > div.flex-col:nth-child(1)::after,
+main.grid.h-screen > section.col-span-2 > div.grid > div.grid > div.flex-col:nth-child(2)::after,
+main.grid.h-screen > section.col-span-2 > div.grid > div.flex-col:last-child::after {
   content: "";
   position: absolute;
   top: 1.1vw;
@@ -202,13 +204,13 @@ main.grid.h-screen > section.col-span-2 > div > div::after {
   background-repeat: no-repeat;
   background-size: 52%;
 }
-main.grid.h-screen > section.col-span-2 > div > div:nth-child(1)::after {
+main.grid.h-screen > section.col-span-2 > div.grid > div.grid > div.flex-col:nth-child(1)::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6b2c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E");
 }
-main.grid.h-screen > section.col-span-2 > div > div:nth-child(2)::after {
+main.grid.h-screen > section.col-span-2 > div.grid > div.grid > div.flex-col:nth-child(2)::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc457' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7v6h6'/%3E%3Cpath d='M21 17a9 9 0 0 0-15-6.7L3 13'/%3E%3C/svg%3E");
 }
-main.grid.h-screen > section.col-span-2 > div > div:nth-child(3)::after {
+main.grid.h-screen > section.col-span-2 > div.grid > div.flex-col:last-child::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f7f6f4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.500a2.500 2.500 0 1 0 0-5C13 2 12 7 12 7z'/%3E%3C/svg%3E");
 }
 /* Ladder, rail and feed: the three big panes. */
@@ -282,7 +284,7 @@ main .bg-text.text-ink.w-full::after {
     padding: 1.2vw !important;
     gap: 0.8vw !important;
   }
-  main.grid.h-screen > section.col-span-2 > div > div {
+  main.grid.h-screen > section.col-span-2 div.flex-col.gap-3 {
     gap: 0;
     padding: 0.5vw 1.2vw 0.7vw;
   }
