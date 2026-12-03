@@ -174,7 +174,8 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, hiddenDo
               ) : (
                 <>
                   <tspan x={x}>{l1}</tspan>
-                  {l2 && <tspan x={x} dy="1.25em" fill="var(--text-3)">{l2}</tspan>}
+                  {/* "dated 16 Jun 2025, read 3 Dec" takes two lines: on one it runs into the axis ticks */}
+                  {l2 && l2.split(/(?<=,) /).map((line) => <tspan key={line} x={x} dy="1.25em" fill="var(--text-3)">{line}</tspan>)}
                 </>
               )}
             </text>}
