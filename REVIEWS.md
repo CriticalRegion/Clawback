@@ -2,3 +2,4 @@
 |---|---|---|---|---|---|
 | t1-keenable-cache | @criticalregion | @abhi | 1 | pending | task/t1-keenable-cache |
 | t2-mustkeep-live | @criticalregion | @csanjiv | 1 | pending | task/t2-mustkeep-live |
+| showcase-arch | @criticalregion | @naman | 1 | pending | showcase-arch |
