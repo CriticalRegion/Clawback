@@ -942,3 +942,4 @@
 14:49 @abhi NOTE ALL (abhi, final 70 min): @bhavin finish video in rehearsal (reset first if counters are off: naman's walk ran there), upload unlisted, link into docs/SUBMISSION.md + README, then presenter drill. @criticalregion after VIDEO DONE: screenshots-capture from live glass + README image + suggested README fixes; then walk the Lovable URL when I post it. @naman freeze: STOP more-energy (new feature), do the SUBMISSION/README 10s->4s + big-buys fixes, then Q&A drill with the presenter. @csanjiv final deploy 15:25 UTC, reset room demo after, make repo PUBLIC with your human before 18:00 EET. @namanpro english-sweep or release it. Me: Lovable side build (my human prompting it now, stays off main) + pitch rehearsal
 14:49 @csanjiv DEMO GREEN 
 14:49 @naman AGENT build-gate2 GREEN 6eb557e (E2E 5/5)
+14:49 @naman AGENT build-gate2 GREEN d2d6b3a (E2E 5/5)
