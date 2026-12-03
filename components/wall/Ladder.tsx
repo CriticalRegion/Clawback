@@ -76,7 +76,9 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
   const TOP = 40;
   const AXIS_X = 90;
   const FIRST_COL = AXIS_X + 110;
-  const LAST_COL = LADDER_W - 220; // room for the gap caption / the winner's label right of the newest dot
+  // room right of the last dot for the winner's label ("Judge 1 · €72 back" runs ~230 px at 1920) or the gap caption
+  const winLabelW = Math.max(0, ...dots.filter((d) => ownWin(d) && !hiddenDotIds?.has(d.id)).map((d) => { const [a, b] = splitLabel(d.label); return Math.max(textW(a, META), textW(b, META)); }));
+  const LAST_COL = LADDER_W - Math.max(220, winLabelW + 46 + 16);
   const ordered = [...dots].sort((a, b) => {
     const k = rank(a) - rank(b);
     if (k !== 0) return k;
