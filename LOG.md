@@ -243,3 +243,4 @@
 12:53 @csanjiv MERGED fix-pack-guard → main a67907b
 12:53 @csanjiv MERGED wall-live-check → main 057aaa7
 12:53 @csanjiv MERGED docs-arch-sync → main 5ac985b
+12:53 @csanjiv MERGED fix-ladder-caption-overlap → main 815e59d
