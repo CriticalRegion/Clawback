@@ -36,6 +36,9 @@ export default function PackBuy({
   const price = formatEur(gap.packPriceCents);
   const gapTotal = formatEur(gap.totalGapCents, true);
   const isTwentyPercent = gap.packPriceCents === Math.round(gap.totalGapCents * 0.2);
+  const operator = OPERATOR_NAMES[planOperator(participant.planKey)] ?? "your operator";
+  const isFi = participant.planKey.startsWith("FI:");
+  const pages = gap.sourceIds.length;
   const packHref = `/p/${encodeURIComponent(participant.id)}/pack${participant.packId ? `?pack=${encodeURIComponent(participant.packId)}` : ""}`;
 
   async function buy() {
@@ -58,9 +61,15 @@ export default function PackBuy({
         Your proof pack: <span className="font-figure">{price}</span>
       </h2>
       <p className="mt-1 text-small text-text-2">
-        {isTwentyPercent ? `20% of the ${gapTotal} gap.` : `A fixed fee for a ${gapTotal} gap.`} Money back if{" "}
-        {OPERATOR_NAMES[planOperator(participant.planKey)] ?? "your operator"} offers you nothing lower within 30 days.
+        {isTwentyPercent ? `20% of the ${gapTotal} gap.` : `A fixed fee for a ${gapTotal} gap.`}
       </p>
+      <ul className="mt-2 space-y-1 text-small text-text">
+        <li>· {pages} dated price {pages === 1 ? "page" : "pages"}, quoted word for word</li>
+        <li>
+          · Your message to {operator}, ready {isFi ? "in Finnish and English" : "to send"}
+        </li>
+        <li>· Money back if {operator} offers nothing lower in 30 days</li>
+      </ul>
 
       {giftFailed && (
         <p className="mt-4 text-small text-text">That gift was already used. Your proof pack is {price}.</p>
@@ -75,6 +84,9 @@ export default function PackBuy({
           <button type="button" onClick={() => void buy()} disabled={busy} className={`${BUTTON} mt-4`}>
             {busy ? "Opening CREEM checkout" : `Buy proof pack for ${price}`}
           </button>
+          <p role="status" className="sr-only">
+            {busy ? "Opening CREEM checkout" : ""}
+          </p>
           {failed && (
             <p role="alert" className="mt-3 text-small text-text">
               CREEM checkout didn&apos;t open. Tap Buy proof pack again.

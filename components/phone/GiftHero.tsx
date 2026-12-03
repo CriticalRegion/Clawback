@@ -72,6 +72,9 @@ export default function GiftHero({
           <button type="button" onClick={() => void redeem()} disabled={busy} className={`${BUTTON} mt-6`}>
             {busy ? "Redeeming with CREEM" : "Redeem your proof pack, €0"}
           </button>
+          <p role="status" className="sr-only">
+            {busy ? "Redeeming with CREEM" : ""}
+          </p>
           <p className="mt-3 text-meta text-text-3">Single-use, from their win</p>
           {retry && (
             <p role="alert" className="mt-3 text-small text-text">

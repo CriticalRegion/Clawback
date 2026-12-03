@@ -117,6 +117,9 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
     const e = state ? [...state.events].reverse().find((x) => x.type === "evidence.live" && x.keenable?.mode === "LIVE") : undefined;
     return e?.keenable ? { host: e.keenable.host, latencyMs: e.keenable.latencyMs } : null;
   }, [state]);
+  // Once someone has joined, the QR has done its first job: the rail narrows and the ladder gets the width.
+  // The QR stays big enough for the next judge to scan; show-your-work gets the full rail back.
+  const compact = (state?.participants.length ?? 0) > 0 && !selected;
   const gap = state ? newestGap(state) : null;
   const joinUrl = `/join?room=${encodeURIComponent(roomId)}`;
   // The QR must open on a phone: NEXT_PUBLIC_BASE_URL (the deployed URL) beats this tab's origin.
@@ -135,7 +138,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
       key: e.id,
       at: e.at,
       text: e.text,
-      tag: e.type === "mustkeep.applied" ? "MUST-KEEP" : e.type === "evidence.live" && e.keenable?.mode === "LIVE" ? "KEENABLE LIVE" : i === a.length - 1 ? fixtureTag : null,
+      tag: e.creem ? `CREEM ${e.creem.id.slice(0, 10)}…` : e.type === "mustkeep.applied" ? "MUST-KEEP" : e.type === "evidence.live" && e.keenable?.mode === "LIVE" ? "KEENABLE LIVE" : i === a.length - 1 ? fixtureTag : null,
     }));
   } else feedLines = [{ key: "s", at: state.serverTime ?? null, text: "Waiting for the first phone", tag: fixtureTag }];
 
@@ -146,7 +149,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   return (
     <main
       className="grid h-screen w-screen overflow-hidden"
-      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: "minmax(0, 64fr) minmax(0, 36fr)", gridTemplateRows: "20fr 58fr 18fr" }}
+      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: compact ? "minmax(0, 76fr) minmax(0, 24fr)" : "minmax(0, 64fr) minmax(0, 36fr)", transition: "grid-template-columns 600ms var(--ease-out)", gridTemplateRows: "20fr 58fr 18fr" }}
     >
       <section className="col-span-2 self-end">
         <Counters counters={state ? state.counters : null} clawing={claw !== null} />
@@ -181,18 +184,18 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
           <ShowYourWork key={selected.id} dot={selected} state={state} sources={sources} onClose={() => setSelected(null)} />
         ) : (
           <>
-            <div className="flex items-center justify-between gap-4" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} autoRun={(state?.participants.length ?? 0) > 0} />}</div>
-            <h1 style={{ fontSize: "var(--wall-title)", lineHeight: 1.15, color: "var(--text)" }}>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} autoRun={(state?.participants.length ?? 0) > 0} />}</div>
+            <h1 style={{ fontSize: compact ? "var(--wall-body)" : "var(--wall-title)", lineHeight: 1.15, color: "var(--text)" }}>
               {state?.plan ? `${OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} ${state.plan.planName}` : " "}
             </h1>
-            <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>€/month, sold today</div>
+            {!compact && <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>€/month, sold today</div>}
             <div className="mt-auto flex flex-col gap-3">
-              <div style={{ width: "min(max(240px, 30%), 30vh)" }}>
+              <div style={{ width: compact ? "min(max(180px, 70%), 22vh)" : "min(max(240px, 30%), 30vh)", transition: "width 600ms var(--ease-out)" }}>
                 {origin && (
                   <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={{ width: "100%", height: "auto", display: "block" }} />
                 )}
               </div>
-              <div style={{ fontSize: "var(--wall-body)", color: "var(--text)" }}>Scan to check your plan</div>
+              <div style={{ fontSize: compact ? "var(--wall-meta)" : "var(--wall-body)", color: "var(--text)" }}>Scan to check your plan</div>
               <div style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>{shortUrl}</div>
             </div>
           </>

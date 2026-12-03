@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { ApiError, EvidenceResponse, JoinRequest, JoinResponse, PlansResponse } from "@/contracts/api";
 import type { Participant, PlanOption, PriceSource } from "@/contracts/types";
 import type { ReplayJoinRequest } from "@/app/api/join/types";
+import { operatorLang } from "@/components/phone/lang";
 import { HonestyTag, OPERATOR_NAMES, clock, planOperator, quotedFigure } from "@/components/phone/GapCard";
 
 type PlansState = { status: "loading" } | { status: "error" } | { status: "ok"; plans: PlanOption[] };
@@ -122,7 +123,9 @@ function PlanGroup({
             >
               <span className="min-w-0 text-body">
                 <span className="text-text-2">{OPERATOR_NAMES[p.operatorId] ?? p.operatorId}</span>{" "}
-                <span className="text-text">{p.planName}</span>
+                <span lang={operatorLang(p.operatorId)} className="text-text">
+                  {p.planName}
+                </span>
               </span>
               <input
                 type="radio"
@@ -231,7 +234,11 @@ export default function JoinForm({ roomId }: { roomId: string }) {
   function submit(e: React.FormEvent) {
     e.preventDefault();
     setTouched(true);
-    if (!picked || cents === null) return;
+    if (!picked) return;
+    if (cents === null) {
+      document.getElementById(priceId)?.focus();
+      return;
+    }
     void join({ planKey: picked.planKey, youPayCents: cents }, "check");
   }
 
@@ -279,9 +286,11 @@ export default function JoinForm({ roomId }: { roomId: string }) {
 
       <form onSubmit={submit} noValidate className="mt-6">
         <h2 className="text-body font-medium text-text">Your plan</h2>
-        {plans.status === "loading" && <p className="mt-3 text-small text-text-3">Loading plans</p>}
+        {plans.status === "loading" && <p role="status" className="mt-3 text-small text-text-3">
+            Loading plans
+          </p>}
         {plans.status === "error" && (
-          <div className="mt-3">
+          <div role="alert" className="mt-3">
             <p className="text-small text-text">
               The plan list didn&apos;t load. Retry, or check as a typical DNA customer.
             </p>
@@ -308,7 +317,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                     {savedAt ? ` from ${savedAt}` : ""}.
                   </p>
                   <div className="mt-3 flex gap-2">
-                    <button type="button" onClick={() => again()} className={`${BUTTON} flex-1`}>
+                    <button type="button" autoFocus onClick={() => again()} className={`${BUTTON} flex-1`}>
                       Try again
                     </button>
                     <button type="button" onClick={() => again(true)} className={`${SECONDARY} flex-1`}>
@@ -323,15 +332,14 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                   </p>
                   <label htmlFor={priceId} className="mt-1 block text-meta text-text-2">
                     You pay a month
-                    {listPrice ? ` · ${OPERATOR_NAMES[picked?.operatorId ?? ""] ?? "the operator"}'s list price, change it if you pay something else` : ""}
                   </label>
                   <div className="mt-2 flex gap-2">
                     <div
-                      className={`flex h-14 w-36 shrink-0 items-center rounded-control border bg-surface px-3 focus-within:border-scan ${
-                        priceInvalid ? "border-text" : "border-line"
+                      className={`flex h-14 w-[10.25rem] shrink-0 items-center rounded-control border bg-surface px-3 focus-within:border-scan focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-scan ${
+                        priceInvalid ? "border-text" : "border-text-3"
                       }`}
                     >
-                      <span aria-hidden className="font-figure text-[28px] font-medium text-text-2">
+                      <span aria-hidden className="font-figure text-[26px] font-medium text-text-2">
                         €
                       </span>
                       <input
@@ -345,25 +353,33 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                           setFailed(false);
                         }}
                         onFocus={(e) => e.currentTarget.select()}
+                        onPointerUp={(e) => e.currentTarget.select()}
                         aria-describedby={priceInvalid ? `${priceId}-err` : undefined}
                         aria-invalid={priceInvalid}
                         placeholder="40,99"
-                        className="ml-2 h-full min-w-0 flex-1 bg-transparent font-figure text-[28px] font-medium text-you outline-none placeholder:text-text-3 disabled:opacity-60"
+                        className="ml-2 h-full min-w-0 flex-1 bg-transparent font-figure text-[26px] font-medium text-you outline-none placeholder:text-text-3 disabled:opacity-60"
                       />
                     </div>
                     <button type="submit" disabled={disabled || !picked} className={`${BUTTON} flex-1`}>
                       {busy === "check" ? "Checking prices" : "Check my plan"}
                     </button>
                   </div>
+                  {picked?.listPriceCents != null && !priceInvalid && (
+                    <p className="mt-2 truncate text-meta text-text-2">
+                      {listPrice
+                        ? `${OPERATOR_NAMES[picked.operatorId] ?? "The operator"}'s list price. Change it if you pay something else.`
+                        : `${OPERATOR_NAMES[picked.operatorId] ?? "The operator"}'s list price is ${centsToInput(picked.listPriceCents)}.`}
+                    </p>
+                  )}
                   {priceInvalid && (
-                    <p id={`${priceId}-err`} className="mt-2 text-small text-text">
+                    <p id={`${priceId}-err`} role="alert" className="mt-2 text-small text-text">
                       Type what you pay a month, like 40,99.
                     </p>
                   )}
                   {busy === "check" && <Progress found={found} />}
                   {busy === "saved" && (
                     <>
-                      <p className="mt-2 text-small text-text">Reading the saved prices</p>
+                      <p role="status" className="mt-2 text-small text-text">Reading the saved prices</p>
                       <Progress found={found} />
                     </>
                   )}

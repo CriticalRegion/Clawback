@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { MustKeepRequest, MustKeepResponse } from "@/contracts/api";
 import type { MustKeepId, OfferCheck } from "@/contracts/types";
+import { hostLang, operatorLang } from "@/components/phone/lang";
 import { OPERATOR_NAMES, formatEur } from "@/components/phone/GapCard";
 
 const CHIPS: { id: MustKeepId; label: string }[] = [
@@ -19,7 +20,9 @@ function OfferRow({ offer }: { offer: OfferCheck }) {
     <li className="py-3">
       <div className={`flex items-baseline justify-between gap-3 ${dropped ? "opacity-40 transition-opacity duration-ui ease-out" : ""}`}>
         <span className="min-w-0 text-small">
-          <span className="text-text-2">{operator}</span> <span className="text-text">{offer.planName}</span>
+          <span className="text-text-2">{operator}</span> <span lang={operatorLang(offer.operatorId)} className="text-text">
+            {offer.planName}
+          </span>
         </span>
         {offer.priceCents == null ? (
           <span className="text-small text-text-3">not stated</span>
@@ -30,7 +33,21 @@ function OfferRow({ offer }: { offer: OfferCheck }) {
         )}
       </div>
       {offer.failed ? (
-        <p className="mt-1 text-small text-text">&ldquo;{offer.failed.clause}&rdquo;</p>
+        <>
+          <p className="mt-1 text-small text-text">{offer.failed.reason ?? offer.failed.clause}</p>
+          {offer.failed.quotes && offer.failed.quotes.length > 0 && (
+            <p className="mt-0.5 text-meta text-text-3">
+              {offer.failed.quotes.map((q, i) => (
+                <span key={i} className="block">
+                  {q.host}{" "}
+                  <span lang={hostLang(q.host)}>
+                    &ldquo;{q.text}&rdquo;
+                  </span>
+                </span>
+              ))}
+            </p>
+          )}
+        </>
       ) : (
         <p className="mt-1 text-meta text-text-2">Keeps what you need</p>
       )}
@@ -84,9 +101,8 @@ export default function MustKeep({ participantId }: { participantId: string }) {
               key={c.id}
               type="button"
               aria-pressed={pressed}
-              disabled={loading}
               onClick={() => void toggle(c.id)}
-              className={`min-h-12 rounded-chip border px-3 text-small disabled:opacity-60 ${
+              className={`min-h-12 rounded-chip border px-3 text-small ${
                 pressed ? "border-text bg-text font-medium text-ink" : "border-line bg-transparent text-text-2"
               }`}
             >
@@ -96,7 +112,7 @@ export default function MustKeep({ participantId }: { participantId: string }) {
         })}
       </div>
 
-      <div aria-live="polite" className="mt-3">
+      <div aria-live="polite" aria-busy={loading} className="mt-3">
         {result.status === "loading" && <p className="text-small text-text-3">Checking the offers</p>}
         {result.status === "error" && <p className="text-small text-text">Couldn&apos;t check the offers. Your gap still stands.</p>}
         {result.status === "ok" && (

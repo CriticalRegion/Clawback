@@ -80,7 +80,16 @@ export interface OfferCheck {
   priceCents: number | null;
   kept: boolean;
   /** When kept = false: which must-keep it broke and the clause quoted verbatim from the page. */
-  failed: { mustKeep: MustKeepId; clause: string; /** English gloss of `clause` */ english?: string } | null;
+  failed: {
+    mustKeep: MustKeepId;
+    clause: string;
+    /** English gloss of `clause` (quotes glossed, hosts kept). */
+    english?: string;
+    /** Plain-English why, e.g. "Only 50 GB EU data" (optional: UI falls back to clause). */
+    reason?: string;
+    /** Verbatim page quotes behind the reason (several when pages disagree; none when not stated); english = gloss of text. */
+    quotes?: { host: string; text: string; english?: string }[];
+  } | null;
 }
 
 /** The proven gap for one participant. Computed only by lib/evidence `computeGap`. */
@@ -141,6 +150,8 @@ export interface ProofPack {
     discountCode: string | null;   // pay-forward code used, if any
     signatureVerified: boolean;    // webhook signature checked (show-your-work overlay)
     via: "webhook" | "poll" | null;
+    customerId?: string;           // CREEM "cust_…" from the paid checkout
+    portalUrl?: string;            // CREEM customer portal link (receipt/invoice); omitted when CREEM did not give one
   };
   contents: PackContents | null;
   paidAt: string | null;

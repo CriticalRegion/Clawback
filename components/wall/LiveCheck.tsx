@@ -67,7 +67,7 @@ export default function LiveCheck({ roomId, planKey, autoRun = false }: { roomId
       onClick={() => void run()}
       disabled={check.step === "loading"}
       aria-live="polite"
-      className="min-w-0 truncate"
+      className="min-w-0 max-w-full text-left"
       style={{ ...meta, color: cyan ? "var(--scan)" : "var(--text)", border: "1px solid var(--line)", borderRadius: "var(--radius-control)", padding: "0.1em 0.6em" }}
     >
       {label(check)}

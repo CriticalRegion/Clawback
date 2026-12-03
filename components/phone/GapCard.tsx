@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Participant, PriceSource } from "@/contracts/types";
-import { dateLabel } from "@/lib/evidence/dates";
+import { dateLabel, pageDateIsOld, priceDate } from "@/lib/evidence/dates";
 
 export const OPERATOR_NAMES: Record<string, string> = {
   dna: "DNA",
@@ -117,8 +117,15 @@ function Sources({ sources, operatorName }: { sources: PriceSource[]; operatorNa
               >
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="text-small font-medium text-text">{s.host}</span>
-                  <span className="text-meta text-text-2">{sourceDate(s)}</span>
+                  <span className={pageDateIsOld(s) ? "text-small text-text" : "text-meta text-text-2"}>
+                    {pageDateIsOld(s) ? `read ${formatDate(priceDate(s).iso)}` : sourceDate(s)}
+                  </span>
                 </span>
+                {pageDateIsOld(s) && (
+                  <span className="block text-meta text-text-3">
+                    page dated {formatDate(s.publishedAt)}; the price on it is today&apos;s
+                  </span>
+                )}
                 {s.isOperatorOwn && (
                   <span className="block text-meta text-text-2">{operatorName}&apos;s own price page</span>
                 )}
@@ -184,19 +191,27 @@ export default function GapCard({
     <article>
       <p className="text-body text-text-2">{planName}</p>
 
-      {noGap ? (
+      {!gap.proven ? (
+        <div className="mt-4">
+          {noGap ? (
+            <p className="text-title text-text">
+              We can&apos;t prove what {operator} charges new customers for your plan yet.
+            </p>
+          ) : (
+            <Headline text={gap.headline} />
+          )}
+          <p className="mt-4 text-body text-text-2">
+            {noGap
+              ? "Not enough dated sources agree on a price. We need two before we call it a gap or not."
+              : "Only one site shows this price. We need two that agree before we sell you proof."}
+          </p>
+        </div>
+      ) : noGap ? (
         <div className="mt-4">
           <p className="text-title text-text">
             {operator} sells your plan to new customers for{" "}
             <span className="font-figure font-medium text-text">{formatEur(gap.newCustomerPriceCents)}</span> today, the
             same as you pay. Nothing to claw back on this plan.
-          </p>
-        </div>
-      ) : !gap.proven ? (
-        <div className="mt-4">
-          <Headline text={gap.headline} />
-          <p className="mt-4 text-body text-text-2">
-            Only one site shows this price. We need two that agree before we sell you proof.
           </p>
         </div>
       ) : (
@@ -219,10 +234,12 @@ export default function GapCard({
 
       {!noGap && gap.proven ? null : (
         <dl className="mt-8 divide-y divide-line border-y border-line">
-          <div className="flex items-baseline justify-between py-3">
-            <dt className="text-small text-text-2">New customers pay today</dt>
-            <dd className="font-figure text-body font-medium text-web">{formatEur(gap.newCustomerPriceCents)}</dd>
-          </div>
+          {!(noGap && !gap.proven) && (
+            <div className="flex items-baseline justify-between py-3">
+              <dt className="text-small text-text-2">New customers pay today</dt>
+              <dd className="font-figure text-body font-medium text-web">{formatEur(gap.newCustomerPriceCents)}</dd>
+            </div>
+          )}
           <div className="flex items-baseline justify-between py-3">
             <dt className="text-small text-text-2">You pay</dt>
             <dd className="font-figure text-body font-medium text-you">{formatEur(gap.youPayCents)}</dd>
@@ -235,7 +252,9 @@ export default function GapCard({
       {sources === null ? (
         <p className="mt-8 text-small text-text-3">Loading sources</p>
       ) : sources.length === 0 ? (
-        <p className="mt-8 text-small text-text-2">The sources didn&apos;t load. Your gap still stands.</p>
+        <p className="mt-8 text-small text-text-2">
+          {gap.proven && !noGap ? "The sources didn't load. Your gap still stands." : "No dated sources found for this plan yet."}
+        </p>
       ) : (
         <Sources sources={sources} operatorName={operator} />
       )}
