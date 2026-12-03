@@ -46,3 +46,13 @@ The wall's QR encodes `NEXT_PUBLIC_BASE_URL` if set, else the address the wall t
 2. **Set it at build time:** `NEXT_PUBLIC_BASE_URL=https://<that host> npm run build` (Next inlines `NEXT_PUBLIC_*` into the build; setting it only at `next start` is too late).
 3. **Open the wall from that same address** (`https://<that host>/wall/demo`), check the QR text under it shows that host, and scan it with a phone on mobile data before the judges arrive.
 4. With a tunnel, set the CREEM test-mode webhook URL to `https://<that host>/api/creem/webhook` in the CREEM dashboard.
+
+### Tunnel test (3 Dec, 13:08 UTC, on the Spark, cloudflared 2026.11.2 quick tunnel, no account)
+
+- **Start:** download the arm64 binary (`curl -sSL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-arm64 && chmod +x cloudflared`, no sudo), then `./cloudflared tunnel --no-autoupdate --url http://127.0.0.1:3001`. The `https://<words>.trycloudflare.com` URL is in its log within ~5 s.
+- **Works:** `/join`, `/wall/<room>` and the APIs answer through it (pages 0.4-0.8 s, the wall's 1 s state poll ~0.11 s). Opening the wall from the tunnel URL puts the tunnel host in the QR without setting anything. A phone browser on that host joined and saw its gap in 4.5 s; no console errors.
+- **Gotcha 1, DNS:** a brand-new quick-tunnel name can take a minute to resolve on the venue network (the Spark's resolver said "could not resolve" while Cloudflare's 1.1.1.1 already had it). Start the tunnel 10 minutes before the slot, open the URL on a phone on mobile data, and only then show the QR.
+- **Gotcha 2, the URL changes every restart.** Restarting cloudflared means a new host: rebuild with the new `NEXT_PUBLIC_BASE_URL`, reload the wall, update the CREEM webhook URL. Don't restart it during the pitch.
+- **Gotcha 3, dev server:** Next dev only warns about the cross-origin `/_next` requests today (`allowedDevOrigins`); present from `npm run build && next start` anyway.
+- **Not tested here (no CREEM key on the Spark):** whether CREEM accepts the trycloudflare host as `success_url` and delivers the webhook to `https://<host>/api/creem/webhook`. Whoever holds the keys: set the test-mode webhook URL to that, buy one pack on room `rehearsal`, and expect "Fee paid ✓ signature verified" (not "confirmed by CREEM") within ~2 s.
+- Anyone with the URL can open the app while the tunnel runs: close it after the pitch.
