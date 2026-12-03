@@ -67,3 +67,26 @@ export default function Claw({ x, grabY, dropY, onDone }: ClawProps) {
     </g>
   );
 }
+
+/** The claw at rest before it has work: parked at the top of the ladder, open, over where the next win is grabbed.
+ *  Static (no animation), so it also shows under reduced motion. `y` = hub centre. */
+export function ClawParked({ x, y }: { x: number; y: number }) {
+  return (
+    <g aria-hidden opacity={0.9}>
+      <line x1={x} x2={x} y1={0} y2={y - 20} stroke="var(--scan)" strokeWidth={4} />
+      <circle cx={x} cy={y} r={20} fill="var(--ink)" stroke="var(--scan)" strokeWidth={4} />
+      {[-1, 1].map((side) => (
+        <path
+          key={side}
+          d={`M ${x + 12 * side} ${y + 16} L ${x + 30 * side} ${y + 52} L ${x + 14 * side} ${y + 74}`}
+          fill="none"
+          stroke="var(--scan)"
+          strokeWidth={4}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          transform={`rotate(${28 * -side} ${x + 12 * side} ${y + 16})`}
+        />
+      ))}
+    </g>
+  );
+}

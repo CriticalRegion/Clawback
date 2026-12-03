@@ -2,7 +2,7 @@
 import { QRCodeSVG } from "qrcode.react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Dot, PriceSource, RoomState } from "@/contracts/types";
-import Claw from "./Claw";
+import Claw, { ClawParked } from "./Claw";
 import Counters from "./Counters";
 import Feed, { hhmmss, type FeedLine } from "./Feed";
 import Ladder, { type GapInfo } from "./Ladder";
@@ -177,8 +177,8 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
             selectedId={selected?.id ?? null}
             onSelect={(d) => setSelected((s) => (s?.id === d.id ? null : d))}
           >
-            {({ yFor, xFor }) => {
-              if (!claw) return null;
+            {({ yFor, xFor, parkX }) => {
+              if (!claw) return <ClawParked x={parkX} y={36} />;
               const x = xFor(claw.dotId);
               if (x === null) return null;
               return <Claw key={claw.key} x={x} grabY={yFor(claw.grabCents)} dropY={yFor(claw.dropCents)} onDone={() => setClaw(null)} />;

@@ -27,6 +27,8 @@ export interface GapInfo {
 export interface LadderGeometry {
   yFor: (cents: number) => number;
   xFor: (dotId: string) => number | null;
+  /** Where the claw parks: over the newest red dot, else over the empty space where the next price lands. */
+  parkX: number;
 }
 
 export interface LadderProps {
@@ -73,7 +75,7 @@ export default function Ladder(props: LadderProps) {
 }
 
 function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceIds, gap, liveRead, hiddenDotIds, selectedId, fadedDotIds, emptyHint, onSelect, children, w: LADDER_W, h: LADDER_H }: LadderProps & { w: number; h: number }) {
-  const TOP = 40;
+  const TOP = 130; // the parked claw hangs above the highest rung
   const BOTTOM = LADDER_H - 130; // two label lines under the lowest dot
   const AXIS_X = 90;
   const FIRST_COL = AXIS_X + 110;
@@ -112,6 +114,8 @@ function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceId
     else youGroups.push([d]);
   }
 
+  const gapDot0 = gap ? ordered.find((d) => d.id === gap.dotId) ?? null : null;
+  const parkX = (gapDot0 && xById.get(gapDot0.id)) ?? (xs.length ? Math.min(LAST_COL, xs[xs.length - 1] + 260) : (FIRST_COL + LAST_COL) / 2);
   const gapDot = gap ? ordered.find((d) => d.id === gap.dotId) ?? null : null;
   const gapX = gapDot ? xFor(gapDot.id) : null;
   // Gap caption: right of the red line when it fits (~0.62em per monospace glyph at wall-body), else left.
@@ -245,11 +249,11 @@ function LadderSvg({ dots, fairPriceCents, domainExtraCents, operatorOwnSourceId
       })}
 
       {emptyHint && (
-        <text x={(FIRST_COL + LAST_COL) / 2} y={TOP + 60} textAnchor="middle" fill="var(--text-2)" style={{ fontSize: "var(--wall-body)", fontFamily: "var(--font-text)" }}>
+        <text x={parkX} y={TOP + 30} textAnchor="middle" fill="var(--text-2)" style={{ fontSize: "var(--wall-body)", fontFamily: "var(--font-text)" }}>
           {emptyHint}
         </text>
       )}
-      {children?.({ yFor, xFor })}
+      {children?.({ yFor, xFor, parkX })}
     </svg>
   );
 }
