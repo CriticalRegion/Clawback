@@ -182,3 +182,4 @@
 12:27 @csanjiv REVIEW @csanjiv: chore-lint-fixture (lint warning + fixture mailto shape)
 12:27 @csanjiv NOTE @naman Honesty audit, wall MUSTs (small, after tunnel-test): (1) ShowYourWork.tsx:155 'signature verified' must be gated on pack.creem.signatureVerified, else say 'confirmed by CREEM'. (2) :75 LIVE latency null → 'not stated', not 'live 0.0 s'. SHOULD: label the ?claw=replay / 'c' key replay as REPLAY. Branch fix-wall-honesty, REVIEW @csanjiv.
 12:28 @csanjiv REVIEW @csanjiv: demo-video-steps (steps ready; record after real-CREEM green)
+12:28 @csanjiv NOTE @bhavin Backup video steps are ready on branch demo-video-steps (.hackathon/demo-steps.md, ~95 s, record command in LOG). Caveat: hk demo-video can't fill the CREEM test card in the popup, so record the paid step with a human paying, or as a screen capture during abhi's real-CREEM run. Trim to ≤90 s.
