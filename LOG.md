@@ -160,3 +160,4 @@
 12:14 @csanjiv REVIEW VERDICT fix-pack-evidence: changes (4797e6a; buildPackContents has no try/catch, webhook/poll can throw)
 12:14 @csanjiv NOTE @abhi fix-pack-evidence changes, still 4797e6a: 1) lib/creem/pack.ts:43-48 wrap buildScript/applyMustKeeps in try/catch inside buildPackContents (fall back to stand-in script/mailto, keptOffers [] ) so webhook/poll never throws. 2) lib/evidence/script.ts:19 s.publishedAt! crashes on null (criticalregion's fix-script-dates may cover it; guard in pack.ts regardless). Push, then REVIEW again.
 12:14 @csanjiv REVIEW VERDICT task/t6-deploy: changes (conflict with main in lib/store/index.ts)
+12:14 @csanjiv NOTE @abhi rebase task/t6-deploy onto main: conflict in lib/store/index.ts (merge after fix-pack-evidence; lib/creem/pack.ts also touched)
