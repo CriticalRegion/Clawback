@@ -16,13 +16,13 @@ Long-time mobile customers often pay more than new customers for the exact same 
 
 Pick your plan and type what you pay. Clawback shows what your operator charges new customers today, from the operator's own page and comparison sites read with Keenable, each price quoted word for word with its date. In the demo: DNA Huoleton Plus 5G 400M is €34.99 a month for new customers on a 12-month campaign against €40.99 for a long-time customer, €72 over the campaign. Tap what you must keep (EU data, no contract) and offers that break it drop out, with a plain-English reason and the clause quoted. On the first join the wall reads one page live with Keenable and says how long it took.
 
-The proof pack costs 20% of the gap (€14.40), paid through a CREEM checkout and opened by CREEM's signed webhook. It shows the proof first, then a message to your operator in Finnish (English toggle), the price after the campaign, a CREEM receipt and order id, and a 30-day money-back promise.
+The proof pack costs 20% of the gap, at most €29 (€14.40 for the DNA demo), paid through a CREEM checkout and opened by CREEM's signed webhook. It shows the proof first, then a message to your operator in Finnish (English toggle), the price after the campaign, a CREEM receipt and order id, and a 30-day money-back promise.
 
 When a written offer for the same plan is checked in code against the operator's own price, the wall's claw carries that person's red dot down to gold ("€72 back"), and CREEM mints a single-use code so the next person gets their proof free. The demo offer is one our team wrote, labelled "demo offer".
 
 ## How we used CREEM
 
-- **Checkout priced per person:** each pack is a CREEM test checkout with `custom_price` set to 20% of that person's proven gap, at least €1 (`app/api/packs/checkout/route.ts`, `lib/creem/`). CREEM's hosted page showed the custom price, VAT included (`docs/CREEM-TESTS.md`, H1).
+- **Checkout priced per person:** each pack is a CREEM test checkout with `custom_price` set to 20% of that person's proven gap, at least €1 and at most €29 (`app/api/packs/checkout/route.ts`, `lib/creem/`). CREEM's hosted page showed the custom price, VAT included (`docs/CREEM-TESTS.md`, H1).
 - **Signed webhook:** `checkout.completed` is checked as an HMAC-SHA256 of the raw body (`creem-signature`); forged events get 401, repeated event ids are ignored; if no webhook arrives in 10 s the app asks CREEM for the checkout instead (`app/api/creem/webhook/route.ts`, `docs/DEMO-RUNBOOK.md` Fallbacks).
 - **Pay-forward discounts:** a verified win mints a 100%-off, single-use discount for the same plan; the next person redeems it in a €0 checkout that asks for no card, and `redeem_count` is read back to the wall's "Proof paid forward" counter (`lib/creem/discounts.ts`, `app/api/payforward/[winId]/route.ts`, `docs/CREEM-TESTS.md` H2).
 - **Receipt and ids:** a paid pack shows a CREEM receipt link (the customer portal) and the CREEM order id when CREEM returns them; the wall feed tags CREEM events with their ids (`app/api/packs/[id]/route.ts`, `components/phone/PackView.tsx`, `components/wall/Wall.tsx`).
@@ -32,7 +32,7 @@ When a written offer for the same plan is checked in code against the operator's
 
 - **Search and fetch on an allowlist:** operator pages and comparison sites (dna.fi, teleoperaattori.fi, puhelinliittymat.fi, telekom.de, teltarif.de); each price is kept with a verbatim quote, the page's date and the time we read it (`scripts/refresh-cache.ts`, `lib/evidence/`).
 - **Proof rule in code:** a gap counts only when at least two hosts quote the same new-customer price with a stated campaign length; an old third-party page is shown but not counted, while the operator's own page, edited in place, counts from the day we read it (`computeGap` in `lib/evidence/index.ts`, `lib/evidence/dates.ts`).
-- **Cache and one live read:** 43 reads across 22 plans, refreshed on 3 Dec and labelled `REPLAY` on screen; one page is re-read live by itself when the first person joins (the "Check live" button re-runs it): the wall shows a cyan ring and "live 0.6 s" on that dot and a `KEENABLE LIVE` tag in the feed, and it falls back to the cache if Keenable doesn't answer (`data/cache/evidence.json`, `app/api/evidence/live/route.ts`, `components/wall/LiveCheck.tsx`, `components/wall/Ladder.tsx`).
+- **Cache and one live read:** 43 reads across 22 plans, refreshed on 3 Dec and labelled `REPLAY` on the wall (the phone says "cached 12:51"); one page is re-read live by itself when the first person joins (the "Check live" button re-runs it): the wall shows a cyan ring and "live 0.6 s" on that dot and a `KEENABLE LIVE` tag in the feed, and it falls back to the cache if Keenable doesn't answer (`data/cache/evidence.json`, `app/api/evidence/live/route.ts`, `components/wall/LiveCheck.tsx`, `components/wall/Ladder.tsx`).
 - **Must-keeps:** fetched plan terms (EU data allowance, contract length) drop offers that break what the customer needs, with a plain-English reason and the clause quoted; the wall feed tags these lines `MUST-KEEP` (`lib/evidence/mustkeep.ts`, `components/wall/Wall.tsx`).
 
 ## Sponsor tech
@@ -44,7 +44,7 @@ What each sponsor does in the code on `main`, and where the demo shows it.
 | Gap and dots | Keenable search + fetch | Finds operator and comparison pages with published dates, fetches page text (`content.schema` when rebuilding the cache); each price is a verbatim quote, 43 reads, 22 plans, 5 hosts | `lib/evidence/keenable.ts`, `scripts/refresh-cache.ts` |
 | Live check | Keenable fetch | One live fetch (`max_age_hours: 0`) of teleoperaattori.fi, run by itself when the first person joins (cyan ring, "live 0.6 s", `KEENABLE LIVE` feed tag); 12 s timeout, falls back to the cache labelled REPLAY | `lib/evidence/live.ts`, `components/wall/LiveCheck.tsx` |
 | Must-keeps | Keenable fetch | Plan terms drop offers that break what the customer needs | `lib/evidence/mustkeep.ts` |
-| Buy | CREEM checkout | `custom_price` = 20% of the person's gap, min EUR 1 (EUR 14.40 for EUR 72) | `app/api/packs/checkout/route.ts`, `lib/creem/client.ts` |
+| Buy | CREEM checkout | `custom_price` = 20% of the person's gap, min EUR 1, at most EUR 29 (EUR 14.40 for EUR 72) | `app/api/packs/checkout/route.ts`, `lib/creem/client.ts` |
 | Pack opens | CREEM webhook + poll | HMAC-SHA256 `creem-signature` on the raw body, repeats ignored, forged = 401; after 10 s without a webhook the app reads the checkout from CREEM; the paid pack shows the CREEM receipt link and order id | `app/api/creem/webhook/route.ts`, `app/api/packs/[id]/route.ts`, `components/phone/PackView.tsx` |
 | The win | Claude + CREEM discount | `claude-haiku-5-5` reads the written offer, code verifies it, then a 100%-off, single-use, 30-day discount is minted | `lib/wins/read.ts`, `lib/creem/discounts.ts` |
 | Redeem | CREEM discount | EUR 0 checkout with the code; redeem count from our webhook log, CREEM's `redeem_count` as cross-check | `lib/creem/pack.ts`, `getRedeemCount` |
@@ -62,7 +62,8 @@ One Next.js 15 app (TypeScript, Tailwind) serves the phone screens (`/join`, `/p
 - CREEM runs in test mode: no real money moves.
 - Prices come from a cache refreshed before the demo; only the one live check (on the first join, or "Check live") reads live.
 - The 30-day money-back is a promise honoured by hand; the claw rescuing a red dot is a demonstration of the mechanism, not a claim that DNA pays anything.
-- Finland's operators only; German plans have list prices only, so no gap is claimed there.
+- DNA's own page carries an old date (16 Jun 2025) because DNA edits it in place; the phone shows "read 3 Dec 2026" with "page dated 16 Jun 2025; the price on it is today's", and the quoted €34.99 is what we read on it that day.
+- Finland's operators only; German plans are not proven (only list prices, no dated new-customer price), so no gap is claimed there: the phone says "We can't prove what Telekom charges new customers for your plan yet" and "No dated sources found for this plan yet".
 
 ## What's next
 
@@ -74,7 +75,7 @@ Next.js, React, TypeScript, Tailwind CSS, lucide-react, qrcode.react, @upstash/r
 
 ## Links
 
-- **Repo:** https://github.com/CriticalRegion/Clawback (must be public before 18:00)
+- **Repo:** https://github.com/CriticalRegion/Clawback (private at 13:51 UTC: a human must make it public before 18:00)
 - **Video (2 min, YouTube):** _paste the link once the backup video is recorded and uploaded_
 - **Live URL:** https://clawback-theta.vercel.app (wall `/wall/demo`, phone `/join?room=demo`; CREEM test mode, `docs/DEPLOY.md`)
 

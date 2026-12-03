@@ -16,7 +16,8 @@ export async function POST(req: Request) {
   if (typeof roomId !== "string" || !roomId) return errorResponse(400, "send roomId (and the join fields)", "bad_request");
 
   const inner = await roomJoin(
-    new Request(req.url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(join) }),
+    // x-evidence-mode tells the room join to skip its live Keenable check.
+    new Request(req.url, { method: "POST", headers: { "content-type": "application/json", "x-evidence-mode": "REPLAY" }, body: JSON.stringify(join) }),
     { params: Promise.resolve({ roomId }) },
   );
   if (!inner.ok) return inner;
