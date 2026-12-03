@@ -5,3 +5,4 @@
 13:48 @bhavin Keenable keyless /v1/*/public needs header X-Keenable-Title; live fetch (max_age_hours 0) of dna.fi takes ~5 s, comparison sites ~1.3 s, search ~0.2 s: fetch one URL per call and use what landed
 13:48 @bhavin KEENABLE_BASE_URL=http://127.0.0.1:9/v1 rehearses Keenable down (instant REPLAY); http://10.255.255.1/v1 rehearses Keenable slow (REPLAY at 2.8 s); KEENABLE_LIVE_JOIN=0 turns live joins off
 14:17 @bhavin Keenable /fetch takes 4-9 s per page (max_age_hours 0); /search with site= is ~0.2-2.5 s and returns snippet+acquired_at, usable as REPLAY price
+14:23 @naman Keenable keyless /public API has a 1000/hour cap shared by the whole machine IP; when hit, fetch returns 429 public_rate_limit_hourly for ~minutes. Local .env.local has no KEENABLE_API_KEY.
