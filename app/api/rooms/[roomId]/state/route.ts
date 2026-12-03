@@ -16,5 +16,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ roomId: 
     res.roomId = roomId;
     return Response.json(res);
   }
-  return Response.json(await getStore().getRoom(roomId, { plan: q.get("plan"), since: q.get("since") }));
+  // Pack ids authorize the offer route: public room state must not carry them (the phone reads its own via /api/participants/:id).
+  const room = await getStore().getRoom(roomId, { plan: q.get("plan"), since: q.get("since") });
+  return Response.json({ ...room, participants: room.participants.map((p) => ({ ...p, packId: null })) });
 }

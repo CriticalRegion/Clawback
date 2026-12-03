@@ -12,7 +12,7 @@ const POLL_EVERY_MS = 3_000;
 
 // REAL: the phone polls this every 2 s after CREEM. Contents only when paid.
 // No webhook 10 s after the checkout was created → GET CREEM /checkouts?checkout_id= and mark paid (creem.via = "poll").
-export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   let pack = await getStore().getPack(id);
   if (!pack) return errorResponse(404, `unknown pack '${id}'`, "not_found");
@@ -54,6 +54,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     }
   }
 
-  const res: PackResponse = { pack: await packForResponse(pack) };
+  // Pack ids are public in room state: contents only for the owner (?participant=<id>), and never the CREEM customer id or portal link.
+  const out = await packForResponse(pack);
+  const owner = new URL(req.url).searchParams.get("participant") === pack.participantId;
+  const creem = { ...out.creem };
+  delete creem.customerId;
+  delete creem.portalUrl;
+  const res: PackResponse = { pack: { ...out, creem, contents: owner ? out.contents : null } };
   return Response.json(res);
 }

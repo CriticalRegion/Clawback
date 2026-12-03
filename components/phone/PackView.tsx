@@ -4,22 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClientEventRequest, OfferRequest, OfferResponse, PackResponse, ParticipantResponse, PlansResponse } from "@/contracts/api";
 import type { Participant, PriceSource, ProofPack } from "@/contracts/types";
 import { OPERATOR_NAMES, formatEur, planOperator, quotedFigure, sourceDate } from "@/components/phone/GapCard";
+import { demoOfferText } from "@/lib/wins/demo";
 import WatchOffer from "@/components/phone/WatchOffer";
 import { BadgeCheckIcon, CopyIcon, ExternalLinkIcon } from "@/components/phone/PackIcons";
 
 type Load = { status: "loading" } | { status: "error" } | { status: "ok"; pack: ProofPack };
 /** "I got an offer": POST /api/participants/:id/offer. rejected = read and checked, not verified (reason in plain words). */
 type OfferState = { s: "idle" } | { s: "checking" } | { s: "rejected"; reason: string } | { s: "error"; message: string };
-
-/** The demo offer, written by the Clawback team in the operator's words: the participant's plan at the proven
- *  new-customer price ("DNA: Voimme tarjota liittymäsi Huoleton Plus 5G 400M hintaan 34,99 €/kk 12 kk ajan."). */
-function demoOfferText(p: Participant, planName: string, operatorName: string): string {
-  const price = (p.gap.newCustomerPriceCents / 100).toFixed(2).replace(".", ",");
-  const months = p.gap.months || 12;
-  if (p.planKey.startsWith("FI:")) return `${operatorName}: Voimme tarjota liittymäsi ${planName} hintaan ${price} €/kk ${months} kk ajan.`;
-  if (p.planKey.startsWith("DE:")) return `${operatorName}: Wir bieten Ihnen ${planName} für ${price} €/Monat für ${months} Monate an.`;
-  return `${operatorName}: We can offer you ${planName} for €${price.replace(",", ".")}/month for ${months} months.`;
-}
 
 const PENDING_LONG_MS = 30_000;
 const SECONDARY =
@@ -130,7 +121,7 @@ export default function PackView({ participantId, packId }: { participantId: str
   const fetchPack = useCallback(async () => {
     if (!packId) return;
     try {
-      const q = fixture.current ? `?fixture=${encodeURIComponent(fixture.current)}` : "";
+      const q = `?participant=${encodeURIComponent(participantId)}${fixture.current ? `&fixture=${encodeURIComponent(fixture.current)}` : ""}`;
       const r = await fetch(`/api/packs/${encodeURIComponent(packId)}${q}`, { cache: "no-store" });
       if (!r.ok) throw new Error(String(r.status));
       const { pack } = (await r.json()) as PackResponse;
@@ -138,7 +129,7 @@ export default function PackView({ participantId, packId }: { participantId: str
     } catch {
       if (live.current) setLoad((l) => (l.status === "ok" ? l : { status: "error" }));
     }
-  }, [packId]);
+  }, [packId, participantId]);
 
   const done = load.status === "ok" && ((load.pack.status === "paid" && load.pack.contents !== null) || load.pack.status === "refunded");
 
@@ -301,7 +292,7 @@ export default function PackView({ participantId, packId }: { participantId: str
       const r = await fetch(`/api/participants/${encodeURIComponent(participantId)}/offer`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: t, demo } satisfies OfferRequest),
+        body: JSON.stringify({ text: t, demo, packId: packId ?? undefined } satisfies OfferRequest),
       });
       const d = (await r.json().catch(() => null)) as (Partial<OfferResponse> & { error?: string }) | null;
       if (d?.win?.verified) {

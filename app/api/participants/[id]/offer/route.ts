@@ -1,6 +1,8 @@
 import { errorResponse, readJson } from "@/lib/fixtures";
 import { listPlans } from "@/lib/evidence";
 import { getStore } from "@/lib/store";
+import { DEMO_LABEL_SUFFIX, demoOfferText } from "@/lib/wins/demo";
+import { operatorName } from "@/lib/store";
 import { postWin } from "@/lib/wins/post";
 import type { OfferRequest, OfferResponse } from "@/contracts/api";
 
@@ -10,6 +12,7 @@ export const maxDuration = 30; // 10 s Claude read + Redis + CREEM can pass the 
 
 const MAX_TEXT = 4000;
 const RATE_MS = 5_000;
+const MAX_TRIES = 5;
 const eur = (c: number) => `€${(c / 100).toFixed(2)}`;
 
 // REAL, no admin token: a judge reports the written offer they got, on their own paid pack screen. Only for the
@@ -26,18 +29,26 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const store = getStore();
   const participant = await store.getParticipant(id);
   if (!participant) return errorResponse(404, `unknown participant '${id}'`, "not_found");
+  // Ownership: participant ids are public in room state, so the caller must also present this participant's own pack id.
+  if (!participant.packId || body.packId !== participant.packId) return errorResponse(400, "packId does not match this participant", "bad_request");
   const pack = participant.packId ? await store.getPack(participant.packId) : null;
   if (!pack || pack.status !== "paid") return errorResponse(409, "Buy your proof pack first", "bad_request");
   // Rate limit per participant (no admin token here): one offer read every RATE_MS, so a paid phone can't loop Claude.
   const cooldown = await store.tryLock(`offer-rate:${participant.id}`, RATE_MS);
   if (!cooldown) return errorResponse(429, "One offer at a time: wait a few seconds, then try again", "bad_request");
   setTimeout(() => void cooldown().catch(() => undefined), RATE_MS); // the in-memory store's lock has no TTL of its own
+  // Cap: 5 tries per participant (each one reads with Claude). Slots are long-TTL locks that are never released.
+  let slot = false;
+  for (let i = 0; i < MAX_TRIES && !slot; i++) slot = (await store.tryLock(`offer-try:${participant.id}:${i}`, 24 * 3600_000)) !== null;
+  if (!slot) return errorResponse(429, "Too many tries", "bad_request");
   const plan = (await listPlans()).find((p) => p.planKey === participant.planKey);
   if (!plan) return errorResponse(400, `unknown planKey '${participant.planKey}'`, "bad_request");
 
+  // The demo label is decided here: the demo text always carries it, whatever body.demo says.
+  const isDemo = body.demo === true || text.toLowerCase().replace(/\s+/g, " ") === demoOfferText(participant, plan.planName, operatorName(participant.planKey)).toLowerCase().replace(/\s+/g, " ");
   const r = await postWin({
     roomId: participant.roomId, plan, participantId: participant.id,
-    label: `${participant.label}${body.demo === true ? " (demo offer)" : ""}`,
+    label: `${participant.label}${isDemo ? DEMO_LABEL_SUFFIX : ""}`,
     text, receivedAt: new Date().toISOString(),
   });
   if (r.kind === "existing") {

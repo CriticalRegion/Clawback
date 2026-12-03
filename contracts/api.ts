@@ -83,7 +83,7 @@ export interface WinResponse { win: Win }
  *  screen. Room and plan come from the participant. 409 "Buy your proof pack first" (pack not paid); 409 with `win` when
  *  their win already landed; 429 within 5 s of their last try. demo: the "Use the demo offer" button, the win is labelled
  *  "(demo offer)". */
-export interface OfferRequest { text: string; demo?: boolean }
+export interface OfferRequest { text: string; demo?: boolean; /** Must equal the participant's own packId (400 otherwise). */ packId?: string }
 /** 200 also when not verified: reason = why, in plain words for the phone (null when verified). */
 export interface OfferResponse { win: Win; reason: string | null }
 
