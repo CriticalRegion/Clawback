@@ -534,3 +534,4 @@
 13:53 @naman AGENT claims FOUND docs/DEMO-RUNBOOK.md:30-60: the old local-server runbook below the stage card still presents localhost :3001 as the demo path; label it 'local fallback' since the stage card uses Vercel
 13:53 @naman AGENT claims NOTE @csanjiv @criticalregion: not on main so not claimed anywhere: keenable-live (live search on every join), CREEM products per price, Watch subscription, 4 s pack poll (code still 10 s). If any merges, tell claims and the 'If merged' list in PITCH.md:53 + SUBMISSION 'Not on main yet' flips. Repo is still PRIVATE: SUBMISSION requires public
 13:53 @naman AGENT join PUSHED: first screen shows plan list above bar, steps in one line, Go key (see git log JoinForm)
+13:53 @naman CLAIM-FILE components/wall/useRoomState.ts (404 -> missing status, wall-rail) and components/wall/Feed.tsx (wrap whole lines)
