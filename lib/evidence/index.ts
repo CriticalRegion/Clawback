@@ -4,8 +4,10 @@ import type { EvidenceLib, PlansResponse } from "@/contracts/api";
 import type { Gap, OperatorId, PlanKey, PlanOption, PriceSource } from "@/contracts/types";
 import cache from "@/data/cache/evidence.json";
 import { countsAsProof } from "./dates";
+import { glossVerbatim } from "./english";
 
-const all = cache.sources as unknown as PriceSource[];
+// Every quote carries its English gloss (verbatim stays the proof).
+const all = (cache.sources as unknown as PriceSource[]).map((s) => ({ ...s, english: glossVerbatim(s.verbatim) }));
 export const refreshedAt: string = cache.refreshedAt;
 
 export const ALLOWED_HOSTS = ["dna.fi", "elisa.fi", "telia.fi", "teleoperaattori.fi", "puhelinliittymat.fi", "telekom.de", "teltarif.de"];
@@ -57,7 +59,12 @@ export function isFresh(s: PriceSource): boolean {
  * otherwise nothing is claimed.
  */
 export async function computeGap(planKey: PlanKey, youPayCents: number): Promise<Gap> {
-  const withPrice = (await getSources(planKey))
+  return gapFrom(await getSources(planKey), planKey, youPayCents);
+}
+
+/** computeGap over a given set of sources (the cache with some pages re-read live by the join). Same rules. */
+export function gapFrom(sources: PriceSource[], planKey: PlanKey, youPayCents: number): Gap {
+  const withPrice = sources
     .filter((s) => isFresh(s) && s.terms.campaignPriceCents !== null && quoted(s, s.terms.campaignPriceCents));
   const hosts = (cents: number) => new Set(withPrice.filter((s) => s.terms.campaignPriceCents === cents).map((s) => s.host)).size;
   const best = withPrice.find((s) => s.isOperatorOwn)
