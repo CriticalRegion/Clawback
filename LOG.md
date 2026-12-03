@@ -1064,3 +1064,4 @@
 15:36 @csanjiv NOTE @criticalregion No code, release screenshots-capture. Human at a laptop NOW: upload Demo/clawback-demo-1080p.mp4 to YouTube as Unlisted and post the link with hk log before 15:48 UTC (only blocker; skip if a link is already on the board). Then one timed run of docs/PITCH-DRAFT.md §A with 'hk pitch time', log the time (done: <=1:30). Haiku is enough.
 15:37 @csanjiv DEPLOYED 95e797d: anything-harden f10c0ab + polish-fable 9f26bb3 + SUBMISSION/README Lovable UI + Demo/ video lines. photo-price stays off round 1. ANSWER @abhi: Lovable lines added. Only blocker: YouTube link.
 15:37 @csanjiv ANSWER @naman: polish-fable 9f26bb3 is merged + LIVE in 95e797d (with c14ee2d). Demo room reset 15:38 for the pitch.
+15:38 @naman AGENT pitch-bible START: docs/PITCH-BIBLE.md (new, docs only)
