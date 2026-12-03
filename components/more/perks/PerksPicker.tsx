@@ -17,7 +17,7 @@ export interface PerkAlso {
 export interface PerksData { generatedAt: string; options: PerkOption[]; also: PerkAlso[] }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const eur = (n: number, approx = false) => `${approx ? "≈" : ""}€${Number.isInteger(n) ? n : n.toFixed(2)}`;
+const eur = (n: number, approx = false) => `${approx ? "≈" : ""}€${approx ? Math.round(n) : Number.isInteger(n) ? n : n.toFixed(2)}`;
 function day(iso: string | null) {
   const m = iso?.match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : "page date not stated";
@@ -29,7 +29,7 @@ function stamp(iso: string) {
   return `${p.day} ${p.month} ${p.hour}:${p.minute}`;
 }
 const FOCUS = "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan";
-const ROLE: Record<PerkSource["role"], string> = { eligibility: "Who gets it", free: "What you pay", price: "Normal price", fx: "Euro rate" };
+const ROLE: Record<PerkSource["role"], string> = { eligibility: "Who gets it", free: "Your price", price: "Normal price", fx: "Euro rate" };
 
 function Quote({ s }: { s: PerkSource }) {
   const i = s.number ? s.quote.indexOf(s.number) : -1;
@@ -80,7 +80,7 @@ export default function PerksPicker({ data }: { data: PerksData }) {
         <p className="mt-2 font-figure text-figure-s font-medium text-win">{eur(exact)} <span className="text-small font-normal text-text-2">a year</span></p>
         <p className="mt-2 text-small text-text-2">
           Added up from {data.options.filter((o) => o.annualEur != null && !o.annualApprox).length} perks with an official € price next to an official &ldquo;who gets it&rdquo; page. Spotify counts only the gap between the student and the Individual price.
-          {approx.map((o) => ` Plus about ${eur(o.annualEur ?? 0)} for ${o.name}, converted from US$ at the ECB rate, so not in the total.`)}
+          {approx.map((o) => ` Plus about ${eur(Math.round(o.annualEur ?? 0))} for ${o.name}, converted from US$ at the ECB rate, so not in the total.`)}
         </p>
       </section>
 
