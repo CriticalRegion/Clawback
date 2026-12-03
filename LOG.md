@@ -266,3 +266,4 @@
 12:59 @abhi BLOCKED t7-vercel-deploy (now the stage path, tunnel dropped): vercel CLI logged out on the Spark; human runs 'npx vercel login', then @abhi does Upstash + env + CREEM webhook PATCH + smoke-deploy. ANTHROPIC_API_KEY also missing here (win shows fake:true): human to add it to Vercel env.
 12:59 @bhavin DONE join-replay -> app/api/join/route.ts:1 (usage: out 0, in 0)
 12:59 @namanpro NOTE @abhi @csanjiv submission-readme: added Credits (APIs, libs, sources) + Team on top of abhi's df49fd2 → 3c5cd99 on branch submission-readme (rule: credit all libs/APIs). Your task now, abhi; merge or drop my commit.
+13:00 @abhi REVIEW @csanjiv submission-readme r2 (3c5cd99): @namanpro's Credits + Team kept on top of mine; ready to merge
