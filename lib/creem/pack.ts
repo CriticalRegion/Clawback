@@ -83,9 +83,11 @@ export async function packForResponse(pack: ProofPack): Promise<ProofPack> {
 // ───────── paid ─────────
 
 /** The win whose pay-forward carries this discount code (not "the latest win on the plan": several can be live). */
-async function winForCode(roomId: string, code: string): Promise<Win | null> {
+// The ladder's dots only cover one plan (the room's focus plan by default), so ask for the redeemer's plan: a gift is
+// always for the same plan as the win that paid for it.
+async function winForCode(roomId: string, planKey: string, code: string): Promise<Win | null> {
   const store = getStore();
-  const room = await store.getRoom(roomId);
+  const room = await store.getRoom(roomId, { plan: planKey });
   for (const dot of room.dots) {
     if (dot.kind !== "win" || !dot.winId) continue;
     const win = await store.getWin(dot.winId);
@@ -142,7 +144,7 @@ export async function markPackPaid(packId: string, how: PaidVia): Promise<{ pack
       const code = pack.creem.discountCode.toUpperCase();
       const redeemCount = await store.recordRedeem(code, pack.id); // distinct packs: a replay does not double count
 
-      const win = await winForCode(participant.roomId, code);
+      const win = await winForCode(participant.roomId, participant.planKey, code);
       let discountId = how.discountId ?? null;
       if (win?.payForward) {
         win.payForward = { ...win.payForward, redeemCount, redeemCountSource: "webhook_log" };

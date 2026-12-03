@@ -13,7 +13,7 @@ type PlansState = { status: "loading" } | { status: "error" } | { status: "ok"; 
 /** "40,99", "40.99", "41", " 40,99 €", "€40.99", "40 EUR" → cents. Null when it isn't a price between €1 and €999.99. */
 function parseCents(input: string): number | null {
   const s = input
-    .replace(/€|eur(os?)?|\/\s*(kk|mo|month|monat)\w*/gi, "")
+    .replace(/€|eur\w*|\/\s*(kk|mo|month|monat)\w*/gi, "")
     .replace(/\s+/g, "")
     .replace(",", ".");
   if (!/^\d{1,3}(\.\d{1,2})?$/.test(s)) return null;
