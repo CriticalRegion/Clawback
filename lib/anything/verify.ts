@@ -37,14 +37,45 @@ export function verified(quote: string, pageText: string, priceCents: number): b
   return amountsIn(q).includes(priceCents);
 }
 
-const PRICE = /(?:€|EUR)\s?(\d{1,3}(?:[ ., ]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?!\d)|(?<![\d.,])(\d{1,3}(?:[ . ]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s?(?:€|EUR\b|euroa\b|e\/kk)/g;
+const PRICE = /(?:€|EUR)\s?(\d{1,3}(?:[ ., ]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?!\d)|(?<![\d.,])(\d{1,3}(?:[ . ]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s?(?:€|EUR\b|euroa\b|e\/kk)/g;
+/** Words just before a number that make it not the product's price: savings, delivery, the old price. */
 const NOT_PRICE_BEFORE = /(?:save|säästä|säästät|toimitus|delivery|shipping|alennus|discount|ovh\.?|normaalihinta|was|-)\s*:?\s*$/i;
+/** "alkaen 6,99 €", "from €6.99", "6,99 € alkaen": a starting price, not this product's price. */
+const FROM_BEFORE = /(?:alkaen|alk\.|from|starting at|starts at|jopa)\s*:?\s*(?:€\s?)?$/i;
+const FROM_AFTER = /^\s*(?:\/\s*(?:kk|kuukausi|mo|month)\.?\s*)?(?:alkaen|alk\.|\+|and up|onwards)/i;
+/** A price per unit, minute, GB, day...: never the price of the thing. */
+const PER_UNIT_AFTER = /^\s*(?:\/|per\s|a\s)\s*(?:kg|g|l|kpl|pcs|unit|gb|mb|min|minuutti|minute|sms|kwh|h|tunti|hour|day|päivä|vrk|viikko|week|käyttäjä|user)\b/i;
+/** The line or sentence talks about an add-on, accessory or fee, not the thing itself. */
+const ADDON = /lisäjäsen|extra member|add-?on|lisäpalvelu|lisäosa|lisävaruste|accessor|tarvike|toimitusmaksu|delivery fee|shipping|asennus|installation|pantti|deposit|takuu|warranty|vakuutus|insurance|lahjakortti|gift card|käsittelymaksu|avausmaksu|setup fee/i;
+/** Tier and variant words: when the quote has one the query doesn't, it is probably another product or plan. */
+const TIERS = ["pro", "max", "plus", "ultra", "mini", "lite", "student", "students", "opiskelija", "family", "perhe", "duo", "mainoksilla", "ads", "basic", "perus", "refurbished", "kunnostettu", "käytetty", "used", "kids", "lapset"];
+/** A period written right after the price: "/kk", " €/month", " a month", " kuukaudessa". */
+const PERIOD_AFTER_MONTH = /^\s*(?:€|eur|euroa)?\s*(?:\/\s*(?:kk|kuukausi|kuu|mo|month|mth|mon)\b|per\s+(?:month|kk)\b|a\s+month\b|kuukaudessa\b|monthly\b|\/kuukausi)/i;
+const PERIOD_AFTER_YEAR = /^\s*(?:€|eur|euroa)?\s*(?:\/\s*(?:v|vuosi|yr|year|vuodessa)\b|per\s+year\b|a\s+year\b|vuodessa\b|yearly\b|annually\b)/i;
 
 const compact = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
 export const queryTokens = (q: string) => q.toLowerCase().split(/[^a-z0-9äöå]+/i).map(compact).filter((t) => t.length >= 2);
 
+/** How many of the query's tokens `hay` names (the host counts: "Standard 13,99 €/kk" on netflix.com is Netflix's). */
+export function tokensNamed(tokens: string[], hay: string): number {
+  const c = compact(hay);
+  return tokens.filter((t) => c.includes(t)).length;
+}
+/** The quote names what was asked for: every token for 1-2 token queries, all but one for longer ones. */
+export function namesQuery(tokens: string[], quote: string, host = ""): boolean {
+  if (!tokens.length) return true;
+  const need = tokens.length <= 2 ? tokens.length : tokens.length - 1;
+  return tokensNamed(tokens, `${host} ${quote}`) >= need;
+}
+/** Tier/variant words in the quote that the query doesn't have ("Pro", "Student", "with ads"...). */
+export function extraTiers(query: string, quote: string): number {
+  const q = new Set(query.toLowerCase().split(/[^a-z0-9äöå]+/i));
+  const words = new Set(quote.toLowerCase().split(/[^a-z0-9äöå]+/i));
+  return TIERS.filter((t) => words.has(t) && !q.has(t)).length;
+}
+
 /** The sentence (or line) around a match, ≤ 200 chars, always a substring of `text`. */
-function sentenceAt(text: string, start: number, end: number): string {
+function sentenceAt(text: string, start: number, end: number): { a: number; b: number } {
   const dot = text.lastIndexOf(". ", start - 1);
   let a = Math.max(text.lastIndexOf("\n", start) + 1, dot >= 0 ? dot + 2 : 0, text.lastIndexOf("|", start) + 1);
   if (start - a > 100) a = start - 80;
@@ -52,27 +83,63 @@ function sentenceAt(text: string, start: number, end: number): string {
   const stop = rest.search(/\n|\. |\s\|/);
   let b = stop < 0 ? text.length : end + stop + (rest[stop] === "." ? 1 : 0);
   if (b - end > 100) b = end + 80;
-  return text.slice(a, b).trim();
+  return { a, b };
 }
 
-/** Regex fallback: the first euro price near a query word (preferring the asked-for period), quoted with its sentence. */
-export function regexRead(text: string, query: string, want: Period): { priceCents: number; period: Period | null; quote: string } | null {
+/** When the price's own line doesn't name the product, start the quote at the nearest line above that does (≤ 2 lines up). */
+function withHeading(text: string, a: number, b: number, tokens: string[]): number {
+  let at = a;
+  for (let k = 0; k < 2 && at > 0; k++) {
+    const prevEnd = text.lastIndexOf("\n", at - 1);
+    if (prevEnd < 0) break;
+    const prevStart = text.lastIndexOf("\n", prevEnd - 1) + 1;
+    const line = text.slice(prevStart, prevEnd);
+    if (b - prevStart > 220) break;
+    if (/\d\s?(?:€|eur\b|euroa\b)|€\s?\d/i.test(line)) break; // another price's line: not our heading
+    if (tokensNamed(tokens, line) > 0) return prevStart;
+    at = prevStart;
+  }
+  return a;
+}
+
+export interface RegexOffer { priceCents: number; period: Period | null; quote: string }
+
+/**
+ * Regex fallback: every euro price on the page that is the price of what was asked for (not an add-on, per-unit,
+ * "from"/"alkaen" or old price), quoted with its sentence (plus the product's heading line when the sentence lacks it).
+ * Picks the one naming the query best, without extra tier words, in the asked-for period, first on the page.
+ */
+export function regexRead(text: string, query: string, want: Period, host = ""): RegexOffer | null {
   const toks = queryTokens(query);
-  const found: { priceCents: number; period: Period | null; quote: string }[] = [];
+  const found: (RegexOffer & { score: number; i: number })[] = [];
   for (const m of text.matchAll(PRICE)) {
     let cents = parseEuro(m[1] ?? m[2] ?? "");
     const start = m.index ?? 0, end = start + m[0].length;
+    const before = text.slice(Math.max(0, start - 24), start), after = text.slice(end, end + 30);
     // "10,99–19,99 euroa": a range's lower end is the price you could pay.
     const range = text.slice(Math.max(0, start - 14), start).match(/(\d+[.,]\d{1,2}|\d+)\s?[–—-]\s?$/);
     if (range) cents = parseEuro(range[1]) ?? cents;
-    else if (NOT_PRICE_BEFORE.test(text.slice(Math.max(0, start - 20), start))) continue;
+    else if (NOT_PRICE_BEFORE.test(before)) continue;
     if (cents === null || cents < 100) continue;
-    const quote = sentenceAt(text, start, end);
-    // The sentence itself must name what was asked for (else "Extra member 4,99 €" passes for Netflix).
-    if (toks.length && !toks.some((t) => compact(quote).includes(t))) continue;
-    const period = periodIn(text.slice(end, end + 24)) ?? periodIn(quote);
-    found.push({ priceCents: cents, period: period ?? (want === "once" ? "once" : null), quote });
-    if (found.length > 40) break;
+    if (FROM_BEFORE.test(before) || FROM_AFTER.test(after) || PER_UNIT_AFTER.test(after)) continue;
+    let { a, b } = sentenceAt(text, start, end);
+    if (!namesQuery(toks, text.slice(a, b), host)) a = withHeading(text, a, b, toks);
+    const quote = text.slice(a, b).trim();
+    // The quote itself must name what was asked for (else "Extra member 4,99 €" passes for Netflix).
+    if (!namesQuery(toks, quote, host)) continue;
+    if (ADDON.test(text.slice(Math.max(a, start - 60), Math.min(b, end + 30)))) continue;
+    const prices = amountsIn(quote).length;
+    const period: Period | null = /e\/kk/i.test(m[0]) || PERIOD_AFTER_MONTH.test(after) ? "month"
+      : PERIOD_AFTER_YEAR.test(after) ? "year"
+      : prices === 1 ? periodIn(quote) : null;
+    // A monthly figure when you paid once is an instalment, not the price.
+    if (want === "once" && period === "month") continue;
+    const p = period ?? (want === "once" ? "once" : null);
+    const score = tokensNamed(toks, `${host} ${quote}`) * 2 - extraTiers(query, quote) * 3 + (p === want ? 2 : p === null ? 0 : 1);
+    found.push({ priceCents: cents, period: p, quote, score, i: found.length });
+    if (found.length > 60) break;
   }
-  return found.find((f) => f.period === want) ?? found.find((f) => f.period !== null) ?? null;
+  found.sort((x, y) => y.score - x.score || x.i - y.i);
+  const f = found[0];
+  return f ? { priceCents: f.priceCents, period: f.period, quote: f.quote } : null;
 }
