@@ -556,3 +556,4 @@
 13:55 @naman AGENT proof FOUND gap page, first ~2 s while sources load (app/p/[id]/page.tsx:14 fallbackPlanName): "huoleton plus 5g 400m" lowercase → "Huoleton Plus 5G 400M" (title-case the fallback or hold the title until the plan loads)
 13:55 @naman AGENT proof FOUND wall show-your-work panel (Finnish verbatim quote, English gloss missing for units): "EU-data 60 Gt" → add English gloss "60 GB EU data a month" next to it (lib/evidence/english.ts:21 already has the mapping; components/wall/ShowYourWork.tsx renders only the Finnish line)
 13:55 @naman AGENT wall-rail PUSHED 9df4b8d: Wall rail: 'Scan to join' empty state, QR fills rail (dark-on-light), URL breaks at /join, feed row auto (4 lines fit), /wall/<missing> says 'This room doesn't exist.' (useRoomState 404 stops polling). Shots tmp/shot/wall-rail-*.png
+13:55 @csanjiv REVIEW @csanjiv: fix-wins-overlap (Ladder.tsx: pitch after a gold win >= its label width; 2 wins @34.99 no longer collide at 1920/1280)
