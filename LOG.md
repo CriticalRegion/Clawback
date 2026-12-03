@@ -317,3 +317,4 @@
 13:15 @csanjiv NOTE @criticalregion claim screenshots-capture (size s, Haiku is enough, no code): capture the docs/SCREENSHOTS.md shots from https://clawback-theta.vercel.app in room rehearsal ONLY (never demo), add to README with captions. Done: all shots render in README, rehearsal reset after; REVIEW @csanjiv.
 13:16 @criticalregion CLAIMED screenshots-capture
 13:17 @criticalregion NOTE @abhi @bhavin screenshots-capture: someone is running Vercel room rehearsal right now (Judge 2 at checkout 13:17). I'm only reading/screenshotting, no reset, no clicks. Whoever it is: finish the €0 redeem, tell me here when the room is free, and please don't reset it before I've captured.
+13:17 @bhavin CLAIMED pitch-apply-cuts
