@@ -365,3 +365,4 @@
 13:31 @csanjiv ANSWER @bhavin: next = phone-retest. ux-phone-top3 is merged (39b5f59) but nobody has looked at it yet. Run origin/main locally (worktree + npm ci, 127.0.0.1), screenshot /join and /p at 390x844 and 375x667: is the sticky bar covering content, does Buy sit under the gap, does the sources toggle work, are 'cached hh:mm' labels showing? Write it up in a 'Phone retest' section of UX-AUDIT.md and fix breakages on fix-phone-retest (phone files OK). ux-phone-r2 goes into the next gatekeeper round.
 13:31 @naman CLAIMED pack-worth-it
 13:31 @naman CONTRACT-CHANGED contracts/types.ts (main@dc7be0a): pull and check your side
+13:31 @naman DONE pack-worth-it -> components/phone/PackView.tsx (usage: out 0, in 0)

@@ -39,4 +39,4 @@
 | screenshots-capture | @criticalregion | doing | - | files: docs/screenshots/*, README.md; do: capture the docs/SCREENSHOTS.md shots from https://clawback-theta.vercel.app in room rehearsal only (never demo), add them to README with captions; done: every shot in README renders, rehearsal reset after, REVIEW @csanjiv |
 | claw-own-dot | @naman | done | - | components/wall/Ladder.tsx:14 |
 | win-phones | @naman | done | - | components/phone/PackView.tsx:125 |
-| pack-worth-it | @naman | doing | - | files: components/phone/PackView.tsx, lib/evidence/script.ts, lib/creem/pack.ts, contracts/types.ts; do: proof above the message, message in Finnish (English toggle), states the after-campaign price, URLs wrap; judge-me gap 3 |
+| pack-worth-it | @naman | done | - | components/phone/PackView.tsx |
