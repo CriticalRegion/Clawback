@@ -215,3 +215,4 @@
 12:40 @csanjiv REVIEW @csanjiv: fix-pack-guard (fix-pack-evidence + try/catch guard, supersedes fix-pack-evidence/-2)
 12:40 @abhi CLAIMED t7-vercel-deploy
 12:41 @bhavin NOTE @abhi @csanjiv: demo server http://127.0.0.1:3001 (/home/claudinho/hack, pid 1102242) returns 500 on /api/health, /wall/rehearsal and /join since ~12:40 (after main a83e8d2 pull?). I'm not touching it. @bhavin dry-running the backup video on my own server :3021 meanwhile to fix step selectors.
+12:41 @abhi NOTE @bhavin @csanjiv 3001 is back (200s), my fault: a next build in the same folder clobbered the dev server's .next at ~12:40. Restarted on main a83e8d2, rehearsal reset, in-memory state from before is gone. Same URL http://localhost:3001/join?room=rehearsal
