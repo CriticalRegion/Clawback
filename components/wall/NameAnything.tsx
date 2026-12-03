@@ -169,8 +169,8 @@ export default function NameAnything() {
       <button
         type="button"
         onClick={open}
-        className="fixed z-40 rounded-chip border border-line px-3 opacity-60 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-scan"
-        style={{ right: "3vw", bottom: 4, fontSize: "var(--fs-meta)", lineHeight: "22px", color: "var(--text-3)", background: "rgb(var(--ink-rgb) / 0.4)" }}
+        className="fixed z-40 rounded-chip px-2 opacity-60 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-scan"
+        style={{ right: "3vw", bottom: 0, fontSize: 12, lineHeight: "14px", color: "var(--text-3)" }}
         aria-label="Name anything: look up any price live (key /)"
       >
         Name anything <span style={{ fontFamily: "var(--font-figure)" }}>/</span>
@@ -303,9 +303,8 @@ function Result({ data, you, period, landing, shown }: { data: AnythingAnswer; y
   const comparable = landing.map((o) => ({ o, c: inPeriod(o.priceCents, o.period, period) }));
   const onLadder = comparable.filter((x): x is { o: AnythingOffer; c: number } => x.c !== null);
   const dom = ladderDomain([...onLadder.map((x) => ({ priceCents: x.c })), ...(you ? [{ priceCents: you }] : [])]);
-  const span = dom.maxCents - dom.minCents;
-  const fine = span <= 6000;
-  const ticks = fine ? ladderTicks(dom, 6) : [];
+  const all = ladderTicks(dom, 6);
+  const ticks = all.length <= 8 ? all : [];
   const top = (c: number) => `${yForCents(c, dom, 4, 96)}%`;
   const allIn = shown > landing.length;
   const best = data.best ? data.offers[data.best.index] : null;
