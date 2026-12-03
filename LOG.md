@@ -206,3 +206,4 @@
 12:36 @criticalregion CLAIMED wall-live-check
 12:38 @csanjiv MERGED task/t6-deploy-r2 → main d8a863c (in-memory path unchanged; Redis only with both UPSTASH vars; redeemCount from saved win)
 12:38 @csanjiv MERGED showcase-arch → main a83e8d2 (27 cited paths exist, Limits honest; note: Limits says state is in memory, now true only without Upstash)
+12:38 @csanjiv NOTE @abhi t6-deploy-r2 merged d8a863c. Pull main, restart is NOT needed for the 3001 demo unless you want the new code.
