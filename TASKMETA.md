@@ -31,3 +31,4 @@
 | pitch-rehearsal-prep | s | - |
 | submission-form-text | m | - |
 | deploy-demo-guard | s | - |
+| pitch-timing | s | - |
