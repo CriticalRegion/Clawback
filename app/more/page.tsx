@@ -3,6 +3,8 @@ import AnythingBox from "@/components/more/AnythingBox";
 import perks from "@/data/more/perks.json";
 import subs from "@/data/more/subscriptions.json";
 import buys from "@/data/more/big-buys.json";
+import energy from "@/data/more/energy.json";
+import { headlineGap, type EnergyData } from "@/lib/more/energy";
 
 // Beyond phone plans: the same engine (Keenable proves a price is real, CREEM turns the proof into a price, a win pays
 // the next person's proof forward) on three more kinds of price. Each page is one worked example read with Keenable
@@ -35,6 +37,9 @@ function readStamp(iso: string): string {
 
 /** Big buys headline: the big-buys page's own hero, the sum of proven savings (two shops at or below, same model). */
 const buysSaved = buys.items.reduce((a, i) => a + (i.proven?.savingCents ?? 0), 0);
+/** Electricity headline: the biggest yearly gap at 5,000 kWh from a verified open-ended (default) price to the cheapest
+ *  verified new-customer offer, both quoted from the sellers' own pages. */
+const energyGap = headlineGap(energy as unknown as EnergyData, 5000);
 const euros = (cents: number) => (cents % 100 === 0 ? `€${cents / 100}` : `€${(cents / 100).toFixed(2)}`);
 
 type Card = {
@@ -71,6 +76,13 @@ const CARDS: Card[] = [
     line: "Search any product: live prices from shops, read with Keenable.",
     readAt: buys.builtAt,
     figure: buysSaved > 0 ? { value: euros(buysSaved), unit: "less than the sticker" } : undefined,
+  },
+  {
+    href: "/more/energy",
+    kicker: "Sähkösopimus",
+    title: "Your electricity contract",
+    line: `What ${[...new Set(energy.offers.map((o) => o.seller))].join(" and ")} sell new customers for, from their own price pages.`,
+    figure: energyGap ? { value: `€${Math.round(energyGap.cents / 100)}`, unit: "a year at 5,000 kWh" } : undefined,
   },
   {
     href: "/more/perks",

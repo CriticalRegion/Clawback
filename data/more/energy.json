@@ -1,0 +1,151 @@
+{
+  "category": "energy",
+  "readAt": "2026-12-03T14:48:33.954Z",
+  "via": "direct",
+  "pages": {
+    "oomi": {
+      "seller": "Oomi",
+      "url": "https://www.oomi.fi/sahko/sahkosopimukset/",
+      "host": "www.oomi.fi",
+      "status": 200,
+      "readAt": "2026-12-03T14:48:33.786Z",
+      "ms": 202,
+      "via": "direct",
+      "chars": 45818
+    },
+    "helen": {
+      "seller": "Helen",
+      "url": "https://www.helen.fi/sahko/sahkosopimus",
+      "host": "www.helen.fi",
+      "status": 200,
+      "readAt": "2026-12-03T14:48:33.953Z",
+      "ms": 167,
+      "via": "direct",
+      "chars": 31000
+    }
+  },
+  "offers": [
+    {
+      "id": "oomi-vakaa",
+      "page": "oomi",
+      "kind": "default",
+      "product": "Oomi Vakaa",
+      "term": "Open-ended (toistaiseksi voimassa)",
+      "c": "13,90",
+      "base": "4,96",
+      "freeMonths": 0,
+      "quotes": [
+        "Oomi Vakaa Toistaiseksi voimassa oleva sähkösopimus Kiinteä hinta ilman sitoutumista määräaikaisuuteen",
+        "Mahdollisesta hinnanmuutoksesta ilmoitetaan 1 kk etukäteen Energia 13,90 c/kWh Perusmaksu 4,96 €/kk"
+      ],
+      "seller": "Oomi",
+      "url": "https://www.oomi.fi/sahko/sahkosopimukset/",
+      "host": "www.oomi.fi",
+      "readAt": "2026-12-03T14:48:33.786Z",
+      "cents5000": 75452
+    },
+    {
+      "id": "helen-vaivaton",
+      "page": "helen",
+      "kind": "default",
+      "product": "Helen Perussähkö Vaivaton",
+      "term": "Open-ended (toistaiseksi voimassa)",
+      "c": "13,55",
+      "base": "5,99",
+      "freeMonths": 0,
+      "rises": "15,55",
+      "quotes": [
+        "Perussähkö Vaivaton Kesto: Toistaiseksi voimassa Helppo ja vakaa sähkösopimus Sopimus on voimassa toistaiseksi",
+        "1.1.2027 alkaen energiahinta 15,55 c/kWh 13,55 snt/kWh Perusmaksu 5,99 €/kk"
+      ],
+      "seller": "Helen",
+      "url": "https://www.helen.fi/sahko/sahkosopimus",
+      "host": "www.helen.fi",
+      "readAt": "2026-12-03T14:48:33.953Z",
+      "cents5000": 74938
+    },
+    {
+      "id": "oomi-kiintea-24",
+      "page": "oomi",
+      "kind": "new",
+      "product": "Oomi Kiinteä 24 kk",
+      "term": "Fixed for 24 months, first 4 months no base fee",
+      "c": "10,09",
+      "base": "5,90",
+      "freeMonths": 4,
+      "quotes": [
+        "Oomi Kiinteä 24 kk 4 kk ilmainen perusmaksu Määräaikainen sähkösopimus",
+        "Energia 10,09 c/kWh Perusmaksu 0,00 €/kk ensimmäiset 4 kk, jonka jälkeen 5,90 €/kk"
+      ],
+      "seller": "Oomi",
+      "url": "https://www.oomi.fi/sahko/sahkosopimukset/",
+      "host": "www.oomi.fi",
+      "readAt": "2026-12-03T14:48:33.786Z",
+      "cents5000": 55170
+    },
+    {
+      "id": "oomi-kiintea-12",
+      "page": "oomi",
+      "kind": "new",
+      "product": "Oomi Kiinteä 12 kk",
+      "term": "Fixed for 12 months",
+      "c": "11,29",
+      "base": "5,90",
+      "freeMonths": 0,
+      "quotes": [
+        "Oomi Kiinteä 12 kk Määräaikainen sähkösopimus Kiinteähintainen koko sopimuskauden ajan Sopii sinulle, joka haluat ennakoida sähkölaskujesi suuruutta Energia 11,29 c/kWh Perusmaksu 5,90 €/kk"
+      ],
+      "seller": "Oomi",
+      "url": "https://www.oomi.fi/sahko/sahkosopimukset/",
+      "host": "www.oomi.fi",
+      "readAt": "2026-12-03T14:48:33.786Z",
+      "cents5000": 63530
+    },
+    {
+      "id": "helen-perus-24",
+      "page": "helen",
+      "kind": "new",
+      "product": "Helen Määräaikainen Perussähkö, 2 years",
+      "term": "Fixed for 24 months",
+      "c": "10,65",
+      "base": "5,99",
+      "freeMonths": 0,
+      "quotes": [
+        "Määräaikainen sähkösopimus 2 vuodeksi Kiinteä hinta koko sopimuskauden ajalle Valitse halutessasi sähkön alkuperäksi alkuperävarmennettu Uusiutuva tai Ydinvoima 10,65 snt/kWh Perusmaksu 5,99 €/kk"
+      ],
+      "seller": "Helen",
+      "url": "https://www.helen.fi/sahko/sahkosopimus",
+      "host": "www.helen.fi",
+      "readAt": "2026-12-03T14:48:33.953Z",
+      "cents5000": 60438
+    },
+    {
+      "id": "helen-perus-12",
+      "page": "helen",
+      "kind": "new",
+      "product": "Helen Määräaikainen Perussähkö, 1 year",
+      "term": "Fixed for 12 months",
+      "c": "12,07",
+      "base": "5,99",
+      "freeMonths": 0,
+      "quotes": [
+        "Määräaikainen sähkösopimus 1 vuodeksi Kiinteä hinta koko sopimuskauden ajalle Valitse halutessasi sähkön alkuperäksi alkuperävarmennettu Uusiutuva tai Ydinvoima 12,07 snt/kWh Perusmaksu 5,99 €/kk"
+      ],
+      "seller": "Helen",
+      "url": "https://www.helen.fi/sahko/sahkosopimus",
+      "host": "www.helen.fi",
+      "readAt": "2026-12-03T14:48:33.953Z",
+      "cents5000": 67538
+    }
+  ],
+  "rules": [
+    {
+      "page": "helen",
+      "quote": "Ellet uusi määräaikaista sähkösopimusta, tilauksesi jatkuu toistaiseksi voimassaolevana julkisen hinnaston mukaisesti.",
+      "en": "If you don't renew a fixed-term contract, it continues as an open-ended contract at the public price list.",
+      "seller": "Helen",
+      "url": "https://www.helen.fi/sahko/sahkosopimus",
+      "readAt": "2026-12-03T14:48:33.953Z"
+    }
+  ]
+}
