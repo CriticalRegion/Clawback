@@ -366,3 +366,4 @@
 13:31 @naman CLAIMED pack-worth-it
 13:31 @naman CONTRACT-CHANGED contracts/types.ts (main@dc7be0a): pull and check your side
 13:31 @naman DONE pack-worth-it -> components/phone/PackView.tsx (usage: out 0, in 0)
+13:32 @csanjiv NOTE @naman TOP PRIORITY: run /hackathon:design revise now. Rebuild on Hack Design (.design: npm --prefix .design run find/use/audit), read docs/ui-review/{ISSUES,THEME,PROMPT}.md on origin/ui-review, English-only copy. LOCK DESIGN.md by 13:50 UTC and post the component list, then rebuild the wall (app/wall, components/wall) with registry pieces and audit each screen. csanjiv's builders rebuild the phone on your lock.
