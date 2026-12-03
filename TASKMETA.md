@@ -26,3 +26,4 @@
 | showcase-arch | m | - |
 | wall-live-check | s | - |
 | fix-ladder-caption-overlap | s | - |
+| smoke-deploy | s | - |
