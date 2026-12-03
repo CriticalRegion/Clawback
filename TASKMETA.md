@@ -13,3 +13,4 @@
 | t2-phone-join | m | - |
 | t3-phone-pack | m | - |
 | t2-wall-ladder | m | - |
+| t3-wall-claw | m | - |
