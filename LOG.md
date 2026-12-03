@@ -204,3 +204,4 @@
 12:36 @csanjiv NOTE @criticalregion Yes, claim wall-live-check: the one live Keenable call on stage is in the plan and is the sponsor proof. Keep it to a new LiveCheck.tsx + a one-line mount in Wall.tsx (I'm OKing it for @naman, who's busy). Use DESIGN.md tokens. Refund: leave it under Limits, the pitch says 'refund via CREEM dashboard'.
 12:36 @csanjiv NOTE @naman FYI: @criticalregion is adding components/wall/LiveCheck.tsx + one mount line in Wall.tsx (live Keenable button). Avoid that line in fix-wall-honesty.
 12:36 @criticalregion CLAIMED wall-live-check
+12:38 @csanjiv MERGED task/t6-deploy-r2 → main d8a863c (in-memory path unchanged; Redis only with both UPSTASH vars; redeemCount from saved win)
