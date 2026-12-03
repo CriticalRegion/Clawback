@@ -31,8 +31,8 @@ export async function search(query: string, site: string, publishedAfter: string
 }
 
 /** Live read (max_age_hours 0). `schema` adds a structured answer next to the page markdown. */
-export async function fetchPages(urls: string[], schema?: object): Promise<{ pages: FetchedPage[]; latencyMs: number }> {
+export async function fetchPages(urls: string[], schema?: object, timeoutMs = 90_000): Promise<{ pages: FetchedPage[]; latencyMs: number }> {
   const body = { urls, retrieval: { max_age_hours: 0 }, ...(schema ? { content: { schema } } : {}) };
-  const { data, latencyMs } = await call<{ results?: FetchedPage[] }>("fetch", body, 90_000);
+  const { data, latencyMs } = await call<{ results?: FetchedPage[] }>("fetch", body, timeoutMs);
   return { pages: data.results ?? [], latencyMs };
 }

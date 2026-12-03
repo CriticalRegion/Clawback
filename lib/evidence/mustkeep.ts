@@ -1,0 +1,63 @@
+// Must-keeps: which offers survive "keep 60 GB EU data" / "no contract", each knock-out quoted from the page.
+// Decision (board, 3 Dec): when hosts disagree on whether an offer passes, the field counts as "not stated"
+// and both quotes are shown.
+import type { MustKeepId, OfferCheck, PlanKey, PlanTerms, PriceSource } from "@/contracts/types";
+import { getSources, isFresh, listPlans } from "@/lib/evidence";
+
+const RULES: Record<MustKeepId, { field: "euDataGb" | "bindingMonths"; label: string; passes: (v: number) => boolean }> = {
+  eu_data_60gb: { field: "euDataGb", label: "EU data", passes: (v) => v >= 60 },
+  no_contract: { field: "bindingMonths", label: "Contract term", passes: (v) => v === 0 },
+};
+
+export const isMustKeep = (v: unknown): v is MustKeepId => typeof v === "string" && Object.hasOwn(RULES, v);
+
+/** null when the offer keeps it; otherwise the clause to show. Unstated never counts as kept. */
+function broken(sources: PriceSource[], mustKeep: MustKeepId): string | null {
+  const { field, label, passes } = RULES[mustKeep];
+  const stated = sources.filter((s) => s.terms[field] !== null && s.verbatim[field as keyof PlanTerms]);
+  if (stated.length === 0) return `${label} not stated`;
+  const failing = stated.filter((s) => !passes(s.terms[field]!));
+  if (failing.length === 0) return null;
+  const quote = (s: PriceSource) => `${s.host}: "${s.verbatim[field]!.replace(/\*\*/g, "")}"`;
+  const passing = stated.find((s) => passes(s.terms[field]!));
+  return passing ? `Pages disagree. ${quote(failing[0])} vs ${quote(passing)}` : quote(failing[0]);
+}
+
+const priceOf = (sources: PriceSource[]): number | null =>
+  (sources.find((s) => isFresh(s) && s.terms.campaignPriceCents !== null)
+    ?? sources.find((s) => s.terms.campaignPriceCents !== null))?.terms.campaignPriceCents
+  ?? sources.find((s) => s.terms.priceAfterCents !== null)?.terms.priceAfterCents ?? null;
+
+/**
+ * Candidate offers: your plan at its new-customer price, your operator's nearest cheaper plan, and the other
+ * operators' plans at the same speed that cost no more.
+ */
+async function candidates(planKey: PlanKey): Promise<PriceSource[][]> {
+  const country = planKey.startsWith("DE") ? "DE" : "FI";
+  const offers = await Promise.all((await listPlans(country)).map(async (p) => {
+    const sources = await getSources(p.planKey);
+    return { planKey: p.planKey, operatorId: p.operatorId, sources, price: priceOf(sources), speed: sources.find((s) => s.terms.speedMbps !== null)?.terms.speedMbps ?? null };
+  }));
+  const own = offers.find((o) => o.planKey === planKey);
+  if (!own || own.price === null) return [];
+  const cheaper = offers.filter((o) => o.price !== null && o.planKey !== planKey && o.price <= own.price!);
+  const sameOperator = cheaper.filter((o) => o.operatorId === own.operatorId).sort((a, b) => b.price! - a.price!).slice(0, 1);
+  const others = cheaper.filter((o) => o.operatorId !== own.operatorId && own.speed !== null && o.speed === own.speed);
+  return [own, ...sameOperator, ...others].map((o) => o.sources);
+}
+
+export async function applyMustKeeps(planKey: PlanKey, mustKeeps: MustKeepId[]): Promise<{ kept: OfferCheck[]; dropped: OfferCheck[] }> {
+  const checks = (await candidates(planKey)).map((sources): OfferCheck => {
+    let failed: OfferCheck["failed"] = null;
+    for (const mustKeep of mustKeeps) {
+      const clause = broken(sources, mustKeep);
+      if (clause) { failed = { mustKeep, clause }; break; }
+    }
+    const first = sources[0];
+    return {
+      sourceId: first.id, planName: first.terms.planName ?? first.planKey, operatorId: first.operatorId,
+      priceCents: priceOf(sources), kept: failed === null, failed,
+    };
+  });
+  return { kept: checks.filter((c) => c.kept), dropped: checks.filter((c) => !c.kept) };
+}

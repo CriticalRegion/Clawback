@@ -137,3 +137,13 @@ export function planKeyFor(country: "FI" | "DE", operatorId: OperatorId, planNam
   const key = `${country}:${operatorId}:${slug}`;
   return SLUG_ALIASES[key] ?? key;
 }
+
+/** The reader for a cached source's page; used by the live check. */
+export function parserFor(url: string, operatorId: OperatorId, planName: string): (page: string) => ParsedPlan[] {
+  if (url.includes("teleoperaattori.fi")) return parseTeleoperaattori;
+  if (url.includes("puhelinliittymat.fi")) return parsePuhelinliittymat;
+  if (url.includes("dna.fi")) return parseDnaOwn;
+  if (url.includes("telekom.de")) return parseTelekomPriceList;
+  const pageName = operatorId === "o2" ? "Mobile M" : planName;
+  return (page) => parseTeltarif(page, operatorId, pageName, planName);
+}
