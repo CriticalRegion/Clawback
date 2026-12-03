@@ -437,3 +437,4 @@
 13:47 @naman AGENT build-gate GREEN 11f1843 (build 9s, check ok, E2E 5/5, health live; creem key 401 on mock health only)
 13:47 @abhi DONE fix-pack-wait -> app/api/packs/[id]/route.ts:10 (usage: out 10k, in 948k)
 13:47 @abhi REVIEW @csanjiv: fix-pack-wait fa852b4 (branch fix-pack-wait): CREEM poll after 4 s not 10 s; pending copy 'Confirming payment with CREEM (€x)…'; tsc + eslint on changed files pass. creem-products + creem-watch builders running, branches of those names, REVIEW by 14:40
+13:47 @csanjiv DEMO step 4 GREEN on prod (rehearsal): POST /api/wins fake:false verified:true in 3.9s x2. No code change: 9ab8a79 (Haiku 5.5) + ANTHROPIC_API_KEY re-set 13:30, live in dpl 3l746zgwy since 13:40; it was never rerun. No fix-prod-win branch. NOTE ANTHROPIC_API_KEY is Production-only, so previews always read fake:true
