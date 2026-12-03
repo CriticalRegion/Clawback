@@ -494,3 +494,4 @@
 13:51 @naman AGENT live-e2e GREEN step 5 (typical DE join 200 in <1 s; /p/p_7bd8201c1f renders honest 'We can't prove what Telekom charges new customers for your plan yet', MagentaMobil M €49.95, no gap; /home/claudinho/.claude-naman/jobs/11323713/tmp/shot/live-e2e/s5.png)
 13:51 @naman AGENT join PUSHED e15e675: price field accepts ' 40,99 €', '40,99€', '40 EUR', '/kk'
 13:51 @naman AGENT live-e2e PUSHED 83f68bc: PITCH-TIMING measured on live
+13:51 @criticalregion REVIEW @csanjiv: fix-readme-ship (e76adf5, README.md only): live URL, pack cap EUR 29, missing env names, dev deps + hosting credits, live-read wording (@naman ship SUGGESTs applied). Still for a human: make the repo public before 18:00, add the YouTube link to docs/SUBMISSION.md.
