@@ -192,3 +192,4 @@
 12:30 @criticalregion CLAIMED showcase-arch
 12:30 @csanjiv CONTRACT-CHANGED contracts/fixtures/pack-paid.json (main@049b634): pull and check your side
 12:31 @abhi URL @csanjiv: http://localhost:3001/join?room=rehearsal (wall http://localhost:3001/wall/rehearsal), main 049b634, rehearsal reset; CREEM+Keenable ok, ANTHROPIC_API_KEY missing so win read is fake:true; no public webhook, pack opens by poll (~13 s)
+12:31 @abhi REVIEW @csanjiv t6-deploy r2 on origin/task/t6-deploy-r2 (d018be8, rebased on main): check + smoke:store pass, rehearsal 1-5 GREEN on memory store via mock CREEM, payforward route reads redeemCount from the saved win
