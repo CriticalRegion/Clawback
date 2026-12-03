@@ -339,7 +339,12 @@ function LadderSvg({ dots, pageDates, readNote, fairPriceCents, domainExtraCents
     }
     obstacles.push({ x0: gapX + 30, x1: gapX + 30 + textW(euros(gapDot.priceCents), BODY, true), y0: topY + 9 - BODY, y1: topY + 13 }); // its own price
     obstacles.push({ x0: FIRST_COL - 40, x1: gapX, y0: rungY - 4, y1: rungY + 4 }); // the dashed rung
-    return placeCaption({ gapX, topY, rungY, w: capSizes.w, h: capSizes.h, ascent: BODY, minX: AXIS_X + 10, maxX: LADDER_W - 8, obstacles });
+    const at = (maxX: number) => placeCaption({ gapX, topY, rungY, w: capSizes.w, h: capSizes.h, ascent: BODY, minX: AXIS_X + 10, maxX, obstacles });
+    const hits = (c: { x: number; y: number; right: boolean }) => { const b: Box = { x0: c.right ? c.x : c.x - capSizes.w, x1: c.right ? c.x + capSizes.w : c.x, y0: c.y - BODY, y1: c.y - BODY + capSizes.h }; return obstacles.some((o) => overlap(b, o)); };
+    // Squeezed against the right edge, every clean spot is refused and the least-bad one can land on a name label (a
+    // 1280 wall, gap over €10): the card has padding to spare, so let the right-hand spot run past the SVG a little.
+    const first = at(LADDER_W - 8);
+    return hits(first) ? [at(LADDER_W + 14), first].find((c) => !hits(c)) ?? first : first;
   })();
   const capRight = cap.right;
 

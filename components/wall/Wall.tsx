@@ -2,6 +2,8 @@
 import { QRCodeSVG } from "qrcode.react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Dot, PriceSource, RoomState } from "@/contracts/types";
+import type { BreadthItem } from "@/lib/more/breadth";
+import Breadth from "./Breadth";
 import Claw, { ClawParked } from "./Claw";
 import Counters from "./Counters";
 import Feed, { hhmmss, type FeedLine } from "./Feed";
@@ -43,7 +45,7 @@ function reducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export default function Wall({ roomId, fixture, replay = false }: { roomId: string; fixture: string | null; replay?: boolean }) {
+export default function Wall({ roomId, fixture, replay = false, breadth = [] }: { roomId: string; fixture: string | null; replay?: boolean; breadth?: BreadthItem[] }) {
   const { state, status, lostAt } = useRoomState(roomId, fixture);
   const [selected, setSelected] = useState<Dot | null>(null);
   const [sources, setSources] = useState<PriceSource[]>([]);
@@ -243,7 +245,11 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
         </div>
       </aside>
 
-      <Feed live={status === "ok"} lines={feedLines} />
+      {/* The feed, then one quiet line of breadth: the same engine's figures on other prices (paused during the claw). */}
+      <div className="col-span-2 flex min-h-0 min-w-0 flex-col" style={{ gap: "0.4vh" }}>
+        <Feed live={status === "ok"} lines={feedLines} />
+        <Breadth items={breadth} host={origin ? origin.replace(/^https?:\/\//, "") : null} paused={claw !== null} />
+      </div>
     </main>
   );
 }

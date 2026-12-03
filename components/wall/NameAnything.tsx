@@ -169,8 +169,8 @@ export default function NameAnything() {
       <button
         type="button"
         onClick={open}
-        className="fixed z-40 rounded-chip px-2 opacity-60 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-scan"
-        style={{ right: "3vw", bottom: 0, fontSize: 12, lineHeight: "14px", color: "var(--text-3)" }}
+        className="fixed z-40 rounded-chip border border-line px-3 opacity-60 max-[1400px]:hidden hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-scan"
+        style={{ right: "3vw", bottom: 4, fontSize: "var(--fs-meta)", lineHeight: "22px", color: "var(--text-3)", background: "rgb(var(--ink-rgb) / 0.4)" }}
         aria-label="Name anything: look up any price live (key /)"
       >
         Name anything <span style={{ fontFamily: "var(--font-figure)" }}>/</span>

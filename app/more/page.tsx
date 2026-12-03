@@ -3,39 +3,12 @@ import AnythingBox from "@/components/more/AnythingBox";
 import perks from "@/data/more/perks.json";
 import subs from "@/data/more/subscriptions.json";
 import buys from "@/data/more/big-buys.json";
+import { buysSaved, energy, energyGap, euros, perksYear, readStamp, subsBest } from "@/lib/more/breadth";
 
 // Beyond phone plans: the same engine (Keenable proves a price is real, CREEM turns the proof into a price, a win pays
-// the next person's proof forward) on three more kinds of price. Each page is one worked example read with Keenable
-// today; packs for these are not on sale yet, and every page says so.
-
-/** Perks headline, read from the JSON at build time: the same sum the perks page leads with (official € prices only;
- *  US$-converted perks stay out of the total). */
-const perksYear = perks.options
-  .filter((o) => o.annualEur != null && !o.annualApprox)
-  .reduce((a, o) => a + (o.annualEur ?? 0), 0);
-
-/** Subscriptions headline: the biggest yearly saving (savingPerYearCents = what you pay minus the cheaper option, x12) with
- *  an official € price, worded like the subscriptions page hero ("a year less"), never a bare price. */
-const subsBest = subs.subs
-  .flatMap((s) => s.options.map((o) => ({ name: s.name.split(" ")[0], cur: o.currency, cents: o.savingPerYearCents })))
-  .filter((o) => o.cur === "EUR" && typeof o.cents === "number" && o.cents > 0)
-  .sort((a, b) => (b.cents ?? 0) - (a.cents ?? 0))[0];
-
-/** "3 Dec 16:15" in Helsinki time, as on every other screen (GapCard's readStamp lives in a client module). */
-function readStamp(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "";
-  const p = Object.fromEntries(
-    new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Helsinki" })
-      .formatToParts(d)
-      .map((x) => [x.type, x.value]),
-  );
-  return `${p.day} ${p.month} ${p.hour}:${p.minute}`;
-}
-
-/** Big buys headline: the big-buys page's own hero, the sum of proven savings (two shops at or below, same model). */
-const buysSaved = buys.items.reduce((a, i) => a + (i.proven?.savingCents ?? 0), 0);
-const euros = (cents: number) => (cents % 100 === 0 ? `€${cents / 100}` : `€${(cents / 100).toFixed(2)}`);
+// the next person's proof forward) on more kinds of price. Each page is one worked example, read with Keenable or
+// straight from the official page (each page says which); packs for these are not on sale yet, and every page says so.
+// The headline figures live in lib/more/breadth.ts (the wall's "Same engine, other prices" strip shows the same ones).
 
 type Card = {
   href: string;
@@ -71,6 +44,13 @@ const CARDS: Card[] = [
     line: "Search any product: live prices from shops, read with Keenable.",
     readAt: buys.builtAt,
     figure: buysSaved > 0 ? { value: euros(buysSaved), unit: "less than the sticker" } : undefined,
+  },
+  {
+    href: "/more/energy",
+    kicker: "Sähkösopimus",
+    title: "Your electricity contract",
+    line: `What ${[...new Set(energy.offers.map((o) => o.seller))].join(" and ")} sell new customers for, from their own price pages.`,
+    figure: energyGap ? { value: `€${Math.round(energyGap.cents / 100)}`, unit: "a year at 5,000 kWh" } : undefined,
   },
   {
     href: "/more/perks",
@@ -128,7 +108,7 @@ export default function More() {
         every win pays the next person&apos;s proof forward.
       </p>
       <p className="mt-4 rounded-control border border-line px-4 py-3 text-small text-text-2">
-        Preview: the pages below run the same Keenable check on other prices. Proof packs for them are not on sale yet.
+        Preview: the pages below run the same price check on other prices, read with Keenable or straight from the official page, as each page says. Proof packs for them are not on sale yet.
       </p>
 
       <div className="mt-8">

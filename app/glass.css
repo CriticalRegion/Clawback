@@ -1,4 +1,4 @@
-/* "Glass" theme: charcoal, frosted cards, large radii, one orange accent (the team's smart-home reference).
+/* "Glass" theme: charcoal, frosted cards, large radii, an orange action pill; red (--you) and gold (--win) carry meaning (the team's smart-home reference).
    A pure override layer on top of globals.css: delete the import in app/layout.tsx to get the black board back.
    No data, copy or layout logic lives here. */
 
@@ -13,24 +13,24 @@
 
   --text: #f7f6f4;
   --text-2: #c9cbce;
-  --text-3: #9da0a5;
+  --text-3: #a9acb1;
   --web: #f7f6f4;
   --web-rgb: 247 246 244;
   --text-2-rgb: 201 203 206;
-  --text-3-rgb: 157 160 165;
+  --text-3-rgb: 169 172 177;
 
-  --you: #ff6b2c;
-  --you-rgb: 255 107 44;
+  --you: #ff4f3f;
+  --you-rgb: 255 79 63;
   --win: #ffc457;
   --win-rgb: 255 196 87;
-  --scan: #8fdcec;
-  --scan-rgb: 143 220 236;
+  --scan: #2ed3ee;
+  --scan-rgb: 46 211 238;
 
   --radius-chip: 999px;
   --radius-control: 20px;
   --radius-sheet: 28px;
 
-  --cta: linear-gradient(180deg, #e4531a, #cf420c);
+  --cta: linear-gradient(180deg, #c2410c, #a3360a);
   --glass: linear-gradient(160deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.045) 55%, rgb(255 255 255 / 0.065));
   --glass-edge: rgb(255 255 255 / 0.15);
   --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 18px 40px rgb(0 0 0 / 0.35);
@@ -59,6 +59,10 @@ body {
   -webkit-backdrop-filter: blur(22px) saturate(1.2);
   backdrop-filter: blur(22px) saturate(1.2);
 }
+/* The gold rule on a win quote survives the glass border. */
+.bg-surface.border-win {
+  border-left-color: var(--win);
+}
 
 /* Primary action: the orange pill. */
 .bg-text.text-ink {
@@ -66,7 +70,7 @@ body {
   border-color: rgb(255 255 255 / 0.16);
   color: #fff;
   border-radius: 999px;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 12px 28px rgb(207 66 12 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
 /* Full-width actions get the reference's round chip on the left and chevrons on the right. */
 .bg-text.text-ink.w-full {
@@ -90,7 +94,7 @@ body {
     rgb(255 255 255 / 0.18);
 }
 .bg-text.text-ink.w-full::after {
-  content: "\203A\203A\203A" / "";
+  content: none;
   position: absolute;
   right: 20px;
   top: 50%;
@@ -205,7 +209,7 @@ main.grid.h-screen > section.col-span-2 > div.grid > div.flex-col:last-child::af
   background-size: 52%;
 }
 main.grid.h-screen > section.col-span-2 > div.grid > div.grid > div.flex-col:nth-child(1)::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6b2c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4f3f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E");
 }
 main.grid.h-screen > section.col-span-2 > div.grid > div.grid > div.flex-col:nth-child(2)::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc457' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7v6h6'/%3E%3Cpath d='M21 17a9 9 0 0 0-15-6.7L3 13'/%3E%3C/svg%3E");
@@ -313,4 +317,19 @@ section[aria-labelledby="proof-h"] a span.items-baseline {
 main button.rounded-control.text-left,
 main button.border-line.rounded-control.text-left {
   border-radius: 22px;
+}
+
+/* No orphaned last words: balanced headings, pretty paragraphs. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+/* Narrow phones: give the pill label room so "€0" / prices never drop to a line of their own. */
+@media (max-width: 380px) {
+  main .bg-text.text-ink.w-full {
+    padding-left: 56px;
+    padding-right: 16px;
+  }
 }
