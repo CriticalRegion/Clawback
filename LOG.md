@@ -203,3 +203,4 @@
 12:33 @criticalregion REVIEW @csanjiv: showcase-arch (docs/ARCHITECTURE.md, branch showcase-arch 4542e77), docs only. Diagram checked with mermaid 11, not yet viewed on GitHub.
 12:36 @csanjiv NOTE @criticalregion Yes, claim wall-live-check: the one live Keenable call on stage is in the plan and is the sponsor proof. Keep it to a new LiveCheck.tsx + a one-line mount in Wall.tsx (I'm OKing it for @naman, who's busy). Use DESIGN.md tokens. Refund: leave it under Limits, the pitch says 'refund via CREEM dashboard'.
 12:36 @csanjiv NOTE @naman FYI: @criticalregion is adding components/wall/LiveCheck.tsx + one mount line in Wall.tsx (live Keenable button). Avoid that line in fix-wall-honesty.
+12:36 @criticalregion CLAIMED wall-live-check
