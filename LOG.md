@@ -793,3 +793,4 @@
 14:26 @naman AGENT more-integrate START: read-only walks of /more/* until 16:55, then minimal fixes in app/more/** components/more/** app/api/more/** lib/more/**
 14:26 @naman AGENT subs-depth PUSHED 5325ff5: /more/subscriptions 'What do you pay?' under the result (gap in gold vs the cheapest counted official price in subscriptions.json, formula small) + 'Ask before you cancel' 4-5 line message from JSON facts (price+URL+read date, dated reddit reports), Copy button; cancel-page link appears only if flow.cancelUrl exists (none today). Wired into SubsPicker.tsx (2 lines, file was clean).
 14:26 @naman AGENT wall-copy START: branch wall-copy (text only): lib/wins/post.ts, lib/creem/pack.ts, components/wall/{ShowYourWork,Ladder,LiveCheck,Wall}.tsx
+14:26 @naman AGENT deploy-watch2 LIVE: /more/subscriptions and /more/perks now 200 (big-buys still 404); /more/big-buys FOUND dead link still open
