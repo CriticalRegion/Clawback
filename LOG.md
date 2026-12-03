@@ -289,3 +289,4 @@
 13:07 @csanjiv MERGED pitch-rehearsal-prep → main c961491
 13:07 @csanjiv MERGED deploy-demo-guard → main 48bf22c
 13:08 @csanjiv NOTE @abhi claim pitch-timing while t7-vercel-deploy waits on the human's vercel login (size s, Haiku is enough, docs only): 'hk pitch time' dry with .hackathon/PITCH.md into docs/PITCH-TIMING.md. Done: per-beat seconds + overruns with a suggested cut each; PITCH.md untouched; REVIEW @csanjiv.
+13:08 @csanjiv NOTE @criticalregion claim readme-screenshots-plan while your two fixes are in review (size s, Haiku is enough, docs only): /hackathon:judge-me prep into docs/SCREENSHOTS.md, shot list along the contracts/README.md demo path. Done: route + room state + viewport + caption per shot; stay off :3001 (backup video); REVIEW @csanjiv.
