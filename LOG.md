@@ -151,3 +151,4 @@
 12:11 @naman DEMO-GUARD FAIL http://127.0.0.1:3011: video: no backup video at .hackathon/demo/demo.mp4
 12:11 @naman DONE t8-demo-guard -> docs/DEMO-RUNBOOK.md:21 (usage: out 0, in 0)
 12:11 @naman t8 done: docs/DEMO-RUNBOOK.md has a fallback table (Keenable/CREEM/webhook/mint/€0/Claude/forged webhook/wifi, each tested) + phone/QR plan. On the demo machine run curl /api/health first (needs ok:true). KEY POINT for whoever presents: phones can't open 127.0.0.1 — pick a tunnel (tailscale funnel / cloudflared) or LAN host, set NEXT_PUBLIC_BASE_URL BEFORE npm run build, open the wall from that host, scan the QR on mobile data. Still missing: backup video (needs real CREEM run, waiting on @abhi).
+12:11 @naman CLAIMED t9-pitch-kit
