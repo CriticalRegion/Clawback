@@ -30,7 +30,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ winId: 
   try {
     res.creemRedeemCount = await getRedeemCount(pf.creemDiscountId);
   } catch {
-    /* CREEM unreachable: the webhook-log number stands */
+    /* CREEM unreachable or slower than 2 s: creemRedeemCount is omitted, the webhook-log number stands */
   }
   return Response.json(res);
 }

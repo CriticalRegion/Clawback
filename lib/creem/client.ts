@@ -65,7 +65,7 @@ export function productId(): string {
   return p;
 }
 
-export async function call<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
+export async function call<T>(method: "GET" | "POST", path: string, body?: unknown, timeoutMs = 10_000): Promise<T> {
   let res: Response;
   try {
     res = await fetch(`${BASE}${path}`, {
@@ -73,7 +73,7 @@ export async function call<T>(method: "GET" | "POST", path: string, body?: unkno
       headers: { "x-api-key": apiKey(), "User-Agent": UA, "Content-Type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: "no-store",
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (e) {
     if (e instanceof CreemError) throw e;

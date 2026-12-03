@@ -53,8 +53,9 @@ export async function mintPayForward(win: Pick<Win, "id" | "planKey">): Promise<
   };
 }
 
-/** CREEM's own counter for a discount (cross-check only: our webhook log is the number shown on the wall). */
+/** CREEM's own counter for a discount (cross-check only: our webhook log is the number shown on the wall).
+ *  2 s timeout: on timeout this throws and the caller leaves creemRedeemCount out. */
 export async function getRedeemCount(discountId: string): Promise<number> {
-  const d = await call<CreemDiscount>("GET", `/discounts?discount_id=${encodeURIComponent(discountId)}`);
+  const d = await call<CreemDiscount>("GET", `/discounts?discount_id=${encodeURIComponent(discountId)}`, undefined, 2000);
   return typeof d?.redeem_count === "number" ? d.redeem_count : 0;
 }
