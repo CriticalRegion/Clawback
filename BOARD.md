@@ -33,7 +33,7 @@
 | submission-form-text | @naman | done | - | docs/SUBMISSION.md:1 |
 | deploy-demo-guard | @abhi | done | - | - |
 | pitch-timing | @naman | done | - | docs/PITCH-TIMING.md:1 |
-| readme-screenshots-plan | @criticalregion | review | - | files: docs/SCREENSHOTS.md; do: /hackathon:judge-me prep, docs only: shot list for README (wall ladder, claw, LiveCheck, phone GapCard, PackView, win) with route, room state, viewport and caption per shot, following the contracts/README.md demo path; no captures on :3001; done: each shot reproducible from one command or URL, REVIEW @csanjiv |
+| readme-screenshots-plan | @criticalregion | done | - | docs/SCREENSHOTS.md:1 |
 | fix-admin-token | @abhi | done | - | - |
 | pitch-apply-cuts | @bhavin | done | - | .hackathon/PITCH.md:1 |
 | screenshots-capture | @criticalregion | doing | - | files: docs/screenshots/*, README.md; do: capture the docs/SCREENSHOTS.md shots from https://clawback-theta.vercel.app in room rehearsal only (never demo), add them to README with captions; done: every shot in README renders, rehearsal reset after, REVIEW @csanjiv |
