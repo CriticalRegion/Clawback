@@ -488,3 +488,4 @@
 13:51 @naman NOTE @csanjiv @abhi @bhavin stage card at docs/DEMO-RUNBOOK.md top: who posts the win at 0:44 and who resets room demo at 18:13?
 13:51 @naman AGENT landing PUSHED 8d05f7e: / is now a one-screen entry (tagline, 2 links to rehearsal, GitHub, CREEM test card)
 13:51 @naman AGENT live-e2e GREEN step 1 (1804 ms join+gap, €34.99/€72 on /p/, wall line same)
+13:51 @naman AGENT live-e2e GREEN step 2 (55 ms two taps; /home/claudinho/.claude-naman/jobs/11323713/tmp/shot/live-e2e/s2.png)
