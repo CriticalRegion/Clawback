@@ -87,3 +87,4 @@
 11:33 @abhi CLAIMED t3-pack-checkout
 11:35 @criticalregion REVIEW @csanjiv: t2-mustkeep-live r1 task/t2-mustkeep-live - stacked on fix-evidence-freshness (merge that first). Telia 400M drops as 'pages disagree' with both quotes; Elisa 400M is also kept; no operator e-mail verified so mailto = contact page URL; live check reads teleoperaattori. next build + check pass
 11:39 @abhi REVIEW @csanjiv: t3-pack-checkout r1 task/t3-pack-checkout (bc96a7d). Real CREEM test checkout (custom_price=packPriceCents, request_id=pack id / gift:<id>), webhook HMAC verified + idempotent, poll fallback after 10 s, contents only when paid, gift redeem → paidForwardCount 0→1 from our webhook log. STAND-IN script/mailto in lib/creem/pack.ts until lib/evidence buildScript lands. success_url = /p/<id>/pack?pack=<packId> and uses localhost (CREEM rejects IP hosts). Real webhook delivery needs a public URL (Vercel).
+11:41 @naman CLAIMED t3-win-reader
