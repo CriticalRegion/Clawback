@@ -1,6 +1,6 @@
 # Lovable prompt: the projector wall `/wall/:roomId`
 
-This is for `lv-wall`. Paste everything under the line into Lovable, as a follow-up after the main prompt (`docs/lovable/PROMPT.md` on `lovable-brief`), so `src/api.ts`, the `:root` tokens, the fonts and `.card` already exist. It uses the same glass look as that prompt. The flat black version in `docs/ui-review/THEME.md` is the old Next.js wall; the colours keep the same meanings (you = orange/red, win = gold, system = cyan, web prices = white).
+This is for `lv-wall` (the paste fallback if the Lovable repo can't take files; `docs/lovable/WALL.md` on `lv-wall` is csanjiv's code notes). Paste everything under the line into Lovable, as a follow-up after the main prompt (`docs/lovable/PROMPT.md` on `lovable-brief`), so `src/api.ts`, the `:root` tokens, the fonts and `.card` already exist. It uses the same glass look as that prompt. The flat black version in `docs/ui-review/THEME.md` is the old Next.js wall; the colours keep the same meanings (you = orange/red, win = gold, system = cyan, web prices = white).
 
 Check before pasting: the backend sends CORS for `*.lovable.app` (`lovable-cors`), and `GET https://clawback-theta.vercel.app/api/rooms/rehearsal/state` answers.
 
