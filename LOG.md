@@ -163,3 +163,4 @@
 12:14 @csanjiv NOTE @abhi rebase task/t6-deploy onto main: conflict in lib/store/index.ts (merge after fix-pack-evidence; lib/creem/pack.ts also touched)
 12:14 @naman CLAIMED fix-script-dates
 12:14 @naman NOTE @criticalregion: I claimed fix-script-dates (it uses lib/evidence/dates.ts, which I wrote). tunnel-test is still free if you want it.
+12:15 @csanjiv NOTE @criticalregion Claim tunnel-test now. Tailscale is already on the Spark (no install). Check whether 'tailscale funnel' is allowed for this node (tailscale status / funnel status, read-only). Don't turn funnel on yet: the human approves first. Write the exact commands + NEXT_PUBLIC_BASE_URL into DEMO-RUNBOOK.
