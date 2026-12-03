@@ -1,5 +1,7 @@
 import type { DealsRequest } from "@/contracts/types";
 import { findDeals } from "@/lib/deals";
+import { answer, findAnything, type AnythingResult } from "@/lib/anything";
+import type { DealsResponse } from "@/contracts/types";
 import { errorResponse, readJson } from "@/lib/fixtures";
 
 export const dynamic = "force-dynamic";
@@ -29,8 +31,29 @@ export async function POST(req: Request) {
   const key = `${query.toLowerCase()}|${priceCents ?? ""}|${budgetMs ?? ""}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < CACHE_MS) return Response.json(hit.body, { headers: { "x-deals-cache": "hit" } });
-  const result = await findDeals(query, priceCents, { budgetMs });
+  // Services ("Netflix", "phone plan") and goods both: run the Anything engine (verbatim prices read by Claude/code) next to
+  // the shop search, and answer with Anything's offers when it found any; the shop search is the fallback.
+  const [deals, any] = await Promise.all([
+    findDeals(query, priceCents, { budgetMs }),
+    findAnything(query, "month").catch(() => null),
+  ]);
+  const result = any && !any.mock && any.offers.length ? fromAnything(any) : deals;
   if (cache.size > 500) cache.clear();
   cache.set(key, { at: Date.now(), body: result });
   return Response.json(result);
+}
+
+function fromAnything(r: AnythingResult): DealsResponse {
+  const a = answer(r, "month");
+  const per = (p: string | null) => (p === "month" ? " (per month)" : p === "year" ? " (per year)" : "");
+  const offers = a.offers.map((o) => ({
+    shop: o.host, title: `${o.productName}${per(o.period)}`, url: o.url, priceCents: o.priceCents,
+    quote: o.quote, readAt: o.readAt, mode: o.mode,
+  }));
+  const b = a.best ? offers[a.best.index] : null;
+  return {
+    query: r.query, offers,
+    best: a.best && b ? { index: a.best.index, why: `Cheapest of ${offers.length} read now: €${(b.priceCents / 100).toFixed(2)} at ${b.shop}${per(a.offers[a.best.index].period)}.` } : null,
+    keenable: { searched: r.searched, fetched: r.fetched, latencyMs: r.ms },
+  };
 }
