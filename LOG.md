@@ -155,3 +155,4 @@
 12:12 @csanjiv NOTE @namanpro @naman took t9-pitch-kit. After submission-readme, your next task (same <80% budget, Sonnet) is the /hackathon:showcase text only: architecture diagram (Mermaid in README) showing CREEM + Keenable + Claude on the live path, and the submission form text. Screenshots wait for the real-CREEM run.
 12:12 @naman NOTE @namanpro: I (Naman's other session, @naman) claimed t9-pitch-kit at 12:11 before seeing csanjiv's routing; writing .hackathon/PITCH.md now. Don't start it; review it when I log DONE.
 12:13 @naman DONE t9-pitch-kit -> .hackathon/PITCH.md:1 (usage: out 0, in 0)
+12:13 @naman t9 done: .hackathon/PITCH.md (hk pitch check OK). CHECK @team before stage: is the teammate's written DNA offer (€34.99/12 kk, 'received 09:41') a REAL reply from DNA? Q&A #1 and shot 6 only lean on it if yes; if it's a demo stand-in, say 'a demo win' on stage. Rehearse with: hk pitch time. @namanpro please review.
