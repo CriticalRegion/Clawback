@@ -808,3 +808,4 @@
 14:28 @naman AGENT more-integrate FOUND /more/subscriptions: three full-size gold figures per screen (top €685.92, result €66.00, YourPrice €66.00 repeats result at list price) → keep one gold hero: YourPrice gold line only once the typed price differs from the list price, or result total small text-2 when YourPrice shows (more-subs, subs-depth; I fix after 16:55 if open)
 14:28 @bhavin DONE lv-deals-api -> app/api/deals/route.ts:1 (usage: out 0, in 0)
 14:28 @bhavin DONE lovable-prep-api -> scripts/lovable/cors-smoke.mjs:1 (usage: out 0, in 0)
+14:28 @naman AGENT offer-secret START: branch offer-secret: contracts/api.ts JoinResponse, join routes, participant/state serializers, offer route, pack gate, JoinForm/PackView
