@@ -85,12 +85,12 @@ export async function readLive(planKey: PlanKey, budgetMs = JOIN_BUDGET_MS, limi
   const query = `${NAMES[first.operatorId]} ${first.terms.planName ?? ""}`.trim();
   const urls = [...new Set(cached.map((s) => s.url))].slice(0, 4);
 
-  const pages: { page: FetchedPage; at: number }[] = [];
+  const pages: { url: string; page: FetchedPage; at: number }[] = [];
   const hits: SearchHit[] = [];
   const errors: unknown[] = [];
   const jobs = [
     ...urls.map((url) => fetchPages([url], SCHEMA, limitMs)
-      .then((r) => { for (const page of r.pages) if (page.content) pages.push({ page, at: Date.now() - started }); })
+      .then((r) => { for (const page of r.pages) if (page.content) pages.push({ url, page, at: Date.now() - started }); })
       .catch((e) => { errors.push(e); })),
     ...SEARCH_SITES[country].map((site) => search(query, site, undefined, limitMs)
       .then((h) => { hits.push(...h); })
@@ -111,7 +111,7 @@ export async function readLive(planKey: PlanKey, budgetMs = JOIN_BUDGET_MS, limi
     const dates = new Map(hits.filter((h) => h.published_at).map((h) => [bare(h.url), h.published_at!]));
     const searched = new Set(hits.map((h) => bare(h.url))).size;
     const live = cached
-      .map((s) => readSource(s, got.find((p) => bare(p.page.url) === bare(s.url))?.page, latencyMs, dates.get(bare(s.url)) ?? null))
+      .map((s) => readSource(s, got.find((p) => p.url === s.url)?.page, latencyMs, dates.get(bare(s.url)) ?? null))
       .filter((s): s is PriceSource => s !== null);
     if (got.length === 0) {
       const e = errors.find((x) => x instanceof Error && x.name !== "TimeoutError" && x.name !== "AbortError");

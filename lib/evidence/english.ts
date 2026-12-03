@@ -16,6 +16,8 @@ const PHRASES: [RegExp, string | ((...m: string[]) => string)][] = [
   [/Sopimus:? Ei määräaikaa/gi, "contract: no fixed term"],
   [/Ei määräaikaa/gi, "no fixed-term contract"],
   [/Netin maksiminopeus/gi, "maximum data speed"],
+  [/Muissa EU\/ETA-maissa netin käyttömäärä on rajattu (\d+) Gt\/kk/gi, (_, n) => `in other EU/EEA countries data use is capped at ${n} GB a month`],
+  [/jopa (\d+) Mbit\/s maksiminopeudella/gi, (_, n) => `up to ${n} Mbit/s maximum speed`],
   [/EU[ -]Data (\d+) Gt\/kk/gi, (_, n) => `${n} GB EU data a month`],
   [/EU[ -]data (\d+) Gt/gi, (_, n) => `${n} GB EU data`],
   [/EU-roaming (\d+) GB\/kk/gi, (_, n) => `EU roaming ${n} GB a month`],
@@ -58,7 +60,7 @@ export const UNTRANSLATED = /[äöå]|\b(?:kk|kuukau\w*|hinta|sitten|jälkeen|m�
 
 /** "34,99 €/kk/12 kk" → "€34.99/month for 12 months". Markdown table pipes and bold are dropped. */
 export function glossClause(quote: string): string {
-  let s = quote.replace(/\*\*/g, "").replace(/\s*\|\s*/g, " | ").replace(/^[\s|]+|[\s|]+$/g, "").replace(/\s+/g, " ");
+  let s = quote.replace(/\*\*/g, "").replace(/^\s*#+ ([^\n]+)\n\s*/, "$1: ").replace(/^\s*#+ /gm, "").replace(/\s*\|\s*/g, " | ").replace(/^[\s|]+|[\s|]+$/g, "").replace(/\s+/g, " ");
   for (const [re, to] of PHRASES) s = s.replace(re, to as never);
   s = s.replace(/ \| /g, ": ").replace(/:\s*:/g, ":").replace(/\s+/g, " ").trim();
   return s.charAt(0).toUpperCase() + s.slice(1);
