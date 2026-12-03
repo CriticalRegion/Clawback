@@ -254,7 +254,7 @@ export default function NameAnything() {
             <span aria-hidden className={reduced ? "" : "animate-pulse"} style={{ width: 22, height: 22, borderRadius: 999, background: "var(--scan)", display: "inline-block", flex: "none" }} />
             <span>Keenable is reading the web for &ldquo;{st.query}&rdquo;</span>
           </div>
-          <div style={{ fontSize: "var(--wall-figure-s)", fontFamily: "var(--font-figure)", color: "var(--scan)" }}>{(Math.max(0, now - st.started) / 1000).toFixed(1)} s</div>
+          <div style={{ fontSize: "var(--wall-figure-s)", lineHeight: 1.1, fontFamily: "var(--font-figure)", color: "var(--scan)" }}>{(Math.max(0, now - st.started) / 1000).toFixed(1)} s</div>
           <p style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>
             {now - st.started > SLOW_MS ? "Still reading: some pages are slow today." : "Searching, then reading each page live and checking every price word for word."}
           </p>
