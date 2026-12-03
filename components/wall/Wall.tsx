@@ -1,4 +1,5 @@
 "use client";
+import { QRCodeSVG } from "qrcode.react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Dot, PriceSource, RoomEvent, RoomState } from "@/contracts/types";
 import Claw from "./Claw";
@@ -107,6 +108,10 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   const gap = state ? newestGap(state) : null;
   const last: RoomEvent | null = state?.events[state.events.length - 1] ?? null;
   const joinUrl = `/join?room=${encodeURIComponent(roomId)}`;
+  // The QR must open on a phone: NEXT_PUBLIC_BASE_URL (the deployed URL) beats this tab's origin.
+  const [origin, setOrigin] = useState<string | null>(null);
+  useEffect(() => setOrigin((process.env.NEXT_PUBLIC_BASE_URL || window.location.origin).replace(/\/$/, "")), []);
+  const shortUrl = origin ? `${origin.replace(/^https?:\/\//, "")}${joinUrl}` : joinUrl;
   const hidden = useMemo(() => new Set(claw ? [claw.dotId] : []), [claw]);
   const operatorOwn = useMemo(() => new Set(sources.filter((s) => s.isOperatorOwn).map((s) => s.id)), [sources]);
 
@@ -162,15 +167,13 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
             </h1>
             <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>€/month, sold today</div>
             <div className="mt-auto flex flex-col gap-3">
-              <div
-                aria-label={`QR code to ${joinUrl}`}
-                className="flex items-center justify-center"
-                style={{ width: "max(240px, 30%)", aspectRatio: "1", border: "1px solid var(--line)", borderRadius: "var(--radius-sheet)", color: "var(--text-3)", fontSize: "var(--wall-meta)" }}
-              >
-                QR
+              <div style={{ width: "max(240px, 30%)" }}>
+                {origin && (
+                  <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={{ width: "100%", height: "auto", display: "block" }} />
+                )}
               </div>
               <div style={{ fontSize: "var(--wall-body)", color: "var(--text)" }}>Scan to check your plan</div>
-              <div style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>{joinUrl}</div>
+              <div style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>{shortUrl}</div>
             </div>
           </>
         )}

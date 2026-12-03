@@ -1,4 +1,5 @@
 "use client";
+import { BadgeCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Dot, PayForward, PriceSource, RoomState, Win } from "@/contracts/types";
 import { euros } from "./ladderLayout";
@@ -21,7 +22,11 @@ const hhmm = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: 
 
 /** Verbatim page text, the number we use underlined 4px cyan (the whole quote if it has no number). */
 function Quote({ text }: { text: string }) {
-  const m = text.match(/\d+(?:[.,]\d+)?(?:\s?(?:€\/kk|€|Gt|GB|kk))?/);
+  // The price first ("34,99 €/kk", "€34.99"), then any figure with a unit ("60 Gt"), then any number.
+  const m =
+    text.match(/€\s?\d+[.,]\d{2}|\d+[.,]\d{2}\s?€(?:\/kk)?/) ??
+    text.match(/\d+(?:[.,]\d+)?\s?(?:€\/kk|€|Gt|GB|kk)/) ??
+    text.match(/\d+(?:[.,]\d+)?/);
   const u = { textDecoration: "underline", textDecorationColor: "var(--scan)", textDecorationThickness: 4, textUnderlineOffset: 8 } as const;
   return (
     <div style={{ background: "var(--surface)", borderRadius: "var(--radius-control)", padding: "0.7em 0.9em", fontSize: "var(--wall-body)", color: "var(--text)", lineHeight: 1.4 }}>
@@ -119,10 +124,7 @@ function WinPanel({ dot, state, win, payForward }: { dot: Dot; state: RoomState;
       <div className="flex flex-col gap-2" style={{ borderTop: "1px solid var(--line)", paddingTop: "0.8em" }}>
         {paid?.creem?.signatureVerified && (
           <p style={{ ...body, color: "var(--scan)" }}>
-            <svg aria-hidden viewBox="0 0 24 24" width="1em" height="1em" style={{ display: "inline", verticalAlign: "-0.15em", marginRight: "0.4em" }} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
+            <BadgeCheck aria-hidden size="1em" strokeWidth={1.5} style={{ display: "inline", verticalAlign: "-0.15em", marginRight: "0.4em" }} />
             Webhook signature verified
           </p>
         )}
