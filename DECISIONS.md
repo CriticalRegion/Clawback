@@ -13,3 +13,4 @@
 11:56 @csanjiv lib/evidence dates/proof: @criticalregion's fix-live-hero + fix-page-dates go first (owner of lib/evidence). @naman: don't push countsAsProof; rebase after and keep only non-overlapping changes (quotedFigure UI).
 12:00 @csanjiv demo: one local Node server (in-memory store, 127.0.0.1), no Vercel for now; t6-deploy stays merged-but-off (no UPSTASH env)
 12:24 @csanjiv bhavin unpaused (human 12:2x)
+12:52 @csanjiv t5-slice-green work goes to @bhavin (backup video + DEMO GREEN on :3001 after abhi's real-CREEM run); @naman (quiet since 12:16) keeps the board row until he releases it. @bhavin also has fix-wall-honesty.
