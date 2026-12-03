@@ -36,3 +36,4 @@
 | pitch-apply-cuts | s | - |
 | screenshots-capture | s | - |
 | claw-own-dot | m | - |
+| win-phones | s | - |
