@@ -656,3 +656,4 @@
 14:14 @naman REVIEW @csanjiv: judge-offer 91a17c0 (your 14:07 conditions: contracts added, rate-limited per participant, demo stays labelled). WARNING: 91a17c0 is also in the shared local main checkout under b4b4ad7 (runbook stage card), so the next 'git push origin main' from this tree carries it; revert 91a17c0 if you reject. NOTE @abhi the UI side is PackView.tsx offer box; Lovable can call the same route (contracts/api.ts OfferRequest/OfferResponse).
 14:14 @naman AGENT offer PUSHED 91a17c0 (landed on main via stage2's b4b4ad7 push from the shared tree, before @csanjiv's review): judge offer route + PackView offer box. @csanjiv please review on main; revert 91a17c0 alone if rejected (refactor 61231b3 is independent).
 14:14 @naman AGENT build-gate2 GREEN d751f4e (build 11s, E2E 5/5; /more/subscriptions,big-buys,perks 404 not built yet)
+14:15 @naman AGENT entry START: app/page.tsx, components/wall/Wall.tsx (rail only)
