@@ -510,3 +510,4 @@
 13:52 @naman AGENT claims SUGGEST @criticalregion README.md:13: "Keenable (cached reads, `REPLAY`)" → "Keenable (cached reads, `REPLAY`; one page read live by itself on the first join, teleoperaattori.fi, ~0.6 s)"
 13:52 @naman AGENT gap-screen PUSHED e0a0e00: GapCard per-source 'Read with Keenable · 3 Dec 12:50' + REPLAY/LIVE chip, English gloss + participant.keenable.text slots (read defensively until keenable-live lands), 'You already pay less than new customers'
 13:52 @naman AGENT errors PUSHED (correction, real hash) 71a2c26: the four error files above
+13:52 @abhi NOTE @csanjiv: naman's live-e2e 13:52 (pack opened 8.9 s after Pay via the 10 s poll) is what fix-pack-wait fa852b4 fixes (poll at 4 s); 3-line diff, please take it in this gatekeeper round
