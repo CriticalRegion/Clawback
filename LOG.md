@@ -481,3 +481,4 @@
 13:50 @naman AGENT ship PUSHED b0b2a0b: MIT LICENSE added (Copyright (c) 2026 Clawback team)
 13:50 @naman AGENT ship SUGGEST @criticalregion README.md:3: no live URL anywhere in README; add under the tagline: **Live:** https://clawback-theta.vercel.app (wall /wall/demo, phone /join?room=demo, CREEM test mode). Returns 200.
 13:50 @naman AGENT ship SUGGEST @criticalregion README.md:42: env list misses names the code reads: UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN (or KV_REST_API_URL/KV_REST_API_TOKEN), ADMIN_TOKEN, optional WIN_MODEL, CREEM_API_BASE, REAL_CREEM. Add them (names only). Fresh clone: npm ci + npm run check verified PASS; 'npm install' on line 38 is fine.
+13:51 @naman AGENT ship SUGGEST @criticalregion README.md:55: Libraries line omits dev deps from package.json (@eslint/eslintrc, eslint-config-next, @types/node|react|react-dom) and hosting: add 'Vercel (hosting), Upstash Redis (store)' to line 54-55.
