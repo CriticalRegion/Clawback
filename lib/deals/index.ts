@@ -26,10 +26,12 @@ const compact = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0
 const tokens = (q: string) => q.toLowerCase().split(/[^a-z0-9]+/i).filter(Boolean).map(compact).filter(Boolean);
 const hostOf = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const queryKey = (q: string) => tokens(q).join(" ");
+/** decodeURIComponent throws on a stray "%" in a result URL: fall back to the raw URL instead of a 500. */
+const safeDecode = (u: string) => { try { return decodeURIComponent(u); } catch { return u; } };
 
 /** True when the hit names every query word (spaces/hyphens ignored: "128 GB" = "128GB") and isn't an accessory. */
 function relevant(query: string, title: string, url: string): boolean {
-  const hay = compact(`${title} ${decodeURIComponent(url)}`);
+  const hay = compact(`${title} ${safeDecode(url)}`);
   if (!tokens(query).every((t) => hay.includes(t))) return false;
   const q = query.toLowerCase();
   return !(ACCESSORY.test(title) && !ACCESSORY.test(q));
