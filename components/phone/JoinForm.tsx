@@ -112,8 +112,8 @@ function PlanGroup({
 }) {
   if (plans.length === 0) return null;
   return (
-    <fieldset className="mt-4" disabled={disabled}>
-      <legend className="mb-2 text-small text-text-2">{title}</legend>
+    <fieldset className="mt-5" disabled={disabled}>
+      <legend className="mb-2 text-small font-medium text-text-2">{title}</legend>
       <div className="space-y-2">
         {plans.map((p) => {
           const on = value === p.planKey;
@@ -255,8 +255,16 @@ export default function JoinForm({ roomId }: { roomId: string }) {
   }
 
   const disabled = busy !== null;
-  const fi = plans.status === "ok" ? plans.plans.filter((p) => p.country === "FI") : [];
-  const de = plans.status === "ok" ? plans.plans.filter((p) => p.country === "DE") : [];
+  // One short group per operator ("DNA · Finland"): 22 plans are findable by operator, not one long list.
+  const operatorGroups: [string, PlanOption[]][] = [];
+  if (plans.status === "ok") {
+    for (const country of ["FI", "DE"] as const) {
+      for (const op of [...new Set(plans.plans.filter((p) => p.country === country).map((p) => p.operatorId))]) {
+        const title = `${OPERATOR_NAMES[op] ?? op} · ${country === "FI" ? "Finland" : "Germany"}`;
+        operatorGroups.push([title, plans.plans.filter((p) => p.country === country && p.operatorId === op)]);
+      }
+    }
+  }
   const priceInvalid = touched && cents === null;
   const listPrice = picked?.listPriceCents != null && cents === picked.listPriceCents;
 
@@ -304,8 +312,9 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         )}
         {plans.status === "ok" && (
           <>
-            <PlanGroup title="Finland" plans={fi} value={planKey} onPick={onPick} disabled={disabled} />
-            <PlanGroup title="Germany" plans={de} value={planKey} onPick={onPick} disabled={disabled} />
+            {operatorGroups.map(([title, group]) => (
+              <PlanGroup key={title} title={title} plans={group} value={planKey} onPick={onPick} disabled={disabled} />
+            ))}
 
           </>
         )}
