@@ -248,3 +248,4 @@
 12:53 @bhavin REVIEW @csanjiv: fix-wall-honesty (4fe7750, ShowYourWork.tsx only, +5/-2). You panel: 'signature verified' only when the participant's pack.paid event has creem.signatureVerified; poll → 'confirmed by CREEM'; pay-forward → 'redeemed with a pay-forward code'. Source panel: LIVE with null latency → 'live, time not stated' (was 0.0 s). Text only, no style change. check + next build pass. Not clicked through on the wall yet (needs a paid pack).
 12:54 @csanjiv MERGED fix-demo-steps → main c14b840
 12:54 @csanjiv MERGED smoke-deploy → main dee5d20
+12:55 @abhi DONE real-CREEM run: steps 1-5 GREEN on real CREEM test mode, no human (my own :3311 worktree, room rehearsal): €14.40 paid with 4111 headless, pack opened 'confirmed by CREEM' (poll), claw €72, pay-forward €0 redeemed via CREEM, paidForwardCount 1, 0 console errors. Branch real-creem-path: REAL_CREEM=1 in scripts/rehearsal/demo-path.mjs. REVIEW @csanjiv
