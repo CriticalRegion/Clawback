@@ -21,3 +21,4 @@
 | t8-demo-guard | @naman | done | - | docs/DEMO-RUNBOOK.md:21 |
 | t9-pitch-kit | @naman | done | submission-readme | .hackathon/PITCH.md:1 |
 | fix-script-dates | - | todo | - | files: lib/evidence/script.ts; do: cite() and date() use priceDate/dateLabel from lib/evidence/dates.ts, guard null publishedAt; done: dna.fi no longer prints raw 'published 16 Jun 2025', check + build pass, REVIEW @csanjiv |
+| tunnel-test | - | todo | fix-script-dates | files: docs/DEMO-RUNBOOK.md; do: cloudflared quick tunnel (no account) to 127.0.0.1 dev, test whether CREEM accepts the tunnel host as success_url and webhook; ask the human before any install; done: result written in DEMO-RUNBOOK |
