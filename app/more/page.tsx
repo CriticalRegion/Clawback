@@ -1,34 +1,96 @@
 import Link from "next/link";
+import perks from "@/data/more/perks.json";
+import subs from "@/data/more/subscriptions.json";
 
 // Beyond phone plans: the same engine (Keenable proves a price is real, CREEM turns the proof into a price, a win pays
 // the next person's proof forward) on three more kinds of price. Each page is one worked example read with Keenable
 // today; packs for these are not on sale yet, and every page says so.
-const CARDS = [
+
+/** Perks headline, read from the JSON at build time: the same sum the perks page leads with (official € prices only;
+ *  US$-converted perks stay out of the total). */
+const perksYear = perks.options
+  .filter((o) => o.annualEur != null && !o.annualApprox)
+  .reduce((a, o) => a + (o.annualEur ?? 0), 0);
+
+/** Subscriptions headline: the biggest yearly saving with an official € price (the subscriptions page's own hero). */
+const subsBest = subs.subs
+  .flatMap((s) => s.options.map((o) => ({ name: s.name.split(" ")[0], cur: o.currency, cents: o.savingPerYearCents })))
+  .filter((o) => o.cur === "EUR" && typeof o.cents === "number" && o.cents > 0)
+  .sort((a, b) => (b.cents ?? 0) - (a.cents ?? 0))[0];
+
+type Card = {
+  href: string;
+  kicker: string;
+  title: string;
+  line: string;
+  /** The headline gold figure, only when a page's own data carries one ("€180", " a year"). */
+  figure?: { value: string; unit: string };
+  next?: boolean;
+};
+
+const CARDS: Card[] = [
+  {
+    href: "/join?room=rehearsal",
+    kicker: "On sale now",
+    title: "Your phone plan",
+    line: "What new customers pay for your exact plan, from the operator's own dated pages.",
+  },
   {
     href: "/more/subscriptions",
     kicker: "Secret menu",
     title: "Your subscriptions",
-    line: "Retention and hidden plans other people actually got, with the post, the date and the words that worked.",
+    line: "Cheaper plans and retention offers people actually got, with the post and the date.",
+    figure: subsBest ? { value: `€${((subsBest.cents ?? 0) / 100).toFixed(2)}`, unit: `a year on ${subsBest.name}` } : undefined,
   },
   {
     href: "/more/big-buys",
     kicker: "Paid what?",
     title: "Big purchases",
-    line: "The sticker price next to what the same thing sells for today, read from dated pages before you pay.",
+    line: "The sticker price next to what the same thing sells for today.",
     next: true, // flip to false (or delete) when app/more/big-buys lands on main
   },
   {
     href: "/more/perks",
     kicker: "Free with your…",
     title: "Perks you already have",
-    line: "What your student email, card or plan already gives you for free, from the official pages.",
+    line: "What your student email already gets you, from the official pages.",
+    figure: perksYear > 0 ? { value: `€${Math.round(perksYear)}`, unit: "a year" } : undefined,
   },
-] as { href: string; kicker: string; title: string; line: string; next?: boolean }[];
+];
+
+const FOCUS = "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan";
+
+function Chevron() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-text-3" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M6 3.5 10.5 8 6 12.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function CardBody({ c, dim }: { c: Card; dim?: boolean }) {
+  return (
+    <>
+      <span className="text-small text-text-3">
+        {c.kicker}
+        {dim && " · next"}
+      </span>
+      <span className={`mt-1 block text-body font-medium ${dim ? "text-text-2" : "text-text"}`}>{c.title}</span>
+      {c.figure && (
+        <span className="mt-2 flex items-baseline gap-2">
+          <span className="font-figure text-title font-medium text-win">{c.figure.value}</span>
+          <span className="font-text text-small text-text-2">{c.figure.unit}</span>
+        </span>
+      )}
+      <span className={`mt-1 block text-small ${dim ? "text-text-3" : "text-text-2"}`}>{c.line}</span>
+    </>
+  );
+}
 
 export default function More() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[720px] flex-col px-4 py-12 sm:px-8">
-      <Link href="/" className="text-body text-text-2">
+      <Link href="/" className={`inline-flex min-h-11 items-center self-start text-body text-text-2 ${FOCUS}`}>
         Clawback
       </Link>
       <h1 className="mt-8 text-head font-medium text-text">
@@ -36,7 +98,10 @@ export default function More() {
       </h1>
       <p className="mt-4 max-w-[60ch] text-body text-text-2">
         Keenable proves the price is real, with a link and a date. CREEM turns the proof into a price, and every win pays
-        the next person&apos;s proof forward. Each preview is a real example read with Keenable today.
+        the next person&apos;s proof forward.
+      </p>
+      <p className="mt-4 rounded-control border border-line px-4 py-3 text-small text-text-2">
+        Preview: each page is a real example Keenable read today. Proof packs for them are not on sale yet; phone plans are.
       </p>
 
       <ul className="mt-8 flex flex-col gap-3">
@@ -44,27 +109,19 @@ export default function More() {
           <li key={c.href}>
             {c.next ? (
               <div className="rounded-sheet border border-dashed border-line px-5 py-4" aria-label={`${c.title}: next`}>
-                <span className="text-small text-text-3">{c.kicker} · next</span>
-                <span className="mt-1 block text-body font-medium text-text-2">{c.title}</span>
-                <span className="mt-1 block text-small text-text-3">{c.line}</span>
+                <CardBody c={c} dim />
               </div>
             ) : (
-              <Link
-                href={c.href}
-                className="block rounded-sheet border border-line px-5 py-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan"
-              >
-                <span className="text-small text-text-3">{c.kicker}</span>
-                <span className="mt-1 block text-body font-medium text-text">{c.title}</span>
-                <span className="mt-1 block text-small text-text-2">{c.line}</span>
+              <Link href={c.href} className={`flex items-center gap-4 rounded-sheet border border-line px-5 py-4 ${FOCUS}`}>
+                <span className="min-w-0 flex-1">
+                  <CardBody c={c} />
+                </span>
+                <Chevron />
               </Link>
             )}
           </li>
         ))}
       </ul>
-
-      <p className="mt-8 text-small text-text-3">
-        Preview: these pages show what Keenable read today. Proof packs for them are not on sale yet; phone plans are.
-      </p>
     </main>
   );
 }

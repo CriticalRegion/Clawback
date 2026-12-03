@@ -28,13 +28,22 @@ export default function Home() {
         </Link>
       </div>
 
-      <p className="mt-8 text-small text-text-3">CREEM test mode: use card 4111 1111 1111 1111</p>
       <Link
         href="/more"
-        className="mt-2 inline-flex min-h-12 items-center self-start text-small text-text-2 underline decoration-line underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan"
+        className="group mt-4 inline-flex min-h-12 items-center gap-2 self-start text-small text-text-3 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan"
       >
-        Beyond phone plans
+        <span>
+          After phone plans:{" "}
+          <span className="text-text-2 underline decoration-line underline-offset-4 group-hover:decoration-text-2">
+            subscriptions, big buys, perks
+          </span>
+        </span>
+        <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-text-2" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M6 3.5 10.5 8 6 12.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </Link>
+
+      <p className="mt-6 text-small text-text-3">CREEM test mode: use card 4111 1111 1111 1111</p>
       <a
         href="https://github.com/CriticalRegion/Clawback"
         className="inline-flex min-h-12 items-center self-start text-small text-text-2 underline decoration-line underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan"

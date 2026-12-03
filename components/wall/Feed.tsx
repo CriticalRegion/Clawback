@@ -22,10 +22,10 @@ export default function Feed({ live, lines }: { live: boolean; lines: FeedLine[]
         return (
           <div key={l.key} className="flex min-w-0 items-center gap-4">
             <span aria-hidden style={{ width: 12, height: 12, borderRadius: 999, flex: "none", background: live && age === 0 ? "var(--scan)" : "var(--text-3)" }} />
-            <span style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", color: "var(--text-3)", flex: "none", fontVariantNumeric: "tabular-nums" }}>
+            <span style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", color: "var(--text-2)", flex: "none", fontVariantNumeric: "tabular-nums" }}>
               {hhmmss(l.at)}
             </span>
-            <span className="truncate" style={{ fontSize: "var(--wall-body)", color }}>
+            <span className="truncate" style={{ fontSize: "var(--wall-body)", lineHeight: 1.3, color }}>
               {l.text}
             </span>
             {l.tag && (

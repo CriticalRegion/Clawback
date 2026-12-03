@@ -14,7 +14,7 @@ export function ladderDomain(dots: Pick<Dot, "priceCents">[], fallback: LadderDo
   const lo = Math.min(...prices);
   const hi = Math.max(...prices);
   const span = Math.max(hi - lo, 600); // at least €6 of axis so a €6 gap is clearly visible
-  const pad = Math.round(span * 0.35);
+  const pad = Math.max(100, Math.round(span * 0.12)); // tight: the prices use the height, not empty axis
   // Snap to whole euros so the axis ticks read cleanly from the back row.
   return {
     minCents: Math.floor((lo - pad) / 100) * 100,

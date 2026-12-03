@@ -138,8 +138,10 @@ export const winReader: WinReader = {
   async matchEvidence(planKey, newPriceCents) {
     const sources = (await getSources(planKey)).filter(quotes);
     const ok = sources.filter((s) => newPriceCents <= s.terms.campaignPriceCents! + 1);
-    const best = ok.find((s) => s.isOperatorOwn) ?? ok[0] ?? null;
-    return { matchedSourceId: best?.id ?? null, verified: best !== null };
+    // Lower bound: at least 50% of the campaign price AND within 5 cents of it (0,01 € must never verify).
+    const real = ok.filter((s) => newPriceCents >= s.terms.campaignPriceCents! * 0.5 && newPriceCents >= s.terms.campaignPriceCents! - 5);
+    const best = real.find((s) => s.isOperatorOwn) ?? real[0] ?? null;
+    return { matchedSourceId: best?.id ?? null, verified: best !== null, ...(best === null && ok.length > 0 ? { tooLow: true } : {}) };
   },
 };
 
@@ -172,5 +174,6 @@ export async function checkOffer(text: string, planKey: PlanKey): Promise<OfferC
     return { ...read, matchedSourceId: null, verified: false, reason: `The offer doesn't name ${plan?.planName ?? "the plan"} or its speed` };
   }
   const m = await winReader.matchEvidence(planKey, read.newPriceCents);
-  return { ...read, ...m, reason: m.verified ? null : "The offer is not at or below a dated new-customer price" };
+  const { tooLow, ...match } = m as typeof m & { tooLow?: boolean };
+  return { ...read, ...match, reason: m.verified ? null : tooLow ? "price too low to be a real offer" : "The offer is not at or below a dated new-customer price" };
 }

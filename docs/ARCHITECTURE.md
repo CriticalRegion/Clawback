@@ -18,6 +18,8 @@ flowchart LR
     live["Live check<br/>/api/evidence/live<br/>runs once on the first join"]
     pay["Pack and payment<br/>/api/packs/checkout<br/>/api/packs/:id<br/>/api/creem/webhook"]
     win["Win and pay-forward<br/>/api/wins (admin token)<br/>/api/participants/:id/offer (paid pack)<br/>/api/payforward/:winId"]
+    more["/more/perks preview<br/>/api/more/perks<br/>cached read, Check live"]
+    moreData[("data/more/perks.json")]
     evidence["lib/evidence<br/>parse, prove, script"]
     store["lib/store<br/>memory, or Upstash Redis"]
     cache[("data/cache/evidence.json")]
@@ -34,6 +36,9 @@ flowchart LR
   wall -- "auto on first join, or Check live button" --> live
 
   refresh --> keenable
+  phone -- "preview, no checkout" --> more
+  more --> moreData
+  more -- "Check live: one fetch" --> keenable
   refresh --> cache
   cache --> evidence
   join --> evidence
@@ -51,7 +56,7 @@ flowchart LR
 
 ## How it works
 
-1. **Join.** The phone sends a plan and the monthly price paid. The server computes the gap from cached price pages and records the participant. The first join also makes the wall read one operator page live with Keenable (below). (`components/phone/JoinForm.tsx`, `app/api/rooms/[roomId]/join/route.ts`)
+1. **Join.** The phone sends a plan and the monthly price paid. The server tries a live Keenable search and fetch of the plan's price pages within 2.8 s and computes the gap from it; if that fails or is slow it uses the cached price pages, labelled `REPLAY`. It records the participant. The first join also makes the wall read one operator page live (below). (`lib/evidence/live.ts`) (`components/phone/JoinForm.tsx`, `app/api/rooms/[roomId]/join/route.ts`)
 2. **Prove.** A gap is claimed only when at least two allowed hosts quote the same new-customer price on pages that count as proof, and the campaign length is stated. Otherwise the app says there is not enough proof. Must-keeps drop offers that break a term, with a plain-English reason and the clause quoted. (`computeGap` in `lib/evidence/index.ts`, `lib/evidence/mustkeep.ts`)
 3. **Pay.** The fee is 20% of the total gap, at least €1 and at most €29 (€14.40 for the DNA demo), charged through a CREEM test checkout. (`lib/evidence/index.ts`, `app/api/packs/checkout/route.ts`)
 4. **Pack.** Once paid, the phone shows the proof first, then the message to the operator (Finnish for Finnish plans, with an English toggle), the price after the campaign, a "what you get" block with the 20% math and the 30-day money-back promise, and the CREEM receipt link and order id. (`app/api/packs/[id]/route.ts`, `lib/creem/pack.ts`, `components/phone/PackView.tsx`, `components/phone/PackBuy.tsx`)
@@ -71,6 +76,10 @@ flowchart LR
 | Receipt and ids | A paid pack keeps CREEM's order id and customer id; the route asks CREEM for a customer portal link (the receipt), and a failure there never blocks the pack. The wall feed tags CREEM events with their ids | `app/api/packs/[id]/route.ts`, `lib/creem/client.ts`, `components/phone/PackView.tsx` |
 | Pay-forward | `POST /v1/discounts`: 100% off, one redemption, 30 days, limited to the proof pack product | `lib/creem/discounts.ts` |
 | Redeem count | The number shown comes from our own webhook and poll log; CREEM's `redeem_count` is returned beside it as a cross-check | `lib/creem/pack.ts`, `app/api/payforward/[winId]/route.ts` |
+
+### /more perks preview (not on sale)
+
+`/more/perks` is a preview of the same engine on perks a university email already gives. `scripts/more/perks.mjs` fetches 11 official pages with Keenable (`max_age_hours: 0`), checks in code that every quote is verbatim and every number is inside its quote, and writes `data/more/perks.json`; `GET /api/more/perks` serves it labelled `REPLAY`, and `POST /api/more/perks` re-fetches one page (6 s) for "Check live". No model, no CREEM, no pack on sale. (`app/more/perks/page.tsx`, `components/more/perks/PerksPicker.tsx`, `app/api/more/perks/route.ts`)
 
 ### Clawback Watch
 

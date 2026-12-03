@@ -21,13 +21,13 @@ function label(check: Check) {
   if (source.mode !== "LIVE") {
     return (
       <>
-        {source.host} <span style={{ fontFamily: "var(--font-figure)", fontSize: "0.85em" }}>REPLAY {hhmm(source.fetchedAt)}</span>
+        {source.host}: saved copy, read {hhmm(source.fetchedAt)} <span style={{ fontFamily: "var(--font-figure)", fontSize: "0.85em" }}>REPLAY</span>
       </>
     );
   }
   const price = source.terms.campaignPriceCents;
-  const took = source.latencyMs == null ? "time not stated" : `${(source.latencyMs / 1000).toFixed(1)} s`;
-  return `${source.host}${price == null ? "" : ` ${euros(price)}`} live ${took}`;
+  const took = source.latencyMs == null ? "a moment" : `${(source.latencyMs / 1000).toFixed(1)} s`;
+  return `${source.host}${price == null ? "" : ` ${euros(price)}`}, read live by Keenable in ${took}`;
 }
 
 /** autoRun: the first time it turns true (the first person joined), the check runs once by itself, so every demo
