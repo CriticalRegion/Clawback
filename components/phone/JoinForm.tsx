@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ApiError, EvidenceResponse, JoinRequest, JoinResponse, PlansResponse } from "@/contracts/api";
 import type { Participant, PlanOption, PriceSource } from "@/contracts/types";
-import { HonestyTag, OPERATOR_NAMES, planOperator } from "@/components/phone/GapCard";
+import { HonestyTag, OPERATOR_NAMES, planOperator, quotedFigure } from "@/components/phone/GapCard";
 
 type PlansState = { status: "loading" } | { status: "error" } | { status: "ok"; plans: PlanOption[] };
 
@@ -55,6 +55,12 @@ async function readSources(p: Participant): Promise<PriceSource[]> {
   }
 }
 
+/** "34,99 €/kk found": just the figure we read, not the whole quote ("34,99 €/kk/12 kk"). */
+function foundLine(quote: string | undefined): string {
+  if (!quote) return "price not stated";
+  return `${quotedFigure(quote)?.[0] ?? quote} found`;
+}
+
 /** The cyan bar and, once the join response is in, one line per source actually read. */
 function Progress({ found }: { found: PriceSource[] | null }) {
   return (
@@ -67,7 +73,7 @@ function Progress({ found }: { found: PriceSource[] | null }) {
             {found.map((s) => (
               <li key={s.id} className="flex flex-wrap items-baseline gap-x-2 text-small text-text">
                 <span>
-                  {s.host}: {s.verbatim.campaignPriceCents ? `${s.verbatim.campaignPriceCents} found` : "price not stated"}
+                  {s.host}: {foundLine(s.verbatim.campaignPriceCents)}
                 </span>
                 <HonestyTag source={s} />
               </li>
