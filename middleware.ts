@@ -9,7 +9,7 @@ function cors(origin: string | null): Record<string, string> {
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
-    "Access-Control-Allow-Headers": "content-type,x-admin-token",
+    "Access-Control-Allow-Headers": "content-type,x-admin-token,x-participant-secret",
     "Access-Control-Max-Age": "600",
     Vary: "Origin",
   };

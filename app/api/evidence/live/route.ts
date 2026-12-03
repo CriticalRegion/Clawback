@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   const latencyMs = source.latencyMs ?? 0;
   const line: Omit<RoomEvent, "id" | "at"> = {
     roomId: body.roomId, type: "evidence.live", participantId: null,
-    text: `Keenable ${source.keenableCall} ${source.host}: ${source.mode === "LIVE" ? "live" : "REPLAY"} ${(latencyMs / 1000).toFixed(1)} s`,
+    text: `Keenable ${source.keenableCall} ${source.host}: ${source.mode === "LIVE" ? "LIVE" : "REPLAY"} ${(latencyMs / 1000).toFixed(1)} s`,
     keenable: { call: source.keenableCall, host: source.host, latencyMs, mode: source.mode, url: source.url },
   };
   let event: RoomEvent;

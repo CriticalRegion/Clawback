@@ -36,7 +36,7 @@ export interface LadderProps {
   dots: Dot[];
   operatorOwnSourceIds?: Set<string>;
   gap?: GapInfo | null;
-  /** The newest Keenable read that really was live: that host's dot gets a cyan ring and "live 0.5 s". */
+  /** The newest Keenable read that really was live: that host's dot gets a cyan ring (the LIVE tag is on Check live and show-your-work). */
   liveRead?: { host: string; latencyMs: number } | null;
   hiddenDotIds?: Set<string>;
   selectedId?: string | null;

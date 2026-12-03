@@ -82,11 +82,11 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
       {source.isOperatorOwn && <p style={{ ...meta, color: "var(--text-2)" }}>{OPERATOR[source.operatorId] ?? source.operatorId}&apos;s own price page</p>}
       {/* The price quote first: if the rail is short, the later blocks drop out whole, never this one. */}
       {quotes[0] && <Quote text={quotes[0].text} english={quotes[0].en} />}
-      {/* Only a real live read says "live"; a cached one is a saved copy with its read time and a small REPLAY tag. */}
+      {/* Only a real live read gets a LIVE tag; a cached one is a saved copy with its read time and a small REPLAY tag. */}
       {live ? (
-        <p style={{ ...body, color: "var(--scan)" }}>Read by Keenable, live in {(live.latencyMs / 1000).toFixed(1)} s</p>
+        <p style={{ ...body, color: "var(--scan)" }}>Read by Keenable in {(live.latencyMs / 1000).toFixed(1)} s <Chip>LIVE</Chip></p>
       ) : source.mode === "LIVE" ? (
-        <p style={{ ...body, color: "var(--scan)" }}>Read by Keenable, live{source.latencyMs != null ? ` in ${(source.latencyMs / 1000).toFixed(1)} s` : ""}</p>
+        <p style={{ ...body, color: "var(--scan)" }}>Read by Keenable{source.latencyMs != null ? ` in ${(source.latencyMs / 1000).toFixed(1)} s` : ""} <Chip>LIVE</Chip></p>
       ) : (
         <p style={{ ...body, lineHeight: 1.4 }}>
           Read by Keenable, saved copy from {hhmm(source.fetchedAt)} <Chip>REPLAY</Chip>
@@ -131,7 +131,7 @@ function WinPanel({ dot, state, win, payForward }: { dot: Dot; state: RoomState;
       {win?.matchedSourceId && <p style={{ ...meta, color: "var(--text-2)" }}>Matches {op}&apos;s own price, {own}</p>}
       {win && <p style={{ ...meta, color: "var(--text-2)" }}>Written offer received {hhmm(win.evidence.receivedAt)}</p>}
       {checkout?.creem?.id && <p style={mono}>Checkout {checkout.creem.id}</p>}
-      {discountId && <p style={mono}>Pay-forward discount {discountId}</p>}
+      {discountId && <p style={mono}>Gift discount {discountId}</p>}
       {redeemCount != null && (
         <p style={mono}>
           Redeemed {redeemCount} {redeemCount === 1 ? "time" : "times"}, read from {payForward?.redeemCountSource === "webhook_log" ? "our webhook log" : "CREEM"}
@@ -147,7 +147,7 @@ function YouPanel({ dot, state }: { dot: Dot; state: RoomState }) {
   if (!p) return <p style={body}>{dot.label}</p>;
   // Say "signature verified" only when the paid event says the CREEM webhook signature was checked.
   const paidEv = [...state.events].reverse().find((e) => e.participantId === p.id && (e.type === "pack.paid" || e.type === "payforward.redeemed"));
-  const paidHow = paidEv?.type === "payforward.redeemed" ? "with a pay-forward code" : paidEv?.creem?.signatureVerified ? "via CREEM, signature verified" : "confirmed by CREEM";
+  const paidHow = paidEv?.type === "payforward.redeemed" ? "forward by a win (a gift)" : paidEv?.creem?.signatureVerified ? "via CREEM, signature verified" : "confirmed by CREEM";
   const pack = p.state === "paid" || p.state === "won" ? `Proof pack paid ${paidHow}` : p.state === "checkout" ? "Proof pack at checkout" : "No proof pack yet";
   return (
     <>
@@ -187,7 +187,7 @@ export default function ShowYourWork({ dot, state, sources, onClose }: { dot: Do
   const backCents = win?.savedCentsPerMonth ?? (listCents != null ? listCents - dot.priceCents : null);
   const title =
     dot.kind === "web" ? sources.find((s) => s.id === dot.sourceId)?.host ?? "Source"
-    : dot.kind === "win" ? <>Verified win: <span style={{ fontFamily: "var(--font-figure)", color: "var(--win)" }}>{backCents != null ? euros(backCents) : "?"}</span> a month back</>
+    : dot.kind === "win" ? <>Verified win: <span style={{ fontFamily: "var(--font-figure)", color: "var(--win)" }}>{backCents != null ? euros(backCents, { trim: true }) : "?"}</span> a month back</>
     : dot.label;
   return (
     <section className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden" style={{ animation: "syw-in var(--dur-fade) var(--ease-out) both", borderTop: "1px solid var(--line)", paddingTop: "0.6em" }}>
