@@ -74,6 +74,9 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
   const vw = typeof window !== "undefined" ? window.innerWidth : 1600;
   const META = metaPx(vw), BODY = bodyPx(vw), LH = META * 1.25;
   const TOP = 40;
+  // The win the claw last landed on keeps its own column after the claw ends (it must not vanish into "+N more wins").
+  const pinnedWin = useRef<string | null>(null);
+  for (const id of hiddenDotIds ?? []) if (dots.some((d) => d.id === id && d.kind === "win")) pinnedWin.current = id;
   const AXIS_X = 90;
   const FIRST_COL = AXIS_X + 110;
   // room right of the last dot for the winner's label ("Judge 1 · €72 back" runs ~230 px at 1920) or the gap caption
@@ -108,10 +111,111 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
   const pitches = columnPitches(kinds, LAST_COL - FIRST_COL - winExtra, webLabelW).map((p, i) => (winBump(i) ? Math.max(p, winGap) : p));
   const xs: number[] = [];
   ordered.forEach((_, i) => xs.push(i === 0 ? FIRST_COL : xs[i - 1] + pitches[i]));
-  const xById = new Map(ordered.map((d, i) => [d.id, xs[i]] as const));
+  const youDots = ordered.filter((d) => d.kind === "you");
+  const youCount = youDots.length;
+  const winDots = ordered.filter((d) => d.kind === "win");
+  const webMinP = webLabelW / 2 + 12;
+  // The roomy layout (one column per dot) is used while it fits; a crowded room switches to the folded layout below.
+  const roomy = winDots.length <= 3 && xs.every((x) => x <= LAST_COL + 1)
+    && pitches.every((p, i) => i === 0 || (kinds[i] === "web" ? p >= webMinP - 1 : p >= 60));
+  let xById: Map<string, number>;
+  let webPitch: number;
+  const youGroups: Dot[][] = [];
+  let fold: { x: number; priceCents: number; n: number } | null = null;
+  if (roomy) {
+    xById = new Map(ordered.map((d, i) => [d.id, xs[i]] as const));
+    webPitch = Math.min(...pitches.filter((_, i) => i > 0 && kinds[i] === "web"), Infinity);
+    for (const d of youDots) {
+      const last = youGroups[youGroups.length - 1];
+      if (last && last[0].priceCents === d.priceCents) last.push(d);
+      else youGroups.push([d]);
+    }
+  } else {
+    // Crowded: web columns keep a floor wide enough for staggered labels, at most 3 gold wins get their own column
+    // (the one being clawed and the newest), the rest fold into one "+N more wins" dot, and red dots at one price pile
+    // into a few columns under one "+N more" label. Everything stays between FIRST_COL and LAST_COL.
+    const avail = LAST_COL - FIRST_COL;
+    const nWeb = webDots.length;
+    const must = new Set([pinnedWin.current, selectedId, ...(hiddenDotIds ?? [])].filter(Boolean) as string[]);
+    const winPitchAfter = (d: Dot) => (ownWin(d) ? winGap : Math.max(...splitLabel(d.label).map((t) => textW(t, META))) / 2 + 76);
+    // the fold's label sits centred under its dot, so the next win only has to clear half of it
+    const foldW = (n: number) => Math.max(95, textW(`+${n} more wins`, META) / 2 + 46);
+    // the gap's red dot comes last among the reds; its price runs to the right, so the step after it clears that
+    const gapPriceW = gap && youDots.some((d) => d.id === gap.dotId) ? 30 + textW(euros(youDots.find((d) => d.id === gap.dotId)!.priceCents), BODY, true) + 12 : 0;
+    const gapDrop = gap && winDots.length ? Math.abs((youDots.find((d) => d.id === gap.dotId)?.priceCents ?? 0) - winDots[winDots.length - 1].priceCents) : 0;
+    const toWins = youDots.length ? (gapPriceW && gapDrop < 500 ? Math.max(70, gapPriceW) : 70) : 100;
+    const groups = new Map<number, Dot[]>();
+    for (const d of youDots) groups.set(d.priceCents, [...(groups.get(d.priceCents) ?? []), d]);
+    const hasGap = (g: Dot[]) => g.some((d) => d.id === gap?.dotId);
+    const allGroups = [...groups.values()].sort((a, b) => Number(hasGap(a)) - Number(hasGap(b)) || b[0].priceCents - a[0].priceCents);
+    const pick = (k: number) => {
+      const chosen = winDots.filter((d) => must.has(d.id)).slice(-k);
+      for (let i = winDots.length - 1; i >= 0 && chosen.length < k; i--) if (!chosen.includes(winDots[i])) chosen.push(winDots[i]);
+      return winDots.filter((d) => chosen.includes(d));
+    };
+    const fixedFor = (shownWins: Dot[], webP: number) => {
+      const nFold = winDots.length - shownWins.length;
+      const winCols: { p: number }[] = [...(nFold ? [{ p: foldW(nFold) }] : []), ...shownWins.slice(0, -1).map((d) => ({ p: winPitchAfter(d) }))];
+      return Math.max(0, nWeb - 1) * webP + (nWeb && youDots.length ? 60 : 0) + ((nWeb || youDots.length) && (shownWins.length || nFold) ? toWins : 0) + winCols.reduce((a, c) => a + c.p, 0);
+    };
+    const redNeed = Math.max(0, allGroups.length - 1) * 30;
+    let webP = Math.min(webLabelW + 24, Math.max(webMinP, nWeb > 1 ? (avail * 0.4) / (nWeb - 1) : webMinP));
+    let shownWins = pick(Math.min(3, winDots.length));
+    for (let k = shownWins.length; k >= 1; k--) {
+      shownWins = pick(k);
+      if (fixedFor(shownWins, webP) + redNeed <= avail) break;
+    }
+    if (fixedFor(shownWins, webP) + redNeed > avail) webP = webMinP;
+    const R = Math.max(0, avail - fixedFor(shownWins, webP));
+    // red columns: every price gets one, then the biggest piles get more (up to 6), while pitch stays >= 40 px
+    let groupsShown = allGroups;
+    const maxCols = Math.max(1, Math.floor(R / 24) + 1);
+    if (allGroups.length > maxCols) {
+      const keep = [...allGroups].sort((a, b) => Number(b.some((d) => d.id === gap?.dotId)) - Number(a.some((d) => d.id === gap?.dotId)) || b.length - a.length).slice(0, maxCols);
+      groupsShown = allGroups.filter((g) => keep.includes(g));
+    }
+    const cols = groupsShown.map(() => 1);
+    const capCols = Math.max(groupsShown.length, Math.floor(R / 40) + 1);
+    for (let total = cols.length, grew = true; total < capCols && grew; ) {
+      grew = false;
+      for (const i of groupsShown.map((_, i) => i).sort((a, b) => groupsShown[b].length - cols[b] - (groupsShown[a].length - cols[a]))) {
+        if (total < capCols && cols[i] < Math.min(6, groupsShown[i].length)) { cols[i]++; total++; grew = true; }
+      }
+    }
+    const nRed = cols.reduce((a, c) => a + c, 0);
+    const redP = nRed > 1 ? Math.min(120, R / (nRed - 1)) : 0;
+    xById = new Map();
+    let x = FIRST_COL;
+    const place = (d: Dot | null, step: number, first: boolean) => { if (!first) x += step; if (d) xById.set(d.id, x); return x; };
+    let any = false;
+    webDots.forEach((d) => { place(d, webP, !any); any = true; });
+    groupsShown.forEach((g, gi) => {
+      // newest members of the pile get the columns; the gap's red dot and a selected dot are always among them
+      const keepIds = new Set(g.filter((d) => d.id === gap?.dotId || d.id === selectedId).map((d) => d.id));
+      for (let i = g.length - 1; i >= 0 && keepIds.size < cols[gi]; i--) keepIds.add(g[i].id);
+      const shownG = g.filter((d) => keepIds.has(d.id) && d.id !== gap?.dotId).concat(g.filter((d) => d.id === gap?.dotId));
+      shownG.forEach((d, j) => { place(d, gi === 0 && j === 0 ? 60 : redP, !any); any = true; });
+      youGroups.push(g.filter((d) => keepIds.has(d.id)).concat(g.filter((d) => !keepIds.has(d.id))));
+    });
+    const nFold = winDots.length - shownWins.length;
+    if (nFold) {
+      const folded = winDots.filter((d) => !shownWins.includes(d));
+      fold = { x: place(null, toWins, !any), priceCents: folded[folded.length - 1].priceCents, n: nFold };
+      any = true;
+    }
+    let prevP = nFold ? foldW(nFold) : toWins;
+    shownWins.forEach((d) => { place(d, prevP, !any); any = true; prevP = winPitchAfter(d); });
+    // last resort (a very narrow wall): squeeze every step evenly so nothing passes LAST_COL
+    if (x > LAST_COL && x > FIRST_COL) {
+      const k = (LAST_COL - FIRST_COL) / (x - FIRST_COL);
+      for (const [id, v] of xById) xById.set(id, FIRST_COL + (v - FIRST_COL) * k);
+      if (fold) fold.x = FIRST_COL + (fold.x - FIRST_COL) * k;
+      webP *= k;
+    }
+    webPitch = nWeb > 1 ? webP : Infinity;
+  }
   const xFor = (id: string) => xById.get(id) ?? null;
   // When neighbouring hostnames would touch, every other web label sits above its dot instead of below it.
-  const webPitch = Math.min(...pitches.filter((_, i) => i > 0 && kinds[i] === "web"), Infinity);
   const stagger = webPitch < webLabelW + 16;
   const webIndex = new Map(webDots.map((d, i) => [d.id, i] as const));
   const belowLines = Math.max(2, ...webDots.filter((d) => !(stagger && (webIndex.get(d.id) ?? 0) % 2 === 1)).map((d) => webLines(d).length), ...(ordered.some((d) => d.kind === "win" && !ownWin(d)) ? [2] : []));
@@ -120,15 +224,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
   const domain = ladderDomain(extra.length && dots.length ? [...dots, ...extra.map((c) => ({ ...dots[0], priceCents: c }))] : dots);
   const ticks = ladderTicks(domain);
   const yFor = (c: number) => yForCents(c, domain, TOP, BOTTOM);
-  const youDots = ordered.filter((d) => d.kind === "you");
-  const youCount = youDots.length;
-  const youGroups: Dot[][] = [];
-  for (const d of youDots) {
-    const last = youGroups[youGroups.length - 1];
-    if (last && last[0].priceCents === d.priceCents) last.push(d);
-    else youGroups.push([d]);
-  }
-  const shown = (d: Dot) => !hiddenDotIds?.has(d.id);
+  const shown = (d: Dot) => !hiddenDotIds?.has(d.id) && xById.has(d.id);
 
   // Every label's box, so the caption (and the name labels) can steer clear of all of them.
   const labelBoxes: Box[] = [];
@@ -151,16 +247,44 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
     labelBoxes.push({ x0: x + 46, x1: x + 46 + Math.max(textW(a, META), textW(b, META)), y0: y + 9 - META, y1: y + 9 + (b ? LH : 0) + 6 });
   }
   // Red dots at the same price share one name label above the group; a label that would sit on the previous one steps up.
-  const groupLabels: { key: string; x: number; y: number; text: string; boxed: Box }[] = [];
+  const groupLabels: { key: string; x: number; y: number; text: string; boxed: Box; clean: boolean }[] = [];
+  // Dots, the axis figures and the gap's own price are obstacles too: the label tries above, higher, then below.
+  const dotBoxes: Box[] = ordered.filter(shown).map((d) => { const x = xById.get(d.id)!, y = yFor(d.priceCents), r = d.kind === "win" ? 30 : 20; return { x0: x - r, x1: x + r, y0: y - r, y1: y + r }; });
+  if (fold) dotBoxes.push({ x0: fold.x - 30, x1: fold.x + 30, y0: yFor(fold.priceCents) - 30, y1: yFor(fold.priceCents) + 30 });
+  if (fold) { const fw = textW(`+${fold.n} more wins`, META) / 2; labelBoxes.push({ x0: fold.x - fw, x1: fold.x + fw, y0: yFor(fold.priceCents) + 54 - META, y1: yFor(fold.priceCents) + 60 }); }
+  const gapPriceDot = gap ? ordered.find((d) => d.id === gap.dotId && shown(d)) : undefined;
+  if (gapPriceDot) { const x = xById.get(gapPriceDot.id)!, y = yFor(gapPriceDot.priceCents); dotBoxes.push({ x0: x + 30, x1: x + 30 + textW(euros(gapPriceDot.priceCents), BODY, true), y0: y + 9 - BODY, y1: y + 13 }); }
+  if (gapPriceDot && gap) { const x = xById.get(gapPriceDot.id)!; dotBoxes.push({ x0: x - 4, x1: x + 4, y0: yFor(gapPriceDot.priceCents), y1: yFor(gap.fairPriceCents) }); }
   for (const g of youGroups) {
-    if (g.every((d) => !shown(d))) continue;
-    const gx = g.map((d) => xById.get(d.id)!);
-    const text = g.length <= 2 ? g.map((d) => d.label).join(", ") : `${g[0].label} + ${g.length - 1} more`;
-    const x = (Math.min(...gx) + Math.max(...gx)) / 2, w = textW(text, META) * 0.92;
-    let y = yFor(g[0].priceCents) - 34;
-    const box = (yy: number): Box => ({ x0: x - w / 2, x1: x + w / 2, y0: yy - META * 0.8, y1: yy + 2 });
-    for (let n = 0; n < 4 && groupLabels.some((o) => overlap(box(y), o.boxed)); n++) y -= LH;
-    groupLabels.push({ key: g[0].id, x, y, text, boxed: box(y) });
+    const on = g.filter((d) => xById.has(d.id));
+    if (on.every((d) => !shown(d))) continue;
+    const gx = on.map((d) => xById.get(d.id)!);
+    const newest = g.reduce((a, d) => (youDots.indexOf(d) > youDots.indexOf(a) ? d : a), g[0]);
+    const text = g.length <= 2 ? g.map((d) => d.label).join(", ") : `${newest.label} + ${g.length - 1} more`;
+    const w = textW(text, META) * 0.92;
+    const cx = Math.min(LADDER_W - 4 - w / 2, Math.max(AXIS_X + 6 + w / 2, (Math.min(...gx) + Math.max(...gx)) / 2));
+    const y0 = yFor(g[0].priceCents);
+    const box = (yy: number): Box => ({ x0: cx - w / 2, x1: cx + w / 2, y0: yy - META * 0.8, y1: yy + 2 });
+    const others = [...labelBoxes, ...dotBoxes, ...groupLabels.map((o) => o.boxed)];
+    const cost = (b: Box) => others.reduce((s, o) => s + (overlap(b, o) ? (Math.min(b.x1, o.x1) - Math.max(b.x0, o.x0)) * (Math.min(b.y1, o.y1) - Math.max(b.y0, o.y0)) : 0), 0) + (b.y0 < 0 || b.y1 > LADDER_H ? 1e6 : 0);
+    const ys = [y0 - 34, y0 - 34 - LH, y0 - 34 - 2 * LH, y0 + 34 + META * 0.8, y0 + 34 + META * 0.8 + LH, y0 - 34 - 3 * LH];
+    let y = ys[0], best = Infinity;
+    for (const yy of ys) { const c = cost(box(yy)); if (c < best) { best = c; y = yy; } if (c === 0) break; }
+    groupLabels.push({ key: g[0].id, x: cx, y, text, boxed: box(y), clean: best === 0 });
+  }
+  // Crowded: if any pile's label can't find a clean spot, one label names the whole red cluster instead.
+  if (!roomy && groupLabels.some((l) => !l.clean)) {
+    groupLabels.length = 0;
+    const on = youDots.filter((d) => xById.has(d.id) && shown(d));
+    if (on.length) {
+      const newest = youDots[youDots.length - 1];
+      const text = youCount <= 2 ? youDots.map((d) => d.label).join(", ") : `${newest.label} + ${youCount - 1} more`;
+      const w = textW(text, META) * 0.92;
+      const gx = on.map((d) => xById.get(d.id)!);
+      const cx = Math.min(LADDER_W - 4 - w / 2, Math.max(AXIS_X + 6 + w / 2, (Math.min(...gx) + Math.max(...gx)) / 2));
+      const y = Math.max(META + 2, Math.min(...on.map((d) => yFor(d.priceCents))) - 34);
+      groupLabels.push({ key: "cluster", x: cx, y, text, boxed: { x0: cx - w / 2, x1: cx + w / 2, y0: y - META * 0.8, y1: y + 2 }, clean: true });
+    }
   }
   groupLabels.forEach((l) => labelBoxes.push(l.boxed));
 
@@ -211,7 +335,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
 
       {/* dots */}
       {ordered.map((d) => {
-        if (hiddenDotIds?.has(d.id)) return null;
+        if (!shown(d)) return null;
         const x = xFor(d.id)!;
         const y = yFor(d.priceCents);
         const tappable = Boolean(onSelect && (d.sourceId || d.winId || d.participantId));
@@ -257,6 +381,15 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
           </g>
         );
       })}
+
+      {/* folded wins: one gold dot for every win that has no column of its own */}
+      {fold && (
+        <g aria-label={`${fold.n} more wins`}>
+          <circle cx={fold.x} cy={yFor(fold.priceCents)} r={28} fill="none" stroke="var(--win)" strokeWidth={3} />
+          <circle cx={fold.x} cy={yFor(fold.priceCents)} r={18} fill="var(--win)" />
+          <text x={fold.x} y={yFor(fold.priceCents) + 54} textAnchor="middle" fill="var(--win)" style={{ fontFamily: "var(--font-text)", fontSize: "var(--wall-meta)" }}>+{fold.n} more wins</text>
+        </g>
+      )}
 
       {/* red dots at the same price share one name label above the group */}
       {groupLabels.map((l) => (
