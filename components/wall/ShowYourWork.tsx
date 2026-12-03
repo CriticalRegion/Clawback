@@ -103,13 +103,15 @@ function WinPanel({ dot, state, win, payForward }: { dot: Dot; state: RoomState;
   const listCents = state.plan?.listPriceCents ?? null;
   const backCents = win?.savedCentsPerMonth ?? (listCents != null ? listCents - dot.priceCents : null);
   const ev = (t: string) => [...state.events].reverse().find((e) => e.type === t);
-  const paid = ev("pack.paid");
-  const checkout = ev("pack.checkout_created");
-  const minted = ev("payforward.minted");
-  const redeemed = ev("payforward.redeemed");
-  const discountId = payForward?.creemDiscountId ?? minted?.creem?.id ?? null;
-  // redeem_count only goes up: take the highest of CREEM's read-back and the room's events.
-  const counts = [payForward?.redeemCount, redeemed?.creem?.redeemCount, minted?.creem?.redeemCount].filter((n): n is number => typeof n === "number");
+  // Only this win's own trail: the winner's payment and this win's discount. No match shows nothing,
+  // never another person's checkout or "signature verified".
+  const winners = (t: string) => (dot.participantId ? [...state.events].reverse().find((e) => e.type === t && e.participantId === dot.participantId) : undefined);
+  const paid = winners("pack.paid");
+  const checkout = winners("pack.checkout_created");
+  const discountId = payForward?.creemDiscountId ?? null;
+  const redeemed = [...state.events].reverse().find((e) => e.type === "payforward.redeemed" && payForward && (e.creem?.id === payForward.creemDiscountId || e.creem?.id === payForward.code));
+  // redeem_count only goes up: take the highest of CREEM's read-back and this discount's redeem events.
+  const counts = [payForward?.redeemCount, redeemed?.creem?.redeemCount].filter((n): n is number => typeof n === "number");
   const redeemCount = counts.length ? Math.max(...counts) : null;
   const op = state.plan ? OPERATOR[state.plan.operatorId] ?? state.plan.operatorId : "the operator";
   const own = state.plan ? `${state.plan.operatorId}.fi` : null;
