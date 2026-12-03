@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { ApiError, JoinRequest, JoinResponse, PlansResponse } from "@/contracts/api";
-import type { PlanOption } from "@/contracts/types";
-import { OPERATOR_NAMES } from "@/components/phone/GapCard";
+import type { ApiError, EvidenceResponse, JoinRequest, JoinResponse, PlansResponse } from "@/contracts/api";
+import type { Participant, PlanOption, PriceSource } from "@/contracts/types";
+import { HonestyTag, OPERATOR_NAMES, planOperator } from "@/components/phone/GapCard";
 
 type PlansState = { status: "loading" } | { status: "error" } | { status: "ok"; plans: PlanOption[] };
 
@@ -19,6 +19,64 @@ function parseCents(input: string): number | null {
 /** 4099 → "40,99" (Finnish and German phones type a comma). */
 function centsToInput(cents: number): string {
   return (cents / 100).toFixed(2).replace(".", ",");
+}
+
+/** Hold the read-out on screen this long before opening the gap. */
+const READOUT_MS = 600;
+/** Never let the (cached, normally instant) evidence read hold up the redirect. */
+const EVIDENCE_WAIT_MS = 1500;
+
+type Mode = "check" | "FI" | "DE";
+
+/** The plan a join request is about: the picked plan, or the typical plan of that country. */
+function requestPlanKey(body: JoinRequest, plans: PlansState): string | null {
+  if (body.planKey) return body.planKey;
+  if (plans.status !== "ok") return null;
+  return plans.plans.find((p) => p.typical && p.country === body.country)?.planKey ?? null;
+}
+
+async function fetchEvidence(planKey: string): Promise<EvidenceResponse> {
+  const r = await fetch(`/api/evidence?planKey=${encodeURIComponent(planKey)}`, {
+    signal: AbortSignal.timeout(EVIDENCE_WAIT_MS),
+  });
+  if (!r.ok) throw new Error(String(r.status));
+  return (await r.json()) as EvidenceResponse;
+}
+
+/** The sources behind this participant's gap, operator's own first. Empty when they can't be read in time. */
+async function readSources(p: Participant): Promise<PriceSource[]> {
+  try {
+    const { sources } = await fetchEvidence(p.planKey);
+    return sources
+      .filter((s) => p.gap.sourceIds.includes(s.id))
+      .sort((a, b) => Number(b.isOperatorOwn) - Number(a.isOperatorOwn) || p.gap.sourceIds.indexOf(a.id) - p.gap.sourceIds.indexOf(b.id));
+  } catch {
+    return [];
+  }
+}
+
+/** The cyan bar and, once the join response is in, one line per source actually read. */
+function Progress({ found }: { found: PriceSource[] | null }) {
+  return (
+    <div role="status" aria-label="Checking prices">
+      <div className="mt-2 h-0.5 w-full bg-scan" />
+      {found && found.length > 0 && (
+        <>
+          {found.every((s) => s.mode === "REPLAY") && <p className="mt-3 text-meta text-text-3">Saved prices</p>}
+          <ul className="mt-3 space-y-2">
+            {found.map((s) => (
+              <li key={s.id} className="flex flex-wrap items-baseline gap-x-2 text-small text-text">
+                <span>
+                  {s.host}: {s.verbatim.campaignPriceCents ? `${s.verbatim.campaignPriceCents} found` : "price not stated"}
+                </span>
+                <HonestyTag source={s} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
 }
 
 const BUTTON =
@@ -86,8 +144,12 @@ export default function JoinForm({ roomId }: { roomId: string }) {
   const [planKey, setPlanKey] = useState<string | null>(null);
   const [price, setPrice] = useState("");
   const [touched, setTouched] = useState(false);
-  const [busy, setBusy] = useState<null | "check" | "FI" | "DE">(null);
+  const [busy, setBusy] = useState<null | Mode>(null);
   const [failed, setFailed] = useState(false);
+  const [found, setFound] = useState<PriceSource[] | null>(null);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [failedOperator, setFailedOperator] = useState("the operator");
+  const last = useRef<{ body: JoinRequest; mode: Mode } | null>(null);
 
   const loadPlans = useCallback(() => {
     setPlans({ status: "loading" });
@@ -105,9 +167,11 @@ export default function JoinForm({ roomId }: { roomId: string }) {
 
   useEffect(loadPlans, [loadPlans]);
 
-  async function join(body: JoinRequest, mode: "check" | "FI" | "DE") {
+  async function join(body: JoinRequest, mode: Mode) {
+    last.current = { body, mode };
     setBusy(mode);
     setFailed(false);
+    setFound(null);
     try {
       const r = await fetch(`/api/rooms/${encodeURIComponent(roomId)}/join`, {
         method: "POST",
@@ -119,11 +183,28 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         throw new Error(e?.error ?? String(r.status));
       }
       const { participant } = (await r.json()) as JoinResponse;
+      const read = await readSources(participant);
+      if (read.length > 0) {
+        setFound(read);
+        await new Promise((done) => setTimeout(done, READOUT_MS));
+      }
       router.push(`/p/${encodeURIComponent(participant.id)}`);
     } catch {
       setBusy(null);
       setFailed(true);
+      setSavedAt(null);
+      const key = requestPlanKey(body, plans);
+      setFailedOperator(OPERATOR_NAMES[key ? planOperator(key) : ""] ?? "the operator");
+      if (key) {
+        fetchEvidence(key)
+          .then((d) => setSavedAt(d.refreshedAt.match(/T(\d{2}:\d{2})/)?.[1] ?? null))
+          .catch(() => undefined);
+      }
     }
+  }
+
+  function again() {
+    if (last.current) void join(last.current.body, last.current.mode);
   }
 
   const cents = parseCents(price);
@@ -206,15 +287,28 @@ export default function JoinForm({ roomId }: { roomId: string }) {
             <button type="submit" disabled={disabled || !picked} className={`${BUTTON} mt-6`}>
               {busy === "check" ? `Checking ${OPERATOR_NAMES[picked?.operatorId ?? ""] ?? "the"} prices` : "Check my plan"}
             </button>
-            {busy === "check" && <div className="mt-2 h-0.5 w-full bg-scan" role="status" aria-label="Checking prices" />}
+            {busy === "check" && <Progress found={found} />}
           </>
         )}
       </form>
 
       {failed && (
-        <p className="mt-6 text-small text-text" role="alert">
-          We couldn&apos;t check that just now. Try again, or check as a typical DNA customer.
-        </p>
+        <div className="mt-6" role="alert">
+          <p className="text-small text-text">
+            We couldn&apos;t read {failedOperator}&apos;s prices just now. Try again, or use the saved prices
+            {savedAt ? ` from ${savedAt}` : ""}.
+          </p>
+          <button type="button" onClick={() => again()} className={`${BUTTON} mt-4`}>
+            Try again
+          </button>
+          <button
+            type="button"
+            onClick={() => again()}
+            className="mt-2 flex min-h-14 w-full items-center justify-center rounded-control border border-line px-4 text-body font-medium text-text"
+          >
+            Use saved prices
+          </button>
+        </div>
       )}
 
       <div className="mt-6 border-t border-line pt-2">
@@ -226,7 +320,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         >
           I&apos;m not on a Finnish plan: be a typical DNA customer
         </button>
-        {busy === "FI" && <div className="h-0.5 w-full bg-scan" role="status" aria-label="Checking prices" />}
+        {busy === "FI" && <Progress found={found} />}
         <button
           type="button"
           disabled={disabled}
@@ -235,7 +329,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         >
           I&apos;m on a German plan: be a typical Telekom customer
         </button>
-        {busy === "DE" && <div className="h-0.5 w-full bg-scan" role="status" aria-label="Checking prices" />}
+        {busy === "DE" && <Progress found={found} />}
       </div>
     </main>
   );
