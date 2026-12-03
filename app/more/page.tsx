@@ -47,7 +47,7 @@ const CARDS: Card[] = [
   },
   {
     href: "/more/energy",
-    kicker: "Sähkösopimus",
+    kicker: "Electricity contract",
     title: "Your electricity contract",
     line: `What ${[...new Set(energy.offers.map((o) => o.seller))].join(" and ")} sell new customers for, from their own price pages.`,
     figure: energyGap ? { value: `€${Math.round(energyGap.cents / 100)}`, unit: "a year at 5,000 kWh" } : undefined,

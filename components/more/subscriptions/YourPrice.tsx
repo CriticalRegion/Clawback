@@ -86,7 +86,8 @@ export function YourPrice({ sub }: { sub: RetentionSub }) {
 
       <div aria-live="polite">
         {g?.cheaper ? (
-          <>
+          // unedited list price: the card above already shows this exact figure and sum
+          cents === sub.youPay.cents ? null : <>
             <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
               <span className="font-figure text-figure font-medium text-win">
                 {money(g.perYearCents, cur)}
