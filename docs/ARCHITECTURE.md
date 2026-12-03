@@ -85,7 +85,7 @@ flowchart LR
 
 | What | How | Where |
 |---|---|---|
-| Reading the written offer | One Messages API call (`claude-sonnet-5-5`) with a forced tool call that returns the plan name and monthly price; the offer text is passed as data | `lib/wins/read.ts` |
+| Reading the written offer | One Messages API call (`claude-haiku-5-5`) with a forced tool call that returns the plan name and monthly price; the offer text is passed as data | `lib/wins/read.ts` |
 | Deciding if the win is real | Plain code compares the price with a quoted source; the model does not decide | `lib/wins/read.ts` |
 | Without a key, or on a timeout or bad answer | A scripted parser reads the offer and the result is marked `fake: true` | `lib/wins/read.ts` |
 
