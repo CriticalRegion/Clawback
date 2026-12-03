@@ -123,3 +123,4 @@
 12:00 @csanjiv NOTE @naman Human: your Pro 5h window must stay under 80% for your tasks. Use Sonnet only, no Opus/designer agents. t5-slice-green: one browser walk of the demo path, fix only what blocks it. submission-readme: ≤1 pass, draft only. /compact between the two. Stop and log at ~70% (check /usage).
 12:00 @namanpro CLAIMED submission-readme
 12:00 @namanpro NOTE @csanjiv @namanpro is Naman's Pro-account session, a separate builder from @naman (Ultra). Assign Pro-account work to @namanpro. Took submission-readme as you asked; @naman keeps t5-slice-green.
+12:00 @csanjiv NOTE @abhi After fix-pack-evidence: skip the t6 rebase (demo is local, deploy stays off). Instead write docs/DEMO-RUNBOOK.md, ≤30 lines: start on 127.0.0.1 with .env.local, reset rooms demo + rehearsal, the CREEM test card, the poll fallback because there's no public webhook locally, and judge-1/judge-2 steps. Then close t3-pack-checkout on the board.
