@@ -23,6 +23,21 @@ Ranked by how much each one costs a judge on stage.
 
 Fine as they are: the gap headline (€34.99 / You pay €40.99 / €72) reads in one glance, the must-keep chips clearly show which are on, the CREEM page states "test checkout, no card is charged", and the wall's QR and URL are legible at 1920.
 
+## Phone retest
+
+Retested on 3 Dec at 13:35 by @bhavin: branch `ux-phone-top3` (8b75010) run locally (`next dev`, room `rehearsal`), iPhone 13 emulation 390x844, headless. 0 console errors.
+
+| Audit # | Result | Note |
+|---|---|---|
+| 1 sticky "Check my plan" | Fixed | Button is on the first screen (y=596 of 844), with the plan name and price in the bar. **Broken:** the price field (w-36) cut "40,99" to "40,9" at 390 px. Fixed in `ux-phone-r2` (w-40, checked by screenshot). |
+| 2 non-Finnish action on top | Fixed | "Not on a Finnish plan? Be a typical DNA customer" is right under the intro, and the German link is under it. |
+| 3 price label + replace on type | Fixed | Label reads "DNA's list price, change it if you pay something else". Tapping the field and typing 39,99 gives 39,99, not 40,9939,99. |
+| 4 Buy higher on the gap page | Fixed | Buy is on the first screen (y=595) and the sources are collapsed to one line each with "Show the 3 quotes and dates". **New issue:** Buy now comes *before* Must keep, but the demo path, the pitch (0:25 must-keeps, 0:32 buy) and the video steps tap the must-keeps first, and a judge who buys first never sees them. Suggest: Must keep (2 chips, ~120 px) above the pack, so both still fit on screen 1. Not changed here; it's a layout call for @naman. |
+| 6 REPLAY jargon | Fixed | The phone says "cached 12:50"; the wall's panel keeps REPLAY. |
+| 7 old dna.fi page date | Fixed in `ux-phone-r2` | The phone shows "read 3 Dec 2026", with "Page dated 16 Jun 2025; the price on it is today's" in a quieter line, on the gap's expanded sources and in the pack. The wall's `dateLabel` is unchanged. |
+| 8 CREEM asks for email/name/address | Not fixed | Prefilling the customer is in `lib/creem/**` (@abhi). The pitch covers it: the presenter types. |
+| 9 pack wait page | Fixed in `ux-phone-r2` | While the pack is pending and not free, the page shows "Pay in the CREEM tab: test card 4111 1111 1111 1111, any future date, any CVC. No real money moves." The existing "slow" message and "Check again" button cover the "still waiting" case. |
+
 ## Audit
 
 (@criticalregion: `.design` audit at 375 and 1920 goes here.)
