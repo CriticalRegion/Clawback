@@ -1,0 +1,113 @@
+{
+  "roomId": "demo",
+  "focusPlanKey": "FI:dna:huoleton-plus-5g-400m",
+  "plan": {
+    "planKey": "FI:dna:huoleton-plus-5g-400m",
+    "operatorId": "dna",
+    "planName": "Huoleton Plus 5G 400M",
+    "country": "FI",
+    "listPriceCents": 4099,
+    "typical": true
+  },
+  "dots": [
+    {
+      "id": "d_s1",
+      "kind": "web",
+      "priceCents": 3499,
+      "label": "dna.fi · 3 Dec",
+      "sourceId": "src_dna_own",
+      "participantId": null,
+      "winId": null
+    },
+    {
+      "id": "d_s2",
+      "kind": "web",
+      "priceCents": 3499,
+      "label": "teleoperaattori.fi · 28 Nov",
+      "sourceId": "src_teleop",
+      "participantId": null,
+      "winId": null
+    },
+    {
+      "id": "d_s3",
+      "kind": "web",
+      "priceCents": 3499,
+      "label": "puhelinliittymat.fi · 20 Nov",
+      "sourceId": "src_puhelin",
+      "participantId": null,
+      "winId": null
+    },
+    {
+      "id": "d_p1",
+      "kind": "you",
+      "priceCents": 4099,
+      "label": "Judge 1",
+      "sourceId": null,
+      "participantId": "p_judge1",
+      "winId": null
+    }
+  ],
+  "participants": [
+    {
+      "id": "p_judge1",
+      "roomId": "demo",
+      "label": "Judge 1",
+      "planKey": "FI:dna:huoleton-plus-5g-400m",
+      "youPayCents": 4099,
+      "typical": false,
+      "joinedAt": "2026-12-03T18:20:00+02:00",
+      "gap": {
+        "planKey": "FI:dna:huoleton-plus-5g-400m",
+        "youPayCents": 4099,
+        "newCustomerPriceCents": 3499,
+        "monthlyGapCents": 600,
+        "months": 12,
+        "totalGapCents": 7200,
+        "packPriceCents": 1440,
+        "sourceIds": [
+          "src_dna_own",
+          "src_teleop",
+          "src_puhelin"
+        ],
+        "proven": true,
+        "headline": "DNA sells your exact plan to new customers for €6.00 less a month today. €72 over the campaign."
+      },
+      "mustKeeps": [],
+      "packId": null,
+      "state": "joined"
+    }
+  ],
+  "counters": {
+    "loyaltyTaxYearCents": 7200,
+    "clawedBackCents": 0,
+    "paidForwardCount": 0
+  },
+  "events": [
+    {
+      "id": "ev_0001",
+      "at": "2026-12-03T18:20:00+02:00",
+      "roomId": "demo",
+      "type": "participant.joined",
+      "participantId": "p_judge1",
+      "text": "Judge 1 joined: DNA Huoleton Plus 5G 400M at €40.99"
+    },
+    {
+      "id": "ev_0002",
+      "at": "2026-12-03T18:20:01+02:00",
+      "roomId": "demo",
+      "type": "gap.proved",
+      "participantId": "p_judge1",
+      "text": "DNA sells it to new customers for €34.99: €72 over the campaign",
+      "amountCents": 7200,
+      "keenable": {
+        "call": "fetch",
+        "host": "dna.fi",
+        "latencyMs": 2100,
+        "mode": "REPLAY",
+        "url": "https://www.dna.fi/"
+      }
+    }
+  ],
+  "lastEventId": "ev_0002",
+  "serverTime": "2026-12-03T18:21:30+02:00"
+}

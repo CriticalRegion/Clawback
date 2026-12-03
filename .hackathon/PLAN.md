@@ -10,23 +10,24 @@
 - Team (handle: skills, usage-window start): @abhi (Abhiram); Bhavin; others unknown; usage windows unknown
 - Links (Devpost, Discord, docs): iterate.inc/arctic-express-hackathon, luma.com/ppxp9k0p, docs.creem.io, docs.keenable.ai; repo docs/CONTEXT.md, BUILD.md, FINAL-MASTER.md, WOW-PLAN.md
 ## Plan
-- One-line pitch (one sentence, at most 30 words; For <user> who <pain>, <product> lets them <action>): For mobile customers paying more than new customers for the same plan, Clawback proves the gap with dated sources and turns each win into the next person's proof.
-- User (exactly one):
-- Pain (exactly one):
-- Action (the one thing they do in the demo):
-- Demo path (3-5 steps a judge will see):
-- Stack:
-- Model API (provider, model id, whose key; `hk preflight model` OK at):
-- Scaffold command (official starter/generator):
-- Mocked, not integrated (FAKE:):
-- Owners (directory -> @name):
-- UI owner (only they change the theme; runs /hackathon:design):
-- Contracts (shared ids, schemas, API shapes -> contracts/):
+- One-line pitch (one sentence, at most 30 words; For <user> who <pain>, <product> lets them <action>): For long-time mobile customers who pay more than new customers for the same plan, Clawback lets them buy dated proof of the gap.
+- User (exactly one): long-time mobile customers
+- Pain (exactly one): their own operator sells the same plan to new customers for less
+- Action (the one thing they do in the demo): buy dated proof of the gap (then send it to their operator)
+- Demo path (3-5 steps a judge will see): 1 Judge 1 scans, picks DNA Huoleton Plus 5G 400M at €40.99 → "€72 over the campaign", red dot on the wall · 2 taps must-keeps, two cheaper offers drop with the clause quoted · 3 buys the proof pack €14.40 (CREEM test card), signed webhook opens the pack · 4 teammate's written offer is verified → THE CLAW drops the red dot into gold, pay-forward minted · 5 Judge 2's phone: gift → Redeem €0 → "Send it to DNA now"; wall: "Proof paid forward 0 → 1" (contracts/README.md table)
+- Stack: one Next.js app (App Router, TypeScript, Tailwind), polling not websockets, in-memory store (Upstash Redis on Vercel); Keenable search+fetch; CREEM test API; Claude reads the written offer
+- Model API (provider, model id, whose key; `hk preflight model` OK at): Anthropic, claude-sonnet-5-5, event credits (ANTHROPIC_API_KEY), only for reading the written offer; not OK yet (no key in .env.local) → scripted parse marked FAKE until then
+- Scaffold command (official starter/generator): npx create-next-app@latest . --ts --tailwind --app --eslint --no-src-dir --import-alias "@/*" --use-npm
+- Mocked, not integrated (FAKE:): every route starts on contracts/fixtures; the written-offer read without a key; redeem_count from our webhook log if CREEM lacks it; €1 pay-forward if CREEM refuses €0
+- Owners (directory -> @name): @abhi: skeleton, app/api (rooms, participants, packs, creem, wins, payforward, events), lib/store, lib/creem · @bhavin: lib/evidence, lib/wins, app/api (plans, evidence, mustkeep), data/cache · @naman: app/wall, app/join, app/p, components, theme · @csanjiv: orchestrator, contracts/, PLAN.md (contracts/README.md)
+- UI owner (only they change the theme; runs /hackathon:design): @naman
+- Contracts (shared ids, schemas, API shapes -> contracts/): contracts/types.ts, contracts/api.ts, contracts/fixtures/*.json (one per demo step)
 - Design: .hackathon/DESIGN.md (locked before any screen is built)
-- Dev command / local URL:
-- Live URL:
-- Test DB (rehearsals and tests never touch the demo DB):
-- Commercial line (who pays, what it saves them):
-- Deploys (who, host; `hk preflight deploy` OK on their machine at):
-- Milestones (clock time): [ ] M1 deployed skeleton  [ ] M2 vertical slice  [ ] M3 polish  [ ] M4 demo recorded
+- Dev command / local URL: npm run dev -- -H 127.0.0.1 -p 3000 → http://127.0.0.1:3000/wall/demo and /join?room=demo
+- Live URL: (Vercel, set up later)
+- Test DB (rehearsals and tests never touch the demo DB): room "rehearsal"; POST /api/rooms/:id/reset before the demo
+- Commercial line (who pays, what it saves them): the customer pays 20% of the proven gap (€14.40 to get €72 back on DNA 400M), money-back if no lower offer in 30 days; CREEM is merchant of record
+- Deploys (who, host; `hk preflight deploy` OK on their machine at): @abhi, Vercel (later; CREEM webhook needs the public URL, polling fallback until then)
+- Milestones (clock time, EET): [ ] M1 skeleton on main with fixtures 13:30  [ ] M2 vertical slice green 14:30  [ ] M3 feature stop + polish 15:30  [ ] M4 demo video recorded 17:30
 ## Cut list (not building)
+- Other categories, perks, bank links, spending charts, a subscription, the refund flow on stage (Q&A only), SELECT, beam/shatter animations, a third screen, websockets

@@ -1,0 +1,90 @@
+{
+  "planKey": "FI:dna:huoleton-plus-5g-400m",
+  "sources": [
+    {
+      "id": "src_dna_own",
+      "planKey": "FI:dna:huoleton-plus-5g-400m",
+      "operatorId": "dna",
+      "host": "dna.fi",
+      "url": "https://www.dna.fi/",
+      "title": null,
+      "publishedAt": "2026-12-03T10:00:00+02:00",
+      "fetchedAt": "2026-12-03T12:05:00+02:00",
+      "isOperatorOwn": true,
+      "terms": {
+        "planName": "Huoleton Plus 5G 400M",
+        "campaignPriceCents": 3499,
+        "campaignMonths": 12,
+        "priceAfterCents": 4099,
+        "bindingMonths": 0,
+        "euDataGb": 60,
+        "speedMbps": 400
+      },
+      "verbatim": {
+        "campaignPriceCents": "34,99 €/kk 12 kk",
+        "priceAfterCents": "jonka jälkeen 40,99 €/kk",
+        "euDataGb": "60 Gt EU/ETA"
+      },
+      "mode": "REPLAY",
+      "latencyMs": 2100,
+      "keenableCall": "fetch"
+    },
+    {
+      "id": "src_teleop",
+      "planKey": "FI:dna:huoleton-plus-5g-400m",
+      "operatorId": "dna",
+      "host": "teleoperaattori.fi",
+      "url": "https://www.teleoperaattori.fi/",
+      "title": null,
+      "publishedAt": "2026-11-28T00:00:00+02:00",
+      "fetchedAt": "2026-12-03T12:05:00+02:00",
+      "isOperatorOwn": false,
+      "terms": {
+        "planName": "Huoleton Plus 5G 400M",
+        "campaignPriceCents": 3499,
+        "campaignMonths": 12,
+        "priceAfterCents": 4099,
+        "bindingMonths": 0,
+        "euDataGb": 60,
+        "speedMbps": 400
+      },
+      "verbatim": {
+        "campaignPriceCents": "34,99 €/kk",
+        "campaignMonths": "12 kk",
+        "priceAfterCents": "40,99 €/kk",
+        "bindingMonths": "ei määräaikaa",
+        "euDataGb": "60 Gt"
+      },
+      "mode": "REPLAY",
+      "latencyMs": 5200,
+      "keenableCall": "fetch"
+    },
+    {
+      "id": "src_puhelin",
+      "planKey": "FI:dna:huoleton-plus-5g-400m",
+      "operatorId": "dna",
+      "host": "puhelinliittymat.fi",
+      "url": "https://www.puhelinliittymat.fi/",
+      "title": null,
+      "publishedAt": "2026-11-20T00:00:00+02:00",
+      "fetchedAt": "2026-12-03T12:05:00+02:00",
+      "isOperatorOwn": false,
+      "terms": {
+        "planName": "Huoleton Plus 5G 400M",
+        "campaignPriceCents": 3499,
+        "campaignMonths": 12,
+        "priceAfterCents": 4099,
+        "bindingMonths": null,
+        "euDataGb": null,
+        "speedMbps": 400
+      },
+      "verbatim": {
+        "campaignPriceCents": "34,99 €/kk"
+      },
+      "mode": "REPLAY",
+      "latencyMs": 1800,
+      "keenableCall": "fetch"
+    }
+  ],
+  "refreshedAt": "2026-12-03T12:05:00+02:00"
+}

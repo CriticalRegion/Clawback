@@ -1,0 +1,36 @@
+{
+  "kept": [
+    {
+      "sourceId": "src_dna_own",
+      "planName": "Huoleton Plus 5G 400M",
+      "operatorId": "dna",
+      "priceCents": 3499,
+      "kept": true,
+      "failed": null
+    }
+  ],
+  "dropped": [
+    {
+      "sourceId": "src_dna_20m",
+      "planName": "Huoleton Plus 20M",
+      "operatorId": "dna",
+      "priceCents": 2699,
+      "kept": false,
+      "failed": {
+        "mustKeep": "eu_data_60gb",
+        "clause": "EU data 45 GB"
+      }
+    },
+    {
+      "sourceId": "src_telia_rehti",
+      "planName": "Rehti 5G 400M",
+      "operatorId": "telia",
+      "priceCents": 3499,
+      "kept": false,
+      "failed": {
+        "mustKeep": "no_contract",
+        "clause": "Määräaika 12 kk"
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "plans": [
+    {
+      "planKey": "FI:dna:huoleton-plus-5g-400m",
+      "operatorId": "dna",
+      "planName": "Huoleton Plus 5G 400M",
+      "country": "FI",
+      "listPriceCents": 4099,
+      "typical": true
+    },
+    {
+      "planKey": "FI:dna:huoleton-plus-20m",
+      "operatorId": "dna",
+      "planName": "Huoleton Plus 20M",
+      "country": "FI",
+      "listPriceCents": null,
+      "typical": false
+    },
+    {
+      "planKey": "FI:elisa:5g-plus-400m",
+      "operatorId": "elisa",
+      "planName": "5G+ 400M",
+      "country": "FI",
+      "listPriceCents": 4299,
+      "typical": false
+    },
+    {
+      "planKey": "FI:telia:rehti-5g-400m",
+      "operatorId": "telia",
+      "planName": "Rehti 5G 400M",
+      "country": "FI",
+      "listPriceCents": null,
+      "typical": false
+    },
+    {
+      "planKey": "DE:telekom:magentamobil-m",
+      "operatorId": "telekom",
+      "planName": "MagentaMobil M",
+      "country": "DE",
+      "listPriceCents": 4995,
+      "typical": true
+    },
+    {
+      "planKey": "DE:vodafone:gigamobil-m",
+      "operatorId": "vodafone",
+      "planName": "GigaMobil M",
+      "country": "DE",
+      "listPriceCents": null,
+      "typical": false
+    },
+    {
+      "planKey": "DE:o2:mobile-m",
+      "operatorId": "o2",
+      "planName": "O2 Mobile M",
+      "country": "DE",
+      "listPriceCents": null,
+      "typical": false
+    }
+  ],
+  "refreshedAt": "2026-12-03T12:05:00+02:00",
+  "mode": "REPLAY"
+}

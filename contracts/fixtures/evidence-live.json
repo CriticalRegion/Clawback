@@ -1,0 +1,47 @@
+{
+  "source": {
+    "id": "src_teleop",
+    "planKey": "FI:dna:huoleton-plus-5g-400m",
+    "operatorId": "dna",
+    "host": "teleoperaattori.fi",
+    "url": "https://www.teleoperaattori.fi/",
+    "title": null,
+    "publishedAt": "2026-11-28T00:00:00+02:00",
+    "fetchedAt": "2026-12-03T18:20:05+02:00",
+    "isOperatorOwn": false,
+    "terms": {
+      "planName": "Huoleton Plus 5G 400M",
+      "campaignPriceCents": 3499,
+      "campaignMonths": 12,
+      "priceAfterCents": 4099,
+      "bindingMonths": 0,
+      "euDataGb": 60,
+      "speedMbps": 400
+    },
+    "verbatim": {
+      "campaignPriceCents": "34,99 €/kk",
+      "campaignMonths": "12 kk",
+      "priceAfterCents": "40,99 €/kk",
+      "bindingMonths": "ei määräaikaa",
+      "euDataGb": "60 Gt"
+    },
+    "mode": "LIVE",
+    "latencyMs": 1800,
+    "keenableCall": "fetch"
+  },
+  "event": {
+    "id": "ev_0009",
+    "at": "2026-12-03T18:20:05+02:00",
+    "roomId": "demo",
+    "type": "evidence.live",
+    "participantId": null,
+    "text": "Keenable fetch teleoperaattori.fi: live 1.8 s",
+    "keenable": {
+      "call": "fetch",
+      "host": "teleoperaattori.fi",
+      "latencyMs": 1800,
+      "mode": "LIVE",
+      "url": "https://www.teleoperaattori.fi/"
+    }
+  }
+}

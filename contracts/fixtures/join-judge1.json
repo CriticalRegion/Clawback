@@ -1,0 +1,31 @@
+{
+  "participant": {
+    "id": "p_judge1",
+    "roomId": "demo",
+    "label": "Judge 1",
+    "planKey": "FI:dna:huoleton-plus-5g-400m",
+    "youPayCents": 4099,
+    "typical": false,
+    "joinedAt": "2026-12-03T18:20:00+02:00",
+    "gap": {
+      "planKey": "FI:dna:huoleton-plus-5g-400m",
+      "youPayCents": 4099,
+      "newCustomerPriceCents": 3499,
+      "monthlyGapCents": 600,
+      "months": 12,
+      "totalGapCents": 7200,
+      "packPriceCents": 1440,
+      "sourceIds": [
+        "src_dna_own",
+        "src_teleop",
+        "src_puhelin"
+      ],
+      "proven": true,
+      "headline": "DNA sells your exact plan to new customers for €6.00 less a month today. €72 over the campaign."
+    },
+    "mustKeeps": [],
+    "packId": null,
+    "state": "joined"
+  },
+  "gift": null
+}

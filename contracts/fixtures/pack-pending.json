@@ -1,0 +1,20 @@
+{
+  "pack": {
+    "id": "pack_judge1",
+    "participantId": "p_judge1",
+    "planKey": "FI:dna:huoleton-plus-5g-400m",
+    "priceCents": 1440,
+    "status": "pending",
+    "creem": {
+      "checkoutId": "ch_test_1",
+      "checkoutUrl": "https://creem.io/test/checkout/prod_pack/ch_test_1",
+      "orderId": null,
+      "discountCode": null,
+      "signatureVerified": false,
+      "via": null
+    },
+    "contents": null,
+    "paidAt": null
+  },
+  "checkoutUrl": "https://creem.io/test/checkout/prod_pack/ch_test_1"
+}

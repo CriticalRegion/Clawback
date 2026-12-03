@@ -1,0 +1,37 @@
+{
+  "participant": {
+    "id": "p_judge2",
+    "roomId": "demo",
+    "label": "Judge 2",
+    "planKey": "FI:dna:huoleton-plus-5g-400m",
+    "youPayCents": 4099,
+    "typical": true,
+    "joinedAt": "2026-12-03T18:20:30+02:00",
+    "gap": {
+      "planKey": "FI:dna:huoleton-plus-5g-400m",
+      "youPayCents": 4099,
+      "newCustomerPriceCents": 3499,
+      "monthlyGapCents": 600,
+      "months": 12,
+      "totalGapCents": 7200,
+      "packPriceCents": 1440,
+      "sourceIds": [
+        "src_dna_own",
+        "src_teleop",
+        "src_puhelin"
+      ],
+      "proven": true,
+      "headline": "DNA sells your exact plan to new customers for €6.00 less a month today. €72 over the campaign."
+    },
+    "mustKeeps": [],
+    "packId": null,
+    "state": "joined"
+  },
+  "gift": {
+    "available": true,
+    "planKey": "FI:dna:huoleton-plus-5g-400m",
+    "headline": "Someone on your plan just won €6/month. Their win paid for your proof.",
+    "winSummary": "They sent DNA the proof. DNA replied: \"We can offer your Huoleton Plus 5G 400M at €34.99/month for 12 months.\"",
+    "code": "FORWARD-7K2Q"
+  }
+}

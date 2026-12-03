@@ -1,0 +1,50 @@
+{
+  "roomId": "demo",
+  "focusPlanKey": "FI:dna:huoleton-plus-5g-400m",
+  "plan": {
+    "planKey": "FI:dna:huoleton-plus-5g-400m",
+    "operatorId": "dna",
+    "planName": "Huoleton Plus 5G 400M",
+    "country": "FI",
+    "listPriceCents": 4099,
+    "typical": true
+  },
+  "dots": [
+    {
+      "id": "d_s1",
+      "kind": "web",
+      "priceCents": 3499,
+      "label": "dna.fi · 3 Dec",
+      "sourceId": "src_dna_own",
+      "participantId": null,
+      "winId": null
+    },
+    {
+      "id": "d_s2",
+      "kind": "web",
+      "priceCents": 3499,
+      "label": "teleoperaattori.fi · 28 Nov",
+      "sourceId": "src_teleop",
+      "participantId": null,
+      "winId": null
+    },
+    {
+      "id": "d_s3",
+      "kind": "web",
+      "priceCents": 3499,
+      "label": "puhelinliittymat.fi · 20 Nov",
+      "sourceId": "src_puhelin",
+      "participantId": null,
+      "winId": null
+    }
+  ],
+  "participants": [],
+  "counters": {
+    "loyaltyTaxYearCents": 0,
+    "clawedBackCents": 0,
+    "paidForwardCount": 0
+  },
+  "events": [],
+  "lastEventId": null,
+  "serverTime": "2026-12-03T18:21:30+02:00"
+}

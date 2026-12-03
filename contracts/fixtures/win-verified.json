@@ -1,0 +1,27 @@
+{
+  "win": {
+    "id": "win_teammate",
+    "roomId": "demo",
+    "planKey": "FI:dna:huoleton-plus-5g-400m",
+    "label": "Teammate (written offer received 09:41)",
+    "evidence": {
+      "kind": "written_offer",
+      "text": "DNA: Voimme tarjota liittymäsi Huoleton Plus 5G 400M hintaan 34,99 €/kk 12 kk ajan. [name blurred]",
+      "receivedAt": "2026-12-03T09:41:00+02:00"
+    },
+    "newPriceCents": 3499,
+    "matchedSourceId": "src_dna_own",
+    "verified": true,
+    "fake": false,
+    "payForward": {
+      "winId": "win_teammate",
+      "planKey": "FI:dna:huoleton-plus-5g-400m",
+      "creemDiscountId": "dis_test_1",
+      "code": "FORWARD-7K2Q",
+      "redeemCount": 0,
+      "redeemCountSource": "creem",
+      "expiresAt": "2027-01-02T18:21:00+02:00"
+    },
+    "savedCentsPerMonth": 600
+  }
+}
