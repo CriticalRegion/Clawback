@@ -358,11 +358,11 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                   </label>
                   <div className="mt-2 flex gap-2">
                     <div
-                      className={`flex h-14 w-[10.25rem] shrink-0 items-center rounded-control border bg-surface px-3 focus-within:border-scan focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-scan ${
+                      className={`flex h-14 w-[10.25rem] shrink-0 items-center rounded-control border bg-surface px-3 max-[379px]:w-[8.25rem] focus-within:border-scan focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-scan ${
                         priceInvalid ? "border-text" : "border-text-3"
                       }`}
                     >
-                      <span aria-hidden className="font-figure text-[26px] font-medium text-text-2">
+                      <span aria-hidden className="font-figure text-[26px] max-[379px]:text-[20px] font-medium text-text-2">
                         €
                       </span>
                       <input
@@ -381,7 +381,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                         aria-describedby={priceInvalid ? `${priceId}-err` : undefined}
                         aria-invalid={priceInvalid}
                         placeholder="40,99"
-                        className="ml-2 h-full min-w-0 flex-1 bg-transparent font-figure text-[26px] font-medium text-you outline-none placeholder:text-text-3 disabled:opacity-60"
+                        className="ml-2 h-full min-w-0 flex-1 bg-transparent font-figure text-[26px] max-[379px]:text-[20px] font-medium text-you outline-none placeholder:text-text-3 disabled:opacity-60"
                       />
                     </div>
                     <button type="submit" disabled={disabled || !picked} className={`${BUTTON} flex-1`}>

@@ -18,6 +18,8 @@ Example from the demo: DNA Huoleton Plus 5G 400M costs a long-time customer €4
 | 4 | The judge pastes the operator's written offer into the pack screen's offer box (or taps "Use the demo offer") | **The claw**: red dot → gold at €34.99; "Clawed back €72"; a pay-forward is minted | `POST /api/participants/:id/offer` (own plan, paid pack, one win per person): Claude reads, code verifies; CREEM discount |
 | 5 | Judge 2 joins the same plan: "Someone on your plan just won. They paid for your proof." Redeem €0 | "Proof paid forward 0 → 1" | CREEM 100%-off single-use discount, `redeem_count` |
 
+**Demo videos:** [`Demo/clawback-demo-1080p.mp4`](Demo/clawback-demo-1080p.mp4) (113 s, the live app end to end) and [`Demo/clawback-lovable-1530.mp4`](Demo/clawback-lovable-1530.mp4) (the Lovable UI). **Lovable UI:** https://price-proof-pay-forward.lovable.app (frontend only, calls the same live API).
+
 The pitch script, Q&A and backup-video shots are in [`.hackathon/PITCH.md`](.hackathon/PITCH.md). The stage checklist and fallbacks are in [`docs/DEMO-RUNBOOK.md`](docs/DEMO-RUNBOOK.md).
 
 Phone plans come first. [`/more/subscriptions`](app/more/subscriptions/page.tsx), [`/more/perks`](app/more/perks/page.tsx) and [`/more/big-buys`](app/more/big-buys/page.tsx) (Sony WH-1000XM5: €420 at sony.fi, €239 at power.fi and gigantti.fi, €181 less, plus a "search any product" box on `POST /api/deals`) are previews of the same idea, read with Keenable, with packs not on sale yet. Details in [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
