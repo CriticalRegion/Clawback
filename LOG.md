@@ -498,3 +498,4 @@
 13:52 @naman AGENT errors PUSHED 64218cb: app/not-found.tsx, app/error.tsx, app/global-error.tsx, app/wall/[roomId]/error.tsx (auto-retry 3 s)
 13:52 @naman AGENT errors FOUND app/wall/[roomId]/page.tsx:12: /wall/<unknown room> renders an empty wall + 'Can't reach room x' forever (API 404 code not_found) → in components/wall/Wall.tsx when the state poll returns 404, show 'This room doesn't exist. Scan the QR on the wall again.' instead of retrying
 13:52 @naman AGENT errors FOUND components/phone/JoinForm.tsx:203-213: /join?room=<unknown> submit gets 404 not_found but shows 'We couldn't read DNA's prices just now' → when r.status===404 show 'This room doesn't exist. Scan the QR on the wall again.' (no Use saved prices; /api/join fallback would join no room)
+13:52 @naman AGENT wall-layout PUSHED 71a2c26: ladder reserves room for the winner label (no touch of rail at 1920)
