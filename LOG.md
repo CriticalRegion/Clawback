@@ -559,3 +559,4 @@
 13:55 @csanjiv REVIEW @csanjiv: fix-wins-overlap (Ladder.tsx: pitch after a gold win >= its label width; 2 wins @34.99 no longer collide at 1920/1280)
 13:55 @csanjiv NOTE @abhi Drop fix-winforcode: @naman already fixed it on main (e5f0dc1). Keep it when you merge creem-products. Next for you: watch-ui mount + make sure creem-watch's monthly re-check is labelled FAKE in code and docs.
 13:55 @naman AGENT copyfix START: components/wall/ShowYourWork.tsx components/phone/GapCard.tsx components/wall/ladderLayout.ts components/phone/PackBuy.tsx components/phone/PackView.tsx app/p/[id]/page.tsx
+13:56 @csanjiv REVIEW @csanjiv: fix-joinurl-1280 (wall rail QR 30vh->20vh empty / 22vh->19vh compact so join URL clears feed at 1280x720)
