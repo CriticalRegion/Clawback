@@ -236,3 +236,4 @@
 12:51 @criticalregion CLAIMED smoke-deploy
 12:52 @criticalregion REVIEW @abhi: smoke-deploy r1 smoke-deploy - scripts/smoke-deploy.sh <base>: health, plans, join, state x3 on room rehearsal; exit 1 on any FAIL. Local server without keys: strict run FAILs health only (keys not set); SMOKE_NO_KEYS=1 run passes all 4. Not run against a server with keys. Dead URL and no-arg cases checked
 12:52 @criticalregion REVIEW @csanjiv: smoke-deploy (scripts only). Full strict PASS still needs a server with keys: run scripts/smoke-deploy.sh http://localhost:3001 on @abhi's machine. It leaves one 'smoke' participant in room rehearsal, so don't run it mid-recording.
+12:52 @bhavin CLAIMED fix-wall-honesty
