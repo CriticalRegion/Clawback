@@ -1,0 +1,131 @@
+{
+  "note": "REPLAY seed: offers read by lib/deals/build-seed.ts; always served as REPLAY with their readAt.",
+  "builtAt": "2026-12-03T14:17:05.831Z",
+  "queries": {
+    "iphone 15 128gb": [
+      {
+        "shop": "idealo.de",
+        "title": "Apple iPhone 15 128 GB",
+        "url": "https://idealo.de/preisvergleich/Liste/120841471/apple-iphone-15-128-gb.html",
+        "readAt": "2026-12-03T14:16:42.798Z",
+        "mode": "REPLAY",
+        "priceCents": 54490,
+        "quote": "ab544,90 €"
+      },
+      {
+        "shop": "prisma.fi",
+        "title": "Apple iPhone 15 128GB musta MTP03QN/A | Prisma.fi-verkkokauppa",
+        "url": "https://prisma.fi/tuotteet/110801912/apple-iphone-15-128gb-musta-mtp03qna-110801912",
+        "readAt": "2026-12-03T14:16:39.732Z",
+        "mode": "REPLAY",
+        "priceCents": 59900,
+        "quote": "599,00 €"
+      },
+      {
+        "shop": "verkkokauppa.com",
+        "title": "Begagnad Apple iPhone 15 128 GB telefon, svart MTP03 699,00",
+        "url": "https://verkkokauppa.com/sv/product/1014557/Begagnad-Apple-iPhone-15-128-GB-telefon-svart-MTP03",
+        "readAt": "2026-12-03T14:16:38.897Z",
+        "mode": "REPLAY",
+        "priceCents": 69900,
+        "quote": "Price: 699.00 EUR"
+      },
+      {
+        "shop": "hinta.fi",
+        "title": "Apple iPhone 15 128GB Sininen",
+        "url": "https://hinta.fi/4406048/apple-iphone-15/tiedot",
+        "readAt": "2026-12-03T14:16:38.505Z",
+        "mode": "REPLAY",
+        "priceCents": 69900,
+        "quote": "699,00 €"
+      }
+    ],
+    "dyson v15": [
+      {
+        "shop": "power.fi",
+        "title": "Dyson V15 Detect Absolute -varsi-imuri",
+        "url": "https://power.fi/koti-ja-piha/imurointi-ja-siivous/varsi-imurit/dyson-v15-detect-absolute-varsi-imuri/p-4299085",
+        "readAt": "2026-12-03T14:16:58.732Z",
+        "mode": "REPLAY",
+        "priceCents": 54900,
+        "quote": "Price: 549 EUR"
+      },
+      {
+        "shop": "verkkokauppa.com",
+        "title": "Dyson V15 Detect Absolute cordless vacuum cleaner 549,00",
+        "url": "https://verkkokauppa.com/en/product/1058878/Dyson-V15-Detect-Absolute-cordless-vacuum-cleaner",
+        "readAt": "2026-12-03T14:16:52.626Z",
+        "mode": "REPLAY",
+        "priceCents": 54900,
+        "quote": "Price now 549,00 €, regular price 799,00 €.549,00~~799,00~~",
+        "wasCents": 79900,
+        "discountPct": 31
+      },
+      {
+        "shop": "gigantti.fi",
+        "title": "Dyson V15 Detect Absolute -varsi-imuri 494719-01 (hopea)",
+        "url": "https://gigantti.fi/product/kodin-pienkoneet/siivous-ja-vaatehuolto/varsi-imurit/dyson-v15-detect-absolute-sauvapolynimuri-494719-01-hopea/1116492",
+        "readAt": "2026-12-03T14:16:52.728Z",
+        "mode": "REPLAY",
+        "priceCents": 63665,
+        "quote": "- Price: €636.65–799.00"
+      },
+      {
+        "shop": "hinta.fi",
+        "title": "Dyson V15 Detect Absolute",
+        "url": "https://hinta.fi/4345832/dyson-v15-detect-absolute/tiedot",
+        "readAt": "2026-12-03T14:16:47.912Z",
+        "mode": "REPLAY",
+        "priceCents": 70463,
+        "quote": "704,63 €"
+      }
+    ],
+    "nintendo switch oled": [
+      {
+        "shop": "idealo.de",
+        "title": "Nintendo Switch OLED 64GB | Preisvergleich bei idealo.de",
+        "url": "https://idealo.de/preisvergleich/Liste/118211606/nintendo-switch-oled-64gb.html",
+        "readAt": "2026-12-03T14:17:04.591Z",
+        "mode": "REPLAY",
+        "priceCents": 31322,
+        "quote": "ab313,22 €"
+      },
+      {
+        "shop": "power.fi",
+        "title": "Nintendo Switch OLED pelikonsoli - Mario Red Edition",
+        "url": "https://power.fi/pelaaminen/nintendo/nintendo-konsolit/nintendo-switch-oled-pelikonsoli-mario-red-edition/p-2641825/store",
+        "readAt": "2026-12-03T14:17:05.827Z",
+        "mode": "REPLAY",
+        "priceCents": 32900,
+        "quote": "Price: 329 EUR"
+      },
+      {
+        "shop": "prisma.fi",
+        "title": "Nintendo Switch pelikonsoli OLED White | Prisma.fi-verkkokauppa",
+        "url": "https://prisma.fi/tuotteet/110340921/nintendo-switch-pelikonsoli-oled-white-110340921",
+        "readAt": "2026-12-03T14:17:01.493Z",
+        "mode": "REPLAY",
+        "priceCents": 35500,
+        "quote": "355,00 €"
+      },
+      {
+        "shop": "verkkokauppa.com",
+        "title": "Nintendo Switch OLED -pelikonsoli, valkoinen 363,99",
+        "url": "https://verkkokauppa.com/fi/product/714032/Nintendo-Switch-OLED-pelikonsoli-valkoinen",
+        "readAt": "2026-12-03T14:16:59.757Z",
+        "mode": "REPLAY",
+        "priceCents": 36399,
+        "quote": "Price: 363.99 EUR"
+      },
+      {
+        "shop": "hinta.fi",
+        "title": "Nintendo Switch OLED",
+        "url": "https://hinta.fi/5598781/nintendo-switch-oled",
+        "readAt": "2026-12-03T14:16:59.449Z",
+        "mode": "REPLAY",
+        "priceCents": 36834,
+        "quote": "368,34 € Ilmainen toimitus"
+      }
+    ]
+  }
+}

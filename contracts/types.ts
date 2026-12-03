@@ -262,3 +262,29 @@ export interface RoomState {
   lastEventId: string | null;
   serverTime: string;
 }
+
+// ───────────────────────── Deals (POST /api/deals): any product, best price across FI/EU shops ─────────────────────────
+
+export interface DealsRequest {
+  query: string;          // "Dyson V15", "iPhone 15 128GB"
+  priceCents?: number;    // what the user paid / was quoted, to say how much the best offer beats it
+}
+
+export interface DealOffer {
+  shop: string;           // host, e.g. "verkkokauppa.com"
+  title: string;
+  url: string;
+  priceCents: number;
+  wasCents?: number;      // the page's own "regular price" / struck-through price
+  discountPct?: number;   // round((was - price) / was × 100)
+  quote: string;          // the price text exactly as it appears on the page read (verbatim substring)
+  readAt: string;         // ISO: when that page text was read (this request for LIVE; earlier for REPLAY)
+  mode: EvidenceMode;     // LIVE only when read by this request's own Keenable fetch
+}
+
+export interface DealsResponse {
+  query: string;
+  offers: DealOffer[];    // cheapest first
+  best: { index: number; why: string } | null; // index into offers; null when no offer was read
+  keenable: { searched: number; fetched: number; latencyMs: number };
+}
