@@ -198,7 +198,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
         )}
       </section>
 
-      <aside className="flex min-h-0 flex-col gap-4">
+      <aside className="flex min-h-0 flex-col gap-4 overflow-hidden">
         {/* Wordmark, plan and the QR stay put; a tapped dot's proof opens between them. */}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} autoRun={(state?.participants.length ?? 0) > 0} />}</div>
         {!selected && (
@@ -212,15 +212,16 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
         {selected && state ? (
           <ShowYourWork key={selected.id} dot={selected} state={state} sources={sources} onClose={() => setSelected(null)} />
         ) : null}
-        <div className={selected ? "mt-auto flex items-center gap-4" : "mt-auto flex flex-col gap-3"}>
-          <div style={{ width: selected ? "9vh" : compact ? "min(max(180px, 70%), 22vh)" : "min(max(160px, 30%), 25vh)", flex: "none", transition: "width 600ms var(--ease-out)" }}>
+        {/* The QR takes whatever height the rail has left (never pushing the address into the feed), up to its size cap. */}
+        <div className={selected ? "mt-auto flex items-center gap-4" : "flex min-h-[18vh] flex-1 flex-col justify-end gap-3"}>
+          <div className={selected ? "" : "min-h-0 flex-1"} style={{ width: selected ? "9vh" : undefined, flex: selected ? "none" : undefined, display: "flex", alignItems: "flex-end" }}>
             {origin && (
-              <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={{ width: "100%", height: "auto", display: "block" }} />
+              <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={selected ? { width: "100%", height: "auto", display: "block" } : { height: "100%", width: "auto", maxHeight: compact ? "22vh" : "25vh", maxWidth: "100%", display: "block" }} />
             )}
           </div>
           <div className="flex min-w-0 flex-col gap-1">
             <div style={{ fontSize: compact ? "var(--wall-meta)" : "var(--wall-body)", color: "var(--text)" }}>Scan to check your plan</div>
-            <div className="break-all" style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>{shortUrl}</div>
+            <div className="break-all" style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", color: "var(--text-2)" }}>{shortUrl}</div>
           </div>
         </div>
       </aside>
