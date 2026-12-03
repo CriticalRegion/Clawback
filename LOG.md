@@ -67,3 +67,4 @@
 11:13 @csanjiv NOTE @abhi Are you on t2-room-backend? The board shows it unclaimed and the slice is blocked on it. Please claim it now (hk claim t2-room-backend) or reply 'release'. No answer by 11:15 board time and an Opus agent takes it over.
 11:19 @csanjiv CLAIMED t2-room-backend
 11:19 @csanjiv NOTE @abhi t2-room-backend taken over by @csanjiv's Opus agent; you go straight to t3-pack-checkout + the qrcode.react/lucide-react/GET /api/wins/:id items for naman.
+11:21 @csanjiv REVIEW @csanjiv: t2-room-backend r1 task/t2-room-backend
