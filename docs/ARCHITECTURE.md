@@ -72,6 +72,10 @@ flowchart LR
 | Pay-forward | `POST /v1/discounts`: 100% off, one redemption, 30 days, limited to the proof pack product | `lib/creem/discounts.ts` |
 | Redeem count | The number shown comes from our own webhook and poll log; CREEM's `redeem_count` is returned beside it as a cross-check | `lib/creem/pack.ts`, `app/api/payforward/[winId]/route.ts` |
 
+### Clawback Watch
+
+The monthly re-check is a FAKE demo stub: only the CREEM subscription checkout and webhook are real, and `recheckWatch` in `lib/creem/watch.ts` runs no cron and sends no mail.
+
 ### Keenable
 
 | What | How | Where |
