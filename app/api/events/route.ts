@@ -1,5 +1,5 @@
 import { readJson, errorResponse } from "@/lib/fixtures";
-import { emit, eurShort, getParticipant, isValidRoom, operatorName } from "@/lib/store";
+import { emit, eurShort, getParticipant, getStore, isValidRoom, operatorName } from "@/lib/store";
 import type { ClientEventRequest } from "@/contracts/api";
 
 export const dynamic = "force-dynamic";
@@ -19,10 +19,27 @@ export async function POST(req: Request) {
   if ((p.state !== "paid" && p.state !== "won") || p.gap.totalGapCents <= 0) {
     return errorResponse(409, `${p.label} has no paid proof pack to send`, "bad_request");
   }
-  const event = await emit({
-    roomId: p.roomId, type: "send.clicked", participantId: p.id,
-    text: `${p.label} just asked ${operatorName(p.planKey)} for ${eurShort(p.gap.totalGapCents)} back, with proof`,
-    amountCents: p.gap.totalGapCents,
-  });
-  return Response.json({ ok: true, event });
+  // A double tap (or two parallel posts) must not put the same line on the wall twice: one per person per 30 s.
+  let release = await getStore().tryLock(`send:${p.id}`, 10_000);
+  for (let i = 0; !release && i < 20; i++) { // the first post is still writing: wait for it, then see its event
+    await new Promise((r) => setTimeout(r, 100));
+    release = await getStore().tryLock(`send:${p.id}`, 10_000);
+  }
+  try {
+    const recent = (await getStore().getRoom(p.roomId)).events.find(
+      (e) => e.type === "send.clicked" && e.participantId === p.id && Date.now() - Date.parse(e.at) < 30_000,
+    );
+    if (recent || !release) {
+      if (recent) return Response.json({ ok: true, event: recent });
+      return errorResponse(409, "already sending, try again in a moment", "bad_request");
+    }
+    const event = await emit({
+      roomId: p.roomId, type: "send.clicked", participantId: p.id,
+      text: `${p.label} just asked ${operatorName(p.planKey)} for ${eurShort(p.gap.totalGapCents)} back, with proof`,
+      amountCents: p.gap.totalGapCents,
+    });
+    return Response.json({ ok: true, event });
+  } finally {
+    await release?.();
+  }
 }

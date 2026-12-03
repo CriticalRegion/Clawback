@@ -33,7 +33,7 @@ export default function PackBuy({
 
   if (!gap.proven || gap.monthlyGapCents <= 0) return null;
 
-  const price = formatEur(gap.packPriceCents);
+  const price = formatEur(gap.packPriceCents, gap.packPriceCents === 2900);
   const gapTotal = formatEur(gap.totalGapCents, true);
   const twentyPercent = Math.round(gap.totalGapCents * 0.2);
   const isTwentyPercent = gap.packPriceCents === twentyPercent;
@@ -66,7 +66,7 @@ export default function PackBuy({
         {isTwentyPercent
           ? `20% of the ${gapTotal} gap.`
           : isCapped
-            ? `20% of the ${gapTotal} gap, capped at €29.`
+            ? `20% of the ${gapTotal} gap, capped at ${formatEur(2900, true)}.`
             : `A fixed fee for a ${gapTotal} gap.`}
       </p>
       <ul className="mt-2 space-y-1 text-small text-text">

@@ -35,3 +35,39 @@ forged webhook 401, unpaid pack has no contents, an unverifiable offer changes n
 
 Bugs 4 to 9 were seen at `4e8b4ec`. `main` has moved since (up to `1b3430f`); 4 and 5 are still in the code there, 6 to 9
 were not walked again.
+
+## Live re-walk (13:46 to 13:50 UTC)
+
+https://clawback-theta.vercel.app, room `rehearsal`, no mock. I have no card or admin token, so I stopped at CREEM's
+test checkout page and could not post a win. `main` was redeployed around the walk (`f02b6fe` to `11f1843`).
+
+| Step | Result |
+|---|---|
+| 1 Join as a typical DNA customer | passes: gap €34.99 / €72 on the phone in under 5 s, red dot on the wall, live Keenable read 0.5 s |
+| 2 Must-keeps | passes: two offers dropped, reasons in English |
+| 3 Buy | passes up to CREEM: test checkout "Clawback proof pack €14.40"; the phone waits, and offers "Check again" after about 30 s. Payment not done by me |
+| 4 Written offer | not walked (admin token). @csanjiv: green at 13:48, `fake:false`, about 3.9 s |
+| 5 Gift and redeem | not walked (needs a win). @csanjiv: full path 1 to 5 green at 13:48 on `11f1843` |
+| 6 Show your work | opens; overflows (bug 7, below) |
+
+| Bug | State on live |
+|---|---|
+| 1 repeat win adds money | fixed on `main`; not re-tested live (admin token) |
+| 2 send without a paid pack | fixed: 409 |
+| 3 "[name blurred]" in the gift | fixed on `main`; not re-tested live |
+| 4 unproven plan claims nothing to claw back | fixed: says it cannot prove the price yet |
+| 5, 6 send-button text, operator names | fixed on `main` (`1b9345b`); not re-tested (needs a paid pack) |
+| 7 show your work overflows | **still broken** at 1920 and 1280; `ui-review-fix` claims it |
+| 8 non-overpayer drawn red | fixed: a €10 join draws no red dot |
+| 9 label collisions | **still broken** for two wins at one price |
+| 10 win read falls back to scripted | fixed (@csanjiv, 13:47) |
+
+| # | | Step | Expected | Actual | File | Owner |
+|---|---|---|---|---|---|---|
+| 11 | | 4 | Two wins stay readable | Labels of two wins at €34.99 print on top of each other | `components/wall/Ladder.tsx` | ui-review-fix |
+| 12 | | 1 | The wall fits 1280x720 | The join address runs into the event feed | `components/wall/Wall.tsx` | ui-review-fix |
+| 13 | | 1 | "Be a typical Telekom customer" leads to a gap | "We can't prove what Telekom charges ... No dated sources found for this plan yet": a dead end offered at the top of the join page. Honest, but do not demo it | `components/phone/JoinForm.tsx`, `data/cache` | @csanjiv / @bhavin |
+
+`51e05d1` (naman, merged after this walk) says ladder labels never collide, which covers 9 and 11; not re-checked.
+
+The wall list for the projector is in `docs/ui-review/PROJECTOR.md`.

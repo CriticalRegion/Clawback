@@ -4,7 +4,7 @@
 // so phone and wall can be built before the backend exists.
 
 import type {
-  Gap, Gift, MustKeepId, OfferCheck, Participant, PlanKey, PlanOption, PriceSource,
+  Gap, Gift, KeenableStats, MustKeepId, OfferCheck, Participant, PlanKey, PlanOption, PriceSource,
   ProofPack, RoomEvent, RoomState, Win, PayForward,
 } from "./types";
 
@@ -49,7 +49,11 @@ export interface JoinRequest {
   country?: "FI" | "DE";   // for typical: which typical plan
   label?: string;
 }
-export interface JoinResponse { participant: Participant; gift: Gift | null } // gift: a pay-forward waiting on this plan
+export interface JoinResponse {
+  participant: Participant;
+  gift: Gift | null;          // a pay-forward waiting on this plan
+  keenable?: KeenableStats;   // = participant.keenable: the join's live Keenable check, or REPLAY from the cache
+}
 
 /** GET /api/rooms/:roomId/state → fixture room-*.json. The wall polls every 1 s; ?since=<eventId> may trim events. */
 export type RoomStateResponse = RoomState;

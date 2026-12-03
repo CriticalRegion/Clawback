@@ -6,6 +6,7 @@ import Claw from "./Claw";
 import Counters from "./Counters";
 import Feed, { hhmmss, type FeedLine } from "./Feed";
 import Ladder, { type GapInfo } from "./Ladder";
+import { euros } from "./ladderLayout";
 import LiveCheck from "./LiveCheck";
 import ShowYourWork from "./ShowYourWork";
 import { useRoomState } from "./useRoomState";
@@ -127,7 +128,25 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   useEffect(() => setOrigin((process.env.NEXT_PUBLIC_BASE_URL || window.location.origin).replace(/\/$/, "")), []);
   const shortUrl = origin ? `${origin.replace(/^https?:\/\//, "")}${joinUrl}` : joinUrl;
   const hidden = useMemo(() => new Set(claw ? [claw.dotId] : []), [claw]);
+  // The price new customers pay today: the cheapest web price two or more sources agree on. None proven → no line.
+  const newCustomerCents = useMemo(() => {
+    const seen = new Map<number, number>();
+    for (const d of state?.dots ?? []) if (d.kind === "web" && d.priceCents > 0) seen.set(d.priceCents, (seen.get(d.priceCents) ?? 0) + 1);
+    const agreed = [...seen].filter(([, n]) => n >= 2).map(([c]) => c);
+    return agreed.length ? Math.min(...agreed) : null;
+  }, [state?.dots]);
   const operatorOwn = useMemo(() => new Set(sources.filter((s) => s.isOperatorOwn).map((s) => s.id)), [sources]);
+
+  if (status === "missing" && !state) {
+    return (
+      <main className="grid h-screen w-screen place-items-center" style={{ background: "var(--ink)", padding: "3vw" }}>
+        <div className="text-center">
+          <h1 style={{ fontSize: "var(--wall-title)", lineHeight: 1.15, color: "var(--text)" }}>This room doesn&rsquo;t exist.</h1>
+          <p style={{ fontSize: "var(--wall-body)", color: "var(--text-2)", marginTop: "1vh" }}>Room “{roomId}” was not found. Check the link.</p>
+        </div>
+      </main>
+    );
+  }
 
   const fixtureTag = fixture ? `FIXTURE ${fixture}` : null;
   let feedLines: FeedLine[];
@@ -149,7 +168,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   return (
     <main
       className="grid h-screen w-screen overflow-hidden"
-      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: compact ? "minmax(0, 76fr) minmax(0, 24fr)" : "minmax(0, 64fr) minmax(0, 36fr)", transition: "grid-template-columns 600ms var(--ease-out)", gridTemplateRows: "20fr 58fr 18fr" }}
+      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: compact ? "minmax(0, 76fr) minmax(0, 24fr)" : "minmax(0, 64fr) minmax(0, 36fr)", transition: "grid-template-columns 600ms var(--ease-out)", gridTemplateRows: "19fr 60fr auto" }}
     >
       <section className="col-span-2 self-end">
         <Counters counters={state ? state.counters : null} clawing={claw !== null} />
@@ -179,24 +198,39 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
         )}
       </section>
 
-      <aside className="flex min-h-0 flex-col gap-4">
+      <aside className="flex min-h-0 flex-col gap-3 overflow-hidden">
         {selected && state ? (
           <ShowYourWork key={selected.id} dot={selected} state={state} sources={sources} onClose={() => setSelected(null)} />
         ) : (
           <>
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} autoRun={(state?.participants.length ?? 0) > 0} />}</div>
+            {/* Empty room: the one thing to do is in the biggest type on the rail. After the first join it steps back to the plan name. */}
             <h1 style={{ fontSize: compact ? "var(--wall-body)" : "var(--wall-title)", lineHeight: 1.15, color: "var(--text)" }}>
-              {state?.plan ? `${OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} ${state.plan.planName}` : " "}
+              {compact ? (state?.plan ? `${OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} ${state.plan.planName}` : " ") : "Scan to join"}
             </h1>
-            {!compact && <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>€/month, sold today</div>}
-            <div className="mt-auto flex flex-col gap-3">
-              <div style={{ width: compact ? "min(max(180px, 70%), 22vh)" : "min(max(240px, 30%), 30vh)", transition: "width 600ms var(--ease-out)" }}>
-                {origin && (
-                  <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={{ width: "100%", height: "auto", display: "block" }} />
-                )}
+            {!compact && state?.plan && newCustomerCents !== null && (
+              <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>
+                {OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} {state.plan.planName}: {euros(newCustomerCents)} a month to new customers today
               </div>
-              <div style={{ fontSize: compact ? "var(--wall-meta)" : "var(--wall-body)", color: "var(--text)" }}>Scan to check your plan</div>
-              <div style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>{shortUrl}</div>
+            )}
+            {/* The QR takes whatever height the rail has left, so it never pushes the URL into the feed. */}
+            <div className="relative min-h-0 flex-1" style={{ minHeight: "min(120px, 100%)" }}>
+              {origin && (
+                <QRCodeSVG
+                  value={`${origin}${joinUrl}`}
+                  title={`Scan to open ${joinUrl}`}
+                  level="M"
+                  marginSize={2}
+                  fgColor="#000000"
+                  bgColor="#f2f2ee"
+                  preserveAspectRatio="xMinYMid meet"
+                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }}
+                />
+              )}
+            </div>
+            <div>
+              {compact && <div style={{ fontSize: "var(--wall-meta)", color: "var(--text)" }}>Scan to check your plan</div>}
+              <div style={{ fontFamily: "var(--font-figure)", fontSize: "var(--wall-meta)", lineHeight: 1.25, color: compact ? "var(--text-3)" : "var(--text-2)", overflowWrap: "anywhere" }}>{shortUrl.split("/join")[0]}<wbr />/join{shortUrl.split("/join")[1] ?? ""}</div>
             </div>
           </>
         )}

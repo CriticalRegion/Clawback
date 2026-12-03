@@ -101,7 +101,11 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
   const webDots = ordered.filter((d) => d.kind === "web");
   const webLabelW = Math.max(120, ...webDots.flatMap((d) => webLines(d).map(lineW)));
   const kinds: ColKind[] = ordered.map(column);
-  const pitches = columnPitches(kinds, LAST_COL - FIRST_COL, webLabelW);
+  // A gold dot's label runs to its right, so the next column must start past it (else two wins side by side collide).
+  const winGap = winLabelW + 46 + 30;
+  const winBump = (i: number) => (i > 0 && ownWin(ordered[i - 1]) ? 1 : 0);
+  const winExtra = kinds.reduce((a, _, i) => a + winBump(i) * Math.max(0, winGap - 120), 0);
+  const pitches = columnPitches(kinds, LAST_COL - FIRST_COL - winExtra, webLabelW).map((p, i) => (winBump(i) ? Math.max(p, winGap) : p));
   const xs: number[] = [];
   ordered.forEach((_, i) => xs.push(i === 0 ? FIRST_COL : xs[i - 1] + pitches[i]));
   const xById = new Map(ordered.map((d, i) => [d.id, xs[i]] as const));
@@ -163,7 +167,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
   const gapDot = gap ? ordered.find((d) => d.id === gap.dotId) ?? null : null;
   const gapX = gapDot ? xFor(gapDot.id) : null;
   // Gap caption: the first spot that touches no dot, label or price (right of the red line first, then left).
-  const capSizes = gap ? { w: Math.max(textW(euros(gap.monthlyGapCents) + " a month", BODY, true), textW(`${euros(gap.totalGapCents, { whole: true })} over ${gap.months} months`, META, true)) + 8, h: BODY + 1.4 * META + 6 } : { w: 0, h: 0 };
+  const capSizes = gap ? { w: Math.max(textW(euros(gap.monthlyGapCents, { trim: true }) + " a month", BODY, true), textW(`${euros(gap.totalGapCents, { whole: true })} over ${gap.months} months`, META, true)) + 8, h: BODY + 1.4 * META + 6 } : { w: 0, h: 0 };
   const cap = (() => {
     if (!gap || !gapDot || gapX === null) return { x: 0, y: 0, right: true };
     const topY = yFor(gapDot.priceCents), rungY = yFor(gap.fairPriceCents);
@@ -197,7 +201,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
           <line x1={FIRST_COL - 40} x2={gapX} y1={yFor(gap.fairPriceCents)} y2={yFor(gap.fairPriceCents)} stroke="var(--web)" strokeWidth={2} strokeDasharray="8 8" />
           <line x1={gapX} x2={gapX} y1={yFor(gapDot.priceCents) + 20} y2={yFor(gap.fairPriceCents)} stroke="var(--you)" strokeWidth={4} />
           <text x={cap.x} textAnchor={capRight ? "start" : "end"} y={cap.y} style={{ fontFamily: "var(--font-figure)" }}>
-            <tspan fill="var(--you)" style={{ fontSize: "var(--wall-body)" }}>{euros(gap.monthlyGapCents)} a month</tspan>
+            <tspan fill="var(--you)" style={{ fontSize: "var(--wall-body)" }}>{euros(gap.monthlyGapCents, { trim: true })} a month</tspan>
             <tspan x={cap.x} dy="1.4em" fill="var(--you)" style={{ fontSize: "var(--wall-meta)" }}>
               {euros(gap.totalGapCents, { whole: true })} over {gap.months} months
             </tspan>
@@ -262,7 +266,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
       ))}
 
       {emptyHint && (
-        <text x={(FIRST_COL + LAST_COL) / 2} y={TOP + 60} textAnchor="middle" fill="var(--text-2)" style={{ fontSize: "var(--wall-body)", fontFamily: "var(--font-text)" }}>
+        <text x={(FIRST_COL + LAST_COL) / 2} y={ticks.length > 3 ? yFor((ticks[ticks.length >> 1] + ticks[(ticks.length >> 1) + 1]) / 2) + 8 : TOP + 60} textAnchor="middle" fill="var(--text-2)" style={{ fontSize: "var(--wall-body)", fontFamily: "var(--font-text)" }}>
           {emptyHint}
         </text>
       )}

@@ -1,18 +1,51 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { EvidenceResponse, ParticipantResponse } from "@/contracts/api";
 import type { PriceSource } from "@/contracts/types";
-import GapCard from "@/components/phone/GapCard";
+import GapCard, { OPERATOR_NAMES, planOperator } from "@/components/phone/GapCard";
 import GiftHero from "@/components/phone/GiftHero";
 import MustKeep from "@/components/phone/MustKeep";
 import PackBuy from "@/components/phone/PackBuy";
 
 type View = { status: "loading" } | { status: "missing" } | { status: "error" } | { status: "ok"; data: ParticipantResponse };
 
-/** "FI:dna:huoleton-plus-5g-400m" → "Huoleton Plus 5G 400M" is wrong to guess; only used until the sources name the plan. */
-function fallbackPlanName(planKey: string): string {
-  return planKey.split(":")[2]?.replace(/-/g, " ") ?? planKey;
+/** Guessing a title-cased name from the slug ("5g 400m") looks wrong; show a neutral line until the sources name the plan. */
+const FALLBACK_PLAN_NAME = "Loading your plan…";
+
+/** No proven gap (e.g. a list-price-only plan): say so, and offer the typical DNA customer. No Buy. */
+function Unproven({ roomId, operator }: { roomId: string; operator: string }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function rejoin() {
+    setBusy(true);
+    setFailed(false);
+    try {
+      const r = await fetch(`/api/rooms/${encodeURIComponent(roomId)}/join`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ typical: true, country: "FI" }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      router.push(`/p/${encodeURIComponent((await r.json()).participant.id)}`);
+    } catch {
+      setBusy(false);
+      setFailed(true);
+    }
+  }
+  return (
+    <div>
+      <p className="text-title text-text">
+        We couldn&apos;t prove a gap for this plan yet: {operator} publishes only one price for it. Try the typical DNA customer to see a proven gap.
+      </p>
+      <button type="button" disabled={busy} onClick={() => void rejoin()} className="mt-6 flex min-h-14 w-full items-center justify-center rounded-control bg-text px-4 text-body font-medium text-ink disabled:opacity-60">
+        {busy ? "Checking prices" : "Be a typical DNA customer"}
+      </button>
+      {failed && <p role="alert" className="mt-3 text-small text-text">That didn&apos;t load. Try again.</p>}
+    </div>
+  );
 }
 
 export default function ParticipantPage({ params }: { params: Promise<{ id: string }> }) {
@@ -65,11 +98,13 @@ export default function ParticipantPage({ params }: { params: Promise<{ id: stri
     const all = evidence?.planKey === p.planKey ? evidence.sources : null;
     const ids = p.gap.sourceIds;
     const sources = all && all.filter((s) => ids.includes(s.id)).sort((a, b) => Number(b.isOperatorOwn) - Number(a.isOperatorOwn) || ids.indexOf(a.id) - ids.indexOf(b.id));
-    const planName = sources?.[0]?.terms.planName ?? all?.[0]?.terms.planName ?? fallbackPlanName(p.planKey);
+    const planName = sources?.[0]?.terms.planName ?? all?.[0]?.terms.planName ?? FALLBACK_PLAN_NAME;
     const gift = view.data.gift;
     const giftLive = !!gift?.available && !giftFailed && !p.packId;
     const canBuy = p.gap.proven && p.gap.monthlyGapCents > 0;
-    body = (
+    body = !p.gap.proven ? (
+      <Unproven roomId={p.roomId} operator={OPERATOR_NAMES[planOperator(p.planKey)] ?? "The operator"} />
+    ) : (
       <>
         {giftLive && <GiftHero participant={p} gift={gift} onUsed={() => setGiftFailed(true)} />}
         <GapCard participant={p} planName={planName} sources={sources}>
