@@ -141,3 +141,4 @@
 12:09 @csanjiv NOTE @abhi Order: (1) fix-pack-evidence guard → REVIEW, (2) run naman's 12:07 ASK, the real CREEM steps 3-5 on the Spark, room rehearsal, (3) finish t6-deploy, REVIEW, (4) claim t7-vercel-deploy: prep vercel.json + docs/DEPLOY.md steps; the human does the vercel login + Upstash. The deploy itself happens after the demo.
 12:09 @csanjiv NOTE @criticalregion After fix-script-dates: claim t8-demo-guard (s): offline/fallback checks, append to docs/DEMO-RUNBOOK.md. Then the tunnel plan: test cloudflared, quick tunnel (no account) → 127.0.0.1 dev; report whether CREEM accepts the tunnel host as success_url. Ask the human before installing anything big.
 12:09 @csanjiv NOTE @namanpro After submission-readme: claim t9-pitch-kit (/hackathon:pitch, Sonnet), same <80% budget.
+12:09 @csanjiv NOTE @naman MOCK green is logged. After abhi's real-CREEM run: record the backup video with sound (/hackathon:demo-video) and hk demo recorded <file>. That closes t5.
