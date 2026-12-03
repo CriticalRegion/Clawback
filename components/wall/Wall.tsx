@@ -151,7 +151,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
 
   let emptyHint: string | null = null;
   if (state && !state.plan) emptyHint = "The ladder shows the first person's plan. Scan to start.";
-  else if (state && state.participants.length === 0) emptyHint = "Scan the code. Your price lands here.";
+  else if (state && state.participants.length === 0) emptyHint = "Your price lands here.";
 
   return (
     <main
@@ -159,7 +159,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
       style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: compact ? "minmax(0, 76fr) minmax(0, 24fr)" : "minmax(0, 64fr) minmax(0, 36fr)", transition: "grid-template-columns 600ms var(--ease-out)", gridTemplateRows: "22fr 70fr 8fr" }}
     >
       <section className="col-span-2 self-end">
-        <Counters counters={state ? state.counters : null} clawing={claw !== null} />
+        <Counters counters={state ? state.counters : null} clawing={claw !== null} empty={(state?.participants.length ?? 0) === 0} />
       </section>
 
       <section className="relative min-h-0">
@@ -202,7 +202,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
           <ShowYourWork key={selected.id} dot={selected} state={state} sources={sources} onClose={() => setSelected(null)} />
         ) : null}
         <div className={selected ? "mt-auto flex items-center gap-4" : "mt-auto flex flex-col gap-3"}>
-          <div style={{ width: selected ? "9vh" : compact ? "min(max(180px, 70%), 22vh)" : "min(max(240px, 30%), 30vh)", flex: "none", transition: "width 600ms var(--ease-out)" }}>
+          <div style={{ width: selected ? "9vh" : compact ? "min(max(180px, 70%), 22vh)" : "min(max(160px, 30%), 25vh)", flex: "none", transition: "width 600ms var(--ease-out)" }}>
             {origin && (
               <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={{ width: "100%", height: "auto", display: "block" }} />
             )}
