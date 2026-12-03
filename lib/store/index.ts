@@ -9,7 +9,7 @@ import type {
   Dot, Gift, OperatorId, Participant, PayForward, PlanKey, PlanOption, PriceSource, ProofPack, RoomEvent, RoomState, Win,
 } from "@/contracts/types";
 import { computeGap, getSources, listPlans } from "@/lib/evidence";
-import { priceDate } from "@/lib/evidence/dates";
+import { dateLabel } from "@/lib/evidence/dates";
 
 /** Rooms that exist. `demo` is the stage; `rehearsal` is for tests. Anything else is a 404 at the route. */
 export const ROOM_IDS = ["demo", "rehearsal"] as const;
@@ -55,18 +55,17 @@ function room(roomId: string): RoomData {
 
 const evId = (n: number) => `ev_${String(n).padStart(4, "0")}`;
 
-/** "dna.fi · 3 Dec" (year added when not this year); the operator's own page with an old page date shows
- *  "dna.fi · read 3 Dec" (lib/evidence/dates.ts); undated pages say so. */
-function webDotLabel(s: PriceSource): string {
-  const pd = priceDate(s);
-  if (!pd.iso) return `${s.host} · date not stated`;
-  const d = new Date(pd.iso);
+/** "3 Dec" (year added when not this year). */
+function shortDate(iso: string): string {
+  const d = new Date(iso);
   const sameYear = d.getUTCFullYear() === new Date().getUTCFullYear();
-  const date = d.toLocaleDateString("en-GB", {
+  return d.toLocaleDateString("en-GB", {
     day: "numeric", month: "short", ...(sameYear ? {} : { year: "numeric" }), timeZone: "Europe/Helsinki",
   });
-  return `${s.host} · ${pd.read ? "read " : ""}${date}`;
 }
+
+/** "dna.fi · 3 Dec"; wording for old or undated pages comes from lib/evidence/dates.ts. */
+const webDotLabel = (s: PriceSource): string => `${s.host} · ${dateLabel(s, shortDate)}`;
 
 async function findPlan(planKey: PlanKey): Promise<PlanOption | null> {
   return (await listPlans()).find((p) => p.planKey === planKey) ?? null;

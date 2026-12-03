@@ -1,6 +1,7 @@
 // The message the customer sends their operator, built only from the sources that prove the gap.
 import type { Gap, OperatorId, PlanKey, PriceSource } from "@/contracts/types";
 import { getSources } from "@/lib/evidence";
+import { priceDate } from "@/lib/evidence/dates";
 
 // Contact pages found with Keenable on 3 Dec. No operator e-mail address is published there, so none is invented.
 const OPERATORS: Record<OperatorId, { name: string; contactUrl: string }> = {
@@ -16,7 +17,7 @@ const euro = (cents: number) => `€${(cents / 100).toFixed(2)}`;
 const date = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Helsinki" });
 const cite = (s: PriceSource) =>
-  `- ${s.host}${s.isOperatorOwn ? " (your own page)" : ""}, published ${date(s.publishedAt!)}, read ${date(s.fetchedAt)}: ${s.url}`;
+  `- ${s.host}${s.isOperatorOwn ? " (your own page)" : ""}, ${priceDate(s).read ? "" : `published ${date(s.publishedAt!)}, `}read ${date(s.fetchedAt)}: ${s.url}`;
 
 export async function buildScript(planKey: PlanKey, gap: Gap): Promise<{ script: string; mailto: string }> {
   if (!gap.proven || gap.monthlyGapCents === 0) throw new Error(`no proven gap for ${planKey}`);
