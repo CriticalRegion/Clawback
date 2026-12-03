@@ -7,7 +7,7 @@ P0 = fix before the pitch (broken or misleading, small change). P1 = clear gain,
 | # | P | Issue | Evidence | Fix | File |
 |---|---|---|---|---|---|
 | W1 | P0 | Opening a source replaces the whole side panel: QR, plan name and "Check live" vanish while the chart still says "Scan the code" | 00, 10 | Keep wordmark, plan name and a small QR pinned; open the proof in the space between them | `components/wall/Wall.tsx` |
-| W2 | P0 | A win's panel shows the room's latest checkout and payment, not the winner's, so it can claim "signature verified" for someone else | 07 | Match `pack.checkout_created` and `pack.paid` on the win's participant; show nothing if there is no match. Task `fix-sywork-winner`, not yet fixed when this was written | `components/wall/ShowYourWork.tsx` (`WinPanel`) |
+| W2 | P0 | A win's panel shows the room's latest checkout and payment, not the winner's, so it can claim "signature verified" for someone else | 07 | Match `pack.checkout_created` and `pack.paid` on the win's participant; show nothing if there is no match. **Fixed on branch `fix-sywork-winner` (602b3c1), waiting for review** | `components/wall/ShowYourWork.tsx` (`WinPanel`) |
 | W3 | P0 | At 1280 x 720 the source panel is cut off: the third quote and the address are not visible. At 1920 "Close (Esc)" is clipped on a win | 10, 07 | Show at most two quotes (price first), shrink the gaps, keep a visible close control at the top | `ShowYourWork.tsx` |
 | W4 | P0 | The key price is never written: three rings, no "€34.99" | 00, 01 | One label on the fair-price line: "New customers pay €34.99" | `components/wall/Ladder.tsx` |
 | W5 | P1 | Nothing says what Clawback is | 01 | One line under the wordmark: "Your operator sells your exact plan cheaper. Claw it back." | `Wall.tsx` |
@@ -23,19 +23,19 @@ P0 = fix before the pitch (broken or misleading, small change). P1 = clear gain,
 
 ## Phone
 
-Rows P1 to P8 below are from @bhavin's walk in `docs/UX-AUDIT.md`. Branch `ux-phone-top3` already builds the first three and was not merged at 15:25 EET.
+Rows P1 to P8 below are from @bhavin's walk in `docs/UX-AUDIT.md`. By 15:35 EET `main` had merged `ux-phone-top3` and `win-phones`, so several are already fixed in code. The screenshots predate that: redeploy and check.
 
 | # | P | Issue | Evidence | Fix | File |
 |---|---|---|---|---|---|
-| P1 | P0 | "Check my plan" sits below 22 plans | 09 | Sticky bottom bar with price field and button | `components/phone/JoinForm.tsx` |
-| P2 | P0 | The link for people without a Finnish plan is at the very bottom | 09 | Move it under the title | `JoinForm.tsx` |
-| P3 | P0 | €40,99 is pre-filled with no explanation, and typing appends to it | 09 | Label it as DNA's list price; select all on focus | `JoinForm.tsx` |
-| P4 | P1 | The Buy button is about 2.5 screens down | 02 | Put must-keeps and the pack above the sources, or collapse each source to one line | `components/phone/GapCard.tsx` |
+| P1 | done | "Check my plan" sits below 22 plans | 09 | Fixed on `main` (8b75010): sticky bottom bar | `components/phone/JoinForm.tsx` |
+| P2 | done | The link for people without a Finnish plan is at the very bottom | 09 | Fixed on `main` (8b75010): moved to the top | `JoinForm.tsx` |
+| P3 | done | €40,99 is pre-filled with no explanation, and typing appends to it | 09 | Fixed on `main` (8b75010): labelled as the list price and selected on focus | `JoinForm.tsx` |
+| P4 | done | The Buy button is about 2.5 screens down | 02 | Fixed on `main` (8b75010): Buy sits under the gap and sources are collapsed | `components/phone/GapCard.tsx` |
 | P5 | P1 | Reasons an offer dropped are Finnish, with quotes inside quotes | 04 | Short English reason first, then the quote once | must-keep list |
-| P6 | P1 | "REPLAY 10:50" reads as a video recording | 02 | "Saved 10:50" on the phone | `HonestyTag` |
+| P6 | done | "REPLAY 10:50" reads as a video recording | 02 | Fixed on `main` (8b75010): the phone says "cached" | `HonestyTag` |
 | P7 | P2 | Checkout opens a new tab and asks for email, name and country before the card | UX audit | Pre-fill what CREEM allows; the presenter types in the demo | checkout route |
 | P8 | P2 | Waiting for payment gives no hint what to do | UX audit | "Pay in the CREEM tab with the test card", then "Still waiting" after 30 s | `components/phone/PackView.tsx` |
-| P9 | P0 | The gift says "They sent DNA the proof. DNA replied" for a staged offer, and shows the literal "[name blurred]" | 08 | Say "Demo offer" on the card and remove the placeholder from the shown text | gift card component |
+| P9 | P1 | The gift quoted a staged offer as "DNA replied" and showed "[name blurred]" | 08 | `main` (7bbbe82) now says "Their written offer" and marks demo wins. Still check that "[name blurred]" is not shown | `components/phone/GiftHero.tsx`, `lib/store/index.ts` |
 | P10 | P2 | The plan list is 22 near-identical rows | 09 | Group by operator with the demo plan first, or add a search field | `JoinForm.tsx` |
 
 ## Not a design change

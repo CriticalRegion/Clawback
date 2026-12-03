@@ -28,5 +28,5 @@ Not captured: the paid proof pack and the €0 redeem. Both need a CREEM checkou
 
 - `.hackathon/DESIGN.md` is locked and @naman owns the UI. Share this with them first.
 - The feature stop was 15:30 EET, the freeze is 17:15 and submission is 18:00.
-- The UI is still moving. `claw-own-dot` (a5ca870) changed the win on the wall after most of these captures, so re-check those issues on a fresh deploy.
+- The UI is still moving. `claw-own-dot` changed the win on the wall, and `ux-phone-top3` and `win-phones` changed the phone, after most of these captures. Re-check on a fresh deploy.
 - The live site now needs an admin token to post a win or reset a room.
