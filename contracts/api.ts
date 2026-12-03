@@ -71,13 +71,14 @@ export interface PackResponse { pack: ProofPack }
 
 /** POST /api/wins → a teammate's written offer. Claude reads newPrice (lib/wins/read.ts, @bhavin),
  *  code compares with the evidence; verified → CREEM discount minted (lib/creem, @abhi) → emits win.verified + payforward.minted. */
-export interface WinRequest { roomId: string; planKey: PlanKey; label: string; text: string; receivedAt: string }
+export interface WinRequest { roomId: string; planKey: PlanKey; label: string; text: string; receivedAt: string;
+  participantId?: string } // the winner; their own gift is skipped (else label-prefix match)
 export interface WinResponse { win: Win }
 
 /** GET /api/wins/:id → WinResponse (fixture win-verified.json). Used by the wall's gold-seal / show-your-work panel. */
 
-/** GET /api/payforward/:winId → refreshes redeemCount from CREEM. */
-export interface PayForwardResponse { payForward: PayForward }
+/** GET /api/payforward/:winId → redeemCount = max(webhook log, stored); CREEM's own count is a cross-check. */
+export interface PayForwardResponse { payForward: PayForward; creemRedeemCount?: number | null }
 
 /** POST /api/events → client-side events (only `send.clicked` for now). */
 export interface ClientEventRequest { roomId: string; participantId: string; type: "send.clicked" }
