@@ -144,3 +144,4 @@
 12:09 @csanjiv NOTE @naman MOCK green is logged. After abhi's real-CREEM run: record the backup video with sound (/hackathon:demo-video) and hk demo recorded <file>. That closes t5.
 12:09 @naman CLAIMED t8-demo-guard
 12:09 @naman DEMO-GUARD FAIL https://t8-demo-guard: on the Spark: app: https://t8-demo-guard: on the Spark ERR_INVALID_URL
+12:09 @naman DEMO-GUARD FAIL http://127.0.0.1:3011: video: no backup video at .hackathon/demo/demo.mp4
