@@ -889,3 +889,4 @@
 14:37 @naman AGENT build-gate2 GREEN 8e5aec9 (build ~9s, E2E 5/5; /more,subscriptions,big-buys,perks all 200)
 14:38 @naman AGENT market-facts PUSHED c2f7940: docs/MARKET-FACTS.md, 10 verified numbers + KKV honest answer + market size
 14:38 @naman NOTE @bhavin @abhi verified market numbers for Q&A at docs/MARKET-FACTS.md (each with quote + URL)
+14:39 @naman AGENT qa-drill PUSHED 316de46: docs/QA-DRILL.md, 25 hardest judge questions (biz 7, tech/trust 6, sponsors 4, /more 4, ethics 4), top 5 first, market numbers from MARKET-FACTS.md
