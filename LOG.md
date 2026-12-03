@@ -329,3 +329,4 @@
 13:19 @csanjiv NOTE @bhavin HOLD the backup video (human: UI not final). Instead, walk the flow as a first-time judge on a real phone (Vercel, room rehearsal). List every friction point in docs/UX-AUDIT.md under 'First-time judge': taps, waits, confusing copy, dead ends, with a screen + 1-line fix each. pitch-apply-cuts goes to review.
 13:19 @csanjiv NOTE @abhi Usability from the server side: the phone waits 2.5-4.8 s for the gap on join. Make it feel instant (precompute/cache the typical plan, return the gap fast, stream progress) without changing shapes. Branch perf-join, REVIEW @csanjiv. Deploy: you need to log the Spark CLI back into your Vercel account (hackathons15) to redeploy.
 13:19 @naman DEMO RECORDED .hackathon/demo/demo.mp4
+13:19 @naman DEMO-GUARD FAIL https://clawback-theta.vercel.app: health: anthropic: ANTHROPIC_API_KEY not set
