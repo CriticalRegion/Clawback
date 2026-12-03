@@ -39,6 +39,8 @@ const g = globalThis as unknown as { __clawbackDb?: Db; __clawbackStore?: Clawba
 const db: Db = (g.__clawbackDb ??= { rooms: new Map(), packs: new Map(), redeems: new Map() });
 db.redeems ??= new Map(); // an HMR-held Db from before this field existed
 
+const evId = (n: number) => `ev_${String(n).padStart(4, "0")}`;
+
 /** The default backend: plain Maps on globalThis (survives Next HMR; shared by every route handler in one process). */
 class MemoryBackend implements Backend {
   private roomOf(id: string): RoomData {
@@ -48,7 +50,26 @@ class MemoryBackend implements Backend {
   }
   async room(id: string) { return this.roomOf(id); }
   async rooms() { return [...db.rooms.values()]; }
-  async update<T>(id: string, fn: (r: RoomData) => T) { return fn(this.roomOf(id)); }
+  async putParticipant(p: Participant) { this.roomOf(p.roomId).participants.set(p.id, p); }
+  async putWin(w: Win, ownerParticipantId?: string | null) {
+    const r = this.roomOf(w.roomId);
+    r.wins.set(w.id, w);
+    if (ownerParticipantId) r.winOwners.set(w.id, ownerParticipantId);
+  }
+  async appendEvent(e: Omit<RoomEvent, "id">, max: number) {
+    const r = this.roomOf(e.roomId);
+    r.seq += 1;
+    const ev: RoomEvent = { id: evId(r.seq), ...e };
+    r.events.push(ev);
+    if (r.events.length > max) r.events.splice(0, r.events.length - max); // ids stay monotonic
+    return ev;
+  }
+  async clearRoom(id: string) {
+    const r = this.roomOf(id);
+    const ids = [...r.participants.values()].map((p) => p.packId).filter((x): x is string => !!x);
+    r.participants.clear(); r.wins.clear(); r.winOwners.clear(); r.events = [];
+    return ids;
+  }
   async getPack(id: string) { return db.packs.get(id) ?? null; }
   async putPack(p: ProofPack) { db.packs.set(p.id, p); }
   async delPack(id: string) { db.packs.delete(id); }
@@ -66,7 +87,6 @@ class MemoryBackend implements Backend {
   }
 }
 
-const evId = (n: number) => `ev_${String(n).padStart(4, "0")}`;
 
 /** "3 Dec" (year added when not this year). */
 function shortDate(iso: string): string {
@@ -175,7 +195,7 @@ class ClawbackStore implements Store {
 
   async saveParticipant(p: Participant): Promise<void> {
     const copy = structuredClone(p);
-    await this.be.update(p.roomId, (r) => { r.participants.set(copy.id, copy); });
+    await this.be.putParticipant(copy);
   }
 
   async getParticipant(id: string): Promise<Participant | null> {
@@ -202,10 +222,7 @@ class ClawbackStore implements Store {
   /** ownerParticipantId: who won it, so their own pay-forward is never offered back to them as a gift. */
   async saveWin(w: Win, ownerParticipantId?: string | null): Promise<void> {
     const copy = structuredClone(w);
-    await this.be.update(w.roomId, (r) => {
-      r.wins.set(copy.id, copy);
-      if (ownerParticipantId) r.winOwners.set(copy.id, ownerParticipantId);
-    });
+    await this.be.putWin(copy, ownerParticipantId);
   }
 
   /** True when this win is the participant's own: recorded owner, or (no owner recorded) the same label. */
@@ -244,23 +261,13 @@ class ClawbackStore implements Store {
   }
 
   async emit(e: Omit<RoomEvent, "id" | "at">): Promise<RoomEvent> {
-    return structuredClone(await this.be.update(e.roomId, (r) => {
-      r.seq += 1;
-      const ev: RoomEvent = { ...e, id: evId(r.seq), at: new Date().toISOString() };
-      r.events.push(ev);
-      if (r.events.length > MAX_EVENTS) r.events.splice(0, r.events.length - MAX_EVENTS); // ids stay monotonic
-      return ev;
-    }));
+    return structuredClone(await this.be.appendEvent({ ...structuredClone(e), at: new Date().toISOString() }, MAX_EVENTS));
   }
 
   async resetRoom(roomId: string): Promise<void> {
     // seq is kept so event ids stay monotonic across resets (?since= pollers never miss new events).
     // Packs belong to participants of this room: drop them too so a rehearsal leaves no residue.
-    const packIds = await this.be.update(roomId, (r) => {
-      const ids = [...r.participants.values()].map((p) => p.packId).filter((x): x is string => !!x);
-      r.participants.clear(); r.wins.clear(); r.winOwners.clear(); r.events = [];
-      return ids;
-    });
+    const packIds = await this.be.clearRoom(roomId);
     for (const id of packIds) await this.be.delPack(id);
   }
 

@@ -15,12 +15,19 @@ export const emptyRoom = (seq = 0): RoomData => ({
 });
 
 export interface Backend {
-  /** Read a room (empty when new). May be a live object (memory) or a fresh copy (Redis): do not mutate it; use update(). */
+  /** Read a room (empty when new). May be a live object (memory) or a fresh copy (Redis): do not mutate it. */
   room(roomId: string): Promise<RoomData>;
   /** Every room that holds data. */
   rooms(): Promise<RoomData[]>;
-  /** Load, run `fn` (mutate in place), persist. Serialised per room. */
-  update<T>(roomId: string, fn: (r: RoomData) => T): Promise<T>;
+  // Writes are per item and atomic (Redis: one HSET or one Lua script), so concurrent writers never lose each other.
+  /** Insert or replace one participant in p.roomId. */
+  putParticipant(p: Participant): Promise<void>;
+  /** Insert or replace one win in w.roomId, recording its owner when given. */
+  putWin(w: Win, ownerParticipantId?: string | null): Promise<void>;
+  /** Next monotonic id (seq + 1, ev_0001 …) for the event, append it, keep the last `max` events. */
+  appendEvent(e: Omit<RoomEvent, "id">, max: number): Promise<RoomEvent>;
+  /** Drop the room's participants, wins and events (seq kept). Returns the dropped participants' pack ids. */
+  clearRoom(roomId: string): Promise<string[]>;
   getPack(id: string): Promise<ProofPack | null>;
   putPack(p: ProofPack): Promise<void>;
   delPack(id: string): Promise<void>;

@@ -1,6 +1,6 @@
 /**
  * Proves lib/store's Redis path with no network: an in-process fake implements the RedisLike subset
- * (get / set NX PX / del / sadd / scard) with a little async latency, and two stores share it like two
+ * (get / set NX PX / del / sadd / scard / hset + the three Lua scripts) with a little async latency, and two stores share it like two
  * serverless instances would share Upstash.
  * Run: npx tsx scripts/store-redis-smoke.ts   (exits 1 on the first failed check)
  */
@@ -10,6 +10,8 @@ import type { Participant, ProofPack, Win } from "../contracts/types";
 class FakeRedis {
   kv = new Map<string, string>();
   sets = new Map<string, Set<string>>();
+  hashes = new Map<string, Map<string, string>>();
+  lists = new Map<string, string[]>();
   expiry = new Map<string, number>();
   calls = 0;
   private async tick() { this.calls++; await new Promise((r) => setTimeout(r, Math.random() * 4)); }
@@ -25,7 +27,29 @@ class FakeRedis {
     if (o?.px) this.expiry.set(k, Date.now() + o.px); else this.expiry.delete(k);
     return "OK";
   }
-  async del(...ks: string[]) { await this.tick(); for (const k of ks) { this.kv.delete(k); this.sets.delete(k); } return ks.length; }
+  async del(...ks: string[]) {
+    await this.tick();
+    for (const k of ks) { this.kv.delete(k); this.sets.delete(k); this.hashes.delete(k); this.lists.delete(k); }
+    return ks.length;
+  }
+  async hset(k: string, f: string, v: string) { await this.tick(); const h = this.hashes.get(k) ?? new Map(); h.set(f, v); this.hashes.set(k, h); return 1; }
+  async readRoom(ks: string[]): Promise<[string[], string[], string[], string[], string, string]> {
+    await this.tick();
+    const flat = (k: string) => [...(this.hashes.get(k) ?? [])].flat();
+    return [flat(ks[0]), flat(ks[1]), flat(ks[2]), [...(this.lists.get(ks[3]) ?? [])], this.kv.get(ks[4]) ?? "", this.kv.get(ks[5]) ?? ""];
+  }
+  // In-process equivalents of the Lua scripts in lib/store/redis.ts (one tick = one atomic call).
+  async pushEvent(sk: string, lk: string, ev: string, floor: number, max: number) {
+    await this.tick();
+    let n = Number(this.kv.get(sk) ?? 0) + 1;
+    if (n <= floor) n = floor + 1;
+    this.kv.set(sk, String(n));
+    const out = `{"id":"ev_${String(n).padStart(4, "0")}",${ev.slice(1)}`;
+    const l = [...(this.lists.get(lk) ?? []), out];
+    this.lists.set(lk, l.slice(-max));
+    return out;
+  }
+  async raiseSeq(sk: string, floor: number) { await this.tick(); if (Number(this.kv.get(sk) ?? 0) < floor) this.kv.set(sk, String(floor)); return 1; }
   async sadd(k: string, ...m: string[]) { await this.tick(); const s = this.sets.get(k) ?? new Set(); m.forEach((x) => s.add(x)); this.sets.set(k, s); return m.length; }
   async scard(k: string) { await this.tick(); return this.sets.get(k)?.size ?? 0; }
 }
@@ -99,7 +123,7 @@ async function main() {
   assert.equal(st.dots.filter((d) => d.kind === "win").length, 1);
   ok("getRoom(rehearsal) on B shows A's participants and win dot");
 
-  // 3. concurrent emits from two instances: lock keeps ids unique and seq exact
+  // 3. concurrent emits from two instances: atomic INCR + RPUSH keeps ids unique and seq exact
   await Promise.all(Array.from({ length: 24 }, (_, i) =>
     (i % 2 ? A : B).emit({ roomId: "rehearsal", type: "participant.joined", participantId: "p_1", text: `e${i}` })));
   const evs = (await A.getRoom("rehearsal")).events;
@@ -157,6 +181,20 @@ async function main() {
   assert.ok(ev.id > "ev_0024", `event ids stay monotonic after reset (${ev.id})`);
   assert.equal(fake.kv.has("clawback:lock:room:rehearsal"), false, "no lock left behind");
   ok("resetRoom clears the room's participants, wins, events and packs in Redis; demo room untouched; ids monotonic");
+
+  // 7. a room still in the legacy one-blob layout: read through, ids continue after its seq, reset clears it
+  const L = createRedisStore(fake); // fresh instance: no cached floor
+  fake.kv.set("clawback:room:legacy", JSON.stringify({ participants: [["p_old", person("p_old", "Old", "legacy")]], wins: [], winOwners: [],
+    events: [{ id: "ev_0120", roomId: "legacy", type: "participant.joined", participantId: "p_old", text: "old", at: now }], seq: 120 }));
+  await L.saveParticipant(person("p_new", "New", "legacy"));
+  assert.equal(await L.countParticipants("legacy"), 2);
+  assert.equal((await L.emit({ roomId: "legacy", type: "participant.joined", participantId: "p_new", text: "new" })).id, "ev_0121");
+  assert.equal((await L.getRoom("legacy", { since: "ev_0120" })).events.length, 1);
+  await L.resetRoom("legacy");
+  assert.equal(await L.countParticipants("legacy"), 0);
+  assert.equal(fake.kv.has("clawback:room:legacy"), false);
+  assert.equal((await createRedisStore(fake).emit({ roomId: "legacy", type: "participant.joined", participantId: null, text: "x" })).id, "ev_0122");
+  ok("legacy one-blob room: read through, ids continue after its seq, reset removes it and keeps seq");
 
   console.log(`\nall checks passed (${fake.calls} fake Redis calls)`);
 }
