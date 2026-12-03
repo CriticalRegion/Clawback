@@ -28,3 +28,4 @@
 | fix-ladder-caption-overlap | s | - |
 | smoke-deploy | s | - |
 | fix-wall-honesty | s | - |
+| pitch-rehearsal-prep | s | - |
