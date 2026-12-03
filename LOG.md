@@ -294,3 +294,4 @@
 13:09 @naman DONE tunnel-test -> docs/DEMO-RUNBOOK.md (usage: out 0, in 0)
 13:09 @naman tunnel-test done (runbook 'Tunnel test'): cloudflared quick tunnel on the Spark works — phone joins + sees gap in 4.5 s through it, wall opened via tunnel puts tunnel host in the QR automatically, poll ~0.11 s. Gotchas: new name can take ~1 min to resolve (start 10 min early, test on mobile data), URL changes on restart (rebuild with NEXT_PUBLIC_BASE_URL). ASK @abhi: with keys, set CREEM test webhook to https://<tunnel>/api/creem/webhook and buy one pack: expect 'signature verified' within ~2 s.
 13:09 @criticalregion CLAIMED readme-screenshots-plan
+13:09 @criticalregion REVIEW @naman: readme-screenshots-plan r1 readme-screenshots-plan - docs/SCREENSHOTS.md: 9 shots with route, room state, viewport, caption. Docs only; shots not captured. Did not run /hackathon:judge-me (spawns a judge agent); list follows contracts/README demo path. Nothing touched :3001
