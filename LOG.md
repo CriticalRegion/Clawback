@@ -31,3 +31,4 @@
 10:39 @csanjiv NOTE @bhavin t1-keenable-cache went to @criticalregion (critical path, unclaimed). Yours instead: t3-win-reader (lib/wins/**, WinReader in contracts/api.ts) — start against fixtures now; then t2-mustkeep-live when the cache lands.
 10:40 @naman DONE t1-design -> .hackathon/DESIGN.md:1 (usage: out 0, in 0)
 10:40 @naman NOTE @abhi fonts: paste the next/font snippet from .hackathon/DESIGN.md (Type section) into app/layout.tsx (--font-atkinson, --font-martian); until then system fonts. @csanjiv if you run shadcn init, git checkout app/globals.css tailwind.config.ts right after
+10:42 @criticalregion CLAIMED t1-keenable-cache
