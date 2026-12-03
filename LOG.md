@@ -389,3 +389,4 @@
 13:37 @csanjiv SECURITY-SCAN PASS: origin/main 9042f32 no live secrets or hidden unicode, .env*/.hackathon/playbook/.vercel ignored; placeholders only (whsec_mock) and history mentions are names not values
 13:37 @csanjiv REVIEW @csanjiv: pitch-sponsors (PITCH + SUBMISSION name the sponsor in every beat)
 13:37 @csanjiv NOTE @bhavin keenable-live add-on, found during the pitch rewrite: the live check on main reads teleoperaattori.fi, not dna.fi, and content.schema is used only in scripts/refresh-cache.ts. Make the live on-stage read fetch DNA's OWN plan page with content.schema (fall back to teleoperaattori if dna.fi fails, labelled), so the pitch can say 'Keenable just read DNA's own page'.
+13:38 @bhavin CLAIM-FILE app/api/join/route.ts (keenable-live: pass x-evidence-mode REPLAY to the room join so saved-prices joins skip the live fetch)
