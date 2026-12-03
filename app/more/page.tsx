@@ -111,10 +111,6 @@ export default function More() {
         Preview: the pages below run the same price check on other prices, read with Keenable or straight from the official page, as each page says. Proof packs for them are not on sale yet.
       </p>
 
-      <div className="mt-8">
-        <AnythingBox />
-      </div>
-
       <ul className="mt-8 flex flex-col gap-3">
         {CARDS.map((c) => (
           <li key={c.href}>
@@ -133,6 +129,10 @@ export default function More() {
           </li>
         ))}
       </ul>
+
+      <div className="mt-8">
+        <AnythingBox />
+      </div>
     </main>
   );
 }

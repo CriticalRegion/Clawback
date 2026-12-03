@@ -6,9 +6,9 @@ export const maxDuration = 30;
 
 // POST /api/anything {query, youPayCents?, period?}: whatever you pay for → who sells it for less today, read with Keenable,
 // every price a verbatim quote checked in code. Each call costs 2 Keenable searches + up to 5 fetches + up to 5 Claude
-// reads: answers per query are cached 60 s, callers capped at 10 a minute, the whole process at 300 an hour.
+// reads: answers per query are cached 10 minutes (every offer shows its read time; scripts/anything-warm.mjs fills it before a demo), callers capped at 10 a minute, the whole process at 300 an hour.
 // Never fetches a URL from the request body; only URLs Keenable's search returned.
-const CACHE_MS = 60_000, RATE = 10, WINDOW_MS = 60_000, HOURLY_CAP = 300;
+const CACHE_MS = 10 * 60_000, RATE = 10, WINDOW_MS = 60_000, HOURLY_CAP = 300;
 const cache = new Map<string, { at: number; body: AnythingResult }>();
 const hits = new Map<string, number[]>();
 let hour = { start: Date.now(), n: 0 };
