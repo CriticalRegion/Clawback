@@ -540,3 +540,4 @@
 13:54 @naman AGENT review FOUND components/phone/JoinForm.tsx:15: parseCents rejects Finnish '40,99 euroa' (regex strips 'euro' and leaves 'a') → change eur(os?)? to eur(o[as]?|os)? or eur\w* (from e15e675)
 13:54 @naman AGENT join PUSHED 55aaea2: unknown room 404 says 'This room doesn't exist. Scan the QR on the wall again.'
 13:54 @naman AGENT api-guard PUSHED 9beb309: checkout + send.clicked serialized per participant (no orphan checkouts / duplicate wall lines), capped-pack event text, api-guard-fuzz.js (397 reqs, 0 5xx). FOUND none in join/evidence/webhook (fuzzed join: no 5xx)
+13:54 @naman AGENT deploy-watch LIVE 50aa0bf-ish: landing, €29 cap, errors pages, grouped plan list, gap 'Read with Keenable + REPLAY chip', gift states are live; health/join/wall/gap green, 0 console errors. Not yet live: ac67abe (join first screen), e15e675 (price parse) → NOTE @csanjiv redeploy main when convenient. Shots tmp/shot/deploy-watch-*-b.png
