@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import type { ApiError, EvidenceResponse, JoinRequest, JoinResponse, PlansResponse } from "@/contracts/api";
 import type { Participant, PlanOption, PriceSource } from "@/contracts/types";
 import type { ReplayJoinRequest } from "@/app/api/join/types";
-import { HonestyTag, OPERATOR_NAMES, planOperator, quotedFigure } from "@/components/phone/GapCard";
+import { HonestyTag, OPERATOR_NAMES, clock, planOperator, quotedFigure } from "@/components/phone/GapCard";
 
 type PlansState = { status: "loading" } | { status: "error" } | { status: "ok"; plans: PlanOption[] };
 
@@ -213,7 +213,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
       setFailedOperator(OPERATOR_NAMES[key ? planOperator(key) : ""] ?? "the operator");
       if (key) {
         fetchEvidence(key)
-          .then((d) => setSavedAt(d.refreshedAt.match(/T(\d{2}:\d{2})/)?.[1] ?? null))
+          .then((d) => setSavedAt(clock(d.refreshedAt) || null))
           .catch(() => undefined);
       }
     }
