@@ -55,7 +55,7 @@ const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\.
 const compact = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** A student price says so in its own words (English, Finnish, Swedish). */
-export const STUDENT_RE = /\b(studen\w*|opiskelija\w*|studerande|[ée]tudiant\w*|estudiante\w*|education|edu)\b/i;
+export const STUDENT_RE = /\b(studen\w*|opiskelija\w*|studerande|estudiante\w*|education|edu)\b|[ée]tudiant/i;
 const tagStudent = (o: AnythingOffer): AnythingOffer => (STUDENT_RE.test(`${o.quote} ${o.productName}`) ? { ...o, student: true } : o);
 
 /** One page's text → a verified offer, or null. Claude first; the regex reader when Claude is off or fails the check. */
@@ -142,8 +142,10 @@ const VARIANTS = ["family", "perhe", "duo", "trial", "kokeilu", "business", "yri
 const FOREIGN_TLD = /\.(?!fi$|eu$)[a-z]{2}$/;
 export function comparable(o: AnythingOffer, query: string, student = false): boolean {
   if ((o.student || STUDENT_RE.test(`${o.productName} ${o.quote}`)) && !student) return false;
+  // Finnish market only: a .fi site, or a page that says it is the Finnish one (/fi/, fi-fi, en-fi…).
   const host = o.host.toLowerCase();
   if (FOREIGN_TLD.test(host)) return false;
+  if (!/\.fi$/.test(host) && !/[/_.-](fi|fi-fi|en-fi|fi_fi|en_fi)([/_.?#-]|$)/i.test(o.url)) return false;
   const hay = compact(`${o.productName} ${o.quote} ${o.url}`);
   const toks = queryTokens(query);
   if (!toks.every((t) => hay.includes(t))) return false;
