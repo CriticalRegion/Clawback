@@ -132,6 +132,9 @@ class ClawbackStore implements Store {
     }
     for (const p of participants.filter((x) => x.planKey === focusPlanKey)) {
       const w = ownWin.get(p.id);
+      // A red dot means "overpays". Someone already at or below the new-customer price pays no loyalty tax: the feed
+      // still shows them joining, the ladder doesn't (and a stray €10 can't stretch the axis down to €0).
+      if (!w && p.gap.monthlyGapCents <= 0) continue;
       dots.push(w
         ? {
             id: `d_${w.id}`, kind: "win", priceCents: w.newPriceCents,
@@ -296,6 +299,8 @@ export const emit = (e: Omit<RoomEvent, "id" | "at">) => getStore().emit(e);
 
 /** A pay-forward waiting on this plan in this room: unredeemed, unexpired, and not `forParticipant`'s own win. */
 export async function giftFor(roomId: string, planKey: PlanKey, forParticipant?: Participant | null): Promise<Gift | null> {
+  // A gift is proof for someone who overpays: nobody already at or below the new-customer price gets one.
+  if (forParticipant && (!forParticipant.gap.proven || forParticipant.gap.monthlyGapCents <= 0)) return null;
   const win = await getStore().latestPayForwardWin(planKey, roomId, forParticipant);
   const pf = win?.payForward;
   if (!win || !pf || pf.redeemCount > 0 || Date.parse(pf.expiresAt) < Date.now()) return null;
