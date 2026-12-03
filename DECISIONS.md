@@ -14,3 +14,4 @@
 12:00 @csanjiv demo: one local Node server (in-memory store, 127.0.0.1), no Vercel for now; t6-deploy stays merged-but-off (no UPSTASH env)
 12:24 @csanjiv bhavin unpaused (human 12:2x)
 12:52 @csanjiv t5-slice-green work goes to @bhavin (backup video + DEMO GREEN on :3001 after abhi's real-CREEM run); @naman (quiet since 12:16) keeps the board row until he releases it. @bhavin also has fix-wall-honesty.
+13:19 @csanjiv HOLD backup video + screenshots until the UI is finalised (human). Focus: usability + UI polish within DESIGN.md; @naman (UI owner) decides any design change via /hackathon:design revise.
