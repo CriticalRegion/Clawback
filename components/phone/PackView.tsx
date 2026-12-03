@@ -8,7 +8,7 @@ import { BadgeCheckIcon, CopyIcon, ExternalLinkIcon } from "@/components/phone/P
 
 type Load = { status: "loading" } | { status: "error" } | { status: "ok"; pack: ProofPack };
 
-const PENDING_LONG_MS = 60_000;
+const PENDING_LONG_MS = 30_000;
 const SECONDARY =
   "flex min-h-12 items-center justify-center gap-2 rounded-control border border-line px-4 text-small text-text disabled:opacity-60";
 
@@ -188,10 +188,15 @@ export default function PackView({ participantId, packId }: { participantId: str
         <h1 className="text-head font-medium text-text">
           {paidNoContents ? "Payment confirmed" : `Waiting for CREEM to confirm ${price}`}
         </h1>
+        {!paidNoContents && (
+          <p className="mt-3 text-body text-text">
+            Pay in the CREEM tab. Test card 4111 1111 1111 1111, any future date, any CVC.
+          </p>
+        )}
         <div className="mt-4 h-0.5 w-full bg-scan" role="status" aria-label="Waiting for CREEM" />
         {slow && !paidNoContents ? (
           <p className="mt-4 text-body text-text-2">
-            CREEM hasn&apos;t confirmed the payment yet. If you paid, it lands here within a minute.
+            Still waiting for CREEM. If you paid, it lands here within a minute.
           </p>
         ) : (
           <p className="mt-4 text-body text-text-2">
