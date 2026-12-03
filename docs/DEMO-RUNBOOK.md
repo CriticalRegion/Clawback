@@ -36,7 +36,7 @@ Verified with GET on live 14:15 UTC: `/`, `/wall/demo`, `/join?room=demo`, `/api
 4. **Payment:** CREEM test card `4111 1111 1111 1111`, any future date, any CVC.
 5. **Preflight:** `curl -s http://127.0.0.1:3001/api/health` must say `"ok": true` (CREEM, Keenable and Anthropic keys
    each answer). It names the missing or refused key; never paste key values in chat.
-6. **No public webhook locally:** CREEM can't reach 127.0.0.1, so the pack flips to paid by the **poll fallback**. `GET /api/packs/:id` asks CREEM after 10 s pending, then at most every 3 s. Expect up to ~13 s from paying to the pack opening, and fill that gap with talk.
+6. **No public webhook locally:** CREEM can't reach 127.0.0.1, so the pack flips to paid by the **poll fallback**. `GET /api/packs/:id` asks CREEM after 4 s pending, then at most every 3 s. Expect up to ~13 s from paying to the pack opening, and fill that gap with talk.
 
 ## On stage
 - **Judge 1:** scans the QR → picks DNA Huoleton Plus 5G 400M and types €40.99, or taps "typical DNA customer" → gap card shows €6/month, €72 → taps must-keeps (60 GB EU data, no contract) → buys the €14.40 pack (test card) → the pack opens with sources and the message → "Send it to DNA now".
