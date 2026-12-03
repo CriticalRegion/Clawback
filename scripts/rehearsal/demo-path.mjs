@@ -100,7 +100,7 @@ async function payInPopup(ctx, ph, buttonName) {
   log('send.clicked:', sent ? sent.text : 'MISSING');
 
   // 4 teammate's written offer → claw, pay-forward minted
-  const w = await req.post(`${B}/api/wins`, { data: { roomId: R, planKey: PLAN, label: 'Teammate (written offer received 09:41)', text: 'DNA: Voimme tarjota liittymäsi Huoleton Plus 5G 400M hintaan 34,99 €/kk 12 kk ajan. [name blurred]', receivedAt: '2026-12-03T09:41:00+02:00' } });
+  const w = await req.post(`${B}/api/wins`, { data: { roomId: R, planKey: PLAN, label: 'Judge 1 (demo offer)', text: 'DNA: Voimme tarjota liittymäsi Huoleton Plus 5G 400M hintaan 34,99 €/kk 12 kk ajan. [name blurred]', receivedAt: '2026-12-03T09:41:00+02:00' } });
   const wj = await w.json();
   await wall.waitForTimeout(2200); await wall.screenshot({ path: 'e2e2-4-claw.png' });
   await wall.waitForTimeout(2500); await wall.screenshot({ path: 'e2e2-4-after.png' });
