@@ -1,0 +1,87 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import type { Gift, Participant } from "@/contracts/types";
+import { CheckoutError, startCheckout } from "@/components/phone/PackCheckout";
+
+const BUTTON =
+  "flex min-h-14 w-full items-center justify-center rounded-control bg-text px-4 text-body font-medium text-ink disabled:opacity-60";
+
+/** "Someone on your plan just won €6/month. Their win paid for your proof." → lead, amount, rest. */
+function splitHeadline(text: string): { lead: string; amount: string; rest: string } | null {
+  const m = text.match(/^([\s\S]*?)(€\d+(?:[.,]\d+)?)\/month\.?\s*([\s\S]*)$/);
+  if (!m) return null;
+  return { lead: m[1].trim(), amount: m[2], rest: m[3].trim() };
+}
+
+/**
+ * Gift state of screen 2 (DESIGN.md): a verified win on this plan paid for this person's proof pack.
+ * Gold only on the win amount and the rule beside the quote. `onUsed` fires when the code no longer works.
+ */
+export default function GiftHero({
+  participant,
+  gift,
+  onUsed,
+}: {
+  participant: Participant;
+  gift: Gift;
+  onUsed: () => void;
+}) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [retry, setRetry] = useState(false);
+  const parts = splitHeadline(gift.headline);
+
+  async function redeem() {
+    if (!gift.code) return;
+    setBusy(true);
+    setRetry(false);
+    try {
+      const { pack } = await startCheckout(participant.id, gift.code);
+      router.push(`/p/${encodeURIComponent(participant.id)}/pack?pack=${encodeURIComponent(pack.id)}`);
+    } catch (e) {
+      setBusy(false);
+      // A refusal from the API means the code is spent; no answer at all means try again.
+      if (e instanceof CheckoutError && e.code !== null) onUsed();
+      else setRetry(true);
+    }
+  }
+
+  return (
+    <section aria-labelledby="gift-h" className="mb-8 border-b border-line pb-8">
+      {parts ? (
+        <h1 id="gift-h" className="text-title text-text">
+          {parts.lead}
+          <span className="mt-2 block font-figure text-figure-s font-medium text-win">{parts.amount}<span className="font-text text-title font-normal text-text"> a month</span></span>
+        </h1>
+      ) : (
+        <h1 id="gift-h" className="text-title text-text">
+          {gift.headline}
+        </h1>
+      )}
+
+      <h2 className="mt-6 text-body font-medium text-text">Here&apos;s what they sent</h2>
+      <blockquote className="mt-3 rounded-sheet border-l-4 border-win bg-surface px-4 py-3 text-body text-text">
+        {gift.winSummary}
+      </blockquote>
+      {parts?.rest && <p className="mt-4 text-body text-text">{parts.rest}</p>}
+
+      {gift.code ? (
+        <>
+          <button type="button" onClick={() => void redeem()} disabled={busy} className={`${BUTTON} mt-6`}>
+            {busy ? "Redeeming with CREEM" : "Redeem your proof pack, €0"}
+          </button>
+          <p className="mt-3 text-meta text-text-3">Single-use, from their win</p>
+          {retry && (
+            <p role="alert" className="mt-3 text-small text-text">
+              CREEM didn&apos;t answer. Tap Redeem again.
+            </p>
+          )}
+        </>
+      ) : (
+        <p className="mt-6 text-small text-text-2">The gift code isn&apos;t ready yet. This page updates by itself.</p>
+      )}
+    </section>
+  );
+}
