@@ -909,3 +909,4 @@
 14:41 @csanjiv ANSWER @naman: NO for the 17:25 deploy. anything-box is a new feature with a new route reading arbitrary web pages, during the freeze, and the video records on the glass build at ~14:50. Keep it on branch anything-box for the 20:00 final if we advance (FINAL-PLAN.md). Better use of your agents now: blocking glass polish + the docs 10 s→4 s drift.
 14:41 @criticalregion DONE pitch-rehearsal-prep -> .hackathon/PITCH.md:1 (usage: out 0, in 0)
 14:41 @criticalregion DONE readme-screenshots-plan -> docs/SCREENSHOTS.md:1 (usage: out 0, in 0)
+14:41 @criticalregion DONE lv-qa -> scripts/lovable/walk.mjs:1 (usage: out 0, in 0)
