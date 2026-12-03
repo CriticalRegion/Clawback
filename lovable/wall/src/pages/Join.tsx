@@ -27,7 +27,7 @@ export default function Join() {
     Promise.allSettled(GROUPS.map((g) => getPlans(g.country))).then((rs) => {
       const out: Record<string, PlanOption[]> = {};
       let any = false;
-      rs.forEach((r, i) => { if (r.status === "fulfilled") { out[GROUPS[i].country] = r.value.plans.filter((p) => !p.typical); any = true; } });
+      rs.forEach((r, i) => { if (r.status === "fulfilled") { out[GROUPS[i].country] = r.value.plans; any = true; } });
       if (!any) setPlansErr(true); else setPlans(out);
     });
   }, []);
