@@ -3,7 +3,7 @@
 import type { EvidenceLib, PlansResponse } from "@/contracts/api";
 import type { Gap, OperatorId, PlanKey, PlanOption, PriceSource } from "@/contracts/types";
 import cache from "@/data/cache/evidence.json";
-import { priceDate } from "@/lib/evidence/dates";
+import { countsAsProof } from "./dates";
 
 const all = cache.sources as unknown as PriceSource[];
 export const refreshedAt: string = cache.refreshedAt;
@@ -44,14 +44,11 @@ function quoted(s: PriceSource, cents: number): boolean {
   return q.includes(text.replace(".", ",")) || q.includes(text) || (cents % 100 === 0 && q.includes(`${cents / 100} €`));
 }
 
-/**
- * Proof needs a recent page: published at most 60 days before we read it, and not in the future. The operator's own
- * price page is edited in place (dna.fi still carries 16 Jun 2025), so there our live read is what dates the price;
- * the wall and the message call that date "read", never "published".
- */
+/** Proof needs a dated page: published at most 60 days before we read it, or the operator's own price page
+ *  read by us (it is edited in place, so its page date says nothing about the price). Other old or undated
+ *  pages are shown, not counted. Rule lives in lib/evidence/dates.ts so the date we display matches it. */
 export function isFresh(s: PriceSource): boolean {
-  if (s.isOperatorOwn) return true;
-  return s.publishedAt !== null && !priceDate(s).read;
+  return countsAsProof(s);
 }
 
 /**

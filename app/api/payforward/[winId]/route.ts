@@ -1,9 +1,36 @@
+import { errorResponse } from "@/lib/fixtures";
 import { fixtures } from "@/lib/fixtures";
+import { getWin } from "@/lib/store";
+import { getRedeemCount } from "@/lib/creem/discounts";
+import { creemState } from "@/lib/creem/pack";
+import type { PayForwardResponse } from "@/contracts/api";
 
-// FIXTURE: pay-forward from win-verified.json. Real: refresh redeemCount from CREEM GET /v1/discounts/{id}.
+export const dynamic = "force-dynamic";
+
+/** PayForwardResponse plus `creemRedeemCount` (CREEM's own counter) when CREEM answered: a cross-check, not the wall number. */
+type Res = PayForwardResponse & { creemRedeemCount?: number };
+
+// REAL: redeemCount comes from our webhook log (DECISIONS: the wall number); CREEM's redeem_count rides along as a cross-check.
 export async function GET(_req: Request, { params }: { params: Promise<{ winId: string }> }) {
   const { winId } = await params;
-  const res = fixtures.payForwardVerified();
-  res.payForward.winId = winId;
+  const win = await getWin(winId);
+  let pf = win?.payForward ?? null;
+  if (!win) {
+    const fx = fixtures.payForwardVerified(); // wall dev: the fixture's own id still answers
+    if (fx.payForward.winId === winId) return Response.json(fx);
+    return errorResponse(404, `win ${winId} not found`, "not_found");
+  }
+  if (!pf) return errorResponse(404, `win ${winId} has no pay-forward (not verified, or CREEM was unavailable)`, "not_found");
+
+  const logged = creemState.redeemLog.get(pf.code.toUpperCase())?.size ?? 0;
+  const redeemCount = Math.max(logged, pf.redeemCount);
+  pf = { ...pf, redeemCount, redeemCountSource: redeemCount > 0 ? "webhook_log" : pf.redeemCountSource };
+
+  const res: Res = { payForward: pf };
+  try {
+    res.creemRedeemCount = await getRedeemCount(pf.creemDiscountId);
+  } catch {
+    /* CREEM unreachable: the webhook-log number stands */
+  }
   return Response.json(res);
 }
