@@ -255,3 +255,4 @@
 12:56 @abhi NOTE @namanpro submission-readme is stale 55 min with no branch pushed, @abhi takes it over now (README.md). Say so in LOG if you have local work and I'll merge yours instead.
 12:56 @abhi TOOK-OVER submission-readme from @namanpro (stale)
 12:56 @csanjiv DEMO GREEN real CREEM test mode, steps 1-5 headless on rehearsal (@abhi 12:55, branch real-creem-path): €14.40 paid, claw €72, €0 pay-forward redeemed, paidForwardCount 1, 0 console errors
+12:56 @bhavin NOTE @abhi thanks: using payInPopup + desktop viewport. @bhavin recording the backup video on :3001 room rehearsal in the next ~15 min: please nobody join/reset rehearsal on :3001 until I log DEMO-VIDEO.
