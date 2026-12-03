@@ -9,9 +9,13 @@ export type { Period };
 export interface AnythingOffer {
   host: string; url: string; productName: string; priceCents: number; period: Period | null; quote: string;
   readAt: string; mode: "LIVE" | "REPLAY"; reader: "claude" | "code";
+  /** The verified quote (or the product name read from it) says it is a student / education price. */
+  student?: boolean;
 }
 export interface AnythingResult {
   query: string; offers: AnythingOffer[]; searched: number; fetched: number; ms: number; mock?: true;
+  /** The caller said they are a student: student pages were searched too, and a student price ranks first. */
+  student?: true;
 }
 export interface AnythingAnswer extends AnythingResult {
   period: Period; youPayCents?: number;
@@ -50,10 +54,13 @@ async function fetchPage(url: string): Promise<Page | null> {
 const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const compact = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** A student price says so in its own words (English, Finnish, Swedish). */
+export const STUDENT_RE = /\b(student|students|opiskelija\w*|studerande|education|edu)\b/i;
+const tagStudent = (o: AnythingOffer): AnythingOffer => (STUDENT_RE.test(`${o.quote} ${o.productName}`) ? { ...o, student: true } : o);
 
 /** One page's text → a verified offer, or null. Claude first; the regex reader when Claude is off or fails the check. */
 async function readPage(query: string, want: Period, text: string, meta: { url: string; title?: string; readAt: string; mode: "LIVE" | "REPLAY" }): Promise<AnythingOffer | null> {
-  const tokens = queryTokens(query);
+  const tokens = queryTokens(query.replace(/ \(student price\)$/, ""));
   const base = { host: hostOf(meta.url), url: meta.url, readAt: meta.readAt, mode: meta.mode };
   const c = await claudeRead(query, text, tokens);
   if (c && (c.currency === "EUR" || c.currency === "€")) {
@@ -66,17 +73,18 @@ async function readPage(query: string, want: Period, text: string, meta: { url: 
       return { ...base, productName: c.productName, priceCents: cents, period, quote, reader: "claude" };
     }
   }
-  const r = regexRead(text, query, want);
+  const r = regexRead(text, query.replace(/ \(student price\)$/, ""), want);
   if (r && verified(r.quote, text, r.priceCents)) {
     return { ...base, productName: (meta.title || query).trim().slice(0, 120), priceCents: r.priceCents, period: r.period, quote: norm(r.quote), reader: "code" };
   }
   return null;
 }
 
-export async function findAnything(query: string, want: Period): Promise<AnythingResult> {
+export async function findAnything(query: string, want: Period, student = false): Promise<AnythingResult> {
   const started = Date.now();
-  // 1. Two searches in parallel: "<query> hinta" (Finnish pages) and the plain query.
-  const lists = await Promise.all([`${query} hinta`, query].map((q) => searchWeb(q).catch(() => [] as Hit[])));
+  // 1. Searches in parallel: "<query> hinta" (Finnish pages) and the plain query; a student also gets "<query> student" first.
+  const qs = student ? [`${query} student`, `${query} hinta`, query] : [`${query} hinta`, query];
+  const lists = await Promise.all(qs.map((q) => searchWeb(q).catch(() => [] as Hit[])));
   const toks = queryTokens(query);
   const seen = new Set<string>(), hosts = new Set<string>();
   const targets: Hit[] = [];
@@ -102,18 +110,19 @@ export async function findAnything(query: string, want: Period): Promise<Anythin
   await Promise.race([Promise.all(fetches), sleep(FETCH_BUDGET_MS)]);
   const fetched = pages.size;
 
-  // 3. Read every page in parallel (Claude has its own 6 s timeout).
+  // 3. Read every page in parallel (Claude has its own 6 s timeout). A student asks the reader for the student price.
+  const readAs = student ? `${query} (student price)` : query;
   const reads = await Promise.all(targets.map(async (h) => {
     const got = pages.get(h.url);
     if (got) {
-      const live = await readPage(query, want, got.page.content!, { url: h.url, title: got.page.title || h.title, readAt: got.readAt, mode: "LIVE" });
+      const live = await readPage(readAs, want, got.page.content!, { url: h.url, title: got.page.title || h.title, readAt: got.readAt, mode: "LIVE" });
       if (live) return live;
     }
-    if (h.snippet) return readPage(query, want, h.snippet, { url: h.url, title: h.title, readAt: h.acquired_at ?? h.published_at ?? new Date(started).toISOString(), mode: "REPLAY" });
+    if (h.snippet) return readPage(readAs, want, h.snippet, { url: h.url, title: h.title, readAt: h.acquired_at ?? h.published_at ?? new Date(started).toISOString(), mode: "REPLAY" });
     return null;
   }));
-  const offers = reads.filter((o): o is AnythingOffer => o !== null && amountsIn(o.quote).includes(o.priceCents));
-  return { query, offers, searched, fetched, ms: Date.now() - started, ...(mocked() ? { mock: true as const } : {}) };
+  const offers = reads.filter((o): o is AnythingOffer => o !== null && amountsIn(o.quote).includes(o.priceCents)).map(tagStudent);
+  return { query, offers, searched, fetched, ms: Date.now() - started, ...(student ? { student: true as const } : {}), ...(mocked() ? { mock: true as const } : {}) };
 }
 
 /** A price in `from` period expressed in `to` period, or null when they can't be compared. */
@@ -132,6 +141,8 @@ export function answer(r: AnythingResult, period: Period, youPayCents?: number):
     if (ka === null && kb === null) return a.priceCents - b.priceCents;
     if (ka === null) return 1;
     if (kb === null) return -1;
+    // A student sees the cheapest student price first; anyone else sees prices they can get, student prices last.
+    if (!!a.student !== !!b.student) return (r.student ? a.student : !a.student) ? -1 : 1;
     return ka - kb || (a.mode === "LIVE" ? -1 : 1);
   });
   const top = offers[0], topCents = top ? key(top) : null;
