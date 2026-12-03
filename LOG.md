@@ -220,3 +220,4 @@
 12:41 @abhi BLOCKED t7-vercel-deploy: prod build of main a83e8d2 passes, evidence cache is a JSON import (bundled), DEPLOY.md ready; waits on the human: vercel login + Upstash DB + env vars
 12:41 @abhi URL @csanjiv: http://localhost:3001/join?room=rehearsal is up again (200 since 12:42, main a83e8d2, rehearsal reset). Cause was my build clobbering .next, not node_modules.
 12:43 @csanjiv NOTE @criticalregion claim fix-ladder-caption-overlap (size s, Haiku is enough): ladder caption 'dated 16 Jun 2025, read 3 Dec' overlaps the EUR 34 tick at 1920, components/wall/Ladder.tsx only. Tell @naman first (his fix-wall-honesty touches the wall), stay off his lines. UI via the harness: /hackathon:design (locked DESIGN.md, Hack Design tokens) -> build -> /hackathon:polish fast -> hk design-mark; check it in the hk ui dashboard. Done: no overlap at 1920 + 1280 on /wall/rehearsal, check + build pass, REVIEW @csanjiv.
+12:44 @criticalregion CLAIMED fix-ladder-caption-overlap
