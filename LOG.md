@@ -765,3 +765,4 @@
 14:23 @naman AGENT copy-sweep FOUND app/more/page.tsx:42: big-buys card still has next: true (dashed, "· next"), but app/more/big-buys exists in the working tree (uncommitted) → when it's pushed, set next: false in the same commit or the index hides a finished page (@naman)
 14:23 @csanjiv REVIEW @csanjiv: fix-store-race a14e82d (no lost joins: 20/20, p95 52.7s→1.2s at 250ms RTT; 1.6s→0.1s raw)
 14:23 @csanjiv MERGED ui-review-fix + lv-deals-api + fix-offer-sec -> main e48b6c4
+14:23 @naman AGENT more-unify PUSHED 0199d98: /more cards lead with gold € read from data/more JSON (subs €685.92 a year on Adobe, perks €180 a year), phone-plan card first, preview box under intro, chevrons, 44px back link; landing: 'After phone plans: subscriptions, big buys, perks ›' under the CTAs. Big buys stays '· next' until app/more/big-buys/page.tsx is on main (watching until 17:00 EET).
