@@ -31,15 +31,15 @@ export default function LiveCheck({ roomId, planKey, autoRun = false }: { roomId
   const s = check.step === "done" ? check.source : null;
   const price = s?.terms.campaignPriceCents ?? null;
   return (
-    <div className="flex min-w-0 flex-col items-start gap-[0.4vw]">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-[0.8vw] gap-y-1">
       <button type="button" className="pill-cta font-semibold" onClick={() => void run()} disabled={check.step === "loading"} style={{ fontSize: "var(--wall-meta)", padding: "0.45em 1.2em" }}>
         {check.step === "loading" ? "Reading the page now…" : check.step === "failed" ? "Retry live check" : "Check live"}
       </button>
-      <span aria-live="polite" className="font-figure min-w-0 max-w-full truncate" style={{ fontSize: "var(--wall-meta)", color: s?.mode === "LIVE" ? "var(--scan)" : "var(--text-2)" }}>
+      <span aria-live="polite" title={s ? `${s.host}${price == null ? "" : ` ${euros(price)}`}` : undefined} className="font-figure min-w-0 max-w-full truncate" style={{ fontSize: "var(--wall-meta)", color: s?.mode === "LIVE" ? "var(--scan)" : "var(--text-2)" }}>
         {check.step === "failed" && "Check didn’t run"}
-        {check.step === "idle" && "One live Keenable read, timed"}
+        {check.step === "idle" && "Keenable, timed"}
         {check.step === "loading" && "\u00a0"}
-        {s && `${s.mode} · ${s.latencyMs == null ? "time not stated" : `${s.latencyMs} ms`} · ${s.host}${price == null ? "" : ` ${euros(price)}`}`}
+        {s && `${s.mode} · ${s.latencyMs == null ? "time not stated" : `${s.latencyMs} ms`}`}
       </span>
     </div>
   );

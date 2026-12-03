@@ -38,7 +38,7 @@ function SponsorCard({ title, e, empty }: { title: string; e: RoomEvent | undefi
       <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-2)" }}>{title}</div>
       {e?.keenable ? (
         <div className="font-figure truncate" style={{ fontSize: "var(--wall-meta)", color: e.keenable.mode === "LIVE" ? "var(--scan)" : "var(--text)" }}>
-          {e.keenable.host} · {e.keenable.mode} · {e.keenable.latencyMs} ms
+          {e.keenable.mode} · {e.keenable.latencyMs} ms · {e.keenable.host}
         </div>
       ) : e?.creem ? (
         <div className="font-figure truncate" style={{ fontSize: "var(--wall-meta)", color: "var(--text)" }}>

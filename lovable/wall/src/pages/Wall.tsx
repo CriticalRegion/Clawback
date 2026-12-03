@@ -40,6 +40,16 @@ export default function Wall() {
   const [selected, setSelected] = useState<Dot | null>(null);
   const [sources, setSources] = useState<PriceSource[]>([]);
   const [claw, setClaw] = useState<ClawRun | null>(null);
+  const [banner, setBanner] = useState<ClawRun | null>(null);
+  // The gold banner outlives the claw (3.4 s) so the room can read it: 6.5 s from the grab.
+  const bannerTimer = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => {
+    if (!claw) return;
+    setBanner(claw);
+    clearTimeout(bannerTimer.current);
+    bannerTimer.current = setTimeout(() => setBanner(null), 6500);
+  }, [claw]);
+  useEffect(() => () => clearTimeout(bannerTimer.current), []);
   const seen = useRef<Set<string> | null>(null);
   const runKey = useRef(0);
   
@@ -131,7 +141,11 @@ export default function Wall() {
   const maxLines = 3;
   let feedLines: FeedLine[];
   if (!state) feedLines = [{ key: "s", at: null, text: status === "error" ? `Can't reach room ${roomId}. Retrying every second` : `Connecting to room ${roomId}` }];
-  else if (state.events.length > 0) feedLines = state.events.slice(-maxLines).map((e) => ({ key: e.id, at: e.at, text: e.text, event: e }));
+  else if (state.events.length > 0) {
+    // A run of live Keenable reads (every Check live adds one) collapses to its newest, so CREEM lines stay on screen.
+    const collapsed = state.events.filter((e, i, a) => !(e.type === "evidence.live" && a[i + 1]?.type === "evidence.live"));
+    feedLines = collapsed.slice(-maxLines).map((e) => ({ key: e.id, at: e.at, text: e.text, event: e }));
+  }
   else feedLines = [{ key: "s", at: state.serverTime ?? null, text: "Waiting for the first phone" }];
   if (status === "stale" && lostAt) feedLines = [...feedLines.slice(1 - maxLines), { key: "lost", at: lostAt, text: `Lost the room at ${hhmmss(lostAt)}. Retrying every second` }];
 
@@ -181,12 +195,12 @@ export default function Wall() {
               {status === "error" ? `Can't reach room ${roomId}. Retrying every second` : `Connecting to room ${roomId}…`}
             </div>
           )}
-          {claw && (
-            <div key={claw.key} className="claw-banner pointer-events-none absolute inset-x-0 top-[8%] z-20 flex justify-center">
-              <div className="glass text-center" style={{ padding: "0.8vw 2.4vw", borderColor: "var(--win)", boxShadow: "0 0 0 2px rgb(255 196 87 / 0.35), 0 24px 60px rgb(0 0 0 / 0.5)" }}>
-                <div style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>{claw.who}: verified win</div>
+          {banner && (
+            <div key={banner.key} className="claw-banner pointer-events-none absolute inset-x-0 top-[8%] z-20 flex justify-center">
+              <div className="text-center" style={{ padding: "0.8vw 2.4vw", background: "rgb(22 23 26 / 0.96)", border: "2px solid var(--win)", borderRadius: "var(--radius-sheet)", boxShadow: "0 0 0 6px rgb(255 196 87 / 0.18), 0 24px 60px rgb(0 0 0 / 0.6)" }}>
+                <div style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>{banner.who}: verified win</div>
                 <div className="font-figure" style={{ fontSize: "var(--wall-figure)", lineHeight: 1.05, color: "var(--win)" }}>
-                  {euros(claw.savedCents, { trim: true })}<span style={{ fontSize: "var(--wall-title)" }}> a month clawed back</span>
+                  {euros(banner.savedCents, { trim: true })}<span style={{ fontSize: "var(--wall-title)" }}> a month clawed back</span>
                 </div>
               </div>
             </div>

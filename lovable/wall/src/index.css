@@ -105,11 +105,12 @@ body { background: transparent; margin: 0; }
 }
 /* The banner over the wall while the claw runs: big and clear from the back row. */
 @keyframes claw-banner {
-  0%, 60% { opacity: 0; transform: translateY(12px) scale(0.96); }
-  72%, 92% { opacity: 1; transform: none; }
+  0%, 36% { opacity: 0; transform: translateY(16px) scale(0.94); }
+  42%, 90% { opacity: 1; transform: none; }
   100% { opacity: 0; }
 }
-.claw-banner { animation: claw-banner var(--claw-total) var(--ease-out) both; }
+/* 6.5 s: lands as the dot turns gold (~2.4 s) and stays ~3.5 s after the claw has gone. */
+.claw-banner { animation: claw-banner 6500ms linear both; }
 .claw-part, .claw-dot, .claw-seal { transform-box: fill-box; transform-origin: center; }
 .claw-prong { transform-box: fill-box; transform-origin: 50% 0%; }
 @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }

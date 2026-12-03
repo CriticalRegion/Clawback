@@ -136,9 +136,13 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
     const avail = LAST_COL - FIRST_COL;
     const nWeb = webDots.length;
     const must = new Set([pinnedWin.current, selectedId, ...(hiddenDotIds ?? [])].filter(Boolean) as string[]);
-    const winPitchAfter = (d: Dot) => (ownWin(d) ? winGap : Math.max(...splitLabel(d.label).map((t) => textW(t, META))) / 2 + 76);
+    // A teammate's win (no participant) has its label centred under the dot: the next column must clear half of it
+    // plus half of the next centred label (lovable port: the Next.js wall only cleared the first half).
+    const halfW = (d: Dot | undefined) => (!d || ownWin(d) ? 0 : Math.max(...splitLabel(d.label).map((t) => textW(t, META))) / 2);
+    const winPitchAfter = (d: Dot, next?: Dot) => (ownWin(d) ? winGap : Math.max(halfW(d) + 76, halfW(d) + halfW(next) + 28));
     // the fold's label sits centred under its dot, so the next win only has to clear half of it
-    const foldW = (n: number) => Math.max(95, textW(`+${n} more wins`, META) / 2 + 46);
+    const foldHalf = (n: number) => textW(`+${n} more wins`, META) / 2;
+    const foldW = (n: number, next?: Dot) => Math.max(95, foldHalf(n) + 46, foldHalf(n) + halfW(next) + 28);
     // the gap's red dot comes last among the reds; its price runs to the right, so the step after it clears that
     const gapPriceW = gap && youDots.some((d) => d.id === gap.dotId) ? 30 + textW(euros(youDots.find((d) => d.id === gap.dotId)!.priceCents), BODY, true) + 12 : 0;
     const gapDrop = gap && winDots.length ? Math.abs((youDots.find((d) => d.id === gap.dotId)?.priceCents ?? 0) - winDots[winDots.length - 1].priceCents) : 0;
@@ -154,7 +158,7 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
     };
     const fixedFor = (shownWins: Dot[], webP: number) => {
       const nFold = winDots.length - shownWins.length;
-      const winCols: { p: number }[] = [...(nFold ? [{ p: foldW(nFold) }] : []), ...shownWins.slice(0, -1).map((d) => ({ p: winPitchAfter(d) }))];
+      const winCols: { p: number }[] = [...(nFold ? [{ p: foldW(nFold, shownWins[0]) }] : []), ...shownWins.slice(0, -1).map((d, i) => ({ p: winPitchAfter(d, shownWins[i + 1]) }))];
       return Math.max(0, nWeb - 1) * webP + (nWeb && youDots.length ? 60 : 0) + ((nWeb || youDots.length) && (shownWins.length || nFold) ? toWins : 0) + winCols.reduce((a, c) => a + c.p, 0);
     };
     const redNeed = Math.max(0, allGroups.length - 1) * 30;
@@ -200,10 +204,13 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
     if (nFold) {
       const folded = winDots.filter((d) => !shownWins.includes(d));
       fold = { x: place(null, toWins, !any), priceCents: folded[folded.length - 1].priceCents, n: nFold };
+      // keep the fold's label clear of the last web label on the same rung
+      const lastWeb = webDots.length ? xById.get(webDots[webDots.length - 1].id) : undefined;
+      if (lastWeb !== undefined && fold.x < lastWeb + webLabelW / 2 + foldHalf(nFold) + 16) { x = lastWeb + webLabelW / 2 + foldHalf(nFold) + 16; fold.x = x; }
       any = true;
     }
-    let prevP = nFold ? foldW(nFold) : toWins;
-    shownWins.forEach((d) => { place(d, prevP, !any); any = true; prevP = winPitchAfter(d); });
+    let prevP = nFold ? foldW(nFold, shownWins[0]) : toWins;
+    shownWins.forEach((d, i) => { place(d, prevP, !any); any = true; prevP = winPitchAfter(d, shownWins[i + 1]); });
     // last resort (a very narrow wall): squeeze every step evenly so nothing passes LAST_COL
     if (x > LAST_COL && x > FIRST_COL) {
       const k = (LAST_COL - FIRST_COL) / (x - FIRST_COL);
@@ -250,7 +257,15 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
   // Dots, the axis figures and the gap's own price are obstacles too: the label tries above, higher, then below.
   const dotBoxes: Box[] = ordered.filter(shown).map((d) => { const x = xById.get(d.id)!, y = yFor(d.priceCents), r = d.kind === "win" ? 30 : 20; return { x0: x - r, x1: x + r, y0: y - r, y1: y + r }; });
   if (fold) dotBoxes.push({ x0: fold.x - 30, x1: fold.x + 30, y0: yFor(fold.priceCents) - 30, y1: yFor(fold.priceCents) + 30 });
-  if (fold) { const fw = textW(`+${fold.n} more wins`, META) / 2; labelBoxes.push({ x0: fold.x - fw, x1: fold.x + fw, y0: yFor(fold.priceCents) + 54 - META, y1: yFor(fold.priceCents) + 60 }); }
+  // On a narrow wall the fold's label can still meet the last web label under the same rung: then it breaks
+  // into two short lines ("+12 more" / "wins") centred under its dot.
+  const foldLines = (() => {
+    if (!fold) return [] as string[];
+    const one = `+${fold.n} more wins`;
+    const lw = webDots.length ? xById.get(webDots[webDots.length - 1].id) : undefined;
+    return lw !== undefined && fold.x - textW(one, META) / 2 < lw + webLabelW / 2 + 8 ? [`+${fold.n} more`, "wins"] : [one];
+  })();
+  if (fold) { const fw = Math.max(...foldLines.map((t) => textW(t, META))) / 2; labelBoxes.push({ x0: fold.x - fw, x1: fold.x + fw, y0: yFor(fold.priceCents) + 54 - META, y1: yFor(fold.priceCents) + 60 + (foldLines.length - 1) * LH }); }
   const gapPriceDot = gap ? ordered.find((d) => d.id === gap.dotId && shown(d)) : undefined;
   if (gapPriceDot) { const x = xById.get(gapPriceDot.id)!, y = yFor(gapPriceDot.priceCents); dotBoxes.push({ x0: x + 30, x1: x + 30 + textW(euros(gapPriceDot.priceCents), BODY, true), y0: y + 9 - BODY, y1: y + 13 }); }
   if (gapPriceDot && gap) { const x = xById.get(gapPriceDot.id)!; dotBoxes.push({ x0: x - 4, x1: x + 4, y0: yFor(gapPriceDot.priceCents), y1: yFor(gap.fairPriceCents) }); }
@@ -386,7 +401,9 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
         <g aria-label={`${fold.n} more wins`}>
           <circle cx={fold.x} cy={yFor(fold.priceCents)} r={28} fill="none" stroke="var(--win)" strokeWidth={3} />
           <circle cx={fold.x} cy={yFor(fold.priceCents)} r={18} fill="var(--win)" />
-          <text x={fold.x} y={yFor(fold.priceCents) + 54} textAnchor="middle" fill="var(--win)" style={{ fontFamily: "var(--font-text)", fontSize: "var(--wall-meta)" }}>+{fold.n} more wins</text>
+          <text textAnchor="middle" fill="var(--win)" style={{ fontFamily: "var(--font-text)", fontSize: "var(--wall-meta)" }}>
+            {foldLines.map((t, i) => <tspan key={t} x={fold!.x} y={yFor(fold!.priceCents) + 54 + i * LH}>{t}</tspan>)}
+          </text>
         </g>
       )}
 
