@@ -271,7 +271,7 @@ export default function GapCard({
           </p>
           <p className="mt-2 text-body text-text">over the campaign</p>
           <p className="text-small text-text-2">
-            <span className="font-figure text-you">{formatEur(gap.monthlyGapCents)}</span> a month for {gap.months}{" "}
+            <span className="font-figure text-you">{formatEur(gap.monthlyGapCents, true)}</span> a month for {gap.months}{" "}
             months
           </p>
         </div>

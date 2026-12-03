@@ -147,6 +147,7 @@ export interface ProofPack {
     checkoutId: string | null;
     checkoutUrl: string | null;
     orderId: string | null;
+    productId?: string;            // CREEM "prod_…" created for this pack's price (absent: shared product + price override)
     discountCode: string | null;   // pay-forward code used, if any
     signatureVerified: boolean;    // webhook signature checked (show-your-work overlay)
     via: "webhook" | "poll" | null;
@@ -225,7 +226,9 @@ export type EventType =
   | "win.verified"          // triggers THE CLAW on the wall
   | "payforward.minted"
   | "payforward.redeemed"
-  | "send.clicked";         // "Judge 2 just asked DNA for €72 back, with proof"
+  | "send.clicked"          // "Judge 2 just asked DNA for €72 back, with proof"
+  | "watch.subscribed"      // Clawback Watch (CREEM subscription) started / paid
+  | "watch.canceled";       // Clawback Watch canceled
 
 /** Everything the wall's "show your work" overlay needs comes from events. */
 export interface RoomEvent {

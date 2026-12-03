@@ -68,9 +68,10 @@ export function placeDots<T extends Dot>(dots: T[], d: LadderDomain, top: number
 }
 
 /** "€34.99" with a thin space-free format readable on a projector. */
-export function euros(cents: number | null | undefined, opts: { whole?: boolean } = {}): string {
+export function euros(cents: number | null | undefined, opts: { whole?: boolean; trim?: boolean } = {}): string {
   if (cents === null || cents === undefined) return "not stated";
   const v = cents / 100;
+  if (opts.trim && cents % 100 === 0) return `€${v.toLocaleString("en-IE")}`; // €6, but €6.50 keeps its cents
   return opts.whole ? `€${Math.round(v).toLocaleString("en-IE")}` : `€${v.toLocaleString("en-IE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
@@ -109,7 +110,7 @@ export const overlap = (a: Box, b: Box) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < 
 const overlapArea = (a: Box, b: Box) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
 
 /**
- * Where the gap caption ("€6.00 a month / €72 over 12 months") goes: the first spot that touches nothing else.
+ * Where the gap caption ("€6 a month / €72 over 12 months") goes: the first spot that touches nothing else.
  * Preference: right of the red line, then left of it; at each of several heights (halfway down the line, just above the
  * fair-price rung, just under the red dot, just under the rung). If every spot is taken, the one with least overlap.
  */

@@ -3,6 +3,8 @@ import type { Participant, ProofPack, PackContents, Win } from "@/contracts/type
 import { applyMustKeeps, buildScript, getSources } from "@/lib/evidence";
 import { operatorContactUrl } from "@/lib/evidence/script";
 import { emit, getStore } from "@/lib/store";
+import { productId } from "@/lib/creem/client";
+import { getOrCreateProduct } from "@/lib/creem/products";
 
 /** request_id sent to CREEM: the pack id, prefixed "gift:" for a pay-forward redeem (DECISIONS 10:36). */
 export const requestIdFor = (pack: ProofPack): string => (pack.creem.discountCode ? `gift:${pack.id}` : pack.id);
@@ -13,6 +15,21 @@ export const packIdFromRequestId = (requestId: string): string => requestId.repl
 export function baseUrl(): string {
   const base = (process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3001").replace(/\/+$/, "");
   return base.replace(/^(https?:\/\/)127\.0\.0\.1(?=[:/]|$)/, "$1localhost");
+}
+
+/**
+ * Which CREEM product a checkout buys and how it is priced. A priced pack gets its own CREEM product at its real
+ * price (no override); a pay-forward redeem keeps the shared product its discount is scoped to
+ * (lib/creem/discounts.ts applies_to_products), and any CREEM failure falls back to shared product + custom_price.
+ */
+export async function resolveCheckoutProduct(
+  priceCents: number, opts: { discounted: boolean },
+): Promise<{ productId: string; ownProductId?: string; customPrice?: number }> {
+  if (!opts.discounted) {
+    const own = await getOrCreateProduct(priceCents);
+    if (own) return { productId: own, ownProductId: own };
+  }
+  return { productId: productId(), ...(opts.discounted ? {} : { customPrice: priceCents }) };
 }
 
 // ───────── per-process state on globalThis (survives HMR). On Vercel these are best effort per instance:

@@ -3,6 +3,7 @@ import { BadgeCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Dot, PayForward, PriceSource, RoomState, Win } from "@/contracts/types";
 import { pageDateIsOld } from "@/lib/evidence/dates";
+import { glossClause } from "@/lib/evidence/english";
 import { euros } from "./ladderLayout";
 
 // Show-your-work (DESIGN.md, Screen 1): replaces the rail when the presenter taps a dot. The ladder stays.
@@ -22,7 +23,9 @@ function fmtDate(iso: string | null, withTime = false): string {
 const hhmm = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Helsinki" });
 
 /** Verbatim page text, the number we use underlined 4px cyan (the whole quote if it has no number). */
-function Quote({ text }: { text: string }) {
+function Quote({ text: raw, gloss = false }: { text: string; gloss?: boolean }) {
+  const text = raw.replace(/(\*\*|__)/g, ""); // the stored quote keeps its markdown; the wall shows plain text
+  const english = gloss ? glossClause(text) : "";
   // The price first ("34,99 €/kk", "€34.99"), then any figure with a unit ("60 Gt"), then any number.
   const m =
     text.match(/€\s?\d+[.,]\d{2}|\d+[.,]\d{2}\s?€(?:\/kk)?/) ??
@@ -39,6 +42,9 @@ function Quote({ text }: { text: string }) {
         </>
       ) : (
         <span style={u}>{text}</span>
+      )}
+      {english && english.toLowerCase() !== text.trim().toLowerCase() && (
+        <div style={{ marginTop: "0.4em", fontSize: "var(--wall-meta)", color: "var(--text-2)" }}>In English: {english}</div>
       )}
     </div>
   );
@@ -91,7 +97,7 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
       </div>
       <div className="flex flex-col gap-3">
         {quotes.map((q) => (
-          <Quote key={q} text={q} />
+          <Quote key={q} text={q} gloss />
         ))}
       </div>
       <p className="break-all" style={meta}>{source.url}</p>

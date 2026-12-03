@@ -9,8 +9,8 @@
 | 18:13 | Wall on `$H/wall/demo` (projector, fullscreen); scan the QR once with a phone | phone opens `/join?room=demo` |
 | 0:00 | Judge 1: DNA Huoleton Plus 5G 400M, price 40,99 | gap card EUR 6/mo, EUR 72 |
 | 0:20 | Judge 1 taps the must-keeps, then Buy EUR 14.40 (CREEM test card 4111 1111 1111 1111, 12/30, 123; the phone shows it) | pack opens after CREEM confirms |
-| 0:44 | Poster posts the win AS Judge 1: get id from `curl -s $H/api/rooms/demo/state` (participants[].id), then `curl -sS -X POST $H/api/wins -H "x-admin-token: $T" -H 'content-type: application/json' -d '{"roomId":"demo","planKey":"FI:dna:huoleton-plus-5g-400m","participantId":"<ID>","label":"Judge 1 (demo offer)","text":"DNA: Voimme tarjota liittymäsi Huoleton Plus 5G 400M hintaan 34,99 €/kk 12 kk ajan.","receivedAt":"<ISO now>"}'` | claw moves Judge 1's dot to 34,99, EUR 72 back; say "a demo offer written by the Clawback team" |
-| 1:15 | Judge 2 scans, gift screen, Redeem (EUR 0) | wall "Proof paid forward 0 -> 1" |
+| 0:44 | Poster posts the win AS Judge 1, one command: `ADMIN_TOKEN=$T node scripts/post-win.mjs --room demo` (rehearse with `--room rehearsal`; `--dry-run` prints the request, `--who "Judge 1"` picks another label). It prints who it picked, then `verified=true`, the EUR and the pay-forward code; non-zero exit + the server's error on failure | claw moves Judge 1's dot to 34,99, EUR 72 back; say "a demo offer written by the Clawback team". Do not run it twice |
+| 0:54 | Judge 2 scans, gift screen, Redeem (EUR 0) | wall "Proof paid forward 0 -> 1" |
 
 Do not post test wins to `demo` after the reset (any price at or below the quote is accepted).
 

@@ -6,6 +6,7 @@ import Claw from "./Claw";
 import Counters from "./Counters";
 import Feed, { hhmmss, type FeedLine } from "./Feed";
 import Ladder, { type GapInfo } from "./Ladder";
+import { euros } from "./ladderLayout";
 import LiveCheck from "./LiveCheck";
 import ShowYourWork from "./ShowYourWork";
 import { useRoomState } from "./useRoomState";
@@ -127,6 +128,13 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   useEffect(() => setOrigin((process.env.NEXT_PUBLIC_BASE_URL || window.location.origin).replace(/\/$/, "")), []);
   const shortUrl = origin ? `${origin.replace(/^https?:\/\//, "")}${joinUrl}` : joinUrl;
   const hidden = useMemo(() => new Set(claw ? [claw.dotId] : []), [claw]);
+  // The price new customers pay today: the cheapest web price two or more sources agree on. None proven → no line.
+  const newCustomerCents = useMemo(() => {
+    const seen = new Map<number, number>();
+    for (const d of state?.dots ?? []) if (d.kind === "web" && d.priceCents > 0) seen.set(d.priceCents, (seen.get(d.priceCents) ?? 0) + 1);
+    const agreed = [...seen].filter(([, n]) => n >= 2).map(([c]) => c);
+    return agreed.length ? Math.min(...agreed) : null;
+  }, [state?.dots]);
   const operatorOwn = useMemo(() => new Set(sources.filter((s) => s.isOperatorOwn).map((s) => s.id)), [sources]);
 
   if (status === "missing" && !state) {
@@ -200,9 +208,9 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
             <h1 style={{ fontSize: compact ? "var(--wall-body)" : "var(--wall-title)", lineHeight: 1.15, color: "var(--text)" }}>
               {compact ? (state?.plan ? `${OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} ${state.plan.planName}` : " ") : "Scan to join"}
             </h1>
-            {!compact && state?.plan && (
+            {!compact && state?.plan && newCustomerCents !== null && (
               <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>
-                {OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} {state.plan.planName}: €/month, sold today
+                {OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} {state.plan.planName}: {euros(newCustomerCents)} a month to new customers today
               </div>
             )}
             {/* The QR takes whatever height the rail has left, so it never pushes the URL into the feed. */}
