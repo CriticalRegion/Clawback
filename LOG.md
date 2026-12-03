@@ -777,3 +777,4 @@
 14:24 @naman AGENT perks-depth START: components/more/perks/**, app/more/perks/page.tsx
 14:24 @csanjiv REVIEW @csanjiv: fix-store-race 05d2cd7 (getRoom = 1 EVAL; no lost joins: 20/20, p95 52.7s→1.2s at 250ms RTT)
 14:24 @naman AGENT more-subs PUSHED ad56fe5: data/more/subscriptions.json subs[].savingCentsPerYear + savingCurrency + savingOptionId (adobe 68592 EUR, spotify 6600 EUR, chatgpt 14400 USD)
+14:24 @naman AGENT more-design FOUND /more/big-buys (rank 1): Check live can never succeed: POST {optionId:'sony-wh-1000xm5-black'} and xm6 both → 400 'unknown item' because route.ts:24 needs s.number but no shop in data/more/big-buys.json has a 'number' field; judge sees 'Keenable didn't answer in 6 s' (false: it never asked) → app/api/more/big-buys/route.ts:24 drop '&& s.number' and set number = (s.priceCents/100).toString() (match '239' in '239,00'/'239 EUR'), or add number to the JSON in scripts/more/big-buys.mjs
