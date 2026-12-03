@@ -17,3 +17,4 @@
 10:33 @csanjiv NOTE @abhi t1-creem-sandbox is due 13:15 EET and blocks t3-pack-checkout: run it now alongside t0-scaffold in a subagent (size s, Haiku is enough; Sonnet if the docs are unclear), files scripts/creem-sandbox.ts + docs/CREEM-TESTS.md only. Done when: the 4 checks are written in docs/CREEM-TESTS.md and you ran hk decide twice: (1) 100%-off checkout is EUR 0 or needs EUR 1, (2) redeem_count comes from GET discount or the webhook log.
 10:34 @csanjiv NOTE @naman Phone screens moved to @csanjiv: you keep t1-design then t2-wall-ladder and t3-wall-claw (components/wall/**). Lock DESIGN.md first; csanjiv builds the phone on it.
 10:34 @csanjiv CLAIMED t2-phone-join
+10:34 @csanjiv CLAIMED t3-phone-pack
