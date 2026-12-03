@@ -55,7 +55,7 @@ const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\.
 const compact = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** A student price says so in its own words (English, Finnish, Swedish). */
-export const STUDENT_RE = /\b(student|students|opiskelija\w*|studerande|education|edu)\b/i;
+export const STUDENT_RE = /\b(studen\w*|opiskelija\w*|studerande|[ée]tudiant\w*|estudiante\w*|education|edu)\b/i;
 const tagStudent = (o: AnythingOffer): AnythingOffer => (STUDENT_RE.test(`${o.quote} ${o.productName}`) ? { ...o, student: true } : o);
 
 /** One page's text → a verified offer, or null. Claude first; the regex reader when Claude is off or fails the check. */
@@ -134,9 +134,28 @@ export function inPeriod(cents: number, from: Period | null, to: Period): number
 }
 
 /** Ranks offers (comparable first, cheapest first) and works out the gap against what you pay. */
+// Like for like: the gap is only ever measured against an offer for the same thing a Finnish customer can buy.
+// Every word of the query must appear on the offer (so "Spotify Premium" never matches "Spotify Free"); plan variants
+// the query didn't ask for (family, duo, trial, business…) are out; student prices only for a student; and a page on
+// another country's domain (.fr, .de…) is a different market. Other offers stay listed, after the comparable ones.
+const VARIANTS = ["family", "perhe", "duo", "trial", "kokeilu", "business", "yritys", "kids", "lapsi", "senior", "refurbished", "kunnostettu", "used", "kaytetty"];
+const FOREIGN_TLD = /\.(?!fi$|eu$)[a-z]{2}$/;
+export function comparable(o: AnythingOffer, query: string, student = false): boolean {
+  if (o.student && !student) return false;
+  const host = o.host.toLowerCase();
+  if (FOREIGN_TLD.test(host)) return false;
+  const hay = compact(`${o.productName} ${o.quote} ${o.url}`);
+  const toks = queryTokens(query);
+  if (!toks.every((t) => hay.includes(t))) return false;
+  const name = compact(`${o.productName} ${o.quote}`);
+  return !VARIANTS.some((v) => name.includes(v) && !toks.includes(v));
+}
+
 export function answer(r: AnythingResult, period: Period, youPayCents?: number): AnythingAnswer {
   const key = (o: AnythingOffer) => inPeriod(o.priceCents, o.period, period);
+  const same = (o: AnythingOffer) => comparable(o, r.query, !!r.student);
   const offers = [...r.offers].sort((a, b) => {
+    if (same(a) !== same(b)) return same(a) ? -1 : 1;
     const ka = key(a), kb = key(b);
     if (ka === null && kb === null) return a.priceCents - b.priceCents;
     if (ka === null) return 1;
@@ -146,7 +165,7 @@ export function answer(r: AnythingResult, period: Period, youPayCents?: number):
     return ka - kb || (a.mode === "LIVE" ? -1 : 1);
   });
   const top = offers[0], topCents = top ? key(top) : null;
-  const best = top && topCents !== null ? { index: 0, priceCentsInYourPeriod: topCents } : null;
+  const best = top && topCents !== null && same(top) ? { index: 0, priceCentsInYourPeriod: topCents } : null;
   const out: AnythingAnswer = { ...r, offers, period, best, ...(youPayCents ? { youPayCents } : {}) };
   if (best && youPayCents && youPayCents > best.priceCentsInYourPeriod) {
     out.gapCents = youPayCents - best.priceCentsInYourPeriod;
