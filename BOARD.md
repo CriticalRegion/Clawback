@@ -38,4 +38,4 @@
 | pitch-apply-cuts | @bhavin | done | - | .hackathon/PITCH.md:1 |
 | screenshots-capture | @criticalregion | doing | - | files: docs/screenshots/*, README.md; do: capture the docs/SCREENSHOTS.md shots from https://clawback-theta.vercel.app in room rehearsal only (never demo), add them to README with captions; done: every shot in README renders, rehearsal reset after, REVIEW @csanjiv |
 | claw-own-dot | @naman | done | - | components/wall/Ladder.tsx:14 |
-| win-phones | @naman | doing | - | files: components/phone/PackView.tsx, components/phone/GiftHero.tsx, lib/store/index.ts; do: winner's pack shows '€72 back' when their win lands; gift card says 'Their written offer' + English line + demo label, €72 back not €6/month; judge-me gap 2 |
+| win-phones | @naman | done | - | components/phone/PackView.tsx:125 |
