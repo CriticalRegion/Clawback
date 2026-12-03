@@ -107,6 +107,19 @@ export function parsePuhelinliittymat(page: string): ParsedPlan[] {
   return [p];
 }
 
+/** kauppa.telia.fi plan page (Telia's own shop): "# Rehti 5G 400M" then the price new customers pay today.
+ *  The page states no campaign length or later price: those stay null ("not stated"). */
+export function parseTeliaShop(page: string): ParsedPlan[] {
+  const head = page.match(/^# (Rehti [^\n]+)\n\s*\n\s*(\d{1,3},\d{2}) €\/kk/m);
+  if (!head) return [];
+  const p = blank("telia", head[1].trim());
+  p.terms.campaignPriceCents = cents(head[2]);
+  p.verbatim.campaignPriceCents = head[0].trim();
+  take(p, "euDataGb", page, /Muissa EU\/ETA-maissa netin käyttömäärä on rajattu (\d+) Gt\/kk/);
+  take(p, "speedMbps", page, /jopa (\d+) Mbit\/s maksiminopeudella/);
+  return [p];
+}
+
 /** teltarif.de/a/…: the tariff table row "| <plan> | <features> | <Grundgebühr> |". List price only. */
 export function parseTeltarif(page: string, operatorId: OperatorId, pageName: string, planName: string): ParsedPlan[] {
   const row = page.match(new RegExp(String.raw`\| ${pageName} \| ([^|\n]+) \| (\d+,\d{2}) \|`));
@@ -143,6 +156,7 @@ export function parserFor(url: string, operatorId: OperatorId, planName: string)
   if (url.includes("teleoperaattori.fi")) return parseTeleoperaattori;
   if (url.includes("puhelinliittymat.fi")) return parsePuhelinliittymat;
   if (url.includes("dna.fi")) return parseDnaOwn;
+  if (url.includes("telia.fi")) return parseTeliaShop;
   if (url.includes("telekom.de")) return parseTelekomPriceList;
   const pageName = operatorId === "o2" ? "Mobile M" : planName;
   return (page) => parseTeltarif(page, operatorId, pageName, planName);
