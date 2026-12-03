@@ -7,7 +7,7 @@ Files: `types.ts` (domain), `api.ts` (routes + module interfaces), `fixtures/` (
 - **One Next.js app** (App Router, TypeScript, Tailwind), Node 18.19, npm. Phone at `/join`, `/p/[id]`; wall at `/wall/[roomId]`.
 - **Realtime = polling**, not websockets (decision: works on Vercel serverless, nothing to break on stage): wall polls `GET /api/rooms/demo/state` every 1 s, phone polls its participant/pack every 2 s.
 - **Store:** in-memory locally; Upstash Redis when `UPSTASH_REDIS_REST_URL` is set (Vercel, later). Room `demo` is the stage; tests and rehearsals use room `rehearsal`; `POST /api/rooms/:id/reset` restores a clean room.
-- **Money in integer EUR cents.** Pack price = `max(100, round(totalGap × 0.20))`.
+- **Money in integer EUR cents.** Pack price = `max(100, min(2900, round(totalGap × 0.20)))` (at least €1, at most €29).
 - **Fixtures first:** every route starts by returning its fixture, so the phone and wall are built against real shapes before the backend is done. Replace fixture → real per route, never change the shape.
 - Keys in `.env.local` only (never committed): `KEENABLE_API_KEY`, `CREEM_API_KEY`, `CREEM_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`, `NEXT_PUBLIC_BASE_URL`.
 - Honest labels: cached evidence shows `REPLAY hh:mm`; a scripted stand-in is `fake: true` and marked `FAKE:` in code.

@@ -10,9 +10,12 @@ import { HonestyTag, OPERATOR_NAMES, clock, planOperator, quotedFigure } from "@
 
 type PlansState = { status: "loading" } | { status: "error" } | { status: "ok"; plans: PlanOption[] };
 
-/** "40,99" or "40.99" or "41" → 4099. Null when it isn't a price between €1 and €999.99. */
+/** "40,99", "40.99", "41", " 40,99 €", "€40.99", "40 EUR" → cents. Null when it isn't a price between €1 and €999.99. */
 function parseCents(input: string): number | null {
-  const s = input.trim().replace(/^€\s*/, "").replace(",", ".");
+  const s = input
+    .replace(/€|eur\w*|\/\s*(kk|mo|month|monat)\w*/gi, "")
+    .replace(/\s+/g, "")
+    .replace(",", ".");
   if (!/^\d{1,3}(\.\d{1,2})?$/.test(s)) return null;
   const cents = Math.round(parseFloat(s) * 100);
   return cents >= 100 ? cents : null;
@@ -27,6 +30,9 @@ function centsToInput(cents: number): string {
 const READOUT_MS = 600;
 /** Never let the (cached, normally instant) evidence read hold up the redirect. */
 const EVIDENCE_WAIT_MS = 1500;
+
+/** Marker for a 404 from the room join: the room in the link doesn't exist (not an operator-read failure). */
+const NO_ROOM = "no_room";
 
 type Mode = "check" | "FI" | "DE" | "saved";
 
@@ -109,8 +115,8 @@ function PlanGroup({
 }) {
   if (plans.length === 0) return null;
   return (
-    <fieldset className="mt-4" disabled={disabled}>
-      <legend className="mb-2 text-small text-text-2">{title}</legend>
+    <fieldset className="mt-5" disabled={disabled}>
+      <legend className="mb-2 text-small font-medium text-text-2">{title}</legend>
       <div className="space-y-2">
         {plans.map((p) => {
           const on = value === p.planKey;
@@ -158,6 +164,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState<null | Mode>(null);
   const [failed, setFailed] = useState(false);
+  const [noRoom, setNoRoom] = useState(false);
   const [found, setFound] = useState<PriceSource[] | null>(null);
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [failedOperator, setFailedOperator] = useState("the operator");
@@ -201,7 +208,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
           });
       if (!r.ok) {
         const e = (await r.json().catch(() => null)) as ApiError | null;
-        throw new Error(e?.error ?? String(r.status));
+        throw new Error(!replay && r.status === 404 ? NO_ROOM : (e?.error ?? String(r.status)));
       }
       const { participant } = (await r.json()) as JoinResponse;
       const read = await readSources(participant);
@@ -210,9 +217,10 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         await new Promise((done) => setTimeout(done, READOUT_MS));
       }
       router.push(`/p/${encodeURIComponent(participant.id)}`);
-    } catch {
+    } catch (err) {
       setBusy(null);
       setFailed(true);
+      setNoRoom(err instanceof Error && err.message === NO_ROOM);
       setSavedAt(null);
       const key = requestPlanKey(body, plans);
       setFailedOperator(OPERATOR_NAMES[key ? planOperator(key) : ""] ?? "the operator");
@@ -252,23 +260,31 @@ export default function JoinForm({ roomId }: { roomId: string }) {
   }
 
   const disabled = busy !== null;
-  const fi = plans.status === "ok" ? plans.plans.filter((p) => p.country === "FI") : [];
-  const de = plans.status === "ok" ? plans.plans.filter((p) => p.country === "DE") : [];
+  // One short group per operator ("DNA · Finland"): 22 plans are findable by operator, not one long list.
+  const operatorGroups: [string, PlanOption[]][] = [];
+  if (plans.status === "ok") {
+    for (const country of ["FI", "DE"] as const) {
+      for (const op of [...new Set(plans.plans.filter((p) => p.country === country).map((p) => p.operatorId))]) {
+        const title = `${OPERATOR_NAMES[op] ?? op} · ${country === "FI" ? "Finland" : "Germany"}`;
+        operatorGroups.push([title, plans.plans.filter((p) => p.country === country && p.operatorId === op)]);
+      }
+    }
+  }
   const priceInvalid = touched && cents === null;
   const listPrice = picked?.listPriceCents != null && cents === picked.listPriceCents;
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-[390px] px-4 pb-64 pt-6">
+    <main className="mx-auto min-h-dvh w-full max-w-[390px] px-4 pb-64 pt-5">
       <p className="text-body text-text-2">Clawback</p>
-      <h1 className="mt-8 text-head font-medium text-text">Do new customers pay less for your plan?</h1>
-      <p className="mt-3 text-body text-text-2">Pick your plan and what you pay. We check the operator&apos;s own page.</p>
+      <h1 className="mt-5 text-head font-medium text-text">Do new customers pay less for your plan?</h1>
+      <p className="mt-2 text-body text-text-2">Pick your plan, type what you pay, tap Check my plan.</p>
 
-      <div className="mt-6">
+      <div className="mt-3">
         <button
           type="button"
           disabled={disabled}
           onClick={() => void join({ typical: true, country: "FI" }, "FI")}
-          className={SECONDARY}
+          className={TEXT_BUTTON}
         >
           Not on a Finnish plan? Be a typical DNA customer
         </button>
@@ -279,12 +295,12 @@ export default function JoinForm({ roomId }: { roomId: string }) {
           onClick={() => void join({ typical: true, country: "DE" }, "DE")}
           className={TEXT_BUTTON}
         >
-          On a German plan? Be a typical Telekom customer
+          Germany: list prices only (typical Telekom customer)
         </button>
         {busy === "DE" && <Progress found={found} />}
       </div>
 
-      <form onSubmit={submit} noValidate className="mt-6">
+      <form onSubmit={submit} noValidate className="mt-3">
         <h2 className="text-body font-medium text-text">Your plan</h2>
         {plans.status === "loading" && <p role="status" className="mt-3 text-small text-text-3">
             Loading plans
@@ -301,8 +317,9 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         )}
         {plans.status === "ok" && (
           <>
-            <PlanGroup title="Finland" plans={fi} value={planKey} onPick={onPick} disabled={disabled} />
-            <PlanGroup title="Germany" plans={de} value={planKey} onPick={onPick} disabled={disabled} />
+            {operatorGroups.map(([title, group]) => (
+              <PlanGroup key={title} title={title} plans={group} value={planKey} onPick={onPick} disabled={disabled} />
+            ))}
 
           </>
         )}
@@ -310,7 +327,11 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         {(plans.status === "ok" || failed) && (
           <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-ink pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
             <div className="mx-auto w-full max-w-[390px] px-4">
-              {failed ? (
+              {failed && noRoom ? (
+                <p role="alert" className="py-2 text-body text-text">
+                  This room doesn&apos;t exist. Scan the QR on the wall again.
+                </p>
+              ) : failed ? (
                 <div role="alert">
                   <p className="text-small text-text">
                     We couldn&apos;t read {failedOperator}&apos;s prices just now. Try again, or use the saved prices
@@ -345,6 +366,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                       <input
                         id={priceId}
                         inputMode="decimal"
+                        enterKeyHint="go"
                         autoComplete="off"
                         value={price}
                         disabled={disabled}

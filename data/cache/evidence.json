@@ -1,5 +1,5 @@
 {
- "refreshedAt": "2026-12-03T10:51:19.905Z",
+ "refreshedAt": "2026-12-03T13:46:24.853Z",
  "sources": [
   {
    "id": "src_dna_dna_huoleton-plus-20m",
@@ -9,7 +9,7 @@
    "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe",
    "title": "Puhelinliittymät - Edulliset liittymät netistä | DNA",
    "publishedAt": "2025-06-16T05:23:00Z",
-   "fetchedAt": "2026-12-03T10:50:42.902Z",
+   "fetchedAt": "2026-12-03T13:45:47.910Z",
    "isOperatorOwn": true,
    "terms": {
     "planName": "Huoleton Plus 20M",
@@ -29,7 +29,7 @@
     "priceAfterCents": "Jatkossa 30,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -40,7 +40,7 @@
    "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe",
    "title": "Puhelinliittymät - Edulliset liittymät netistä | DNA",
    "publishedAt": "2025-06-16T05:23:00Z",
-   "fetchedAt": "2026-12-03T10:50:42.902Z",
+   "fetchedAt": "2026-12-03T13:45:47.910Z",
    "isOperatorOwn": true,
    "terms": {
     "planName": "Huoleton Plus 5G 400M",
@@ -60,7 +60,7 @@
     "priceAfterCents": "Jatkossa 40,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -71,7 +71,7 @@
    "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe",
    "title": "Puhelinliittymät - Edulliset liittymät netistä | DNA",
    "publishedAt": "2025-06-16T05:23:00Z",
-   "fetchedAt": "2026-12-03T10:50:42.902Z",
+   "fetchedAt": "2026-12-03T13:45:47.910Z",
    "isOperatorOwn": true,
    "terms": {
     "planName": "Huoleton Plus Mini",
@@ -89,7 +89,7 @@
     "priceAfterCents": "\n19,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -100,7 +100,7 @@
    "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe",
    "title": "Puhelinliittymät - Edulliset liittymät netistä | DNA",
    "publishedAt": "2025-06-16T05:23:00Z",
-   "fetchedAt": "2026-12-03T10:50:42.902Z",
+   "fetchedAt": "2026-12-03T13:45:47.910Z",
    "isOperatorOwn": true,
    "terms": {
     "planName": "Huoleton Plus 5G 600M",
@@ -120,7 +120,7 @@
     "priceAfterCents": "Jatkossa 45,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -131,7 +131,7 @@
    "url": "https://www.dna.fi/liittymat-ja-palvelut/puhe",
    "title": "Puhelinliittymät - Edulliset liittymät netistä | DNA",
    "publishedAt": "2025-06-16T05:23:00Z",
-   "fetchedAt": "2026-12-03T10:50:42.902Z",
+   "fetchedAt": "2026-12-03T13:45:47.910Z",
    "isOperatorOwn": true,
    "terms": {
     "planName": "Huoleton Plus 5G 1000M",
@@ -151,7 +151,7 @@
     "priceAfterCents": "Jatkossa 50,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -162,7 +162,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton Plus Mini",
@@ -180,7 +180,7 @@
     "priceAfterCents": "| Kuukausimaksu | 19,99 €/kk |"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -191,7 +191,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Mini 10M Liittymäturva",
@@ -209,7 +209,7 @@
     "priceAfterCents": "| Kuukausimaksu | 20,99 €/kk |"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -220,7 +220,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Säästö 4G 20M",
@@ -238,7 +238,7 @@
     "priceAfterCents": "| Kuukausimaksu | 21,99 €/kk |"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -249,7 +249,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Rehti 4G 50M",
@@ -269,7 +269,7 @@
     "priceAfterCents": "Ensimmäiset 12 kk 27,99 €/kk, sitten 29,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -280,7 +280,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton Plus 20M",
@@ -300,7 +300,7 @@
     "priceAfterCents": "Ensimmäiset 12 kk 26,99 €/kk, sitten 30,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -311,7 +311,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton 20M Liittymäturva",
@@ -331,7 +331,7 @@
     "priceAfterCents": "Ensimmäiset 12 kk 27,99 €/kk, sitten 30,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -342,7 +342,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Rehti 4G 150M",
@@ -360,7 +360,7 @@
     "priceAfterCents": "| Kuukausimaksu | 32,99 €/kk |"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -371,7 +371,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton 150M Liittymäturva",
@@ -391,7 +391,7 @@
     "priceAfterCents": "Ensimmäiset 12 kk 33,99 €/kk, sitten 35,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -402,7 +402,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Rehti 5G 400M",
@@ -422,7 +422,7 @@
     "priceAfterCents": "Ensimmäiset 12 kk 34,99 €/kk, sitten 38,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -433,7 +433,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton Plus 5G 400M",
@@ -453,7 +453,7 @@
     "priceAfterCents": "Ensimmäiset 12 kk 34,99 €/kk, sitten 40,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -464,7 +464,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton 5G+ 400M Liittymäturva",
@@ -484,7 +484,7 @@
     "priceAfterCents": "Ensimmäiset 24 kk 34,99 €/kk, sitten 42,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -495,7 +495,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Rehti 5G 600M",
@@ -515,7 +515,7 @@
     "priceAfterCents": "Ensimmäiset 12 kk 38,99 €/kk, sitten 44,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -526,7 +526,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton Plus 5G 600M",
@@ -546,7 +546,7 @@
     "priceAfterCents": "Ensimmäiset 12 kk 38,99 €/kk, sitten 45,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -557,7 +557,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton 5G+ 600M Liittymäturva",
@@ -577,7 +577,7 @@
     "priceAfterCents": "Ensimmäiset 24 kk 38,99 €/kk, sitten 45,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -588,7 +588,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Rehti 5G 1000M",
@@ -608,7 +608,7 @@
     "priceAfterCents": "Ensimmäiset 12 kk 48,99 €/kk, sitten 49,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -619,7 +619,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton Plus 5G 1000M",
@@ -639,7 +639,7 @@
     "priceAfterCents": "Ensimmäiset 12 kk 48,99 €/kk, sitten 50,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -650,7 +650,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton 5G+ 1000M Liittymäturva",
@@ -670,7 +670,7 @@
     "priceAfterCents": "Ensimmäiset 24 kk 50,99 €/kk, sitten 53,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -681,7 +681,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Rehti Premium",
@@ -701,7 +701,7 @@
     "priceAfterCents": "Ensimmäiset 12 kk 58,99 €/kk, sitten 59,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -712,7 +712,7 @@
    "url": "https://teleoperaattori.fi/puhelinliittymat",
    "title": "Halvin puhelinliittymä 2026 – vertaa 28 liittymää",
    "publishedAt": "2026-12-03T04:27:18Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.912Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Premium 5.5G Liittymäturva",
@@ -730,7 +730,35 @@
     "priceAfterCents": "| Kuukausimaksu | 60,00 €/kk |"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
+   "keenableCall": "fetch"
+  },
+  {
+   "id": "src_telia_telia_rehti-5g-400m",
+   "planKey": "FI:telia:rehti-5g-400m",
+   "operatorId": "telia",
+   "host": "telia.fi",
+   "url": "https://kauppa.telia.fi/yksityisille/tuotteet/liittyma.aspx?Plan=400M&Subscription=Voice",
+   "title": "Rehti 5G 400M",
+   "publishedAt": null,
+   "fetchedAt": "2026-12-03T13:45:47.914Z",
+   "isOperatorOwn": true,
+   "terms": {
+    "planName": "Rehti 5G 400M",
+    "campaignPriceCents": 3499,
+    "campaignMonths": null,
+    "priceAfterCents": null,
+    "bindingMonths": null,
+    "euDataGb": 63,
+    "speedMbps": 400
+   },
+   "verbatim": {
+    "campaignPriceCents": "# Rehti 5G 400M\n\n 34,99 €/kk",
+    "euDataGb": "Muissa EU/ETA-maissa netin käyttömäärä on rajattu 63 Gt/kk",
+    "speedMbps": "jopa 400 Mbit/s maksiminopeudella"
+   },
+   "mode": "REPLAY",
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -741,7 +769,7 @@
    "url": "https://www.telekom.de/agb/downloads/56627.pdf",
    "title": "Preisliste Mobilfunktarife Telefonieren & Surfen (Privatkunden) 08.09.2026 Version: 2",
    "publishedAt": "2026-10-14T12:59:02Z",
-   "fetchedAt": "2026-12-03T10:50:42.904Z",
+   "fetchedAt": "2026-12-03T13:45:47.914Z",
    "isOperatorOwn": true,
    "terms": {
     "planName": "MagentaMobil M",
@@ -756,7 +784,7 @@
     "priceAfterCents": "Monatlicher Grundpreis ohne\nSmartphone\n29,95 39,95 49,95 59,95 84,95"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -767,7 +795,7 @@
    "url": "https://www.teltarif.de/a/tmobile/magentamobil-m.html",
    "title": "Telekom: MagentaMobil M - Alle Tarifdetails auf teltarif.de!",
    "publishedAt": null,
-   "fetchedAt": "2026-12-03T10:50:42.905Z",
+   "fetchedAt": "2026-12-03T13:45:47.915Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "MagentaMobil M",
@@ -783,7 +811,7 @@
     "speedMbps": "300 MBit/s"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 30749,
    "keenableCall": "fetch"
   },
   {
@@ -794,7 +822,7 @@
    "url": "https://www.teltarif.de/a/vodafone/gigamobil-m-06-2026.html",
    "title": "Vodafone: GigaMobil M - Alle Tarifdetails auf teltarif.de!",
    "publishedAt": null,
-   "fetchedAt": "2026-12-03T10:50:42.905Z",
+   "fetchedAt": "2026-12-03T13:45:49.737Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "GigaMobil M",
@@ -809,7 +837,7 @@
     "priceAfterCents": "| GigaMobil M | nur noch für Bestandskunden, Dreifachflat, 100 GB Internet | 49,99 |"
    },
    "mode": "REPLAY",
-   "latencyMs": 6392,
+   "latencyMs": 1821,
    "keenableCall": "fetch"
   },
   {
@@ -820,7 +848,7 @@
    "url": "https://www.teltarif.de/a/o2/mobile-m-06-2026.html",
    "title": "Telefónica: Mobile M - Alle Tarifdetails auf teltarif.de!",
    "publishedAt": null,
-   "fetchedAt": "2026-12-03T10:50:44.558Z",
+   "fetchedAt": "2026-12-03T13:45:49.737Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "O2 Mobile M",
@@ -835,7 +863,7 @@
     "priceAfterCents": "| Mobile M | nur noch für Bestandskunden, 50 GB Highspeed-Volumen | 19,99 |"
    },
    "mode": "REPLAY",
-   "latencyMs": 1653,
+   "latencyMs": 1821,
    "keenableCall": "fetch"
   },
   {
@@ -846,7 +874,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/dna/huoleton-plus-mini",
    "title": "DNA Huoleton Plus Mini — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-29T00:00:06Z",
-   "fetchedAt": "2026-12-03T10:50:44.560Z",
+   "fetchedAt": "2026-12-03T13:45:49.737Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton Plus Mini",
@@ -864,7 +892,7 @@
     "campaignPriceCents": "Kuukausihinta 19,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 1653,
+   "latencyMs": 1821,
    "keenableCall": "fetch"
   },
   {
@@ -875,7 +903,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/dna/huoleton-plus-20m",
    "title": "DNA Huoleton Plus 20M — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-29T00:00:06Z",
-   "fetchedAt": "2026-12-03T10:50:44.560Z",
+   "fetchedAt": "2026-12-03T13:45:49.737Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton Plus 20M",
@@ -893,7 +921,7 @@
     "campaignPriceCents": "Hinta 26,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 1653,
+   "latencyMs": 1821,
    "keenableCall": "fetch"
   },
   {
@@ -904,7 +932,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/dna/huoleton-plus-5g-400m",
    "title": "DNA Huoleton Plus 5G 400M — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-29T00:00:06Z",
-   "fetchedAt": "2026-12-03T10:50:44.560Z",
+   "fetchedAt": "2026-12-03T13:45:49.737Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton Plus 5G 400M",
@@ -924,7 +952,7 @@
     "priceAfterCents": "minkä jälkeen kuukausihinta nousee 40,99 euroon"
    },
    "mode": "REPLAY",
-   "latencyMs": 1653,
+   "latencyMs": 1821,
    "keenableCall": "fetch"
   },
   {
@@ -935,7 +963,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/dna/huoleton-plus-5g-600m",
    "title": "DNA Huoleton Plus 5G 600M — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-29T00:00:06Z",
-   "fetchedAt": "2026-12-03T10:50:44.560Z",
+   "fetchedAt": "2026-12-03T13:45:51.849Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton Plus 5G 600M",
@@ -955,7 +983,7 @@
     "priceAfterCents": "kuukaudesta eteenpäin: 45,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 1653,
+   "latencyMs": 2111,
    "keenableCall": "fetch"
   },
   {
@@ -966,7 +994,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/dna/huoleton-plus-5g-1000m",
    "title": "DNA Huoleton Plus 5G 1000M — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-15T00:00:07Z",
-   "fetchedAt": "2026-12-03T10:50:46.822Z",
+   "fetchedAt": "2026-12-03T13:45:51.850Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton Plus 5G 1000M",
@@ -986,7 +1014,7 @@
     "priceAfterCents": "minkä jälkeen kuukausimaksu nousee 50,99 euroon"
    },
    "mode": "REPLAY",
-   "latencyMs": 2262,
+   "latencyMs": 2111,
    "keenableCall": "fetch"
   },
   {
@@ -997,7 +1025,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/elisa/huoleton-20m-liittymaturva",
    "title": "Elisa Huoleton 20M Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-15T00:00:56Z",
-   "fetchedAt": "2026-12-03T10:50:46.823Z",
+   "fetchedAt": "2026-12-03T13:45:51.850Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton 20M Liittymäturva",
@@ -1015,7 +1043,7 @@
     "campaignPriceCents": "Kuukausihinta on 27,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 2262,
+   "latencyMs": 2111,
    "keenableCall": "fetch"
   },
   {
@@ -1026,7 +1054,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/elisa/huoleton-150m-liittymaturva",
    "title": "Elisa Huoleton 150M Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-15T00:00:56Z",
-   "fetchedAt": "2026-12-03T10:50:46.823Z",
+   "fetchedAt": "2026-12-03T13:45:51.850Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton 150M Liittymäturva",
@@ -1044,7 +1072,7 @@
     "campaignPriceCents": "Kuukausihinta 33,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 2262,
+   "latencyMs": 2111,
    "keenableCall": "fetch"
   },
   {
@@ -1055,7 +1083,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/elisa/huoleton-5g-400m-liittymaturva",
    "title": "Elisa Huoleton 5G+ 400M Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-15T00:00:56Z",
-   "fetchedAt": "2026-12-03T10:50:46.823Z",
+   "fetchedAt": "2026-12-03T13:45:54.278Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton 5G+ 400M Liittymäturva",
@@ -1073,7 +1101,7 @@
     "campaignPriceCents": "Hinta 34,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 2262,
+   "latencyMs": 2428,
    "keenableCall": "fetch"
   },
   {
@@ -1084,7 +1112,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/elisa/huoleton-5g-600m-liittymaturva",
    "title": "Elisa Huoleton 5G+ 600M Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-15T00:00:56Z",
-   "fetchedAt": "2026-12-03T10:50:49.454Z",
+   "fetchedAt": "2026-12-03T13:45:54.278Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton 5G+ 600M Liittymäturva",
@@ -1103,7 +1131,7 @@
     "campaignMonths": "Kampanjahinta 38,99 €/kk on voimassa 24 kuukautta, minkä jälkeen hinta voi muuttua"
    },
    "mode": "REPLAY",
-   "latencyMs": 2631,
+   "latencyMs": 2428,
    "keenableCall": "fetch"
   },
   {
@@ -1114,7 +1142,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/elisa/huoleton-5g-1000m-liittymaturva",
    "title": "Elisa Huoleton 5G+ 1000M Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-15T00:00:56Z",
-   "fetchedAt": "2026-12-03T10:50:49.454Z",
+   "fetchedAt": "2026-12-03T13:45:54.278Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Huoleton 5G+ 1000M Liittymäturva",
@@ -1132,7 +1160,7 @@
     "campaignPriceCents": "Hinta 50,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 2631,
+   "latencyMs": 2428,
    "keenableCall": "fetch"
   },
   {
@@ -1143,7 +1171,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/elisa/premium-55g-liittymaturva",
    "title": "Elisa Premium 5.5G Liittymäturva — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-15T00:00:56Z",
-   "fetchedAt": "2026-12-03T10:50:49.454Z",
+   "fetchedAt": "2026-12-03T13:45:54.279Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Premium 5.5G Liittymäturva",
@@ -1161,7 +1189,7 @@
     "campaignPriceCents": "Hinta 60 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 2631,
+   "latencyMs": 2428,
    "keenableCall": "fetch"
   },
   {
@@ -1172,7 +1200,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/telia/rehti-4g-50m",
    "title": "Telia Rehti 4G 50M — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-29T00:00:10Z",
-   "fetchedAt": "2026-12-03T10:50:49.454Z",
+   "fetchedAt": "2026-12-03T13:45:54.279Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Rehti 4G 50M",
@@ -1190,7 +1218,7 @@
     "campaignPriceCents": "Kuukausihinta on 27,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 2631,
+   "latencyMs": 2428,
    "keenableCall": "fetch"
   },
   {
@@ -1201,7 +1229,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/telia/rehti-5g-400m",
    "title": "Telia Rehti 5G 400M — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-29T00:00:10Z",
-   "fetchedAt": "2026-12-03T10:51:19.904Z",
+   "fetchedAt": "2026-12-03T13:46:24.839Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Rehti 5G 400M",
@@ -1221,7 +1249,7 @@
     "priceAfterCents": "Sen jälkeen listahinta nousee 38,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 30448,
+   "latencyMs": 30560,
    "keenableCall": "fetch"
   },
   {
@@ -1232,7 +1260,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/telia/rehti-5g-600m",
    "title": "Telia Rehti 5G 600M — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-29T00:00:10Z",
-   "fetchedAt": "2026-12-03T10:51:19.904Z",
+   "fetchedAt": "2026-12-03T13:46:24.839Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Rehti 5G 600M",
@@ -1250,7 +1278,7 @@
     "campaignPriceCents": "Kuukausihinta on 38,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 30448,
+   "latencyMs": 30560,
    "keenableCall": "fetch"
   },
   {
@@ -1261,7 +1289,7 @@
    "url": "https://puhelinliittymat.fi/operaattorit/telia/rehti-5g-1000m",
    "title": "Telia Rehti 5G 1000M — hinta ja tiedot — Vertaile puhelinliittymiä",
    "publishedAt": "2026-11-01T00:00:10Z",
-   "fetchedAt": "2026-12-03T10:51:19.904Z",
+   "fetchedAt": "2026-12-03T13:46:24.840Z",
    "isOperatorOwn": false,
    "terms": {
     "planName": "Rehti 5G 1000M",
@@ -1279,7 +1307,7 @@
     "campaignPriceCents": "Hinta 48,99 €/kk"
    },
    "mode": "REPLAY",
-   "latencyMs": 30448,
+   "latencyMs": 30560,
    "keenableCall": "fetch"
   }
  ]
