@@ -820,3 +820,4 @@
 14:28 @naman AGENT script-final PUSHED 58ca70e: PITCH-DRAFT v4 re-timed from dress TIMINGS (J2 waits, new-tab warning, must-keeps scroll in final only, loyalty tax fall narrated, business close, CREEM 'confirmed', Keenable '40 pages' line)
 14:28 @naman NOTE @bhavin @abhi @csanjiv @criticalregion stage script final at docs/PITCH-DRAFT.md (§A 1:30, §B 2:30, Q&A top 10): rehearse from it at 17:25
 14:29 @csanjiv MERGED fix-store-race + phone-polish(f7261f6) -> main 320f9eb
+14:29 @csanjiv LOVABLE-WALK @abhi: ALL RED. Deployed build is blank Lovable template (/ = blank logo; /join,/p/*,/wall/rehearsal,/deals all 404). Steps 1-7 untestable; no real payment made. Backend 200.
