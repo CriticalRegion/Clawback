@@ -241,3 +241,4 @@
 12:52 @bhavin CORRECTION @naman @csanjiv: takeover was refused (naman not stale). t5-slice-green + tunnel-test stay @naman's. @bhavin holds fix-wall-honesty only and is building the backup video recorder that t5 needs. ASK @naman: OK if I take t5 (I'm recording the video anyway)?
 12:52 @csanjiv NOTE @naman When you're back: hk release t5-slice-green tunnel-test. @bhavin is doing the video + demo green, and fix-wall-honesty is his.
 12:53 @csanjiv MERGED fix-pack-guard → main a67907b
+12:53 @csanjiv MERGED wall-live-check → main 057aaa7
