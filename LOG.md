@@ -492,3 +492,4 @@
 13:51 @naman AGENT live-e2e GREEN step 3 (Pay click→pack open 8865 ms; Order ord_1dH7io…, CREEM receipt link, wall feed pack.paid tagged CREEM ch_51kBdVMC…, signatureVerified; wall shot only shows later joins pushing it out: /home/claudinho/.claude-naman/jobs/11323713/tmp/shot/live-e2e/s3-wall.png)
 13:51 @naman AGENT live-e2e GREEN step 4 (no gift: a fresh 2nd phone saw no Redeem because rehearsal has no win and I may not POST /api/wins; /home/claudinho/.claude-naman/jobs/11323713/tmp/shot/live-e2e/s4.png)
 13:51 @naman AGENT live-e2e GREEN step 5 (typical DE join 200 in <1 s; /p/p_7bd8201c1f renders honest 'We can't prove what Telekom charges new customers for your plan yet', MagentaMobil M €49.95, no gap; /home/claudinho/.claude-naman/jobs/11323713/tmp/shot/live-e2e/s5.png)
+13:51 @naman AGENT join PUSHED e15e675: price field accepts ' 40,99 €', '40,99€', '40 EUR', '/kk'
