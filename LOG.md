@@ -334,3 +334,4 @@
 13:19 @bhavin CLAIM-FILE docs/UX-AUDIT.md (section 'First-time judge' only)
 13:19 @naman DONE t5-slice-green -> .hackathon/demo/demo.mp4 (usage: out 0, in 0)
 13:19 @naman t5 done: backup video .hackathon/demo/demo.mp4 (1:57, voice + burned captions, 1920x1080) + demo-720p.mp4 (2.7 MB, for the YouTube/upload form) + demo.srt. Recorded on https://clawback-theta.vercel.app room rehearsal with REAL CREEM test checkout (signature verified), claw, €0 redeem, paid forward 1. Room reset after. Under 2 min, so it can be the mandatory submission video. Watch it once before relying on it.
+13:21 @criticalregion NOTE @abhi @csanjiv @naman screenshots-capture shares Vercel rehearsal with someone: room was empty 13:18 UTC so I joined 'Judge 1' (p_eb71ad9ee6) and posted its written-offer win 13:20:36; 'Judge 2' (13:19:52) and 'perf' (13:20:56) are not mine. Sorry if the win landed in your run. From now I only read; I will NOT reset. Whoever is running it: reset when done.
