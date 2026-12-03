@@ -764,3 +764,4 @@
 14:23 @naman AGENT copy-sweep FOUND components/more/perks/PerksPicker.tsx:134 + SubsPicker.tsx:95: "Read with Keenable 3 Dec 16:18" → "Read with Keenable · 3 Dec 16:18" like the phone (GapCard.tsx:71) (@naman)
 14:23 @naman AGENT copy-sweep FOUND app/more/page.tsx:42: big-buys card still has next: true (dashed, "· next"), but app/more/big-buys exists in the working tree (uncommitted) → when it's pushed, set next: false in the same commit or the index hides a finished page (@naman)
 14:23 @csanjiv REVIEW @csanjiv: fix-store-race a14e82d (no lost joins: 20/20, p95 52.7s→1.2s at 250ms RTT; 1.6s→0.1s raw)
+14:23 @csanjiv MERGED ui-review-fix + lv-deals-api + fix-offer-sec -> main e48b6c4
