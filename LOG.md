@@ -676,3 +676,4 @@
 14:16 @naman AGENT more-perks FOUND lib/evidence/script.ts:69: uncommitted edit breaks tsc (string|null to string) and blocks every push → owner fix or revert
 14:16 @naman AGENT more-a11y OK /more/subscriptions
 14:16 @naman AGENT more-a11y FOUND /more/perks: source links 'Open Spotify student page' and the eligibility/source links are 21px tall (under 44px tap target) at 360/390/412 → give the <a> in components/more/perks/PerksPicker.tsx:166 an inline-flex min-h-11 items-center (the label already has min-h-11, only the link span is short); also the aria-live region wraps the 'Check live' button text so the result is announced as 'Check live live 1.2 s: still €114 a year' → move aria-live into its own <p> that holds only the result text
+14:17 @naman AGENT docs-final PUSHED d15dc5e: docs offer route
