@@ -101,7 +101,11 @@ function LadderSvg({ dots, domainExtraCents, operatorOwnSourceIds, gap, liveRead
   const webDots = ordered.filter((d) => d.kind === "web");
   const webLabelW = Math.max(120, ...webDots.flatMap((d) => webLines(d).map(lineW)));
   const kinds: ColKind[] = ordered.map(column);
-  const pitches = columnPitches(kinds, LAST_COL - FIRST_COL, webLabelW);
+  // A gold dot's label runs to its right, so the next column must start past it (else two wins side by side collide).
+  const winGap = winLabelW + 46 + 30;
+  const winBump = (i: number) => (i > 0 && ownWin(ordered[i - 1]) ? 1 : 0);
+  const winExtra = kinds.reduce((a, _, i) => a + winBump(i) * Math.max(0, winGap - 120), 0);
+  const pitches = columnPitches(kinds, LAST_COL - FIRST_COL - winExtra, webLabelW).map((p, i) => (winBump(i) ? Math.max(p, winGap) : p));
   const xs: number[] = [];
   ordered.forEach((_, i) => xs.push(i === 0 ? FIRST_COL : xs[i - 1] + pitches[i]));
   const xById = new Map(ordered.map((d, i) => [d.id, xs[i]] as const));
