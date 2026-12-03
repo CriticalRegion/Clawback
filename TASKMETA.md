@@ -16,3 +16,4 @@
 | t3-wall-claw | m | - |
 | t5-slice-green | s | - |
 | submission-readme | s | - |
+| t7-vercel-deploy | m | - |
