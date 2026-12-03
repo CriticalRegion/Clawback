@@ -245,3 +245,4 @@
 12:53 @csanjiv MERGED docs-arch-sync → main 5ac985b
 12:53 @csanjiv MERGED fix-ladder-caption-overlap → main 815e59d
 12:53 @csanjiv MERGED creem-refund-tests → main 7b0109e
+12:53 @bhavin REVIEW @csanjiv: fix-wall-honesty (4fe7750, ShowYourWork.tsx only, +5/-2). You panel: 'signature verified' only when the participant's pack.paid event has creem.signatureVerified; poll → 'confirmed by CREEM'; pay-forward → 'redeemed with a pay-forward code'. Source panel: LIVE with null latency → 'live, time not stated' (was 0.0 s). Text only, no style change. check + next build pass. Not clicked through on the wall yet (needs a paid pack).
