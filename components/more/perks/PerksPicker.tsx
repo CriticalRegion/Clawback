@@ -45,12 +45,17 @@ type Live = { state: "idle" } | { state: "busy" } | { state: "ok"; text: string 
 export default function PerksPicker({ data }: { data: PerksData }) {
   const [sel, setSel] = useState(data.options[0]?.id ?? "");
   const [live, setLive] = useState<Record<string, Live>>({});
+  const [allSources, setAllSources] = useState<Record<string, boolean>>({});
   const [done, setDone] = useState<Record<string, boolean>>({});
   const opt = data.options.find((o) => o.id === sel) ?? data.options[0];
   if (!opt) return <p className="mt-8 text-body text-text-2">No perk could be proven from an official page right now.</p>;
   const exact = data.options.filter((o) => o.annualEur != null && !o.annualApprox).reduce((a, o) => a + (o.annualEur ?? 0), 0);
-  const approx = data.options.filter((o) => o.annualEur != null && o.annualApprox);
   const lv = live[opt.id] ?? { state: "idle" };
+  const verified = opt.sources.filter((s) => s.verified);
+  const firstOf = (role: PerkSource["role"]) => verified.find((s) => s.role === role);
+  const headline = [firstOf("eligibility"), firstOf("price")].filter((s): s is PerkSource => !!s);
+  const shown = allSources[opt.id] ? verified : headline.length ? headline : verified.slice(0, 2);
+  const hidden = verified.length - shown.length;
 
   async function check() {
     setLive((l) => ({ ...l, [opt.id]: { state: "busy" } }));
@@ -77,11 +82,8 @@ export default function PerksPicker({ data }: { data: PerksData }) {
     <>
       <section aria-label="What you already own" className="mt-6 rounded-sheet border border-line px-5 py-5">
         <p className="text-small text-text-2">What you already own, in € a year</p>
-        <p className="mt-2 font-figure text-figure-s font-medium text-win">{eur(exact)} <span className="text-small font-normal text-text-2">a year</span></p>
-        <p className="mt-2 text-small text-text-2">
-          Added up from {data.options.filter((o) => o.annualEur != null && !o.annualApprox).length} perks with an official € price next to an official &ldquo;who gets it&rdquo; page. Spotify counts only the gap between the student and the Individual price.
-          {approx.map((o) => ` Plus about ${eur(Math.round(o.annualEur ?? 0))} for ${o.name}, converted from US$ at the ECB rate, so not in the total.`)}
-        </p>
+        <p className="mt-2 flex items-baseline gap-2"><span className="font-figure text-figure font-medium text-win">{eur(exact)}</span><span className="font-text text-body text-text-2">a year</span></p>
+        <p className="mt-2 text-small text-text-2">From {data.options.filter((o) => o.annualEur != null && !o.annualApprox).length} perks with an official € price and an official &ldquo;who gets it&rdquo; page.</p>
       </section>
 
       <h2 className="mt-8 text-body font-medium text-text">Pick a perk</h2>
@@ -91,9 +93,9 @@ export default function PerksPicker({ data }: { data: PerksData }) {
           return (
             <li key={o.id}>
               <button type="button" aria-pressed={on} onClick={() => setSel(o.id)}
-                className={`flex min-h-14 w-full items-center justify-between gap-3 rounded-control border px-4 py-3 text-left ${FOCUS} ${on ? "border-text bg-surface" : "border-line"}`}>
+                className={`flex min-h-14 w-full items-center justify-between gap-3 rounded-control border px-4 py-3 text-left ${FOCUS} ${on ? "border-text bg-surface-2" : "border-line"}`}>
                 <span className="min-w-0">
-                  <span className="block text-small text-text-3">{o.short} &middot; {o.kind === "free" ? "free" : "cheaper"}</span>
+                  <span className="block text-small text-text-3">{o.short}, {o.kind === "free" ? "free" : "cheaper"}</span>
                   <span className="block text-body font-medium text-text">{o.name}</span>
                 </span>
                 {o.annualEur != null && <span className="shrink-0 font-figure text-small font-medium text-win">{eur(o.annualEur, o.annualApprox)}/yr</span>}
@@ -108,8 +110,8 @@ export default function PerksPicker({ data }: { data: PerksData }) {
         <p className="mt-1 text-small text-text-2">{opt.pitch}</p>
         {opt.annualEur != null && (
           <>
-            <p className="mt-4 font-figure text-figure-s font-medium text-win">{eur(opt.annualEur, opt.annualApprox)} <span className="text-small font-normal text-text-2">a year you already have</span></p>
-            <p className="mt-2 text-small text-text-2">{opt.annualNote}</p>
+            <p className="mt-4 flex items-baseline gap-2"><span className="font-figure text-figure font-medium text-win">{eur(opt.annualEur, opt.annualApprox)}</span><span className="font-text text-body text-text-2">a year</span></p>
+            <p className="mt-2 text-small text-text-2">{opt.annualNote}{opt.annualApprox ? ". Converted from US$, so not in the total above." : opt.kind === "discount" ? ". Only the gap counts: you still pay the student price." : "."}</p>
           </>
         )}
         <p className="mt-3 text-small text-text-2">
@@ -117,17 +119,17 @@ export default function PerksPicker({ data }: { data: PerksData }) {
         </p>
 
         <ul className="mt-4 divide-y divide-line overflow-hidden rounded-sheet border border-line bg-surface">
-          {opt.sources.filter((s) => s.verified).map((s, i) => (
+          {verified.filter((s) => shown.includes(s)).map((s, i) => (
             <li key={i}>
               <a href={s.url} target="_blank" rel="noreferrer" className={`block min-h-14 px-3 py-3 focus-visible:outline-offset-[-3px] ${FOCUS}`}>
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="text-small font-medium text-text">{s.host}</span>
-                  <span className="text-meta text-text-2">{ROLE[s.role]} &middot; {day(s.publishedAt)}</span>
+                  <span className="text-meta text-text-2">{ROLE[s.role]}{s.publishedAt ? `, ${day(s.publishedAt)}` : ""}</span>
                 </span>
                 <span className="mt-1 block"><Quote s={s} /></span>
                 {s.gloss && <span lang="en" className="mt-1 block text-meta text-text-2">In English: {s.gloss}</span>}
                 <span className="mt-1 flex flex-wrap items-center gap-x-2 text-meta text-text-2">
-                  <span>Read with Keenable &middot; {stamp(s.fetchedAt)}</span>
+                  <span>Read with Keenable {stamp(s.fetchedAt)}</span>
                   <span className="inline-block rounded-chip border border-line px-2">REPLAY</span>
                 </span>
               </a>
@@ -135,13 +137,18 @@ export default function PerksPicker({ data }: { data: PerksData }) {
           ))}
         </ul>
 
-        <div className="mt-4" aria-live="polite">
+        {hidden > 0 && (
+          <button type="button" onClick={() => setAllSources((a) => ({ ...a, [opt.id]: true }))}
+            className={`mt-2 min-h-11 text-small text-text-2 underline decoration-line underline-offset-4 ${FOCUS}`}>
+            Show all {verified.length} sources
+          </button>
+        )}
+        <div className="mt-4">
           <button type="button" onClick={check} disabled={lv.state === "busy" || !opt.live}
             className={`min-h-12 w-full rounded-control border border-scan px-4 text-body font-medium text-scan disabled:opacity-60 sm:w-auto ${FOCUS}`}>
             {lv.state === "busy" ? "Reading the page now…" : "Check live"}
           </button>
-          {lv.state === "ok" && <p className="mt-2 text-small text-scan">{lv.text}</p>}
-          {lv.state === "fallback" && <p className="mt-2 text-small text-text-2">{lv.text}</p>}
+          <p aria-live="polite" className={`mt-2 text-small ${lv.state === "ok" ? "text-scan" : "text-text-2"}`}>{lv.state === "ok" || lv.state === "fallback" ? lv.text : ""}</p>
         </div>
       </section>
 
@@ -156,7 +163,7 @@ export default function PerksPicker({ data }: { data: PerksData }) {
                 <label className="flex min-h-11 cursor-pointer items-start gap-3 py-2">
                   <input type="checkbox" checked={!!done[key]} onChange={() => setDone((d) => ({ ...d, [key]: !d[key] }))} className="mt-1 h-5 w-5 shrink-0 accent-scan" />
                   <span className="text-small text-text">
-                    {"href" in st && st.href ? <a href={st.href} target="_blank" rel="noreferrer" className="underline decoration-line underline-offset-4">{st.label}</a> : st.label}
+                    {"href" in st && st.href ? <a href={st.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline decoration-line underline-offset-4">{st.label}</a> : st.label}
                   </span>
                 </label>
               </li>
@@ -167,26 +174,28 @@ export default function PerksPicker({ data }: { data: PerksData }) {
       </section>
 
       {data.also.length > 0 && (
-        <section aria-labelledby="also-h" className="mt-6">
-          <h2 id="also-h" className="text-body font-medium text-text">Also included</h2>
-          <p className="mt-1 text-small text-text-2">Free with the same email, but no € because we could not prove a like-for-like price.</p>
-          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-sheet border border-line">
+        <details className="mt-6 rounded-sheet border border-line">
+          <summary className={`flex min-h-12 cursor-pointer items-center px-4 text-body font-medium text-text ${FOCUS}`}>
+            {data.also.length} more free with your email
+          </summary>
+          <p className="px-4 text-small text-text-2">No € for these: we could not prove a like-for-like price.</p>
+          <ul className="mt-2 divide-y divide-line border-t border-line">
             {data.also.map((a) => (
               <li key={a.id} className="px-4 py-3">
                 <a href={a.claimUrl} target="_blank" rel="noreferrer" className={`block min-h-11 ${FOCUS}`}>
                   <span className="block text-body font-medium text-text">{a.name}</span>
                   <span className="mt-1 block text-small text-text">&ldquo;{a.source.quote}&rdquo;</span>
-                  <span className="mt-1 block text-meta text-text-2">{a.source.host} &middot; {day(a.source.publishedAt)} &middot; read {stamp(a.source.fetchedAt)} &middot; REPLAY</span>
+                  <span className="mt-1 block text-meta text-text-2">{a.source.host}, {day(a.source.publishedAt)}, read {stamp(a.source.fetchedAt)} (REPLAY)</span>
                   <span className="mt-1 block text-meta text-text-2">{a.why}</span>
                 </a>
               </li>
             ))}
           </ul>
-        </section>
+        </details>
       )}
 
       <p className="mt-8 text-small text-text-3">
-        Preview: proof packs for perks are not on sale yet. Read from the official pages with Keenable on {stamp(data.generatedAt)} (Helsinki time). Eligibility depends on your own school and country: check the page before you claim.
+        Read from the official pages with Keenable on {stamp(data.generatedAt)} (Helsinki time). Eligibility depends on your own school and country: check the page before you claim.
       </p>
     </>
   );

@@ -16,6 +16,7 @@ export default async function PerksPage() {
       <h1 className="mt-1 text-head font-medium text-text">
         Your university email already pays for these. <span className="text-text-2">Here is the proof, from the official pages.</span>
       </h1>
+      <p className="mt-4 rounded-control border border-line px-4 py-3 text-small text-text-2">Preview: proof packs for perks are not on sale yet.</p>
       <PerksPicker data={data} />
     </main>
   );
