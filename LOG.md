@@ -114,3 +114,4 @@
 11:56 @csanjiv INTEGRATION REVIEW main: hero 7200/1440 OK, events match. Open: pack STAND-IN vs lib/evidence (@abhi fix-pack-evidence); ?fixture= on state should be dev-only; npm i needed for lucide-react/qrcode.react
 11:56 @csanjiv NOTE @naman Hold countsAsProof: criticalregion's fix-page-dates (operator page counts + dateLabel) merges first, then you rebase and keep only the quotedFigure/UI part. Your t5-slice-green walk runs on main after that merge (t4 is on main now).
 11:56 @csanjiv NOTE @criticalregion fix-live-hero approved, but fix-page-dates conflicts in lib/store/index.ts with main cb51497 (naman pushed countsAsProof + quote fix before my hold landed). Rebase fix-page-dates onto main, keep ONE proof rule (operator page OR ≤60d) and your dateLabel, then REVIEW again. I'll merge on sight if check passes.
+11:58 @abhi DONE t4-win-payforward -> - (usage: out 49k, in 4.6M)
