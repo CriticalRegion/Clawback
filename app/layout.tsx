@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { Atkinson_Hyperlegible_Next, Martian_Mono } from "next/font/google";
 import "./globals.css";
+
+const text = Atkinson_Hyperlegible_Next({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-atkinson", display: "swap" });
+const figure = Martian_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-martian", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Clawback",
@@ -8,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${text.variable} ${figure.variable}`}>
       <body>{children}</body>
     </html>
   );
