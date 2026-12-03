@@ -50,6 +50,32 @@ export function HonestyTag({ source }: { source: PriceSource }) {
   return <span className="inline-block rounded-chip border border-scan px-2 text-meta text-scan">live{secs}</span>;
 }
 
+/** "3 Dec 12:50" in Helsinki time (the wall's clock), whatever the phone's own time zone. */
+export function readStamp(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Helsinki" })
+      .formatToParts(d)
+      .map((x) => [x.type, x.value]),
+  );
+  return `${p.day} ${p.month} ${p.hour}:${p.minute}`;
+}
+
+/** "Read with Keenable · 3 Dec 12:50" + the honest mode: REPLAY (the page was read then; replayed from the cache) or LIVE 1.8 s. */
+function KeenableRead({ source }: { source: PriceSource }) {
+  const live = source.mode === "LIVE";
+  const secs = live && source.latencyMs != null ? ` ${(source.latencyMs / 1000).toFixed(1)} s` : "";
+  return (
+    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-text-2">
+      <span>Read with Keenable &middot; {readStamp(source.fetchedAt)}</span>
+      <span className={live ? "inline-block rounded-chip border border-scan px-2 text-scan" : "inline-block rounded-chip border border-line px-2 text-text-2"}>
+        {live ? `LIVE${secs}` : "REPLAY"}
+      </span>
+    </span>
+  );
+}
+
 /** A verbatim quote with the number we use underlined cyan. Null → "not stated". */
 /** The figure to underline in a verbatim quote: the euro price first ("34,99 €/kk", "€34.99", "40,99 euroon"),
  *  then any decimal amount, then any number. "Ensimmäiset 12 kk 34,99 €/kk" → "34,99 €/kk", not "12". */
@@ -98,13 +124,24 @@ function Headline({ text }: { text: string }) {
   );
 }
 
-function Sources({ sources, operatorName }: { sources: PriceSource[]; operatorName: string }) {
+/** The English gloss of the quote (PriceSource.english, from keenable-live); absent on older data. */
+function englishOf(s: PriceSource): string | undefined {
+  return (s as PriceSource & { english?: Record<string, string | undefined> }).english?.campaignPriceCents;
+}
+
+function Sources({ sources, operatorName, keenableNote }: { sources: PriceSource[]; operatorName: string; keenableNote?: string }) {
   const [open, setOpen] = useState(false);
+  const replay = sources.some((s) => s.mode === "REPLAY");
   return (
     <section aria-labelledby="sources-h" className="mt-8">
       <h2 id="sources-h" className="text-body font-medium text-text">
         Where this comes from
       </h2>
+      <p className="mt-1 text-small text-text-2">
+        Each price is a page Keenable read. We quote it word for word.
+        {replay && " REPLAY: read at the time shown, replayed from our cache."}
+      </p>
+      {keenableNote && <p className="mt-1 text-small text-text-2">{keenableNote}</p>}
       {open ? (
         <ul className="mt-3 divide-y divide-line overflow-hidden rounded-sheet border border-line bg-surface">
           {sources.map((s) => (
@@ -132,8 +169,13 @@ function Sources({ sources, operatorName }: { sources: PriceSource[]; operatorNa
                 <span className="mt-1 block">
                   <QuoteLine text={s.verbatim.campaignPriceCents} />
                 </span>
+                {englishOf(s) && (
+                  <span lang="en" className="mt-1 block text-meta text-text-2">
+                    In English: {englishOf(s)}
+                  </span>
+                )}
                 <span className="mt-2 block">
-                  <HonestyTag source={s} />
+                  <KeenableRead source={s} />
                 </span>
               </a>
             </li>
@@ -145,11 +187,11 @@ function Sources({ sources, operatorName }: { sources: PriceSource[]; operatorNa
             const found = s.verbatim.campaignPriceCents;
             const figure = found ? (quotedFigure(found)?.[0] ?? found) : "price not stated";
             return (
-              <li key={s.id} className="flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2">
-                <span className="min-w-0 text-small text-text">
-                  {s.host} <span className="text-text-2">· {figure}</span>
+              <li key={s.id} className="min-h-10 py-2">
+                <span className="block min-w-0 text-small text-text">
+                  {s.host} <span className="text-text-2">&middot; {figure}</span>
                 </span>
-                <HonestyTag source={s} />
+                <KeenableRead source={s} />
               </li>
             );
           })}
@@ -209,9 +251,12 @@ export default function GapCard({
       ) : noGap ? (
         <div className="mt-4">
           <p className="text-title text-text">
+            {gap.youPayCents < gap.newCustomerPriceCents ? "You already pay less than new customers." : "You pay what new customers pay."}
+          </p>
+          <p className="mt-4 text-body text-text-2">
             {operator} sells your plan to new customers for{" "}
-            <span className="font-figure font-medium text-text">{formatEur(gap.newCustomerPriceCents)}</span> today, the
-            same as you pay. Nothing to claw back on this plan.
+            <span className="font-figure font-medium text-text">{formatEur(gap.newCustomerPriceCents)}</span> today. Nothing to claw back
+            on this plan.
           </p>
         </div>
       ) : (
@@ -242,7 +287,7 @@ export default function GapCard({
           )}
           <div className="flex items-baseline justify-between py-3">
             <dt className="text-small text-text-2">You pay</dt>
-            <dd className="font-figure text-body font-medium text-you">{formatEur(gap.youPayCents)}</dd>
+            <dd className={`font-figure text-body font-medium ${noGap && gap.proven ? "text-text" : "text-you"}`}>{formatEur(gap.youPayCents)}</dd>
           </div>
         </dl>
       )}
@@ -256,7 +301,7 @@ export default function GapCard({
           {gap.proven && !noGap ? "The sources didn't load. Your gap still stands." : "No dated sources found for this plan yet."}
         </p>
       ) : (
-        <Sources sources={sources} operatorName={operator} />
+        <Sources sources={sources} operatorName={operator} keenableNote={(participant as Participant & { keenable?: { text?: string } }).keenable?.text} />
       )}
     </article>
   );
