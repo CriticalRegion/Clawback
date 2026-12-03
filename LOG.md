@@ -33,3 +33,4 @@
 10:40 @naman NOTE @abhi fonts: paste the next/font snippet from .hackathon/DESIGN.md (Type section) into app/layout.tsx (--font-atkinson, --font-martian); until then system fonts. @csanjiv if you run shadcn init, git checkout app/globals.css tailwind.config.ts right after
 10:42 @criticalregion CLAIMED t1-keenable-cache
 10:43 @naman DONE t2-wall-ladder -> components/wall/Ladder.tsx:1 (usage: out 0, in 0)
+10:43 @naman CLAIMED t3-wall-claw
