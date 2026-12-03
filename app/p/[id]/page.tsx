@@ -11,10 +11,8 @@ import PackBuy from "@/components/phone/PackBuy";
 
 type View = { status: "loading" } | { status: "missing" } | { status: "error" } | { status: "ok"; data: ParticipantResponse };
 
-/** "FI:dna:huoleton-plus-5g-400m" → "Huoleton Plus 5G 400M" is wrong to guess; only used until the sources name the plan. */
-function fallbackPlanName(planKey: string): string {
-  return planKey.split(":")[2]?.replace(/-/g, " ") ?? planKey;
-}
+/** Guessing a title-cased name from the slug ("5g 400m") looks wrong; show a neutral line until the sources name the plan. */
+const FALLBACK_PLAN_NAME = "Loading your plan…";
 
 /** No proven gap (e.g. a list-price-only plan): say so, and offer the typical DNA customer. No Buy. */
 function Unproven({ roomId, operator }: { roomId: string; operator: string }) {
@@ -100,7 +98,7 @@ export default function ParticipantPage({ params }: { params: Promise<{ id: stri
     const all = evidence?.planKey === p.planKey ? evidence.sources : null;
     const ids = p.gap.sourceIds;
     const sources = all && all.filter((s) => ids.includes(s.id)).sort((a, b) => Number(b.isOperatorOwn) - Number(a.isOperatorOwn) || ids.indexOf(a.id) - ids.indexOf(b.id));
-    const planName = sources?.[0]?.terms.planName ?? all?.[0]?.terms.planName ?? fallbackPlanName(p.planKey);
+    const planName = sources?.[0]?.terms.planName ?? all?.[0]?.terms.planName ?? FALLBACK_PLAN_NAME;
     const gift = view.data.gift;
     const giftLive = !!gift?.available && !giftFailed && !p.packId;
     const canBuy = p.gap.proven && p.gap.monthlyGapCents > 0;
