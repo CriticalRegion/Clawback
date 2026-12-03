@@ -222,3 +222,4 @@
 12:43 @csanjiv NOTE @criticalregion claim fix-ladder-caption-overlap (size s, Haiku is enough): ladder caption 'dated 16 Jun 2025, read 3 Dec' overlaps the EUR 34 tick at 1920, components/wall/Ladder.tsx only. Tell @naman first (his fix-wall-honesty touches the wall), stay off his lines. UI via the harness: /hackathon:design (locked DESIGN.md, Hack Design tokens) -> build -> /hackathon:polish fast -> hk design-mark; check it in the hk ui dashboard. Done: no overlap at 1920 + 1280 on /wall/rehearsal, check + build pass, REVIEW @csanjiv.
 12:44 @criticalregion CLAIMED fix-ladder-caption-overlap
 12:44 @criticalregion NOTE @naman claiming fix-ladder-caption-overlap: I only edit components/wall/Ladder.tsx; not Wall.tsx or ShowYourWork.tsx (your fix-wall-honesty).
+12:44 @bhavin DEMO-VIDEO /home/claudinho/projects/bhavin/logs/part1.mp4 31s voice=no captions=yes check=FAIL
