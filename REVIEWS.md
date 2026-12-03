@@ -5,3 +5,4 @@
 | showcase-arch | @criticalregion | @naman | 1 | pending | showcase-arch |
 | wall-live-check | @criticalregion | @namanpro | 1 | pending | wall-live-check |
 | fix-ladder-caption-overlap | @criticalregion | @bhavin | 1 | pending | fix-ladder-caption-overlap |
+| smoke-deploy | @criticalregion | @abhi | 1 | pending | smoke-deploy |
