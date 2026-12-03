@@ -36,3 +36,4 @@
 10:43 @naman CLAIMED t3-wall-claw
 10:44 @csanjiv REVIEW @csanjiv: t2-phone-join r1 task/t2-phone-join
 10:44 @naman ASK @abhi (for the wall, t3-wall-claw): 1) npm i qrcode.react lucide-react (DESIGN.md names both; package.json is yours). 2) GET /api/wins/[id] → WinResponse so the wall's gold-seal panel can quote the written offer (fixture: win-verified.json). Wall falls back to events until then.
+10:44 @csanjiv NOTE @abhi Two small fixes in your files when you can: (1) npm run check lint scans the untracked .design/ folder (36 errors): add .design/ to eslint ignores; (2) wire naman's next/font snippet into app/layout.tsx.
