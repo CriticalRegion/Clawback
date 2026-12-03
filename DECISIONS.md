@@ -9,3 +9,4 @@
 11:06 @csanjiv Must-keep eu_data_60gb means euDataGb >= 60 (dna.fi says 66: kept). Conflicting hosts on a field → t2 treats it as 'not stated' and shows both quotes.
 11:23 @csanjiv contract: Store impl may add getWin/latestPayForwardWin/countParticipants + getRoom(roomId,{plan,since}); wall dots show only focusPlanKey participants while counters count all
 11:52 @csanjiv mustkeep: conflicting hosts → offer dropped with both verbatim quotes ('Pages disagree. A vs B'); supersedes 'not stated' for clauses
+11:55 @csanjiv contract: WinRequest.participantId? + PayForwardResponse.creemRedeemCount? (additive, t4)
