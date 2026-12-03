@@ -4,3 +4,4 @@
 10:34 @csanjiv Phone screens (t2-phone-join, t3-phone-pack; app/join, app/p, components/phone) are @csanjiv's; @naman keeps design + wall
 10:36 @abhi pay-forward checkout: EUR 0 via 100%-off single-use CREEM discount (API accepts it); fallback EUR 1 custom_price 100 + single-use enforced in our store if the hosted page won't complete 0.00 (human test H2 pending). See docs/CREEM-TESTS.md
 10:36 @abhi redeem count on the wall: from our webhook log (checkout.completed with gift: request_id, deduped on event id); CREEM GET /v1/discounts?discount_id= redeem_count read as a cross-check only until H3 shows it moves
+10:40 @naman DESIGN LOCKED: pure black, four colours with one meaning each (cyan system/claw, red you, gold verified win, white web prices+text), huge Martian Mono euros, Atkinson text, THE CLAW the only motion. UI owner @naman. Build every screen against .hackathon/DESIGN.md
