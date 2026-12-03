@@ -564,3 +564,4 @@
 13:56 @csanjiv NOTE @abhi creem-products: if checkout on the own product fails, retry once with the shared product + custom_price (only product creation falls back now).
 13:56 @csanjiv NOTE @abhi creem-watch: wall text says 'price re-checked monthly' but recheckWatch is a stub; reword to say the re-check is FAKE/demo and add a docs line. Also the comment on send.clicked moved onto watch.canceled in EventType.
 13:56 @csanjiv NOTE @criticalregion fix-readme-ship: 'Live reads' bullet is stale now that every join reads Keenable live (REPLAY on timeout/no key); update it, then resend.
+13:57 @csanjiv MERGED keenable-live fix-wins-duration fix-pack-wait fix-e2e-rewalk -> main (284f1b2, main now 284f1b2)
