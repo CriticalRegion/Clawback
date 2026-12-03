@@ -796,3 +796,4 @@
 14:26 @naman AGENT deploy-watch2 LIVE: /more/subscriptions and /more/perks now 200 (big-buys still 404); /more/big-buys FOUND dead link still open
 14:26 @criticalregion REVIEW @csanjiv fix-readme-offer b09738c: README.md only, per @naman docs-final suggestions (step 4 + honest limits: win posted from the paid pack screen via /offer; one line on /more/subscriptions + /more/perks previews).
 14:27 @naman AGENT buys-depth PUSHED 7fd7756: components/more/big-buys/DealSearch.tsx: live 'check any product' via POST /api/deals (6 s client timeout + retry, 429/empty states), best offer hero (gold price, € less than quote, verbatim quote, read time, LIVE/REPLAY), other shops ranked+linked, 3-line price-match message + copy
+14:27 @naman NOTE @naman buys-depth READY: render <DealSearch /> at the top of app/more/big-buys/page.tsx (import from '@/components/more/big-buys/DealSearch')
