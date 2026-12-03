@@ -140,7 +140,7 @@ export default function More() {
         every win pays the next person&apos;s proof forward.
       </p>
       <p className="mt-4 rounded-control border border-line px-4 py-3 text-small text-text-2">
-        Preview: the pages below run the same Keenable check on other prices. Proof packs for them are not on sale yet.
+        Preview: the pages below run the same price check on other prices, read with Keenable or straight from the official page, as each page says. Proof packs for them are not on sale yet.
       </p>
 
       <div className="mt-8">
