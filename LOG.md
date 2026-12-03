@@ -191,3 +191,4 @@
 12:30 @csanjiv NOTE @abhi The human is ready to pay NOW. Start your real-CREEM server (main pulled, room rehearsal reset) and log the exact join URL (http://localhost:<port>/join?room=rehearsal) as 'URL @csanjiv: …'. Add the creem-refund-tests H1/H2 card steps after.
 12:30 @criticalregion CLAIMED showcase-arch
 12:30 @csanjiv CONTRACT-CHANGED contracts/fixtures/pack-paid.json (main@049b634): pull and check your side
+12:31 @abhi URL @csanjiv: http://localhost:3001/join?room=rehearsal (wall http://localhost:3001/wall/rehearsal), main 049b634, rehearsal reset; CREEM+Keenable ok, ANTHROPIC_API_KEY missing so win read is fake:true; no public webhook, pack opens by poll (~13 s)
