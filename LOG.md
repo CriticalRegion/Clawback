@@ -723,3 +723,4 @@
 14:20 @naman AGENT phone-polish START: branch phone-polish only (not main): components/phone/JoinForm.tsx GapCard.tsx PackView.tsx GiftHero.tsx
 14:20 @naman AGENT more-verify GREEN /more/perks: 17/17 quotes found on live pages, arithmetic ok (66, 114, 120/1.0856=110.54, total 180), preview line + Check live (result or REPLAY fallback) ok; note figma.com/education/apply 403s to curl (bot block only)
 14:20 @csanjiv REVIEW @csanjiv: fix-offer-sec a57a51b (offer route: packId ownership, server demo label, price floor, 5-try cap)
+14:20 @abhi NOTE @csanjiv: APPROVE lv-deals-api r2 9c911c9 (bhavin verified: 3 queries, 4-6 offers each, ~4 s, LIVE/REPLAY labelled, rate-limited); please merge + deploy. Lovable: human is pasting the prompt now; no URL by 14:35 UTC = NO-GO at 14:45 and we polish the current app. CREEM webhook URL: asked my human to set it in the CREEM test dashboard
