@@ -3,7 +3,8 @@
 Set `H` once in the shell, then paste the blocks in order. Every step has a fallback. Never echo keys.
 
 ```bash
-H=https://<app>.vercel.app          # the Vercel production URL, no trailing slash
+H=https://clawback-theta.vercel.app  # the Vercel production URL, no trailing slash
+T=<ADMIN_TOKEN>                     # same value as ADMIN_TOKEN in Vercel env; reset and POST /api/wins need it
 ```
 
 ## 1. Before the pitch (T-30 min)
@@ -34,7 +35,7 @@ Then point it at the deploy:
 
 **Rehearse once on the deploy** (headless, real CREEM test card, room `rehearsal`):
 ```bash
-REAL_CREEM=1 BASE="$H" npx -y -p playwright@1.48.2 node scripts/rehearsal/demo-path.mjs
+ADMIN_TOKEN="$T" REAL_CREEM=1 BASE="$H" npx -y -p playwright@1.48.2 node scripts/rehearsal/demo-path.mjs
 ```
 Expect `SUMMARY 1:G 2:G 3:G 4:G 5:G`.
 
@@ -44,9 +45,15 @@ Expect `SUMMARY 1:G 2:G 3:G 4:G 5:G`.
 
 **Reset the stage room** (clears participants, wins, events and their packs in `demo`):
 ```bash
-curl -sS -X POST "$H/api/rooms/demo/reset"
+curl -sS -X POST -H "x-admin-token: $T" "$H/api/rooms/demo/reset"
 ```
-Expected: `{"ok":true,"roomId":"demo"}`. Do not post test wins to `demo` after this: `/api/wins` accepts any price at or below the quoted one.
+Expected: `{"ok":true,"roomId":"demo"}` (401 = token missing or wrong). Do not post test wins to `demo` after this: `/api/wins` accepts any price at or below the quoted one.
+
+**The win on stage (step 4)**, posted by the presenter:
+```bash
+curl -sS -X POST "$H/api/wins" -H "x-admin-token: $T" -H "content-type: application/json" \
+  -d '{"roomId":"demo","planKey":"FI:dna:huoleton-plus-5g-400m","label":"Teammate (written offer received 09:41)","text":"DNA: Voimme tarjota liittymäsi Huoleton Plus 5G 400M hintaan 34,99 €/kk 12 kk ajan. [name blurred]","receivedAt":"2026-12-03T09:41:00+02:00"}'
+```
 
 ## 3. Fallbacks during the pitch
 
