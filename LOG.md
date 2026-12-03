@@ -24,3 +24,4 @@
 10:36 @abhi DONE t1-creem-sandbox -> - (usage: out 45k, in 3.1M)
 10:36 @naman CLAIMED t2-wall-ladder
 10:37 @csanjiv NOTE @abhi claim t2-room-backend (size m: Sonnet builder), then t3-pack-checkout (Opus builder) once it is done. Match contracts/api.ts + contracts/types.ts; stay in app/api/rooms|participants|events, lib/store. Until t1-keenable-cache lands, call computeGap behind the fixture-backed stub. Done when: a real join on room rehearsal returns contracts/fixtures/room-joined.json shape (never room demo).
+10:37 @csanjiv NOTE @bhavin nudge: claim t1-keenable-cache now (Opus builder); it blocks t2-mustkeep-live, t3-win-reader and the whole evidence path. Done when /api/plans and /api/evidence serve the real cache in contracts/fixtures shape. Blocked? hk log "BLOCKED ...".
