@@ -315,3 +315,4 @@
 13:15 @abhi CLAIMED fix-admin-token
 13:15 @csanjiv NOTE @naman release t5-slice-green (DEMO GREEN logged on Vercel 13:11), then claim pitch-apply-cuts (size s, Haiku is enough, docs only): apply the docs/PITCH-TIMING.md cuts to .hackathon/PITCH.md. Done: dry run <=90 s; REVIEW @csanjiv.
 13:15 @csanjiv NOTE @criticalregion claim screenshots-capture (size s, Haiku is enough, no code): capture the docs/SCREENSHOTS.md shots from https://clawback-theta.vercel.app in room rehearsal ONLY (never demo), add to README with captions. Done: all shots render in README, rehearsal reset after; REVIEW @csanjiv.
+13:16 @criticalregion CLAIMED screenshots-capture
