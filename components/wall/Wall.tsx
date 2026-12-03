@@ -131,7 +131,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   if (!state) feedLines = [{ key: "s", at: null, text: status === "error" ? `Can't reach room ${roomId}. Retrying every second` : `Connecting to room ${roomId}`, tag: fixtureTag }];
   else if (status === "stale" && lostAt) feedLines = [{ key: "s", at: lostAt, text: `Lost the room at ${hhmmss(lostAt)}. Retrying every second`, tag: fixtureTag }];
   else if (state.events.length > 0) {
-    feedLines = state.events.slice(-4).map((e, i, a) => ({
+    feedLines = state.events.slice(-1).map((e, i, a) => ({
       key: e.id,
       at: e.at,
       text: e.text,
@@ -146,7 +146,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   return (
     <main
       className="grid h-screen w-screen overflow-hidden"
-      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: "minmax(0, 64fr) minmax(0, 36fr)", gridTemplateRows: "20fr 58fr 18fr" }}
+      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: "minmax(0, 64fr) minmax(0, 36fr)", gridTemplateRows: "22fr 70fr 8fr" }}
     >
       <section className="col-span-2 self-end">
         <Counters counters={state ? state.counters : null} clawing={claw !== null} />
@@ -188,7 +188,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
           <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>€/month, sold today</div>
         )}
         <div className={selected ? "mt-auto flex items-center gap-4" : "mt-auto flex flex-col gap-3"}>
-          <div style={{ width: selected ? "min(12vh, 140px)" : "min(max(240px, 30%), 30vh)", flex: "none" }}>
+          <div style={{ width: selected ? "9vh" : "min(max(240px, 30%), 30vh)", flex: "none" }}>
             {origin && (
               <QRCodeSVG value={`${origin}${joinUrl}`} title={`Scan to open ${joinUrl}`} level="M" marginSize={2} fgColor="#f2f2ee" bgColor="#000000" style={{ width: "100%", height: "auto", display: "block" }} />
             )}

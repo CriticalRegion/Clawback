@@ -30,7 +30,7 @@ function Quote({ text }: { text: string }) {
     text.match(/\d+(?:[.,]\d+)?/);
   const u = { textDecoration: "underline", textDecorationColor: "var(--scan)", textDecorationThickness: 4, textUnderlineOffset: 8 } as const;
   return (
-    <div style={{ background: "var(--surface)", borderRadius: "var(--radius-control)", padding: "0.7em 0.9em", fontSize: "var(--wall-body)", color: "var(--text)", lineHeight: 1.4 }}>
+    <div style={{ background: "var(--surface)", borderRadius: "var(--radius-control)", padding: "0.4em 0.7em", fontSize: "var(--wall-body)", color: "var(--text)", lineHeight: 1.35 }}>
       {m && m.index !== undefined ? (
         <>
           {text.slice(0, m.index)}
@@ -65,10 +65,9 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
   const quotes = [...new Set(keys.map((k) => source.verbatim[k as keyof typeof source.verbatim]).filter((q): q is string => Boolean(q)))];
   return (
     <>
-      <div>
-        <h2 style={{ fontSize: "var(--wall-title)", lineHeight: 1.15 }}>{source.host}</h2>
-        {source.isOperatorOwn && <p style={{ ...body, color: "var(--text-2)" }}>{OPERATOR[source.operatorId] ?? source.operatorId}&apos;s own price page</p>}
-      </div>
+      {source.isOperatorOwn && <p style={{ ...meta, color: "var(--text-2)" }}>{OPERATOR[source.operatorId] ?? source.operatorId}&apos;s own price page</p>}
+      {/* The price quote first: if the rail is short, the later blocks drop out whole, never this one. */}
+      {quotes[0] && <Quote text={quotes[0]} />}
       {live ? (
         <p style={{ ...body, color: "var(--scan)" }}>Keenable {live.call}, live {(live.latencyMs / 1000).toFixed(1)} s</p>
       ) : source.mode === "LIVE" ? (
@@ -81,7 +80,7 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
           {source.latencyMs != null && <p style={meta}>Read in {(source.latencyMs / 1000).toFixed(1)} s when cached</p>}
         </div>
       )}
-      <div className="flex flex-col gap-1" style={{ ...body, color: "var(--text-2)" }}>
+      <div className="flex flex-col" style={{ ...meta, color: "var(--text-2)" }}>
         <span>Read {fmtDate(source.fetchedAt, true)}</span>
         {pageDateIsOld(source) ? (
           <span style={meta}>The page itself is dated {fmtDate(source.publishedAt)}; the price on it is today&apos;s</span>
@@ -89,12 +88,8 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
           <span>Published {fmtDate(source.publishedAt)}</span>
         )}
       </div>
-      <div className="flex flex-col gap-3">
-        {quotes.map((q) => (
-          <Quote key={q} text={q} />
-        ))}
-      </div>
-      <p className="break-all" style={meta}>{source.url}</p>
+      {quotes[1] && <Quote text={quotes[1]} />}
+      <p className="truncate" style={meta}>{source.url}</p>
     </>
   );
 }
@@ -117,21 +112,20 @@ function WinPanel({ dot, state, win, payForward }: { dot: Dot; state: RoomState;
   const own = state.plan ? `${state.plan.operatorId}.fi` : null;
   return (
     <>
-      <h2 style={{ fontSize: "var(--wall-title)", lineHeight: 1.15 }}>
-        Verified win:{" "}
+      <h2 style={{ fontSize: "var(--wall-body)", lineHeight: 1.2 }}>
         <span style={{ fontFamily: "var(--font-figure)", color: "var(--win)" }}>{backCents != null ? euros(backCents) : "?"}</span> a month back
       </h2>
       {win ? (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1">
           <Quote text={win.evidence.text} />
-          <p style={{ ...body, color: "var(--text-2)" }}>Written offer received {hhmm(win.evidence.receivedAt)}</p>
-          {win.matchedSourceId && <p style={{ ...body, color: "var(--text-2)" }}>Matches {op}&apos;s own price, {own}</p>}
-          {win.fake && <p style={body}>Scripted read: Claude was unavailable</p>}
+          <p style={{ ...meta, color: "var(--text-2)" }}>Written offer received {hhmm(win.evidence.receivedAt)}</p>
+          {win.matchedSourceId && <p style={{ ...meta, color: "var(--text-2)" }}>Matches {op}&apos;s own price, {own}</p>}
+          {win.fake && <p style={meta}>Scripted read: Claude was unavailable</p>}
         </div>
       ) : (
         <p style={{ ...body, color: "var(--text-2)" }}>{ev("win.verified")?.text ?? dot.label}</p>
       )}
-      <div className="flex flex-col gap-2" style={{ borderTop: "1px solid var(--line)", paddingTop: "0.8em" }}>
+      <div className="flex flex-col gap-1" style={{ borderTop: "1px solid var(--line)", paddingTop: "0.5em" }}>
         {paid?.creem?.signatureVerified && (
           <p style={{ ...body, color: "var(--scan)" }}>
             <BadgeCheck aria-hidden size="1em" strokeWidth={1.5} style={{ display: "inline", verticalAlign: "-0.15em", marginRight: "0.4em" }} />
@@ -160,7 +154,7 @@ function YouPanel({ dot, state }: { dot: Dot; state: RoomState }) {
   const pack = p.state === "paid" || p.state === "won" ? `Proof pack paid, ${paidHow}` : p.state === "checkout" ? "Proof pack at checkout" : "No proof pack yet";
   return (
     <>
-      <h2 style={{ fontSize: "var(--wall-title)", lineHeight: 1.15 }}>
+      <h2 style={{ fontSize: "var(--wall-body)", lineHeight: 1.25 }}>
         {p.label} pays <span style={{ fontFamily: "var(--font-figure)", color: "var(--you)" }}>{euros(p.youPayCents)}</span>. {op} sells it for{" "}
         <span style={{ fontFamily: "var(--font-figure)" }}>{euros(p.gap.newCustomerPriceCents)}</span>.
       </h2>
@@ -192,15 +186,22 @@ export default function ShowYourWork({ dot, state, sources, onClose }: { dot: Do
     };
   }, [dot.kind, dot.winId]);
 
+  const title = dot.kind === "web" ? sources.find((s) => s.id === dot.sourceId)?.host ?? "Source" : dot.kind === "win" ? "Verified win" : dot.label;
   return (
-    <div className="flex min-h-0 flex-col gap-5 overflow-y-auto pr-2" style={{ animation: "syw-in var(--dur-fade) var(--ease-out) both" }}>
+    <section className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden" style={{ animation: "syw-in var(--dur-fade) var(--ease-out) both", borderTop: "1px solid var(--line)", paddingTop: "0.6em" }}>
       <style>{"@keyframes syw-in{from{opacity:0}to{opacity:1}}"}</style>
-      {dot.kind === "web" && <WebPanel source={sources.find((s) => s.id === dot.sourceId) ?? null} state={state} />}
-      {dot.kind === "win" && <WinPanel dot={dot} state={state} win={win} payForward={payForward} />}
-      {dot.kind === "you" && <YouPanel dot={dot} state={state} />}
-      <button type="button" onClick={onClose} className="self-start" style={{ ...meta, textDecoration: "underline", textUnderlineOffset: 6 }}>
-        Close (Esc)
-      </button>
-    </div>
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="min-w-0 truncate" style={{ fontSize: "var(--wall-title)", lineHeight: 1.1 }}>{title}</h2>
+        <button type="button" onClick={onClose} className="flex-none" style={{ ...meta, color: "var(--text-2)", border: "1px solid var(--line)", borderRadius: "var(--radius-control)", padding: "0.1em 0.6em" }}>
+          Close (Esc)
+        </button>
+      </div>
+      {/* Blocks that don't fit wrap into a second, hidden column: each shows whole or not at all, never clipped. */}
+      <div className="flex min-h-0 flex-1 flex-col flex-wrap content-start gap-x-[50%] gap-y-3 overflow-hidden [&>*]:w-full [&>*]:flex-none">
+        {dot.kind === "web" && <WebPanel source={sources.find((s) => s.id === dot.sourceId) ?? null} state={state} />}
+        {dot.kind === "win" && <WinPanel dot={dot} state={state} win={win} payForward={payForward} />}
+        {dot.kind === "you" && <YouPanel dot={dot} state={state} />}
+      </div>
+    </section>
   );
 }
