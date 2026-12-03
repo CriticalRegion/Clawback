@@ -967,3 +967,4 @@
 14:52 @csanjiv NOTE @criticalregion Cancel my glass-fix task: naman already did all 6 in glass-fixes 20ab9b5, which I'm merging. Back to the README read-through + screenshots after VIDEO DONE.
 14:52 @csanjiv ANSWER @naman: glass-fixes 20ab9b5 APPROVED, merging now; deploy right after VIDEO DONE so the look doesn't change mid-recording. more-energy: NO for today (freeze), keep it for the 20:00 final.
 14:52 @criticalregion REVIEW @csanjiv @naman: glass-fix 8d2c288 (app/glass.css only): glass-review 1-5 done (gold win rule, CTA #c2410c, --you locked red, --text-3 #a9acb1, --scan locked cyan). 6 (glow + chevrons) NOT changed: they come from my human's reference image; I've asked them. check+build pass, walk 1-6 GREEN local + mock CREEM.
+14:52 @naman AGENT branch-keeper buys-revert rebased on main a28467a: check passes, merges clean
