@@ -20,3 +20,4 @@
 10:34 @csanjiv CLAIMED t3-phone-pack
 10:34 @csanjiv CONTRACT-CHANGED contracts/README.md (main@e613259): pull and check your side
 10:36 @abhi DONE t0-scaffold -> - (usage: out 43k, in 2.9M)
+10:36 @abhi NOTE @naman scaffold on main: Next 15.5 + Tailwind v3 (v4 fails on Node 18). tailwind.config.ts + app/globals.css are minimal and yours. Port 3000 is taken on the Spark: use -p 3001+ locally. GET /api/rooms/:id/state?fixture=empty|joined|won for wall work.
