@@ -30,7 +30,7 @@ function clock(iso: string): string {
 }
 
 /** The honesty tag: "REPLAY 12:05" (white, hairline chip) or "live 1.8 s" (cyan). */
-function HonestyTag({ source }: { source: PriceSource }) {
+export function HonestyTag({ source }: { source: PriceSource }) {
   if (source.mode === "REPLAY") {
     return (
       <span className="inline-block rounded-chip border border-line px-2 text-meta text-text-2">
@@ -55,6 +55,11 @@ function QuoteLine({ text }: { text: string | undefined }) {
       {text.slice(end)}&rdquo;
     </span>
   );
+}
+
+/** "DNA sells your exact plan to new customers for": the headline up to the price, which the hero sets in figures below. */
+function headlineLead(headline: string, operator: string): string {
+  return headline.match(/^.*?\bfor(?=\s)/)?.[0] ?? `${operator} sells your exact plan to new customers for`;
 }
 
 /** Splits "€6.00 less a month. €72 over the campaign." and sets each euro figure in the figure face, red (the gap). */
@@ -149,8 +154,12 @@ export default function GapCard({
         </div>
       ) : (
         <div className="mt-4">
-          <Headline text={gap.headline} />
-          <p className="mt-6 font-figure text-figure font-medium text-you" aria-label={`${formatEur(gap.totalGapCents, true)} over the campaign`}>
+          <p className="text-title text-text">{headlineLead(gap.headline, operator)}</p>
+          <p className="mt-2 font-figure text-figure font-medium text-web">{formatEur(gap.newCustomerPriceCents)}</p>
+          <p className="mt-3 text-title text-you">
+            You pay <span className="font-figure font-medium">{formatEur(gap.youPayCents)}</span>
+          </p>
+          <p className="mt-8 font-figure text-figure font-medium text-you" aria-label={`${formatEur(gap.totalGapCents, true)} over the campaign`}>
             {formatEur(gap.totalGapCents, true)}
           </p>
           <p className="mt-2 text-body text-text">over the campaign</p>
@@ -161,16 +170,18 @@ export default function GapCard({
         </div>
       )}
 
-      <dl className="mt-8 divide-y divide-line border-y border-line">
-        <div className="flex items-baseline justify-between py-3">
-          <dt className="text-small text-text-2">New customers pay today</dt>
-          <dd className="font-figure text-body font-medium text-web">{formatEur(gap.newCustomerPriceCents)}</dd>
-        </div>
-        <div className="flex items-baseline justify-between py-3">
-          <dt className="text-small text-text-2">You pay</dt>
-          <dd className="font-figure text-body font-medium text-you">{formatEur(gap.youPayCents)}</dd>
-        </div>
-      </dl>
+      {!noGap && gap.proven ? null : (
+        <dl className="mt-8 divide-y divide-line border-y border-line">
+          <div className="flex items-baseline justify-between py-3">
+            <dt className="text-small text-text-2">New customers pay today</dt>
+            <dd className="font-figure text-body font-medium text-web">{formatEur(gap.newCustomerPriceCents)}</dd>
+          </div>
+          <div className="flex items-baseline justify-between py-3">
+            <dt className="text-small text-text-2">You pay</dt>
+            <dd className="font-figure text-body font-medium text-you">{formatEur(gap.youPayCents)}</dd>
+          </div>
+        </dl>
+      )}
 
       {sources === null ? (
         <p className="mt-8 text-small text-text-3">Loading sources</p>
