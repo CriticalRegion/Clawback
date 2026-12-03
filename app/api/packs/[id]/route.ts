@@ -7,7 +7,7 @@ import type { PackResponse } from "@/contracts/api";
 export const dynamic = "force-dynamic";
 
 /** Wait this long for the webhook before asking CREEM ourselves; then at most one CREEM call per pack per POLL_EVERY. */
-const WEBHOOK_GRACE_MS = 10_000;
+const WEBHOOK_GRACE_MS = 4_000;
 const POLL_EVERY_MS = 3_000;
 
 // REAL: the phone polls this every 2 s after CREEM. Contents only when paid.
