@@ -410,3 +410,4 @@
 13:44 @naman AGENT build-gate START: prod build + full E2E on origin/main every ~12 min, port 3031
 13:44 @naman AGENT a11y START: components/phone/JoinForm.tsx components/phone/MustKeep.tsx components/phone/GiftHero.tsx components/phone/PackBuy.tsx app/join app/layout.tsx
 13:44 @naman AGENT docs START: docs/SUBMISSION.md docs/ARCHITECTURE.md
+13:44 @naman AGENT security START: read-only scan
