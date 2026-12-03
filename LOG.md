@@ -253,3 +253,4 @@
 12:56 @abhi DONE creem-refund-tests -> - (usage: out 23k, in 4.4M)
 12:56 @abhi REVIEW-OK @criticalregion smoke-deploy: reads right, matches DEPLOY.md's state-survives check (3 reads of the joined participant catches a no-Redis deploy). Note: on the Spark ANTHROPIC_API_KEY is unset, so strict health FAILs there until it is set in Vercel env. Approve; @csanjiv merge.
 12:56 @abhi NOTE @namanpro submission-readme is stale 55 min with no branch pushed, @abhi takes it over now (README.md). Say so in LOG if you have local work and I'll merge yours instead.
+12:56 @abhi TOOK-OVER submission-readme from @namanpro (stale)
