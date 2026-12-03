@@ -7,6 +7,7 @@ import { OPERATOR_NAMES, Translation, englishOf, formatEur, planOperator, quoted
 import { demoOfferText } from "@/lib/wins/demo";
 import WatchOffer from "@/components/phone/WatchOffer";
 import { BadgeCheckIcon, CopyIcon, ExternalLinkIcon } from "@/components/phone/PackIcons";
+import { secretHeader } from "@/components/phone/secret";
 
 type Load = { status: "loading" } | { status: "error" } | { status: "ok"; pack: ProofPack };
 /** "I got an offer": POST /api/participants/:id/offer. rejected = read and checked, not verified (reason in plain words). */
@@ -77,7 +78,17 @@ function ProofList({ sources, operatorName }: { sources: PriceSource[]; operator
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="text-small font-medium text-text">{s.host}</span>
-                  <span className="text-meta text-text-2">{sourceDate(s)}</span>
+                  <span className="text-right text-meta text-text-2">
+                    {sourceDate(s)
+                      .split(", ")
+                      .map((part, i, all) => (i < all.length - 1 ? `${part},` : part))
+                      .map((part, i) => (
+                        <span key={i}>
+                          {i > 0 && " "}
+                          <span className="whitespace-nowrap">{part}</span>
+                        </span>
+                      ))}
+                  </span>
                 </span>
                 {s.isOperatorOwn && <span className="block text-meta text-text-2">{operatorName}&apos;s own price page</span>}
                 <span className="mt-1 block text-small text-text">
@@ -125,7 +136,7 @@ export default function PackView({ participantId, packId }: { participantId: str
     if (!packId) return;
     try {
       const q = `?participant=${encodeURIComponent(participantId)}${fixture.current ? `&fixture=${encodeURIComponent(fixture.current)}` : ""}`;
-      const r = await fetch(`/api/packs/${encodeURIComponent(packId)}${q}`, { cache: "no-store" });
+      const r = await fetch(`/api/packs/${encodeURIComponent(packId)}${q}`, { cache: "no-store", headers: secretHeader(participantId) });
       if (!r.ok) throw new Error(String(r.status));
       const { pack } = (await r.json()) as PackResponse;
       if (live.current) setLoad({ status: "ok", pack });
@@ -294,7 +305,7 @@ export default function PackView({ participantId, packId }: { participantId: str
     try {
       const r = await fetch(`/api/participants/${encodeURIComponent(participantId)}/offer`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...secretHeader(participantId) },
         body: JSON.stringify({ text: t, demo, packId: packId ?? undefined } satisfies OfferRequest),
       });
       const d = (await r.json().catch(() => null)) as (Partial<OfferResponse> & { error?: string }) | null;
@@ -338,7 +349,8 @@ export default function PackView({ participantId, packId }: { participantId: str
       {wonCents !== null && (
         <section aria-live="polite" className="mb-8 rounded-sheet border-l-4 border-win bg-surface px-4 py-4">
           <p className="font-figure text-figure-s font-medium text-win">
-            {wonCents % 100 === 0 ? `€${wonCents / 100}` : formatEur(wonCents)} back
+            {wonCents % 100 === 0 ? `€${wonCents / 100}` : formatEur(wonCents)}
+            <span className="font-text text-title font-normal text-text"> back</span>
           </p>
           <p className="mt-2 text-body text-text">
             Your written offer matches {operatorName}&apos;s own price. Your win just paid for the next person&apos;s proof.
@@ -394,7 +406,7 @@ export default function PackView({ participantId, packId }: { participantId: str
             : `Opens ${operatorName}'s contact page`}
       </p>
       {pack.status === "paid" && roomId && (
-        <div className="mt-6">
+        <div>
           <WatchOffer roomId={roomId} participantId={participantId} planKey={pack.planKey} />
         </div>
       )}
@@ -427,7 +439,7 @@ export default function PackView({ participantId, packId }: { participantId: str
           <CopyIcon />
           Copy message
         </button>
-        <p aria-live="polite" className="mt-2 min-h-6 text-small text-text-2">
+        <p aria-live="polite" className="text-small text-text-2 [&:not(:empty)]:mt-2">
           {copied === "done" && "Copied."}
           {copied === "failed" && "Couldn't copy. Press and hold the message to select it."}
         </p>
@@ -463,20 +475,20 @@ export default function PackView({ participantId, packId }: { participantId: str
           >
             {offer.s === "checking" ? "Reading your offer…" : "Check my offer"}
           </button>
+          <p aria-live="polite" role={offer.s === "error" ? "alert" : undefined} className="text-small text-text [&:not(:empty)]:mt-2">
+            {offer.s === "rejected" && <>Not verified: {offer.reason.replace(/\.?$/, ".")}</>}
+            {offer.s === "error" && offer.message}
+          </p>
           {me && me.gap.newCustomerPriceCents > 0 && (
             <button
               type="button"
               onClick={() => void onDemoOffer()}
               disabled={offer.s === "checking"}
-              className="mt-1 flex min-h-12 w-full items-center justify-center px-4 text-small text-text-2 underline decoration-line underline-offset-4 disabled:opacity-60"
+              className="mt-1 flex min-h-12 items-center text-small text-text-2 underline decoration-line underline-offset-4 disabled:opacity-60"
             >
               Use the demo offer
             </button>
           )}
-          <p aria-live="polite" role={offer.s === "error" ? "alert" : undefined} className="mt-1 min-h-6 text-small text-text">
-            {offer.s === "rejected" && <>Not verified: {offer.reason.replace(/\.?$/, ".")}</>}
-            {offer.s === "error" && offer.message}
-          </p>
           <p className="text-meta text-text-3">The demo offer is written by the Clawback team and labelled on the wall.</p>
         </section>
       )}
@@ -498,7 +510,7 @@ export default function PackView({ participantId, packId }: { participantId: str
                 ) : (
                   <span className="shrink-0 font-figure text-small font-medium text-web">
                     {formatEur(o.priceCents)}
-                    <span className="ml-1 font-sans text-meta font-normal text-text-2">/mo</span>
+                    <span className="ml-1 font-sans text-meta font-normal text-text-2">a month</span>
                   </span>
                 )}
               </li>

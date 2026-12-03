@@ -5,6 +5,7 @@ import { DEMO_LABEL_SUFFIX, demoOfferText } from "@/lib/wins/demo";
 import { operatorName } from "@/lib/store";
 import { postWin } from "@/lib/wins/post";
 import type { OfferRequest, OfferResponse } from "@/contracts/api";
+import { holdsSecret } from "@/lib/participants/secret";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30; // 10 s Claude read + Redis + CREEM can pass the 10 s default
@@ -29,6 +30,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const store = getStore();
   const participant = await store.getParticipant(id);
   if (!participant) return errorResponse(404, `unknown participant '${id}'`, "not_found");
+  // Ids and pack ids leak (room state, GET participant): the secret the join gave this phone is the real ownership check.
+  if (!holdsSecret(participant, req)) return errorResponse(403, "This offer box belongs to another phone", "bad_request");
   // Ownership: participant ids are public in room state, so the caller must also present this participant's own pack id.
   if (!participant.packId || body.packId !== participant.packId) return errorResponse(400, "packId does not match this participant", "bad_request");
   const pack = participant.packId ? await store.getPack(participant.packId) : null;

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatDate, readStamp } from "@/components/phone/GapCard";
+import { YourPrice } from "@/components/more/subscriptions/YourPrice";
 
 export interface SubsSource {
   id: string;
@@ -154,7 +155,6 @@ type Live =
 
 function Result({ sub, since }: { sub: Sub; since: string }) {
   const [live, setLive] = useState<Live>({ state: "idle" });
-  const [copied, setCopied] = useState(false);
   const pay = sub.youPay;
   const paySrc = sub.sources[pay.source];
   const payQuote =
@@ -337,6 +337,7 @@ function Result({ sub, since }: { sub: Sub; since: string }) {
           </p>
         </div>
       </section>
+      <YourPrice sub={sub} />
 
       <section
         aria-labelledby="ret-h"
@@ -368,7 +369,7 @@ function Result({ sub, since }: { sub: Sub; since: string }) {
         className="mt-6 rounded-sheet border border-line px-5 py-5"
       >
         <h2 id="script-h" className="text-body font-medium text-text">
-          The script
+          The script: where to click
         </h2>
         <p className="mt-1 text-small text-text-2">{sub.flow.path}</p>
         <ol className="mt-3 flex list-decimal flex-col gap-2 pl-5 text-small text-text">
@@ -376,28 +377,9 @@ function Result({ sub, since }: { sub: Sub; since: string }) {
             <li key={st}>{st}</li>
           ))}
         </ol>
-        <p className="mt-4 text-small text-text-3">
-          If you reach a person or a chat, say:
+        <p className="mt-4 text-small text-text-2">
+          At the offer screen or in the chat, send the message from &ldquo;Ask before you cancel&rdquo; above.
         </p>
-        <div className="mt-2 rounded-control bg-surface px-4 py-3 text-small text-text">
-          {sub.flow.say.map((l) => (
-            <p key={l} className="mt-2 first:mt-0">
-              {l}
-            </p>
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() =>
-            navigator.clipboard?.writeText(sub.flow.say.join("\n")).then(
-              () => setCopied(true),
-              () => setCopied(false),
-            )
-          }
-          className={`mt-3 min-h-11 rounded-control border border-line px-4 text-small text-text ${FOCUS}`}
-        >
-          {copied ? "Copied" : "Copy the words"}
-        </button>
       </section>
 
       <section
