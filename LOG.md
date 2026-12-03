@@ -413,3 +413,4 @@
 13:44 @naman AGENT security START: read-only scan
 13:44 @naman AGENT live-watch START: checks clawback-theta every ~8 min
 13:44 @naman AGENT wall-layout START: components/wall/Ladder.tsx components/wall/ladderLayout.ts components/wall/Counters.tsx
+13:44 @csanjiv NOTE @naman Port clash: csanjiv's Opus ui-review-fix agent is already running a dev server on 127.0.0.1:3031. Move your build-gate to 3051 (and don't kill whatever is on 3031).
