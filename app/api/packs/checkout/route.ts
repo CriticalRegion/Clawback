@@ -1,14 +1,90 @@
-import { fixtures, readJson, errorResponse } from "@/lib/fixtures";
-import type { CheckoutRequest } from "@/contracts/api";
+import { errorResponse, readJson } from "@/lib/fixtures";
+import { emit, eur, eurShort, getStore, giftFor } from "@/lib/store";
+import { CreemError, createCheckout, productId } from "@/lib/creem/client";
+import { baseUrl, creemState, requestIdFor } from "@/lib/creem/pack";
+import type { CheckoutRequest, CheckoutResponse } from "@/contracts/api";
+import type { ProofPack } from "@/contracts/types";
 
-// FIXTURE: pack-pending.json as { pack, checkoutUrl }. With discountCode the price is €0 (pay-forward).
+export const dynamic = "force-dynamic";
+
+/** DECISIONS 10:36 fallback: CREEM_GIFT_FALLBACK=eur1 → a gift is a plain €1.00 checkout (no discount code). */
+const giftAsOneEuro = () => process.env.CREEM_GIFT_FALLBACK === "eur1";
+
+// REAL: creates a CREEM test checkout for the participant's proof pack.
+// custom_price = gap.packPriceCents (floor 100), request_id = pack id ("gift:<pack id>" with a pay-forward code).
 export async function POST(req: Request) {
   const body = await readJson<CheckoutRequest>(req);
-  if (!body?.participantId) return errorResponse(400, "participantId is required", "bad_request");
-  const res = fixtures.checkoutPending();
-  if (body.discountCode) {
-    res.pack.priceCents = 0;
-    res.pack.creem.discountCode = body.discountCode;
+  if (!body || typeof body.participantId !== "string" || !body.participantId) {
+    return errorResponse(400, "participantId is required", "bad_request");
   }
+  const store = getStore();
+  const participant = await store.getParticipant(body.participantId);
+  if (!participant) return errorResponse(400, `unknown participant '${body.participantId}'`, "bad_request");
+  const { gap } = participant;
+  if (!gap.proven || gap.monthlyGapCents <= 0) return errorResponse(400, gap.headline, "no_gap");
+
+  // Already paid: hand the pack back (empty checkoutUrl → the phone closes its blank tab and opens the pack).
+  const existing = participant.packId ? await store.getPack(participant.packId) : null;
+  if (existing?.status === "paid") {
+    const res: CheckoutResponse = { pack: { ...existing, contents: null }, checkoutUrl: "" };
+    return Response.json(res);
+  }
+
+  let discountCode: string | null = null;
+  if (typeof body.discountCode === "string" && body.discountCode.trim()) {
+    const gift = await giftFor(participant.roomId, participant.planKey, participant);
+    if (!gift?.code || gift.code.toUpperCase() !== body.discountCode.trim().toUpperCase()) {
+      return errorResponse(400, "that pay-forward code is not available for your plan (already redeemed or expired)", "bad_request");
+    }
+    discountCode = gift.code;
+  }
+
+  const oneEuro = discountCode !== null && giftAsOneEuro();
+  const priceCents = discountCode === null ? Math.max(100, gap.packPriceCents) : oneEuro ? 100 : 0;
+  const pack: ProofPack = {
+    id: `pack_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`,
+    participantId: participant.id,
+    planKey: participant.planKey,
+    priceCents,
+    status: "pending",
+    creem: {
+      checkoutId: null, checkoutUrl: null, orderId: null, discountCode,
+      signatureVerified: false, via: null,
+    },
+    contents: null,
+    paidAt: null,
+  };
+
+  try {
+    const checkout = await createCheckout({
+      product_id: productId(),
+      request_id: requestIdFor(pack),
+      ...(discountCode === null || oneEuro ? { custom_price: priceCents } : { discount_code: discountCode }),
+      success_url: `${baseUrl()}/p/${encodeURIComponent(participant.id)}/pack?pack=${encodeURIComponent(pack.id)}`,
+      metadata: { packId: pack.id, participantId: participant.id, roomId: participant.roomId },
+    });
+    if (!checkout.checkout_url) throw new CreemError("CREEM returned no checkout_url", 502, null);
+    pack.creem.checkoutId = checkout.id;
+    pack.creem.checkoutUrl = checkout.checkout_url;
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    return errorResponse(502, `could not create the CREEM checkout: ${msg}`, "creem_error");
+  }
+
+  await store.savePack(pack);
+  creemState.createdAt.set(pack.id, Date.now());
+  participant.packId = pack.id;
+  if (participant.state === "joined") participant.state = "checkout";
+  await store.saveParticipant(participant);
+  await emit({
+    roomId: participant.roomId, type: "pack.checkout_created", participantId: participant.id,
+    text: discountCode
+      ? `Paid-forward proof pack ${eur(priceCents)} (code ${discountCode})`
+      : `Proof pack ${eur(priceCents)} (20% of ${eurShort(gap.totalGapCents)})`,
+    amountCents: priceCents,
+    creem: { kind: "checkout", id: pack.creem.checkoutId! },
+  });
+
+  const res: CheckoutResponse = { pack, checkoutUrl: pack.creem.checkoutUrl! };
   return Response.json(res);
 }
