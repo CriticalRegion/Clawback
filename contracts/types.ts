@@ -147,6 +147,7 @@ export interface ProofPack {
     checkoutId: string | null;
     checkoutUrl: string | null;
     orderId: string | null;
+    productId?: string;            // CREEM "prod_…" created for this pack's price (absent: shared product + price override)
     discountCode: string | null;   // pay-forward code used, if any
     signatureVerified: boolean;    // webhook signature checked (show-your-work overlay)
     via: "webhook" | "poll" | null;
