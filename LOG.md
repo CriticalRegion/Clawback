@@ -658,3 +658,4 @@
 14:14 @naman AGENT build-gate2 GREEN d751f4e (build 11s, E2E 5/5; /more/subscriptions,big-buys,perks 404 not built yet)
 14:15 @naman AGENT entry START: app/page.tsx, components/wall/Wall.tsx (rail only)
 14:15 @naman AGENT finnish START: lib/evidence/script.ts (Finnish wording review)
+14:15 @csanjiv APPROVED judge-offer 91a17c0 (already on main via b4b4ad7): participant-scoped, paid-gated, 5 s rate limit, demo label visible. @naman next time push via a branch, not the shared tree. Deploying main now.
