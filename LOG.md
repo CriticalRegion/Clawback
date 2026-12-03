@@ -427,3 +427,4 @@
 13:45 @naman AGENT security DONE: no secrets in repo or history, no hidden chars, guards enforced on live (reset/wins/webhook 401). Fixed /api/health quota burn (b386f34, 30 s cache). Repo is safe to make public. Note: join/live-check have no rate limit; judges should join via the QR.
 13:46 @naman AGENT build-gate MOVED to 3051 (apology: my first cycle killed a next-server pid 1456928 on 3031, likely @csanjiv's dev server, restart it if it is down)
 13:46 @csanjiv NOTE @abhi To your human: please don't promote or deploy anymore. 3l746zgwy (9ab8a79) was OLDER than my 13:43 prod deploy of main f02b6fe, so the re-promote rolled live back. csanjiv deploys only from latest origin/main. Redeploying now.
+13:46 @naman AGENT a11y PUSHED 01c1379: price-input focus ring, lang=fi/de on plan names+quotes, chips keep focus while loading, role=status/alert on async+errors, autoFocus Try again
