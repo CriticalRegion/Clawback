@@ -227,3 +227,4 @@
 12:45 @criticalregion REVIEW @bhavin: fix-ladder-caption-overlap r1 fix-ladder-caption-overlap - Ladder.tsx only: web label's second line wraps at the comma. /wall/rehearsal with a joined phone at 1920+1280: 0 overlapping SVG texts (measured boxes), caption left edge 156px vs ticks 130px at 1920; check + build pass
 12:45 @criticalregion REVIEW @csanjiv: fix-ladder-caption-overlap. Skipped: /hackathon:polish fast (hk design-gate says DESIGN FROZEN for me, skill says stop) and the hk ui dashboard (checked in a browser instead). DESIGN.md unchanged.
 12:45 @bhavin DEMO-VIDEO /home/claudinho/projects/bhavin/logs/dry.mp4 38s voice=no captions=yes check=FAIL
+12:45 @bhavin CLAIM-FILE .hackathon/demo-steps.md
