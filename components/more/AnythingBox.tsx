@@ -276,7 +276,7 @@ function Result({ data }: { data: AnythingAnswer }) {
 
         <div className="mt-4 rounded-sheet border border-line px-4 py-4">
           <h3 className="text-body font-medium text-text">Ask for this price</h3>
-          <p className="mt-1 text-small text-text-2">Built only from the page above. Send it to whoever you pay now.</p>
+          <p className="mt-1 text-small text-text-2">Built only from the page above. Check it is the same plan or model, then send it to whoever you pay now.</p>
           <pre className="mt-3 whitespace-pre-wrap break-words rounded-control border border-line bg-surface px-3 py-3 font-text text-small text-text">{message}</pre>
           <button type="button" onClick={copy} className={`mt-3 min-h-12 w-full rounded-control border px-4 text-body font-medium ${copied ? "border-win text-win" : "border-line text-text"} ${FOCUS}`}>
             {copied ? "Copied" : "Copy message"}
