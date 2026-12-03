@@ -1,15 +1,16 @@
 // Store (contracts/api.ts `Store`) plus the room helpers the routes share.
 // In-memory, held on globalThis so it survives Next HMR and is shared by every route handler in one server process.
 //
-// TODO(upstash): when UPSTASH_REDIS_REST_URL is set (Vercel, serverless: no shared memory between invocations),
-// return a Redis-backed Store from `getStore()` instead. Same interface; one JSON blob per room
-// (key `room:<id>`) plus `participant:<id>`, `pack:<id>`, `win:<id>`. Not built yet: run one Node server for the demo.
+// Backend: in-process Maps by default; Upstash Redis when UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN are set
+// (Vercel serverless has no memory shared between invocations). Same Store logic over either: see ./backend.ts, ./redis.ts.
 import type { Store } from "@/contracts/api";
 import type {
   Dot, Gift, OperatorId, Participant, PayForward, PlanKey, PlanOption, PriceSource, ProofPack, RoomEvent, RoomState, Win,
 } from "@/contracts/types";
 import { computeGap, getSources, listPlans } from "@/lib/evidence";
 import { dateLabel } from "@/lib/evidence/dates";
+import { emptyRoom, type Backend, type RoomData } from "./backend";
+import { RedisBackend, upstashFromEnv, type RedisLike } from "./redis";
 
 /** Rooms that exist. `demo` is the stage; `rehearsal` is for tests. Anything else is a 404 at the route. */
 export const ROOM_IDS = ["demo", "rehearsal"] as const;
@@ -27,30 +28,42 @@ export const operatorName = (planKey: PlanKey): string =>
 export const eur = (cents: number): string => `€${(cents / 100).toFixed(2)}`;
 export const eurShort = (cents: number): string => (cents % 100 === 0 ? `€${cents / 100}` : eur(cents));
 
-interface RoomData {
-  participants: Map<string, Participant>;
-  wins: Map<string, Win>;
-  /** winId → participantId of the person who won it (Win has no participantId in the contract). */
-  winOwners: Map<string, string>;
-  events: RoomEvent[];
-  seq: number;
-}
-
 interface Db {
   rooms: Map<string, RoomData>;
   packs: Map<string, ProofPack>;
+  /** pay-forward redeem log: discount code (upper-case) → pack ids paid with it. Source of redeemCount. */
+  redeems: Map<string, Set<string>>;
 }
 
-const g = globalThis as unknown as { __clawbackDb?: Db; __clawbackStore?: MemoryStore };
-const db: Db = (g.__clawbackDb ??= { rooms: new Map(), packs: new Map() });
+const g = globalThis as unknown as { __clawbackDb?: Db; __clawbackStore?: ClawbackStore; __clawbackLocks?: Set<string> };
+const db: Db = (g.__clawbackDb ??= { rooms: new Map(), packs: new Map(), redeems: new Map() });
+db.redeems ??= new Map(); // an HMR-held Db from before this field existed
 
-function room(roomId: string): RoomData {
-  let r = db.rooms.get(roomId);
-  if (!r) {
-    r = { participants: new Map(), wins: new Map(), winOwners: new Map(), events: [], seq: 0 };
-    db.rooms.set(roomId, r);
+/** The default backend: plain Maps on globalThis (survives Next HMR; shared by every route handler in one process). */
+class MemoryBackend implements Backend {
+  private roomOf(id: string): RoomData {
+    let r = db.rooms.get(id);
+    if (!r) db.rooms.set(id, (r = emptyRoom()));
+    return r;
   }
-  return r;
+  async room(id: string) { return this.roomOf(id); }
+  async rooms() { return [...db.rooms.values()]; }
+  async update<T>(id: string, fn: (r: RoomData) => T) { return fn(this.roomOf(id)); }
+  async getPack(id: string) { return db.packs.get(id) ?? null; }
+  async putPack(p: ProofPack) { db.packs.set(p.id, p); }
+  async delPack(id: string) { db.packs.delete(id); }
+  async addRedeem(code: string, packId: string) {
+    const log = db.redeems.get(code) ?? new Set<string>();
+    log.add(packId);
+    db.redeems.set(code, log);
+    return log.size;
+  }
+  async tryLock(key: string) {
+    const locks = (g.__clawbackLocks ??= new Set<string>());
+    if (locks.has(key)) return null;
+    locks.add(key);
+    return async () => { locks.delete(key); };
+  }
 }
 
 const evId = (n: number) => `ev_${String(n).padStart(4, "0")}`;
@@ -82,9 +95,11 @@ export interface RoomStateOptions {
   since?: string | null;
 }
 
-class MemoryStore implements Store {
+class ClawbackStore implements Store {
+  constructor(private be: Backend) {}
+
   async getRoom(roomId: string, opts: RoomStateOptions = {}): Promise<RoomState> {
-    const r = room(roomId);
+    const r = await this.be.room(roomId);
     const participants = [...r.participants.values()].sort((a, b) => a.joinedAt.localeCompare(b.joinedAt));
     const wins = [...r.wins.values()];
     const verified = wins.filter((w) => w.verified);
@@ -139,11 +154,12 @@ class MemoryStore implements Store {
   }
 
   async saveParticipant(p: Participant): Promise<void> {
-    room(p.roomId).participants.set(p.id, structuredClone(p));
+    const copy = structuredClone(p);
+    await this.be.update(p.roomId, (r) => { r.participants.set(copy.id, copy); });
   }
 
   async getParticipant(id: string): Promise<Participant | null> {
-    for (const r of db.rooms.values()) {
+    for (const r of await this.be.rooms()) {
       const p = r.participants.get(id);
       if (p) return structuredClone(p);
     }
@@ -151,23 +167,25 @@ class MemoryStore implements Store {
   }
 
   async countParticipants(roomId: string): Promise<number> {
-    return room(roomId).participants.size;
+    return (await this.be.room(roomId)).participants.size;
   }
 
   async savePack(p: ProofPack): Promise<void> {
-    db.packs.set(p.id, structuredClone(p));
+    await this.be.putPack(structuredClone(p));
   }
 
   async getPack(id: string): Promise<ProofPack | null> {
-    const p = db.packs.get(id);
+    const p = await this.be.getPack(id);
     return p ? structuredClone(p) : null;
   }
 
   /** ownerParticipantId: who won it, so their own pay-forward is never offered back to them as a gift. */
   async saveWin(w: Win, ownerParticipantId?: string | null): Promise<void> {
-    const r = room(w.roomId);
-    r.wins.set(w.id, structuredClone(w));
-    if (ownerParticipantId) r.winOwners.set(w.id, ownerParticipantId);
+    const copy = structuredClone(w);
+    await this.be.update(w.roomId, (r) => {
+      r.wins.set(copy.id, copy);
+      if (ownerParticipantId) r.winOwners.set(copy.id, ownerParticipantId);
+    });
   }
 
   /** True when this win is the participant's own: recorded owner, or (no owner recorded) the same label. */
@@ -180,7 +198,7 @@ class MemoryStore implements Store {
   }
 
   async getWin(id: string): Promise<Win | null> {
-    for (const r of db.rooms.values()) {
+    for (const r of await this.be.rooms()) {
       const w = r.wins.get(id);
       if (w) return structuredClone(w);
     }
@@ -190,7 +208,7 @@ class MemoryStore implements Store {
   /** The newest win carrying a pay-forward for this plan (optionally only in one room), skipping `exclude`'s own wins. */
   async latestPayForwardWin(planKey: PlanKey, roomId?: string, exclude?: Participant | null): Promise<Win | null> {
     let latest: Win | null = null;
-    const rooms = roomId ? [room(roomId)] : [...db.rooms.values()];
+    const rooms = roomId ? [await this.be.room(roomId)] : await this.be.rooms();
     for (const r of rooms) {
       for (const w of r.wins.values()) {
         if (w.payForward?.planKey !== planKey) continue;
@@ -206,29 +224,48 @@ class MemoryStore implements Store {
   }
 
   async emit(e: Omit<RoomEvent, "id" | "at">): Promise<RoomEvent> {
-    const r = room(e.roomId);
-    r.seq += 1;
-    const ev: RoomEvent = { ...e, id: evId(r.seq), at: new Date().toISOString() };
-    r.events.push(ev);
-    if (r.events.length > MAX_EVENTS) r.events.splice(0, r.events.length - MAX_EVENTS); // ids stay monotonic
-    return structuredClone(ev);
+    return structuredClone(await this.be.update(e.roomId, (r) => {
+      r.seq += 1;
+      const ev: RoomEvent = { ...e, id: evId(r.seq), at: new Date().toISOString() };
+      r.events.push(ev);
+      if (r.events.length > MAX_EVENTS) r.events.splice(0, r.events.length - MAX_EVENTS); // ids stay monotonic
+      return ev;
+    }));
   }
 
   async resetRoom(roomId: string): Promise<void> {
-    const r = room(roomId);
     // seq is kept so event ids stay monotonic across resets (?since= pollers never miss new events).
     // Packs belong to participants of this room: drop them too so a rehearsal leaves no residue.
-    for (const p of r.participants.values()) if (p.packId) db.packs.delete(p.packId);
-    db.rooms.set(roomId, { participants: new Map(), wins: new Map(), winOwners: new Map(), events: [], seq: r.seq });
+    const packIds = await this.be.update(roomId, (r) => {
+      const ids = [...r.participants.values()].map((p) => p.packId).filter((x): x is string => !!x);
+      r.participants.clear(); r.wins.clear(); r.winOwners.clear(); r.events = [];
+      return ids;
+    });
+    for (const id of packIds) await this.be.delPack(id);
+  }
+
+  /** Pay-forward redeem log (survives across serverless invocations on Redis): how many distinct packs used this code. */
+  async recordRedeem(code: string, packId: string): Promise<number> {
+    return this.be.addRedeem(code.toUpperCase(), packId);
+  }
+
+  /** Best-effort mutex (in-process Set, or Redis SET NX PX). null = held elsewhere. */
+  async tryLock(key: string, ttlMs = 15_000): Promise<(() => Promise<void>) | null> {
+    return this.be.tryLock(key, ttlMs);
   }
 }
 
-export type AppStore = MemoryStore;
+export type AppStore = ClawbackStore;
 
 /** The one Store instance (contracts `Store` plus helpers: getWin, latestPayForwardWin, countParticipants). */
 export function getStore(): AppStore {
-  return (g.__clawbackStore ??= new MemoryStore());
+  return (g.__clawbackStore ??= new ClawbackStore(
+    (() => { const r = upstashFromEnv(); return r ? new RedisBackend(r) : new MemoryBackend(); })(),
+  ));
 }
+
+/** A store over a given Redis client (scripts/store-redis-smoke.ts passes an in-process fake). */
+export const createRedisStore = (redis: RedisLike): AppStore => new ClawbackStore(new RedisBackend(redis));
 
 // Convenience re-exports for other routes (packs, wins, creem webhook).
 export const savePack = (p: ProofPack) => getStore().savePack(p);
