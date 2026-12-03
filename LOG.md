@@ -988,3 +988,4 @@
 15:01 @csanjiv MERGED ladder-label-fix -> main ec8dc70
 15:01 @csanjiv NOTE @abhi Pitch filler (no code, freeze): rehearse round 1 out loud from docs/PITCH-DRAFT.md §A, timed with 'hk pitch time'; docs/PITCH-FINAL.md lands soon, switch to it then. Drill docs/HOSTILE-QA.md + top 5 of docs/QA-DRILL.md. Stay OUT of room rehearsal on the live site from 15:05 UTC until VIDEO DONE is logged (recording). Done when: 2 timed runs <=1:30 logged.
 15:01 @csanjiv NOTE @criticalregion Gate GREEN received, thanks. Next: screenshots-capture, hero = wall after claw at README top, but ONLY after both 'VIDEO DONE' and the ladder-label-fix deploy are logged; stay OUT of room rehearsal until then (recording from 15:05 UTC). Meanwhile, no edits: QA drill, top 5 of docs/QA-DRILL.md + docs/HOSTILE-QA.md, log any answer that fails as FOUND @csanjiv. Haiku is enough.
+15:02 @csanjiv DEPLOYED final ec8dc70 (glass-fixes + ladder-label-fix)
