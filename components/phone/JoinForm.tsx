@@ -88,6 +88,8 @@ function Progress({ found }: { found: PriceSource[] | null }) {
 
 const BUTTON =
   "flex min-h-14 w-full items-center justify-center rounded-control bg-text px-4 text-body font-medium text-ink disabled:opacity-60";
+const SECONDARY =
+  "flex min-h-14 w-full items-center justify-center rounded-control border border-line px-4 text-center text-body font-medium text-text disabled:opacity-60";
 const TEXT_BUTTON =
   "min-h-12 w-full py-2 text-left text-small text-text-2 underline decoration-line underline-offset-4 disabled:opacity-60";
 
@@ -234,6 +236,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
   }
 
   function onPick(p: PlanOption) {
+    setFailed(false);
     setPlanKey(p.planKey);
     if (p.listPriceCents != null) {
       setPrice(centsToInput(p.listPriceCents));
@@ -245,14 +248,36 @@ export default function JoinForm({ roomId }: { roomId: string }) {
   const fi = plans.status === "ok" ? plans.plans.filter((p) => p.country === "FI") : [];
   const de = plans.status === "ok" ? plans.plans.filter((p) => p.country === "DE") : [];
   const priceInvalid = touched && cents === null;
+  const listPrice = picked?.listPriceCents != null && cents === picked.listPriceCents;
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-[390px] px-4 pb-12 pt-6">
+    <main className="mx-auto min-h-dvh w-full max-w-[390px] px-4 pb-64 pt-6">
       <p className="text-body text-text-2">Clawback</p>
       <h1 className="mt-8 text-head font-medium text-text">Do new customers pay less for your plan?</h1>
       <p className="mt-3 text-body text-text-2">Pick your plan and what you pay. We check the operator&apos;s own page.</p>
 
-      <form onSubmit={submit} noValidate className="mt-8">
+      <div className="mt-6">
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => void join({ typical: true, country: "FI" }, "FI")}
+          className={SECONDARY}
+        >
+          Not on a Finnish plan? Be a typical DNA customer
+        </button>
+        {busy === "FI" && <Progress found={found} />}
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => void join({ typical: true, country: "DE" }, "DE")}
+          className={TEXT_BUTTON}
+        >
+          On a German plan? Be a typical Telekom customer
+        </button>
+        {busy === "DE" && <Progress found={found} />}
+      </div>
+
+      <form onSubmit={submit} noValidate className="mt-6">
         <h2 className="text-body font-medium text-text">Your plan</h2>
         {plans.status === "loading" && <p className="mt-3 text-small text-text-3">Loading plans</p>}
         {plans.status === "error" && (
@@ -270,90 +295,85 @@ export default function JoinForm({ roomId }: { roomId: string }) {
             <PlanGroup title="Finland" plans={fi} value={planKey} onPick={onPick} disabled={disabled} />
             <PlanGroup title="Germany" plans={de} value={planKey} onPick={onPick} disabled={disabled} />
 
-            <label htmlFor={priceId} className="mt-8 block text-body font-medium text-text">
-              You pay a month
-            </label>
-            <div
-              className={`mt-2 flex h-16 items-center rounded-control border bg-surface px-3 focus-within:border-scan ${
-                priceInvalid ? "border-text" : "border-line"
-              }`}
-            >
-              <span aria-hidden className="font-figure text-[32px] font-medium text-text-2">
-                €
-              </span>
-              <input
-                id={priceId}
-                inputMode="decimal"
-                autoComplete="off"
-                value={price}
-                disabled={disabled}
-                onChange={(e) => setPrice(e.target.value)}
-                aria-describedby={priceInvalid ? `${priceId}-err` : undefined}
-                aria-invalid={priceInvalid}
-                placeholder="40,99"
-                className="ml-2 h-full min-w-0 flex-1 bg-transparent font-figure text-[32px] font-medium text-you outline-none placeholder:text-text-3 disabled:opacity-60"
-              />
-            </div>
-            {priceInvalid && (
-              <p id={`${priceId}-err`} className="mt-2 text-small text-text">
-                Type what you pay a month, like 40,99.
-              </p>
-            )}
-
-            <button type="submit" disabled={disabled || !picked} className={`${BUTTON} mt-6`}>
-              {busy === "check" ? `Checking ${OPERATOR_NAMES[picked?.operatorId ?? ""] ?? "the"} prices` : "Check my plan"}
-            </button>
-            {busy === "check" && <Progress found={found} />}
           </>
+        )}
+
+        {(plans.status === "ok" || failed) && (
+          <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-ink pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+            <div className="mx-auto w-full max-w-[390px] px-4">
+              {failed ? (
+                <div role="alert">
+                  <p className="text-small text-text">
+                    We couldn&apos;t read {failedOperator}&apos;s prices just now. Try again, or use the saved prices
+                    {savedAt ? ` from ${savedAt}` : ""}.
+                  </p>
+                  <div className="mt-3 flex gap-2">
+                    <button type="button" onClick={() => again()} className={`${BUTTON} flex-1`}>
+                      Try again
+                    </button>
+                    <button type="button" onClick={() => again(true)} className={`${SECONDARY} flex-1`}>
+                      Use saved prices
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <p className="truncate text-small text-text-2">
+                    {picked ? `${OPERATOR_NAMES[picked.operatorId] ?? picked.operatorId} ${picked.planName}` : "Pick a plan above"}
+                  </p>
+                  <label htmlFor={priceId} className="mt-1 block text-meta text-text-2">
+                    You pay a month
+                    {listPrice ? ` · ${OPERATOR_NAMES[picked?.operatorId ?? ""] ?? "the operator"}'s list price, change it if you pay something else` : ""}
+                  </label>
+                  <div className="mt-2 flex gap-2">
+                    <div
+                      className={`flex h-14 w-36 shrink-0 items-center rounded-control border bg-surface px-3 focus-within:border-scan ${
+                        priceInvalid ? "border-text" : "border-line"
+                      }`}
+                    >
+                      <span aria-hidden className="font-figure text-[28px] font-medium text-text-2">
+                        €
+                      </span>
+                      <input
+                        id={priceId}
+                        inputMode="decimal"
+                        autoComplete="off"
+                        value={price}
+                        disabled={disabled}
+                        onChange={(e) => {
+                          setPrice(e.target.value);
+                          setFailed(false);
+                        }}
+                        onFocus={(e) => e.currentTarget.select()}
+                        aria-describedby={priceInvalid ? `${priceId}-err` : undefined}
+                        aria-invalid={priceInvalid}
+                        placeholder="40,99"
+                        className="ml-2 h-full min-w-0 flex-1 bg-transparent font-figure text-[28px] font-medium text-you outline-none placeholder:text-text-3 disabled:opacity-60"
+                      />
+                    </div>
+                    <button type="submit" disabled={disabled || !picked} className={`${BUTTON} flex-1`}>
+                      {busy === "check" ? "Checking prices" : "Check my plan"}
+                    </button>
+                  </div>
+                  {priceInvalid && (
+                    <p id={`${priceId}-err`} className="mt-2 text-small text-text">
+                      Type what you pay a month, like 40,99.
+                    </p>
+                  )}
+                  {busy === "check" && <Progress found={found} />}
+                  {busy === "saved" && (
+                    <>
+                      <p className="mt-2 text-small text-text">Reading the saved prices</p>
+                      <Progress found={found} />
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
         )}
       </form>
 
-      {failed && (
-        <div className="mt-6" role="alert">
-          <p className="text-small text-text">
-            We couldn&apos;t read {failedOperator}&apos;s prices just now. Try again, or use the saved prices
-            {savedAt ? ` from ${savedAt}` : ""}.
-          </p>
-          <button type="button" onClick={() => again()} className={`${BUTTON} mt-4`}>
-            Try again
-          </button>
-          <button
-            type="button"
-            onClick={() => again(true)}
-            className="mt-2 flex min-h-14 w-full items-center justify-center rounded-control border border-line px-4 text-body font-medium text-text"
-          >
-            Use saved prices
-          </button>
-        </div>
-      )}
-
-      {busy === "saved" && (
-        <div className="mt-6">
-          <p className="text-small text-text">Reading the saved prices</p>
-          <Progress found={found} />
-        </div>
-      )}
-
-      <div className="mt-6 border-t border-line pt-2">
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => void join({ typical: true, country: "FI" }, "FI")}
-          className={TEXT_BUTTON}
-        >
-          I&apos;m not on a Finnish plan: be a typical DNA customer
-        </button>
-        {busy === "FI" && <Progress found={found} />}
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => void join({ typical: true, country: "DE" }, "DE")}
-          className={TEXT_BUTTON}
-        >
-          I&apos;m on a German plan: be a typical Telekom customer
-        </button>
-        {busy === "DE" && <Progress found={found} />}
-      </div>
     </main>
   );
 }

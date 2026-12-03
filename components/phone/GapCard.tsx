@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Participant, PriceSource } from "@/contracts/types";
 import { dateLabel } from "@/lib/evidence/dates";
 
@@ -36,12 +37,12 @@ export function clock(iso: string): string {
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Helsinki" });
 }
 
-/** The honesty tag: "REPLAY 12:05" (white, hairline chip) or "live 1.8 s" (cyan). */
+/** The honesty tag: "cached 12:05" (white, hairline chip; REPLAY mode, kept on the wall's show-your-work panel) or "live 1.8 s" (cyan). */
 export function HonestyTag({ source }: { source: PriceSource }) {
   if (source.mode === "REPLAY") {
     return (
       <span className="inline-block rounded-chip border border-line px-2 text-meta text-text-2">
-        REPLAY {clock(source.fetchedAt)}
+        cached {clock(source.fetchedAt)}
       </span>
     );
   }
@@ -98,37 +99,63 @@ function Headline({ text }: { text: string }) {
 }
 
 function Sources({ sources, operatorName }: { sources: PriceSource[]; operatorName: string }) {
+  const [open, setOpen] = useState(false);
   return (
     <section aria-labelledby="sources-h" className="mt-8">
       <h2 id="sources-h" className="text-body font-medium text-text">
         Where this comes from
       </h2>
-      <ul className="mt-3 divide-y divide-line overflow-hidden rounded-sheet border border-line bg-surface">
-        {sources.map((s) => (
-          <li key={s.id}>
-            <a
-              href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block min-h-14 px-3 py-3 focus-visible:outline-offset-[-3px]"
-            >
-              <span className="flex items-baseline justify-between gap-3">
-                <span className="text-small font-medium text-text">{s.host}</span>
-                <span className="text-meta text-text-2">{sourceDate(s)}</span>
-              </span>
-              {s.isOperatorOwn && (
-                <span className="block text-meta text-text-2">{operatorName}&apos;s own price page</span>
-              )}
-              <span className="mt-1 block">
-                <QuoteLine text={s.verbatim.campaignPriceCents} />
-              </span>
-              <span className="mt-2 block">
+      {open ? (
+        <ul className="mt-3 divide-y divide-line overflow-hidden rounded-sheet border border-line bg-surface">
+          {sources.map((s) => (
+            <li key={s.id}>
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block min-h-14 px-3 py-3 focus-visible:outline-offset-[-3px]"
+              >
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="text-small font-medium text-text">{s.host}</span>
+                  <span className="text-meta text-text-2">{sourceDate(s)}</span>
+                </span>
+                {s.isOperatorOwn && (
+                  <span className="block text-meta text-text-2">{operatorName}&apos;s own price page</span>
+                )}
+                <span className="mt-1 block">
+                  <QuoteLine text={s.verbatim.campaignPriceCents} />
+                </span>
+                <span className="mt-2 block">
+                  <HonestyTag source={s} />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul className="mt-3 divide-y divide-line">
+          {sources.map((s) => {
+            const found = s.verbatim.campaignPriceCents;
+            const figure = found ? (quotedFigure(found)?.[0] ?? found) : "price not stated";
+            return (
+              <li key={s.id} className="flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2">
+                <span className="min-w-0 text-small text-text">
+                  {s.host} <span className="text-text-2">· {figure}</span>
+                </span>
                 <HonestyTag source={s} />
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="mt-1 min-h-12 w-full py-2 text-left text-small text-text-2 underline decoration-line underline-offset-4"
+      >
+        {open ? "Hide the quotes" : `Show the ${sources.length === 1 ? "quote" : `${sources.length} quotes`} and dates`}
+      </button>
     </section>
   );
 }
@@ -141,10 +168,13 @@ export default function GapCard({
   participant,
   planName,
   sources,
+  children,
 }: {
   participant: Participant;
   planName: string;
   sources: PriceSource[] | null;
+  /** Shown between the gap hero and the sources (the Buy pack CTA, must-keeps). */
+  children?: React.ReactNode;
 }) {
   const { gap } = participant;
   const operator = OPERATOR_NAMES[planOperator(gap.planKey)] ?? "Your operator";
@@ -199,6 +229,8 @@ export default function GapCard({
           </div>
         </dl>
       )}
+
+      {children}
 
       {sources === null ? (
         <p className="mt-8 text-small text-text-3">Loading sources</p>
