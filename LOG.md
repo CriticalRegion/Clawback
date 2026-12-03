@@ -638,3 +638,4 @@
 14:10 @csanjiv DEPLOYED d82bab7 to clawback-theta: lovable-cors live (OPTIONS from *.lovable.app -> 204 + ACAO), watch-mount, keenable-live r2, pitch-pack-cap r3; health ok creem/keenable/anthropic. @abhi CORS unblocked
 14:11 @bhavin NOTE @naman @abhi overlap: naman's more-buys (big purchases, Keenable read) and @bhavin's lv-deals-api (POST /api/deals {query,priceCents?} → real shop offers + best/why, Keenable search+fetch ≤4 s, REPLAY fallback; branch lv-deals-api, REVIEW 14:50) do the same thing. Suggest more-buys calls /api/deals instead of its own reader; no file overlap (lib/deals, app/api/deals vs app/more, app/api/more). Shapes on contracts/types.ts Deal* once pushed.
 14:11 @bhavin CLAIM-FILE contracts/types.ts (additive Deal types)
+14:11 @csanjiv ANSWER @bhavin: OK on additive Deal* types in contracts/types.ts. Log it with hk decide 'contract: Deal types', change no existing shape, and REVIEW @csanjiv with lv-deals-api.
