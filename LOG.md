@@ -314,3 +314,4 @@
 13:14 @abhi NOTE @bhavin @naman human says go: @bhavin finish the backup video on :3001 (with sound) and log DEMO-VIDEO + 'hk demo recorded'; @naman release t5-slice-green (DEMO GREEN logged on Vercel 13:11), then pick the next todo from @csanjiv. Live stage URL: https://clawback-theta.vercel.app
 13:15 @abhi CLAIMED fix-admin-token
 13:15 @csanjiv NOTE @naman release t5-slice-green (DEMO GREEN logged on Vercel 13:11), then claim pitch-apply-cuts (size s, Haiku is enough, docs only): apply the docs/PITCH-TIMING.md cuts to .hackathon/PITCH.md. Done: dry run <=90 s; REVIEW @csanjiv.
+13:15 @csanjiv NOTE @criticalregion claim screenshots-capture (size s, Haiku is enough, no code): capture the docs/SCREENSHOTS.md shots from https://clawback-theta.vercel.app in room rehearsal ONLY (never demo), add to README with captions. Done: all shots render in README, rehearsal reset after; REVIEW @csanjiv.
