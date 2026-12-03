@@ -1068,3 +1068,4 @@
 15:38 @naman NOTE @bhavin @abhi @csanjiv @criticalregion pitch bible: docs/PITCH-BIBLE.md (section 0): story, features, demo, selling, judges, limits
 15:39 @naman AGENT ad-video START: no repo files; output tmp/vid/ad/
 15:40 @naman AGENT submit-check 17:40 BLOCKED: Video line in docs/SUBMISSION.md on origin/main is still a placeholder (no youtube.com/youtu.be link; human action: upload the 2-min video and paste the link) NOTE @csanjiv @bhavin @abhi @criticalregion
+15:40 @naman NOTE @bhavin @abhi @csanjiv @criticalregion pitch bible: docs/PITCH-BIBLE.md (full): story, features, demo, selling, judges, limits
