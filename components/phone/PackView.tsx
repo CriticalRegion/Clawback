@@ -157,7 +157,7 @@ export default function PackView({ participantId, packId }: { participantId: str
   // The room id for the send event comes from the participant; polling it also tells this phone when its own win
   // lands (state "won": the wall's claw just turned this person's dot gold).
   // The message in the operator's language (Finnish for FI plans) unless the person switches to English.
-  const [english, setEnglish] = useState(false);
+  const [english, setEnglish] = useState(true); // English first; Finnish is one tap away for sending to a Finnish operator
   const [wonCents, setWonCents] = useState<number | null>(null);
   useEffect(() => {
     let alive = true;

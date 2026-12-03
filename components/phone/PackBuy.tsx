@@ -99,7 +99,7 @@ export default function PackBuy({
             </p>
           )}
           {TEST_MODE && (
-            <p className="mt-3 text-meta text-text-3">Paid with CREEM. Test card 4111 1111 1111 1111.</p>
+            <p className="mt-3 text-meta text-text-3">Pay with CREEM. Test card 4111 1111 1111 1111.</p>
           )}
         </>
       )}
