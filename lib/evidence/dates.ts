@@ -18,7 +18,8 @@ export function priceDate(s: Pick<PriceSource, "publishedAt" | "fetchedAt">): Pr
   if (s.publishedAt) {
     const pub = Date.parse(s.publishedAt);
     const got = Date.parse(s.fetchedAt);
-    if (Number.isFinite(pub) && Number.isFinite(got) && got - pub <= STALE_DAYS * 86_400_000) {
+    // A date more than a day after our read is wrong (a day of slack for time zones).
+    if (Number.isFinite(pub) && Number.isFinite(got) && got - pub <= STALE_DAYS * 86_400_000 && pub - got <= 86_400_000) {
       return { iso: s.publishedAt, read: false };
     }
   }
