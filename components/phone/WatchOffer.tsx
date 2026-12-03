@@ -47,7 +47,10 @@ export default function WatchOffer({
         Clawback Watch
       </h2>
       <p className="mt-1 text-small text-text-2">
-        €2.99/month via CREEM. We re-check your price every month and tell you when a cheaper offer appears.
+        €2.99/month via CREEM. Clawback Watch is set up to re-check your price every month.
+      </p>
+      <p className="mt-1 text-small text-text-2">
+        Demo: the monthly re-check is simulated. The CREEM subscription is real (test mode).
       </p>
       <button type="button" onClick={() => void subscribe()} disabled={busy} className={`${BUTTON} mt-4`}>
         {busy ? "Opening CREEM checkout" : "Subscribe with CREEM"}
