@@ -1,0 +1,189 @@
+import type { Participant, PriceSource } from "@/contracts/types";
+
+export const OPERATOR_NAMES: Record<string, string> = {
+  dna: "DNA",
+  elisa: "Elisa",
+  telia: "Telia",
+  telekom: "Telekom",
+  vodafone: "Vodafone",
+  o2: "O2",
+};
+
+/** "€34.99"; with `trim`, whole euros drop the cents ("€72"), as on counters and gap totals. */
+export function formatEur(cents: number, trim = false): string {
+  const eur = cents / 100;
+  return trim && cents % 100 === 0 ? `€${eur.toFixed(0)}` : `€${eur.toFixed(2)}`;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "3 Dec 2026" read straight from the ISO string, so the phone's time zone never shifts the day. */
+export function formatDate(iso: string | null): string {
+  const m = iso?.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return "date not stated";
+  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+}
+
+/** "12:05" as written in the ISO string. */
+function clock(iso: string): string {
+  return iso.match(/T(\d{2}:\d{2})/)?.[1] ?? "";
+}
+
+/** The honesty tag: "REPLAY 12:05" (white, hairline chip) or "live 1.8 s" (cyan). */
+function HonestyTag({ source }: { source: PriceSource }) {
+  if (source.mode === "REPLAY") {
+    return (
+      <span className="inline-block rounded-chip border border-line px-2 text-meta text-text-2">
+        REPLAY {clock(source.fetchedAt)}
+      </span>
+    );
+  }
+  const secs = source.latencyMs == null ? "" : ` ${(source.latencyMs / 1000).toFixed(1)} s`;
+  return <span className="inline-block rounded-chip border border-scan px-2 text-meta text-scan">live{secs}</span>;
+}
+
+/** A verbatim quote with the number we use underlined cyan. Null → "not stated". */
+function QuoteLine({ text }: { text: string | undefined }) {
+  if (!text) return <span className="text-small text-text-3">price not stated</span>;
+  const m = text.match(/\d+(?:[.,]\d+)?/);
+  if (!m || m.index === undefined) return <span className="text-small text-text">&ldquo;{text}&rdquo;</span>;
+  const end = m.index + m[0].length;
+  return (
+    <span className="text-small text-text">
+      &ldquo;{text.slice(0, m.index)}
+      <span className="underline decoration-scan decoration-2 underline-offset-4">{m[0]}</span>
+      {text.slice(end)}&rdquo;
+    </span>
+  );
+}
+
+/** Splits "€6.00 less a month. €72 over the campaign." and sets each euro figure in the figure face, red (the gap). */
+function Headline({ text }: { text: string }) {
+  const parts = text.split(/(€\d+(?:[.,]\d+)*)/);
+  return (
+    <p className="text-title text-text">
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <span key={i} className="font-figure font-medium text-you">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </p>
+  );
+}
+
+function Sources({ sources, operatorName }: { sources: PriceSource[]; operatorName: string }) {
+  return (
+    <section aria-labelledby="sources-h" className="mt-8">
+      <h2 id="sources-h" className="text-body font-medium text-text">
+        Where this comes from
+      </h2>
+      <ul className="mt-3 divide-y divide-line overflow-hidden rounded-sheet border border-line bg-surface">
+        {sources.map((s) => (
+          <li key={s.id}>
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block min-h-14 px-3 py-3 focus-visible:outline-offset-[-3px]"
+            >
+              <span className="flex items-baseline justify-between gap-3">
+                <span className="text-small font-medium text-text">{s.host}</span>
+                <span className="text-meta text-text-2">{formatDate(s.publishedAt)}</span>
+              </span>
+              {s.isOperatorOwn && (
+                <span className="block text-meta text-text-2">{operatorName}&apos;s own price page</span>
+              )}
+              <span className="mt-1 block">
+                <QuoteLine text={s.verbatim.campaignPriceCents} />
+              </span>
+              <span className="mt-2 block">
+                <HonestyTag source={s} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/**
+ * The gap hero and its dated sources (DESIGN.md, screen 2). `sources` may be null while they load
+ * or when they failed: the gap still stands, the source block says so.
+ */
+export default function GapCard({
+  participant,
+  planName,
+  sources,
+}: {
+  participant: Participant;
+  planName: string;
+  sources: PriceSource[] | null;
+}) {
+  const { gap } = participant;
+  const operator = OPERATOR_NAMES[planOperator(gap.planKey)] ?? "Your operator";
+  const noGap = gap.monthlyGapCents <= 0;
+
+  return (
+    <article>
+      <p className="text-body text-text-2">{planName}</p>
+
+      {noGap ? (
+        <div className="mt-4">
+          <p className="text-title text-text">
+            {operator} sells your plan to new customers for{" "}
+            <span className="font-figure font-medium text-text">{formatEur(gap.newCustomerPriceCents)}</span> today, the
+            same as you pay. Nothing to claw back on this plan.
+          </p>
+        </div>
+      ) : !gap.proven ? (
+        <div className="mt-4">
+          <Headline text={gap.headline} />
+          <p className="mt-4 text-body text-text-2">
+            Only one site shows this price. We need two that agree before we sell you proof.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-4">
+          <Headline text={gap.headline} />
+          <p className="mt-6 font-figure text-figure font-medium text-you" aria-label={`${formatEur(gap.totalGapCents, true)} over the campaign`}>
+            {formatEur(gap.totalGapCents, true)}
+          </p>
+          <p className="mt-2 text-body text-text">over the campaign</p>
+          <p className="text-small text-text-2">
+            <span className="font-figure text-you">{formatEur(gap.monthlyGapCents)}</span> a month for {gap.months}{" "}
+            months
+          </p>
+        </div>
+      )}
+
+      <dl className="mt-8 divide-y divide-line border-y border-line">
+        <div className="flex items-baseline justify-between py-3">
+          <dt className="text-small text-text-2">New customers pay today</dt>
+          <dd className="font-figure text-body font-medium text-web">{formatEur(gap.newCustomerPriceCents)}</dd>
+        </div>
+        <div className="flex items-baseline justify-between py-3">
+          <dt className="text-small text-text-2">You pay</dt>
+          <dd className="font-figure text-body font-medium text-you">{formatEur(gap.youPayCents)}</dd>
+        </div>
+      </dl>
+
+      {sources === null ? (
+        <p className="mt-8 text-small text-text-3">Loading sources</p>
+      ) : sources.length === 0 ? (
+        <p className="mt-8 text-small text-text-2">The sources didn&apos;t load. Your gap still stands.</p>
+      ) : (
+        <Sources sources={sources} operatorName={operator} />
+      )}
+    </article>
+  );
+}
+
+/** "FI:dna:huoleton-plus-5g-400m" → "dna" */
+export function planOperator(planKey: string): string {
+  return planKey.split(":")[1] ?? "";
+}
