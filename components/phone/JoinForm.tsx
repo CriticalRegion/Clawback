@@ -56,18 +56,18 @@ async function readSources(p: Participant): Promise<PriceSource[]> {
 }
 
 /** The cyan bar and, once the join response is in, one line per source actually read. */
-function Progress({ found, saved }: { found: PriceSource[] | null; saved: boolean }) {
+function Progress({ found }: { found: PriceSource[] | null }) {
   return (
     <div role="status" aria-label="Checking prices">
       <div className="mt-2 h-0.5 w-full bg-scan" />
       {found && found.length > 0 && (
         <>
-          {saved && <p className="mt-3 text-meta text-text-3">Saved prices</p>}
+          {found.every((s) => s.mode === "REPLAY") && <p className="mt-3 text-meta text-text-3">Saved prices</p>}
           <ul className="mt-3 space-y-2">
             {found.map((s) => (
               <li key={s.id} className="flex flex-wrap items-baseline gap-x-2 text-small text-text">
                 <span>
-                  {s.host}: {s.verbatim.campaignPriceCents ?? "price not stated"} found
+                  {s.host}: {s.verbatim.campaignPriceCents ? `${s.verbatim.campaignPriceCents} found` : "price not stated"}
                 </span>
                 <HonestyTag source={s} />
               </li>
@@ -147,7 +147,6 @@ export default function JoinForm({ roomId }: { roomId: string }) {
   const [busy, setBusy] = useState<null | Mode>(null);
   const [failed, setFailed] = useState(false);
   const [found, setFound] = useState<PriceSource[] | null>(null);
-  const [saved, setSaved] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [failedOperator, setFailedOperator] = useState("the operator");
   const last = useRef<{ body: JoinRequest; mode: Mode } | null>(null);
@@ -168,12 +167,11 @@ export default function JoinForm({ roomId }: { roomId: string }) {
 
   useEffect(loadPlans, [loadPlans]);
 
-  async function join(body: JoinRequest, mode: Mode, fromSaved = false) {
+  async function join(body: JoinRequest, mode: Mode) {
     last.current = { body, mode };
     setBusy(mode);
     setFailed(false);
     setFound(null);
-    setSaved(fromSaved);
     try {
       const r = await fetch(`/api/rooms/${encodeURIComponent(roomId)}/join`, {
         method: "POST",
@@ -205,8 +203,8 @@ export default function JoinForm({ roomId }: { roomId: string }) {
     }
   }
 
-  function again(fromSaved: boolean) {
-    if (last.current) void join(last.current.body, last.current.mode, fromSaved);
+  function again() {
+    if (last.current) void join(last.current.body, last.current.mode);
   }
 
   const cents = parseCents(price);
@@ -289,7 +287,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
             <button type="submit" disabled={disabled || !picked} className={`${BUTTON} mt-6`}>
               {busy === "check" ? `Checking ${OPERATOR_NAMES[picked?.operatorId ?? ""] ?? "the"} prices` : "Check my plan"}
             </button>
-            {busy === "check" && <Progress found={found} saved={saved} />}
+            {busy === "check" && <Progress found={found} />}
           </>
         )}
       </form>
@@ -300,12 +298,12 @@ export default function JoinForm({ roomId }: { roomId: string }) {
             We couldn&apos;t read {failedOperator}&apos;s prices just now. Try again, or use the saved prices
             {savedAt ? ` from ${savedAt}` : ""}.
           </p>
-          <button type="button" onClick={() => again(false)} className={`${BUTTON} mt-4`}>
+          <button type="button" onClick={() => again()} className={`${BUTTON} mt-4`}>
             Try again
           </button>
           <button
             type="button"
-            onClick={() => again(true)}
+            onClick={() => again()}
             className="mt-2 flex min-h-14 w-full items-center justify-center rounded-control border border-line px-4 text-body font-medium text-text"
           >
             Use saved prices
@@ -322,7 +320,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         >
           I&apos;m not on a Finnish plan: be a typical DNA customer
         </button>
-        {busy === "FI" && <Progress found={found} saved={saved} />}
+        {busy === "FI" && <Progress found={found} />}
         <button
           type="button"
           disabled={disabled}
@@ -331,7 +329,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         >
           I&apos;m on a German plan: be a typical Telekom customer
         </button>
-        {busy === "DE" && <Progress found={found} saved={saved} />}
+        {busy === "DE" && <Progress found={found} />}
       </div>
     </main>
   );
