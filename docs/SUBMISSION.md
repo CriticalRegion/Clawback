@@ -88,6 +88,8 @@ Next.js, React, TypeScript, Tailwind CSS, lucide-react, qrcode.react, @upstash/r
 
 - **Repo:** https://github.com/CriticalRegion/Clawback (must be public by 18:00: human action)
 - **Video (2 min, YouTube):** _paste the link once the backup video is recorded and uploaded_
+- **Demo video in the repo:** [`Demo/clawback-demo-1080p.mp4`](../Demo/clawback-demo-1080p.mp4) (113 s, live app, real CREEM test payment)
+- **Lovable UI:** https://price-proof-pay-forward.lovable.app (frontend only, calls the same live API). Video: [`Demo/clawback-lovable-1530.mp4`](../Demo/clawback-lovable-1530.mp4)
 - **Live URL:** https://clawback-theta.vercel.app (wall `/wall/demo`, phone `/join?room=demo`; CREEM test mode, `docs/DEPLOY.md`)
 
 ## Team
