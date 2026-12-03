@@ -15,6 +15,7 @@ const CARDS = [
     kicker: "Paid what?",
     title: "Big purchases",
     line: "The sticker price next to what the same thing sells for today, read from dated pages before you pay.",
+    next: true, // flip to false (or delete) when app/more/big-buys lands on main
   },
   {
     href: "/more/perks",
@@ -22,7 +23,7 @@ const CARDS = [
     title: "Perks you already have",
     line: "What your student email, card or plan already gives you for free, from the official pages.",
   },
-] as const;
+] as { href: string; kicker: string; title: string; line: string; next?: boolean }[];
 
 export default function More() {
   return (
@@ -35,20 +36,28 @@ export default function More() {
       </h1>
       <p className="mt-4 max-w-[60ch] text-body text-text-2">
         Keenable proves the price is real, with a link and a date. CREEM turns the proof into a price, and every win pays
-        the next person&apos;s proof forward. Three previews, each one real example read with Keenable.
+        the next person&apos;s proof forward. Each preview is a real example read with Keenable today.
       </p>
 
       <ul className="mt-8 flex flex-col gap-3">
         {CARDS.map((c) => (
           <li key={c.href}>
-            <Link
-              href={c.href}
-              className="block rounded-sheet border border-line px-5 py-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan"
-            >
-              <span className="text-small text-text-3">{c.kicker}</span>
-              <span className="mt-1 block text-body font-medium text-text">{c.title}</span>
-              <span className="mt-1 block text-small text-text-2">{c.line}</span>
-            </Link>
+            {c.next ? (
+              <div className="rounded-sheet border border-dashed border-line px-5 py-4" aria-label={`${c.title}: next`}>
+                <span className="text-small text-text-3">{c.kicker} · next</span>
+                <span className="mt-1 block text-body font-medium text-text-2">{c.title}</span>
+                <span className="mt-1 block text-small text-text-3">{c.line}</span>
+              </div>
+            ) : (
+              <Link
+                href={c.href}
+                className="block rounded-sheet border border-line px-5 py-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan"
+              >
+                <span className="text-small text-text-3">{c.kicker}</span>
+                <span className="mt-1 block text-body font-medium text-text">{c.title}</span>
+                <span className="mt-1 block text-small text-text-2">{c.line}</span>
+              </Link>
+            )}
           </li>
         ))}
       </ul>

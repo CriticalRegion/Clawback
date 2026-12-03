@@ -1,0 +1,267 @@
+{
+  "generatedAt": "2026-12-03T14:15:06.625Z",
+  "options": [
+    {
+      "id": "spotify",
+      "name": "Spotify Premium Student",
+      "short": "Music",
+      "kind": "discount",
+      "pitch": "Cheaper, not free: the student price instead of the Individual price.",
+      "needs": "Enrolled at an accepted higher-education institution in Finland, 18 or older.",
+      "claim": {
+        "label": "Spotify student page",
+        "url": "https://www.spotify.com/fi/student/"
+      },
+      "status": "proven",
+      "sourceCount": 2,
+      "annualEur": 66,
+      "annualApprox": false,
+      "annualNote": "(€12.99 − €7.49) × 12 months",
+      "sources": [
+        {
+          "url": "https://www.spotify.com/fi/student/",
+          "host": "spotify.com",
+          "role": "eligibility",
+          "quote": "Kyllä, jos olet kirjoilla hyväksytyssä korkeakoulussa, joka täyttää tarjouksen ehdot, ja olet yli 18-vuotias.",
+          "gloss": "Yes, if you are enrolled at an approved university that meets the offer's terms, and you are over 18.",
+          "number": null,
+          "publishedAt": null,
+          "fetchedAt": "2026-12-03T14:14:47.325Z",
+          "latencyMs": 397,
+          "mode": "REPLAY",
+          "verified": true
+        },
+        {
+          "url": "https://www.spotify.com/fi/student/",
+          "host": "spotify.com",
+          "role": "free",
+          "quote": "Sinulta veloitetaan 7,49 € kuukausittain.",
+          "gloss": "You are charged €7.49 a month.",
+          "number": "7,49",
+          "publishedAt": null,
+          "fetchedAt": "2026-12-03T14:14:47.325Z",
+          "latencyMs": 397,
+          "mode": "REPLAY",
+          "verified": true
+        },
+        {
+          "url": "https://www.spotify.com/fi/student/",
+          "host": "spotify.com",
+          "role": "price",
+          "quote": "Yksilö-Premiumiksi, jonka hinta on 12,99 €/kk.",
+          "gloss": "Individual Premium, which costs €12.99 a month.",
+          "number": "12,99",
+          "publishedAt": null,
+          "fetchedAt": "2026-12-03T14:14:47.325Z",
+          "latencyMs": 397,
+          "mode": "REPLAY",
+          "verified": true
+        },
+        {
+          "url": "https://www.spotify.com/fi/premium/",
+          "host": "spotify.com",
+          "role": "price",
+          "quote": "3 kuukautta hintaan 0 €, minkä jälkeen 12,99 €/kk.",
+          "gloss": "3 months for €0, then €12.99 a month (Individual Premium).",
+          "number": "12,99",
+          "publishedAt": null,
+          "fetchedAt": "2026-12-03T14:14:47.747Z",
+          "latencyMs": 422,
+          "mode": "REPLAY",
+          "verified": true
+        }
+      ],
+      "live": {
+        "url": "https://www.spotify.com/fi/student/",
+        "quote": "Yksilö-Premiumiksi, jonka hinta on 12,99 €/kk.",
+        "number": "12,99"
+      }
+    },
+    {
+      "id": "notion",
+      "name": "Notion Plus (Education)",
+      "short": "Notes",
+      "kind": "free",
+      "pitch": "The paid Plus plan, free for one member while you study.",
+      "needs": "Sign in to Notion with your school email address.",
+      "claim": {
+        "label": "Notion for Education",
+        "url": "https://www.notion.com/product/notion-for-education"
+      },
+      "status": "proven",
+      "sourceCount": 3,
+      "annualEur": 114,
+      "annualApprox": false,
+      "annualNote": "€9.50 × 12 months",
+      "sources": [
+        {
+          "url": "https://www.notion.com/help/notion-for-education",
+          "host": "notion.com",
+          "role": "eligibility",
+          "quote": "It’s available for students or teachers signed in with their education institution's email per the WHED.",
+          "gloss": "Students or teachers signed in with their school email.",
+          "number": null,
+          "publishedAt": null,
+          "fetchedAt": "2026-12-03T14:14:49.605Z",
+          "latencyMs": 1858,
+          "mode": "REPLAY",
+          "verified": true
+        },
+        {
+          "url": "https://www.notion.com/pricing",
+          "host": "notion.com",
+          "role": "free",
+          "quote": "The Plus Plan (with a 1-member limit) is free for students and educators.",
+          "gloss": "Plus is free for students and educators.",
+          "number": null,
+          "publishedAt": null,
+          "fetchedAt": "2026-12-03T14:14:51.822Z",
+          "latencyMs": 2216,
+          "mode": "REPLAY",
+          "verified": true
+        },
+        {
+          "url": "https://www.notion.com/releases/2024-06-26",
+          "host": "notion.com",
+          "role": "price",
+          "quote": "| EUR | €9.50 | €11.50 |",
+          "gloss": "Notion's release note of 26 Jun 2024: Plus costs €9.50 per member a month billed annually (€11.50 monthly).",
+          "number": "9.50",
+          "publishedAt": "2024-06-26T00:00:00Z",
+          "fetchedAt": "2026-12-03T14:14:52.971Z",
+          "latencyMs": 1149,
+          "mode": "REPLAY",
+          "verified": true
+        }
+      ],
+      "live": {
+        "url": "https://www.notion.com/releases/2024-06-26",
+        "quote": "| EUR | €9.50 | €11.50 |",
+        "number": "9.50"
+      }
+    },
+    {
+      "id": "github",
+      "name": "GitHub Student Pack + Copilot",
+      "short": "Code",
+      "kind": "free",
+      "pitch": "Free GitHub Pro and Copilot Student for verified students.",
+      "needs": "Degree or diploma student aged 13+ with a school-issued email or dated proof of enrolment.",
+      "claim": {
+        "label": "GitHub Student Developer Pack",
+        "url": "https://education.github.com/pack"
+      },
+      "status": "proven",
+      "sourceCount": 3,
+      "annualEur": 110.54,
+      "annualApprox": true,
+      "annualNote": "US$10 × 12 ÷ 1.0856 (ECB rate, 2 Dec 2026)",
+      "sources": [
+        {
+          "url": "https://education.github.com/students",
+          "host": "education.github.com",
+          "role": "eligibility",
+          "quote": "All you need is a school-issued email address and/or official, dated proof of enrollment.",
+          "gloss": "A school-issued email or dated proof of enrolment.",
+          "number": null,
+          "publishedAt": null,
+          "fetchedAt": "2026-12-03T14:14:53.594Z",
+          "latencyMs": 623,
+          "mode": "REPLAY",
+          "verified": true
+        },
+        {
+          "url": "https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses",
+          "host": "docs.github.com",
+          "role": "free",
+          "quote": "Copilot Student: access to Copilot premium features at no cost.",
+          "gloss": "Copilot Student is free.",
+          "number": null,
+          "publishedAt": null,
+          "fetchedAt": "2026-12-03T14:14:53.906Z",
+          "latencyMs": 312,
+          "mode": "REPLAY",
+          "verified": true
+        },
+        {
+          "url": "https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses",
+          "host": "docs.github.com",
+          "role": "price",
+          "quote": "Copilot Pro: $10 USD per calendar month.",
+          "gloss": "Copilot Pro, the paid plan, costs US$10 a month.",
+          "number": "10",
+          "publishedAt": null,
+          "fetchedAt": "2026-12-03T14:14:53.906Z",
+          "latencyMs": 312,
+          "mode": "REPLAY",
+          "verified": true
+        },
+        {
+          "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html",
+          "host": "ecb.europa.eu",
+          "role": "fx",
+          "quote": "**2** 1.0856",
+          "gloss": "ECB euro reference rate, 2 Dec 2026: €1 = US$1.0856.",
+          "number": "1.0856",
+          "publishedAt": "2026-12-02T00:00:00Z",
+          "fetchedAt": "2026-12-03T14:14:54.335Z",
+          "latencyMs": 429,
+          "mode": "REPLAY",
+          "verified": true
+        }
+      ],
+      "live": {
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses",
+        "quote": "Copilot Pro: $10 USD per calendar month.",
+        "number": "10"
+      }
+    }
+  ],
+  "also": [
+    {
+      "id": "microsoft",
+      "name": "Microsoft 365 for Education",
+      "why": "Free, but web apps only, so it is not the same product as the paid desktop plan: not given a €.",
+      "claimUrl": "https://www.microsoft.com/en-us/education/products/office",
+      "source": {
+        "url": "https://www.microsoft.com/en-us/education/products/office",
+        "host": "microsoft.com",
+        "quote": "Microsoft donates Office 365 A1 for Education to eligible institutions (for educators and students) at no cost",
+        "publishedAt": null,
+        "fetchedAt": "2026-12-03T14:15:05.700Z",
+        "mode": "REPLAY",
+        "verified": true
+      }
+    },
+    {
+      "id": "jetbrains",
+      "name": "JetBrains Student Pack",
+      "why": "Free Ultimate IDEs. We did not prove a € price for it: no €.",
+      "claimUrl": "https://www.jetbrains.com/shop/eform/students",
+      "source": {
+        "url": "https://support.jetbrains.com/hc/en-us/articles/40249736472850-Is-the-Ultimate-subscription-free-for-students-and-teachers",
+        "host": "support.jetbrains.com",
+        "quote": "The Ultimate subscription remains free for students, teachers, and educational institutions",
+        "publishedAt": "2026-10-29T13:48:08Z",
+        "fetchedAt": "2026-12-03T14:15:06.031Z",
+        "mode": "REPLAY",
+        "verified": true
+      }
+    },
+    {
+      "id": "figma",
+      "name": "Figma Education (Professional)",
+      "why": "Free Professional plan. We did not prove a € price: no €.",
+      "claimUrl": "https://www.figma.com/education/apply",
+      "source": {
+        "url": "https://help.figma.com/hc/en-us/articles/360041061214-Figma-for-Education",
+        "host": "help.figma.com",
+        "quote": "Students and educators enrolled in a higher education, approved bootcamp, or secondary/high school get the Professional plan.",
+        "publishedAt": null,
+        "fetchedAt": "2026-12-03T14:15:06.625Z",
+        "mode": "REPLAY",
+        "verified": true
+      }
+    }
+  ]
+}

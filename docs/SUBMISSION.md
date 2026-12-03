@@ -18,7 +18,7 @@ Pick your plan and type what you pay. Clawback shows what your operator charges 
 
 The proof pack costs 20% of the gap, at most €29 (€14.40 for the DNA demo), paid through a CREEM checkout and opened by CREEM's signed webhook. It shows the proof first, then a message to your operator in Finnish (English toggle), the price after the campaign, a CREEM receipt and order id, and a 30-day money-back promise.
 
-When a written offer for the same plan is checked in code against the operator's own price, the wall's claw carries that person's red dot down to gold ("€72 back"), and CREEM mints a single-use code so the next person gets their proof free. The demo offer is one our team wrote, labelled "demo offer".
+On the paid pack screen, "Got an offer from your operator?" takes the reply you pasted: Claude reads the plan and price, plain code checks them against the operator's own dated price, and a verified offer plays the claw on the wall, carrying that person's red dot down to gold ("€72 back"). CREEM then mints a single-use code so the next person gets their proof free. The demo offer is one our team wrote and is labelled "demo offer".
 
 ## How we used CREEM
 
@@ -58,7 +58,8 @@ One Next.js 15 app (TypeScript, Tailwind) serves the phone screens (`/join`, `/p
 
 ## Honest limits
 
-- The win in the demo is a demo offer the Clawback team wrote and posted through the API, as "Judge 1 (demo offer)"; it is not a reply from DNA, and no screen posts a win. It is read by `claude-haiku-5-5` and verified in code against DNA's price; without an Anthropic key, or if the call fails, a scripted parser reads it and the win is marked `fake: true` (`lib/wins/read.ts`, `scripts/rehearsal/demo-path.mjs`).
+- A win comes from a person pasting an offer on their own paid pack screen (`POST /api/participants/:id/offer`, no admin token: own plan only, only after a paid pack, one win per person, text up to 4,000 characters, one read every 5 s; `app/api/participants/[id]/offer/route.ts`). The pasted text is checked against the operator's public price, not proven to come from the operator: anyone who types the right price at or below it verifies. The presenter's `POST /api/wins` still needs the admin token (`app/api/wins/route.ts`).
+- The win in the demo is a demo offer the Clawback team wrote ("Use the demo offer" button, or posted through the API as "Judge 1 (demo offer)"); it is not a reply from DNA. It is read by `claude-haiku-5-5` and verified in code against DNA's price; without an Anthropic key, or if the call fails, a scripted parser reads it and the win is marked `fake: true` (`lib/wins/read.ts`, `scripts/rehearsal/demo-path.mjs`).
 - CREEM runs in test mode: no real money moves.
 - Prices come from a cache refreshed before the demo; only the one live check (on the first join, or "Check live") reads live.
 - The 30-day money-back is a promise honoured by hand; the claw rescuing a red dot is a demonstration of the mechanism, not a claim that DNA pays anything.
