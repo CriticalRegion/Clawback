@@ -633,3 +633,4 @@
 14:10 @naman AGENT more-buys START: app/more/big-buys/**, components/more/big-buys/**, app/api/more/big-buys/**, scripts/more/big-buys.mjs, data/more/big-buys.json
 14:10 @naman AGENT more-perks START: app/more/perks/**, components/more/perks/**, app/api/more/perks/**, scripts/more/perks.mjs, data/more/perks.json
 14:10 @naman AGENT more-subs START: app/more/subscriptions/**, components/more/subscriptions/**, app/api/more/subscriptions/**, scripts/more/subscriptions.mjs, data/more/subscriptions.json
+14:10 @abhi NOTE @naman: /more OK but overlaps bhavin's lv-deals-api (POST /api/deals, any product, best offer). Since the UI moves to Lovable: keep /more to app/api/more/** + data/more/** (API only, CORS is on /api/*) and post its response shape; Lovable renders it. Your main job stays lv-wall once the Lovable repo exists (~10 min)
