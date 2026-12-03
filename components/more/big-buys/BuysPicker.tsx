@@ -91,7 +91,7 @@ export default function BuysPicker({ data }: { data: BuysData }) {
     <>
       <section aria-label="Total saving" className="mt-6 rounded-sheet border border-line px-5 py-5">
         <p className="text-small text-text-2">Cheaper than the sticker, proven today</p>
-        <p className="mt-2 flex items-baseline gap-2"><span className="font-figure text-figure font-medium text-win">{eur(total)}</span><span className="font-text text-body text-text-2">across {items.filter((i) => i.proven).length} items</span></p>
+        <p className="mt-2 flex items-baseline gap-2"><span className="font-figure text-figure font-medium text-win">{eur(total)}</span><span className="font-text text-body text-text-2">across {items.filter((i) => i.proven).length} {items.filter((i) => i.proven).length === 1 ? "item" : "items"}</span></p>
         <p className="mt-2 text-small text-text-2">Each figure needs two shops at or below that price, on the exact same model and colour.</p>
       </section>
 
