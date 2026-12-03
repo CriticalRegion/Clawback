@@ -198,6 +198,27 @@ await step("5 win and 6 pass on", async () => {
   report("6 pass on", open && counted ? "GREEN" : "RED", `free pack open=${open}, wall paid-forward counter up=${counted}`);
 });
 
+// "Any product" (POST /api/deals, page /deals): QUERY overrides the product searched.
+await step("7 deals", async () => {
+  const query = process.env.QUERY || "Sony WH-1000XM5";
+  const t = Date.now();
+  const r = await fetch(`${API}/api/deals`, { method: "POST", headers: { "content-type": "application/json", origin: new URL(BASE).origin }, body: JSON.stringify({ query }), signal: AbortSignal.timeout(30000) }).catch((e) => ({ status: e.message }));
+  const body = r.ok ? await r.json() : null;
+  const shaped = Array.isArray(body?.offers) && body.offers.every((o) => o.shop && o.url && Number.isInteger(o.priceCents) && o.quote && o.readAt && ["LIVE", "REPLAY"].includes(o.mode));
+  const best = !body?.offers?.length || Boolean(body.offers[body.best?.index]);
+  report("7a deals API", shaped && best && body.offers.length ? "GREEN" : "RED", body ? `${body.offers?.length} offers in ${((Date.now() - t) / 1000).toFixed(1)}s, shape ok=${shaped}, best ok=${best}` : `HTTP ${r.status}`);
+  const p = await phoneCtx.newPage();
+  watch(p, "deals");
+  await p.goto(`${BASE}/deals`, { waitUntil: "domcontentloaded" });
+  await p.getByRole("textbox").first().fill(query, { timeout: 8000 });
+  await p.getByRole("button", { name: /Find the best price/i }).click({ timeout: 8000 });
+  const shown = await waitText(p, /Best deal/i, 35000);
+  const chips = /(LIVE \d|REPLAY)/.test(await text(p));
+  await p.screenshot({ path: `${OUT}/7-deals.png`, fullPage: true });
+  report("7b deals page", shown && chips && (await overflowX(p)) <= 1 ? "GREEN" : "RED", `best deal shown=${shown}, LIVE/REPLAY chip=${chips}`);
+  await p.close();
+});
+
 await step("x unknown room", async () => {
   const p = await phoneCtx.newPage();
   await p.goto(`${BASE}/wall/nope`, { waitUntil: "domcontentloaded" });

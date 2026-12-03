@@ -30,14 +30,15 @@ CORS on the live backend: preflight from a `*.lovable.app` origin gets `access-c
 ## Manual steps (a person, on the Lovable URL)
 
 - [ ] 4: pay with the CREEM test card; CREEM returns to `/p/{id}/pack?pack={packId}` **on the Lovable origin** (needs `NEXT_PUBLIC_BASE_URL` set and redeployed); "signature verified" shows; Send button opens mail.
-- [ ] 5: post the written offer at `/presenter` with the admin token; the claw plays once; reloading the wall does not replay it.
+- [ ] 5: on the paid pack paste the offer under "Did the operator answer?" (demo box ticked), or post it at `/presenter` with the admin token; the claw plays once; reloading the wall does not replay it.
 - [ ] 6: second phone, same plan: gold gift, Redeem €0, Send; wall shows "Proof paid forward 1".
 - [ ] Real phone scans the wall QR and lands on the Lovable join page.
+- [ ] Watch button opens a CREEM subscription checkout and says the monthly re-check is simulated.
 - [ ] Nothing says "live" for cached data; simulated features carry a FAKE or demo label.
 
-## Deals search ("any product", `POST /api/deals`)
+## Deals search ("any product")
 
-Not walked: neither the endpoint nor its response shape was pushed when this was written.
+Checks 7a (API shape from `docs/lovable/PROMPT.md`) and 7b (`/deals` page). Not run yet: the endpoint had not shipped when this was written. On the current Next.js app 7b is always RED (it has no `/deals`).
 
 ## Suggested go / no-go rule
 
