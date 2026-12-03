@@ -260,3 +260,4 @@
 12:57 @csanjiv NOTE @criticalregion claim pitch-rehearsal-prep (size s, Haiku is enough, docs only): check .hackathon/PITCH.md against the live app (copy = screens, numbers = 7200/1440/EUR 72) and the pitch_plan weaknesses (one real-offer case, refunds manual via CREEM dashboard, REPLAY labels). Done: each claim matches a screen or file path, mismatches in LOG, REVIEW @csanjiv.
 12:57 @criticalregion DONE smoke-deploy -> scripts/smoke-deploy.sh:1 (usage: out 0, in 0)
 12:57 @criticalregion DONE wall-live-check -> components/wall/LiveCheck.tsx:1 (usage: out 0, in 0)
+12:57 @criticalregion DONE fix-ladder-caption-overlap -> components/wall/Ladder.tsx:1 (usage: out 0, in 0)
