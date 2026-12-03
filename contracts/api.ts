@@ -74,6 +74,8 @@ export interface PackResponse { pack: ProofPack }
 export interface WinRequest { roomId: string; planKey: PlanKey; label: string; text: string; receivedAt: string }
 export interface WinResponse { win: Win }
 
+/** GET /api/wins/:id → WinResponse (fixture win-verified.json). Used by the wall's gold-seal / show-your-work panel. */
+
 /** GET /api/payforward/:winId → refreshes redeemCount from CREEM. */
 export interface PayForwardResponse { payForward: PayForward }
 
