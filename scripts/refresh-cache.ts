@@ -6,8 +6,13 @@ import { writeFileSync } from "node:fs";
 import type { PriceSource } from "../contracts/types";
 import { fetchPages, search, type FetchedPage } from "../lib/evidence/keenable";
 import {
-  parseDnaOwn, parsePuhelinliittymat, parseTelekomPriceList, parseTeleoperaattori, parseTeltarif, planKeyFor, type ParsedPlan,
+  parseDnaOwn, parsePuhelinliittymat, parseTelekomPriceList, parseTeleoperaattori, parseTeliaShop, parseTeltarif, planKeyFor,
+  type ParsedPlan,
 } from "../lib/evidence/parse";
+import { glossClause, UNTRANSLATED } from "../lib/evidence/english";
+
+/** Operators' own pages: listed first, and their price counts as proof whatever the page's date says. */
+const OPERATOR_OWN = ["dna.fi", "telia.fi", "telekom.de"];
 
 interface Target { url: string; country: "FI" | "DE"; parse: (page: string) => ParsedPlan[] }
 
@@ -18,6 +23,9 @@ const de = (url: string, parse: Target["parse"]): Target => ({ url, country: "DE
 const fixed: Target[] = [
   fi("https://www.dna.fi/liittymat-ja-palvelut/puhe", parseDnaOwn),
   fi("https://teleoperaattori.fi/puhelinliittymat", parseTeleoperaattori),
+  // Telia's own shop page for Rehti 5G 400M (states today's new-customer price only).
+  // Not added: Elisa's own switch page (elisa.fi/kauppa/liittymanvaihto) prices other plans on a 12-month fixed contract.
+  fi("https://kauppa.telia.fi/yksityisille/tuotteet/liittyma.aspx?Plan=400M&Subscription=Voice", parseTeliaShop),
   de("https://www.telekom.de/agb/downloads/56627.pdf", parseTelekomPriceList),
   de("https://www.teltarif.de/a/tmobile/magentamobil-m.html", (p) => parseTeltarif(p, "telekom", "MagentaMobil M", "MagentaMobil M")),
   de("https://www.teltarif.de/a/vodafone/gigamobil-m-06-2026.html", (p) => parseTeltarif(p, "vodafone", "GigaMobil M", "GigaMobil M")),
@@ -41,7 +49,8 @@ const SCHEMA = {
   },
 };
 
-const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+// The registrable domain: kauppa.telia.fi and www.dna.fi count as telia.fi and dna.fi on the allowlist.
+const hostOf = (url: string) => new URL(url).hostname.split(".").slice(-2).join(".");
 const bare = (url: string) => url.replace("://www.", "://").replace(/\/$/, "");
 
 async function main() {
@@ -97,7 +106,7 @@ async function main() {
         sources.push({
           id, planKey, operatorId: p.operatorId, host, url: target.url, title: page.title ?? null,
           publishedAt: published.get(bare(target.url)) ?? page.published_at ?? null, fetchedAt,
-          isOperatorOwn: host === "dna.fi" || host === "telekom.de",
+          isOperatorOwn: OPERATOR_OWN.includes(host),
           terms: p.terms, verbatim: p.verbatim, mode: "REPLAY", latencyMs, keenableCall: "fetch",
         });
       }
@@ -109,6 +118,9 @@ async function main() {
   if (failed.length) console.log("not read:\n  " + failed.join("\n  "));
   const hero = sources.some((s) => s.host === "dna.fi" && s.planKey === "FI:dna:huoleton-plus-5g-400m");
   if (keys("FI") < 15 || keys("DE") < 3 || !hero) throw new Error("too few plans read, or DNA's own page missing: cache left unchanged");
+  // Every quote shown to a judge gets an English gloss (lib/evidence/english.ts): extend the table before caching.
+  const unglossed = sources.flatMap((s) => Object.values(s.verbatim)).filter((q) => q && UNTRANSLATED.test(glossClause(q)));
+  if (unglossed.length) throw new Error(`no English gloss for: ${JSON.stringify([...new Set(unglossed)])}: cache left unchanged`);
   writeFileSync("data/cache/evidence.json", JSON.stringify({ refreshedAt: new Date().toISOString(), sources }, null, 1) + "\n");
 }
 
