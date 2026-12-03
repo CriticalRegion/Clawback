@@ -19,7 +19,7 @@ export function amountsIn(quote: string): number[] {
 }
 
 const EUR = /€|\beur\b|\beuroa?\b|\beuros\b/i;
-const MONTH = /\/\s*(?:kk|kuukausi|kuu|mo|month|mth|mon)\b|\bkuukaudessa\b|\bper month\b|\ba month\b|\bmonthly\b|\b(?:kk|kuukausimaksu|month)\b|€\/kk/i;
+const MONTH = /\/\s*(?:kk|kuukausi|kuu|mo|month|mth|mon)\b|\bkuukaudessa\b|\bper month\b|\ba month\b|\bmonthly\b|\b(?:kk|kuukausimaksu|month)\b|€\/kk|\bpar mois\b|\/\s*mois\b|\bpro monat\b|\bi månaden\b/i;
 const YEAR = /\/\s*(?:v|vuosi|yr|year|vuodessa)\b|\bvuodessa\b|\bper year\b|\ba year\b|\byearly\b|\bannual(?:ly)?\b|\bvuosimaksu\b/i;
 
 /** The period a quote itself states, or null when it states none (or both). */
@@ -43,6 +43,13 @@ const NOT_PRICE_BEFORE = /(?:save|säästä|säästät|toimitus|delivery|shippin
 /** "alkaen 6,99 €", "from €6.99", "6,99 € alkaen": a starting price, not this product's price. */
 const FROM_BEFORE = /(?:alkaen|alk\.|from|starting at|starts at|jopa)\s*:?\s*(?:€\s?)?$/i;
 const FROM_AFTER = /^\s*(?:\/\s*(?:kk|kuukausi|mo|month)\.?\s*)?(?:alkaen|alk\.|\+|and up|onwards)/i;
+/** "€65 million", "2 mrd €": company money in a news story, not a price. */
+const BIG_AFTER = /^\s*(?:€|eur|euroa)?\s*(?:million|millions|miljoona\w*|milj\.?|billion|miljardi\w*|mrd|bn|m\b|k\b)/i;
+/** The quote is about another country's price (no Finland in it): a Finnish customer can't get it. */
+const FOREIGN = /\b(?:France|Frankreich|Ranska|Sverige|Sweden|Ruotsi|Deutschland|Germany|Saksa|Ireland|Irlanti|USA|United States|UK|United Kingdom|España|Spain|Italia|Italy|Nederland|Netherlands|Österreich|Austria|Belgique|Belgium|Hrvatska|Croatia)\b/;
+const FINLAND = /\b(?:Suomi|Suomessa|Finland|Finnish)\b/i;
+/** True when the quote prices it for another country and doesn't mention Finland. */
+export const foreignQuote = (quote: string) => FOREIGN.test(quote) && !FINLAND.test(quote);
 /** A price per unit, minute, GB, day...: never the price of the thing. */
 const PER_UNIT_AFTER = /^\s*(?:\/|per\s|a\s)\s*(?:kg|g|l|kpl|pcs|unit|gb|mb|min|minuutti|minute|sms|kwh|h|tunti|hour|day|päivä|vrk|viikko|week|käyttäjä|user)\b/i;
 /** The line or sentence talks about an add-on, accessory or fee, not the thing itself. */
@@ -51,7 +58,7 @@ const ADDON = /lisäjäsen|extra member|add-?on|lisäpalvelu|lisäosa|lisävarus
 const TIERS = ["pro", "max", "plus", "ultra", "mini", "lite", "student", "students", "opiskelija", "family", "perhe", "duo", "mainoksilla", "ads", "basic", "perus", "refurbished", "kunnostettu", "käytetty", "used", "kids", "lapset"];
 const STUDENT_WORDS = /\b(?:students?|opiskelij\w*|studerande|education|edu)\b/i;
 /** A period written right after the price: "/kk", " €/month", " a month", " kuukaudessa". */
-const PERIOD_AFTER_MONTH = /^\s*(?:€|eur|euroa)?\s*(?:\/\s*(?:kk|kuukausi|kuu|mo|month|mth|mon)\b|per\s+(?:month|kk)\b|a\s+month\b|kuukaudessa\b|monthly\b|\/kuukausi)/i;
+const PERIOD_AFTER_MONTH = /^\s*(?:€|eur|euroa)?\s*(?:\/\s*(?:kk|kuukausi|kuu|mo|month|mth|mon|mois|monat|mån)\b|per\s+(?:month|kk)\b|a\s+month\b|kuukaudessa\b|monthly\b|\/kuukausi|par\s+mois\b|pro\s+monat\b|i\s+månaden\b)/i;
 const PERIOD_AFTER_YEAR = /^\s*(?:€|eur|euroa)?\s*(?:\/\s*(?:v|vuosi|yr|year|vuodessa)\b|per\s+year\b|a\s+year\b|vuodessa\b|yearly\b|annually\b)/i;
 
 const compact = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
@@ -59,7 +66,8 @@ export const queryTokens = (q: string) => q.toLowerCase().split(/[^a-z0-9äöå]
 
 /** How many of the query's tokens `hay` names (the host counts: "Standard 13,99 €/kk" on netflix.com is Netflix's). */
 export function tokensNamed(tokens: string[], hay: string): number {
-  const c = compact(hay);
+  // Link targets and bare URLs don't name anything: "[Kauppaan](https://hinta.fi/…/apple-iphone-15)" is not the product.
+  const c = compact(hay.replace(/\]\([^)]*\)/g, "]").replace(/https?:\/\/\S+/g, " "));
   return tokens.filter((t) => c.includes(t)).length;
 }
 /** The quote names what was asked for: every token for 1-2 token queries, all but one for longer ones. */
@@ -122,7 +130,7 @@ export function regexRead(text: string, query: string, want: Period, host = "", 
     if (range) cents = parseEuro(range[1]) ?? cents;
     else if (NOT_PRICE_BEFORE.test(before)) continue;
     if (cents === null || cents < 100) continue;
-    if (FROM_BEFORE.test(before) || FROM_AFTER.test(after) || PER_UNIT_AFTER.test(after)) continue;
+    if (FROM_BEFORE.test(before) || FROM_AFTER.test(after) || PER_UNIT_AFTER.test(after) || BIG_AFTER.test(after)) continue;
     const sent = sentenceAt(text, start, end), b = sent.b;
     let a = sent.a;
     if (!namesQuery(toks, text.slice(a, b), host)) a = withHeading(text, a, b, toks);
@@ -130,6 +138,7 @@ export function regexRead(text: string, query: string, want: Period, host = "", 
     // The quote itself must name what was asked for (else "Extra member 4,99 €" passes for Netflix).
     if (!namesQuery(toks, quote, host)) continue;
     if (ADDON.test(text.slice(Math.max(a, start - 60), Math.min(b, end + 30)))) continue;
+    if (foreignQuote(quote)) continue;
     const prices = amountsIn(quote).length;
     const period: Period | null = /e\/kk/i.test(m[0]) || PERIOD_AFTER_MONTH.test(after) ? "month"
       : PERIOD_AFTER_YEAR.test(after) ? "year"
@@ -137,6 +146,8 @@ export function regexRead(text: string, query: string, want: Period, host = "", 
     // A monthly figure when you paid once is an instalment, not the price.
     if (want === "once" && period === "month") continue;
     const p = period ?? (want === "once" ? "once" : null);
+    // You pay monthly or yearly: a price that states no period can't be compared, so it isn't an offer.
+    if (p === null) continue;
     // A student wants the student price: no penalty for saying so, a bonus instead.
     const isStudent = STUDENT_WORDS.test(quote);
     const tiers = extraTiers(opts.student ? `${query} student students opiskelija` : query, quote);

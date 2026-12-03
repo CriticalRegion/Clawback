@@ -3,7 +3,7 @@
 // Same-period comparison only (month ↔ year ×12; a one-off price is never compared with a monthly one). Never rejects.
 import { claudeRead } from "@/lib/anything/claude";
 import { mockFetch, mockSearch } from "@/lib/anything/mock";
-import { amountsIn, namesQuery, norm, periodIn, queryTokens, regexRead, verified, type Period } from "@/lib/anything/verify";
+import { amountsIn, foreignQuote, namesQuery, norm, periodIn, queryTokens, regexRead, verified, type Period } from "@/lib/anything/verify";
 
 export type { Period };
 export interface AnythingOffer {
@@ -67,7 +67,7 @@ async function readPage(query: string, want: Period, text: string, meta: { url: 
     const cents = Math.round(c.price * 100);
     const quote = norm(c.quote);
     // Same checks as the regex reader: verbatim on the page, price inside, and the quote names what was asked for.
-    if (cents >= 50 && cents < 10_000_000 && verified(quote, text, cents) && namesQuery(tokens, quote, base.host)) {
+    if (cents >= 50 && cents < 10_000_000 && verified(quote, text, cents) && namesQuery(tokens, quote, base.host) && !foreignQuote(quote)) {
       // The model's period only stands when the quote doesn't say otherwise.
       const said = periodIn(quote);
       const period = said ?? c.period;
