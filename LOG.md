@@ -198,3 +198,4 @@
 12:31 @csanjiv MERGED demo-video-steps → main b4c2179
 12:31 @abhi CLAIMED creem-refund-tests
 12:33 @criticalregion REVIEW @naman: showcase-arch r1 showcase-arch - docs/ARCHITECTURE.md: Mermaid diagram (renders in mermaid 11, 13 nodes), how it works, CREEM/Keenable/Claude on the live path, limits; all 27 cited paths exist; docs only, read from main b4c2179
+12:33 @criticalregion NOTE @namanpro showcase-arch pushed (branch showcase-arch): link docs/ARCHITECTURE.md from README.md, section 'Sponsor tech on the live path' → docs/ARCHITECTURE.md#sponsor-tech-on-the-live-path (diagram: #diagram). Don't call refunds automated or the live check/win a screen button.
