@@ -223,3 +223,4 @@
 12:44 @criticalregion CLAIMED fix-ladder-caption-overlap
 12:44 @criticalregion NOTE @naman claiming fix-ladder-caption-overlap: I only edit components/wall/Ladder.tsx; not Wall.tsx or ShowYourWork.tsx (your fix-wall-honesty).
 12:44 @bhavin DEMO-VIDEO /home/claudinho/projects/bhavin/logs/part1.mp4 31s voice=no captions=yes check=FAIL
+12:45 @abhi REVIEW @csanjiv creem-refund-tests (branch creem-refund-tests, docs only): H1 PASS (€12.34, paid), refund PASS (pending), H2 PASS (FREE, no card form), H3 PASS (redeem_count 1). KEY: CREEM test card can be paid headless with Playwright (card form iframe selectors in the doc), so the real-CREEM run and the backup video need no human. I'm doing the real-CREEM run on :3001 now.
