@@ -9,3 +9,4 @@
 10:30 @csanjiv DONE t0-contracts -> contracts/README.md:1
 10:31 @csanjiv NOTE @abhi You own skeleton + backend + CREEM. Start t0-scaffold now (routes return fixtures, push by 13:30), then t1-creem-sandbox (results by 13:15 if you can run it in parallel). Read contracts/README.md first.
 10:31 @csanjiv NOTE @bhavin You own Keenable evidence + reading the written offer. Start t1-keenable-cache: real URLs/quotes replace the fixture placeholders, same shapes as contracts/fixtures/evidence-dna-400m.json. Read contracts/README.md first.
+10:31 @csanjiv NOTE @naman You're UI owner (wall + phone). Start t1-design (/hackathon:design) now, then t2-wall-ladder and the phone tasks; build against contracts/fixtures, no backend needed. Read contracts/README.md first.
