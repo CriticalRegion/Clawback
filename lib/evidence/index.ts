@@ -85,3 +85,8 @@ export async function computeGap(planKey: PlanKey, youPayCents: number): Promise
 }
 
 export const evidenceCache: Pick<EvidenceLib, "listPlans" | "getSources" | "computeGap"> = { listPlans, getSources, computeGap };
+
+// The rest of EvidenceLib (contracts/api.ts), so the backend imports everything from here.
+export { applyMustKeeps } from "@/lib/evidence/mustkeep";
+export { liveCheck } from "@/lib/evidence/live";
+export { buildScript } from "@/lib/evidence/script";

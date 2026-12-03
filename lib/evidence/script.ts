@@ -1,0 +1,34 @@
+// The message the customer sends their operator, built only from the sources that prove the gap.
+import type { Gap, OperatorId, PlanKey, PriceSource } from "@/contracts/types";
+import { getSources } from "@/lib/evidence";
+
+// Contact pages found with Keenable on 3 Dec. No operator e-mail address is published there, so none is invented.
+const OPERATORS: Record<OperatorId, { name: string; contactUrl: string }> = {
+  dna: { name: "DNA", contactUrl: "https://www.dna.fi/tuki/yhteystiedot/asiakaspalvelu" },
+  elisa: { name: "Elisa", contactUrl: "https://elisa.fi/asiakaspalvelu/" },
+  telia: { name: "Telia", contactUrl: "https://www.telia.fi/asiakastuki" },
+  telekom: { name: "Telekom", contactUrl: "https://www.telekom.de/kontakt" },
+  vodafone: { name: "Vodafone", contactUrl: "https://www.vodafone.de/hilfe/kontakt-mobilfunk.html" },
+  o2: { name: "O2", contactUrl: "https://www.o2online.de/kontakt/" },
+};
+
+const euro = (cents: number) => `€${(cents / 100).toFixed(2)}`;
+const date = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Helsinki" });
+const cite = (s: PriceSource) =>
+  `- ${s.host}${s.isOperatorOwn ? " (your own page)" : ""}, published ${date(s.publishedAt!)}, read ${date(s.fetchedAt)}: ${s.url}`;
+
+export async function buildScript(planKey: PlanKey, gap: Gap): Promise<{ script: string; mailto: string }> {
+  if (!gap.proven || gap.monthlyGapCents === 0) throw new Error(`no proven gap for ${planKey}`);
+  const sources = (await getSources(planKey)).filter((s) => gap.sourceIds.includes(s.id));
+  const op = OPERATORS[sources[0].operatorId];
+  const script = [
+    `Hello ${op.name},`,
+    "",
+    `I'm on ${sources[0].terms.planName} and pay ${euro(gap.youPayCents)} a month. You sell the same plan to new customers for ${euro(gap.newCustomerPriceCents)} a month for ${gap.months} months:`,
+    ...sources.map(cite),
+    "",
+    "Please match it for my plan. Thank you.",
+  ].join("\n");
+  return { script, mailto: op.contactUrl };
+}
