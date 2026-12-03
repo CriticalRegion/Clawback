@@ -24,3 +24,4 @@
 | join-replay | m | - |
 | creem-refund-tests | m | - |
 | showcase-arch | m | - |
+| wall-live-check | s | - |
