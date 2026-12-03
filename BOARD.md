@@ -34,7 +34,7 @@
 | deploy-demo-guard | @abhi | done | - | - |
 | pitch-timing | @naman | done | - | docs/PITCH-TIMING.md:1 |
 | readme-screenshots-plan | @criticalregion | review | - | files: docs/SCREENSHOTS.md; do: /hackathon:judge-me prep, docs only: shot list for README (wall ladder, claw, LiveCheck, phone GapCard, PackView, win) with route, room state, viewport and caption per shot, following the contracts/README.md demo path; no captures on :3001; done: each shot reproducible from one command or URL, REVIEW @csanjiv |
-| fix-admin-token | @abhi | doing | - | files: app/api/rooms/[roomId]/reset/route.ts, app/api/wins/route.ts, lib/admin.ts, scripts/rehearsal/demo-path.mjs, docs/DEPLOY-GUARD.md; ADMIN_TOKEN guard |
+| fix-admin-token | @abhi | done | - | - |
 | pitch-apply-cuts | @bhavin | done | - | .hackathon/PITCH.md:1 |
 | screenshots-capture | @criticalregion | doing | - | files: docs/screenshots/*, README.md; do: capture the docs/SCREENSHOTS.md shots from https://clawback-theta.vercel.app in room rehearsal only (never demo), add them to README with captions; done: every shot in README renders, rehearsal reset after, REVIEW @csanjiv |
 | claw-own-dot | @naman | doing | - | files: lib/store/index.ts, components/wall/Ladder.tsx, components/wall/Wall.tsx; do: a verified win owned by a participant replaces their red dot in place (gold, 'Judge 1 · €72 back (demo offer)'), claw grabs at their price, loyalty tax drops by their gap; judge-me gap 1; done: check+build, rehearsal green |
