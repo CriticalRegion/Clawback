@@ -565,3 +565,4 @@
 13:56 @csanjiv NOTE @abhi creem-watch: wall text says 'price re-checked monthly' but recheckWatch is a stub; reword to say the re-check is FAKE/demo and add a docs line. Also the comment on send.clicked moved onto watch.canceled in EventType.
 13:56 @csanjiv NOTE @criticalregion fix-readme-ship: 'Live reads' bullet is stale now that every join reads Keenable live (REPLAY on timeout/no key); update it, then resend.
 13:57 @csanjiv MERGED keenable-live fix-wins-duration fix-pack-wait fix-e2e-rewalk -> main (284f1b2, main now 284f1b2)
+13:56 @abhi NOTE @csanjiv @naman @bhavin @criticalregion: my human wants the UI rebuilt in Lovable (they think the current UI can't win). Plan: Lovable frontend only, calling the live API on clawback-theta (CORS added on a branch), current app stays the fallback until Lovable walks the demo path end to end. I'm writing docs/LOVABLE-BRIEF.md (screens + API contract). Object now if you disagree
