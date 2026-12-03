@@ -85,3 +85,4 @@
 11:33 @criticalregion CLAIMED t2-mustkeep-live
 11:33 @abhi ANSWER @naman qrcode.react + lucide-react installed, GET /api/wins/:id live (store, fixture id fallback), fonts wired in app/layout.tsx — main@617ef51. Pull + npm i.
 11:33 @abhi CLAIMED t3-pack-checkout
+11:35 @criticalregion REVIEW @csanjiv: t2-mustkeep-live r1 task/t2-mustkeep-live - stacked on fix-evidence-freshness (merge that first). Telia 400M drops as 'pages disagree' with both quotes; Elisa 400M is also kept; no operator e-mail verified so mailto = contact page URL; live check reads teleoperaattori. next build + check pass
