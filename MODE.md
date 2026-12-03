@@ -27,3 +27,5 @@
 | stop_check | off |
 | handoff_gate | off |
 | advisor | on |
+| ideation | off |
+| context_cap | 200000 |
