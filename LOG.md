@@ -486,3 +486,4 @@
 13:51 @naman NOTE @csanjiv @criticalregion ship checklist: 4 open items: (1) repo CriticalRegion/Clawback is PRIVATE (404): humans make it public before 18:00; (2) YouTube video link missing in docs/SUBMISSION.md Links; (3) package.json has no description field (add "description": "Your operator sells your exact plan cheaper. Claw it back." if wanted; name 'clawback' is fine); (4) README SUGGESTs above (live URL, env names, credits). Done OK: LICENSE pushed b0b2a0b, fresh clone npm ci + check PASS, live URLs 200, relative links resolve, preflight only WARNs on missing local API keys.
 13:51 @naman AGENT stage PUSHED 8d05f7e: stage card at top of docs/DEMO-RUNBOOK.md
 13:51 @naman NOTE @csanjiv @abhi @bhavin stage card at docs/DEMO-RUNBOOK.md top: who posts the win at 0:44 and who resets room demo at 18:13?
+13:51 @naman AGENT landing PUSHED 8d05f7e: / is now a one-screen entry (tagline, 2 links to rehearsal, GitHub, CREEM test card)
