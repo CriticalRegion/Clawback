@@ -170,7 +170,7 @@ export async function markPackPaid(packId: string, how: PaidVia): Promise<{ pack
       }
       await emit({
         roomId: participant.roomId, type: "payforward.redeemed", participantId: participant.id,
-        text: `${participant.label} redeemed the pay-forward`,
+        text: `${participant.label} redeemed the gift: proof paid forward`,
         amountCents: pack.priceCents,
         creem: { kind: "redeem", id: discountId ?? code, redeemCount },
       });

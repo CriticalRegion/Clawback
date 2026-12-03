@@ -27,7 +27,11 @@ function label(check: Check) {
   }
   const price = source.terms.campaignPriceCents;
   const took = source.latencyMs == null ? "a moment" : `${(source.latencyMs / 1000).toFixed(1)} s`;
-  return `${source.host}${price == null ? "" : ` ${euros(price)}`}, read live by Keenable in ${took}`;
+  return (
+    <>
+      {source.host}{price == null ? "" : ` ${euros(price)}`}, read by Keenable in {took} <span style={{ fontFamily: "var(--font-figure)", fontSize: "0.85em" }}>LIVE</span>
+    </>
+  );
 }
 
 /** autoRun: the first time it turns true (the first person joined), the check runs once by itself, so every demo
