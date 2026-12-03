@@ -1,17 +1,17 @@
 "use client";
 import { QRCodeSVG } from "qrcode.react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Dot, PriceSource, RoomEvent, RoomState } from "@/contracts/types";
+import type { Dot, PriceSource, RoomState } from "@/contracts/types";
 import Claw from "./Claw";
 import Counters from "./Counters";
-import Feed, { hhmmss } from "./Feed";
+import Feed, { hhmmss, type FeedLine } from "./Feed";
 import Ladder, { type GapInfo } from "./Ladder";
 import LiveCheck from "./LiveCheck";
 import ShowYourWork from "./ShowYourWork";
 import { useRoomState } from "./useRoomState";
 
 // The projector wall (DESIGN.md, Screen 1): counters band on top, ladder left (64%), rail right (36%),
-// one feed line at the bottom. Watched, not used: only the presenter taps a dot for show-your-work.
+// the last four feed lines at the bottom. Watched, not used: only the presenter taps a dot for show-your-work.
 // THE CLAW runs once for each win.verified that arrives while the wall is open (never on reload).
 // Rehearsal: ?claw=replay plays the latest win once on load; the "c" key replays it.
 
@@ -113,7 +113,6 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   }, [state, startClaw]);
 
   const gap = state ? newestGap(state) : null;
-  const last: RoomEvent | null = state?.events[state.events.length - 1] ?? null;
   const joinUrl = `/join?room=${encodeURIComponent(roomId)}`;
   // The QR must open on a phone: NEXT_PUBLIC_BASE_URL (the deployed URL) beats this tab's origin.
   const [origin, setOrigin] = useState<string | null>(null);
@@ -122,11 +121,18 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   const hidden = useMemo(() => new Set(claw ? [claw.dotId] : []), [claw]);
   const operatorOwn = useMemo(() => new Set(sources.filter((s) => s.isOperatorOwn).map((s) => s.id)), [sources]);
 
-  let feed: string;
-  if (!state) feed = status === "error" ? `Can't reach room ${roomId}. Retrying every second` : `Connecting to room ${roomId}`;
-  else if (status === "stale" && lostAt) feed = `Lost the room at ${hhmmss(lostAt)}. Retrying every second`;
-  else if (last) feed = last.text;
-  else feed = "Waiting for the first phone";
+  const fixtureTag = fixture ? `FIXTURE ${fixture}` : null;
+  let feedLines: FeedLine[];
+  if (!state) feedLines = [{ key: "s", at: null, text: status === "error" ? `Can't reach room ${roomId}. Retrying every second` : `Connecting to room ${roomId}`, tag: fixtureTag }];
+  else if (status === "stale" && lostAt) feedLines = [{ key: "s", at: lostAt, text: `Lost the room at ${hhmmss(lostAt)}. Retrying every second`, tag: fixtureTag }];
+  else if (state.events.length > 0) {
+    feedLines = state.events.slice(-4).map((e, i, a) => ({
+      key: e.id,
+      at: e.at,
+      text: e.text,
+      tag: e.type === "mustkeep.applied" ? "MUST-KEEP" : i === a.length - 1 ? fixtureTag : null,
+    }));
+  } else feedLines = [{ key: "s", at: state.serverTime ?? null, text: "Waiting for the first phone", tag: fixtureTag }];
 
   let emptyHint: string | null = null;
   if (state && !state.plan) emptyHint = "The ladder shows the first person's plan. Scan to start.";
@@ -135,7 +141,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   return (
     <main
       className="grid h-screen w-screen overflow-hidden"
-      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: "minmax(0, 64fr) minmax(0, 36fr)", gridTemplateRows: "22fr 66fr 8fr" }}
+      style={{ background: "var(--ink)", padding: "3vw", gap: "2vw", gridTemplateColumns: "minmax(0, 64fr) minmax(0, 36fr)", gridTemplateRows: "20fr 58fr 18fr" }}
     >
       <section className="col-span-2 self-end">
         <Counters counters={state ? state.counters : null} clawing={claw !== null} />
@@ -187,7 +193,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
         )}
       </aside>
 
-      <Feed live={status === "ok"} at={last?.at ?? state?.serverTime ?? null} text={feed} tag={fixture ? `FIXTURE ${fixture}` : null} />
+      <Feed live={status === "ok"} lines={feedLines} />
     </main>
   );
 }
