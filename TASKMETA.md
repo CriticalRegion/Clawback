@@ -34,3 +34,4 @@
 | pitch-timing | s | - |
 | readme-screenshots-plan | s | - |
 | pitch-apply-cuts | s | - |
+| screenshots-capture | s | - |
