@@ -6,6 +6,7 @@ import Claw from "./Claw";
 import Counters from "./Counters";
 import Feed, { hhmmss } from "./Feed";
 import Ladder, { type GapInfo } from "./Ladder";
+import LiveCheck from "./LiveCheck";
 import ShowYourWork from "./ShowYourWork";
 import { useRoomState } from "./useRoomState";
 
@@ -161,7 +162,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
           <ShowYourWork key={selected.id} dot={selected} state={state} sources={sources} onClose={() => setSelected(null)} />
         ) : (
           <>
-            <div style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback</div>
+            <div className="flex items-center justify-between gap-4" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} />}</div>
             <h1 style={{ fontSize: "var(--wall-title)", lineHeight: 1.15, color: "var(--text)" }}>
               {state?.plan ? `${OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} ${state.plan.planName}` : " "}
             </h1>
