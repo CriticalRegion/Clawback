@@ -30,9 +30,10 @@ export function sourceDate(s: Pick<PriceSource, "publishedAt" | "fetchedAt" | "i
   return dateLabel(s, formatDate);
 }
 
-/** "12:05" as written in the ISO string. */
-function clock(iso: string): string {
-  return iso.match(/T(\d{2}:\d{2})/)?.[1] ?? "";
+/** "12:05" Helsinki time, the same clock the wall shows, whatever the phone's own time zone. */
+export function clock(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Helsinki" });
 }
 
 /** The honesty tag: "REPLAY 12:05" (white, hairline chip) or "live 1.8 s" (cyan). */
