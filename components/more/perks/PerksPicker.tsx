@@ -54,8 +54,10 @@ export default function PerksPicker({ data }: { data: PerksData }) {
   const verified = opt.sources.filter((s) => s.verified);
   const firstOf = (role: PerkSource["role"]) => verified.find((s) => s.role === role);
   const headline = [firstOf("eligibility"), firstOf("price")].filter((s): s is PerkSource => !!s);
-  const shown = allSources[opt.id] ? verified : headline.length ? headline : verified.slice(0, 2);
-  const hidden = verified.length - shown.length;
+  const collapsed = headline.length ? headline : verified.slice(0, 2);
+  const shown = allSources[opt.id] ? verified : collapsed;
+  const expanded = !!allSources[opt.id];
+  const canToggle = verified.length > collapsed.length;
 
   async function check() {
     setLive((l) => ({ ...l, [opt.id]: { state: "busy" } }));
@@ -137,10 +139,10 @@ export default function PerksPicker({ data }: { data: PerksData }) {
           ))}
         </ul>
 
-        {hidden > 0 && (
-          <button type="button" onClick={() => setAllSources((a) => ({ ...a, [opt.id]: true }))}
+        {canToggle && (
+          <button type="button" aria-expanded={expanded} onClick={() => setAllSources((a) => ({ ...a, [opt.id]: !a[opt.id] }))}
             className={`mt-2 min-h-11 text-small text-text-2 underline decoration-line underline-offset-4 ${FOCUS}`}>
-            Show all {verified.length} sources
+            {expanded ? "Show fewer sources" : `Show all ${verified.length} sources`}
           </button>
         )}
         <div className="mt-4">
