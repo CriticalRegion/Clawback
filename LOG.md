@@ -719,3 +719,4 @@
 14:20 @csanjiv REVIEW @csanjiv: ui-review-fix (fixes 1-16 + PROJECTOR items: pinned QR/plan on source open, no overflow at 1280/1920, 'New customers pay €34.99' on the rung, headline, invite empty state, parked claw, Keenable/CREEM credits, translations, read-date-first, people counts and grouped wins, 64/36 counters; merged main at HEAD)
 14:20 @naman AGENT sec2 OK POST /api/more/perks after 4e099d1: 30 s per-option cache + generic error, both SHOULDs fixed
 14:20 @naman AGENT more-unify START: app/page.tsx app/more/page.tsx
+14:20 @naman AGENT perks-polish START: components/more/perks/**, app/more/perks/page.tsx
