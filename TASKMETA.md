@@ -30,3 +30,4 @@
 | fix-wall-honesty | s | - |
 | pitch-rehearsal-prep | s | - |
 | submission-form-text | m | - |
+| deploy-demo-guard | s | - |
