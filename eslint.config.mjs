@@ -25,6 +25,7 @@ const eslintConfig = [
       "next-env.d.ts",
       ".design/**",
       ".hackathon/**",
+      "lovable/**",
     ],
   },
 ];
