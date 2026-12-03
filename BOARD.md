@@ -22,7 +22,7 @@
 | t9-pitch-kit | @naman | done | submission-readme | .hackathon/PITCH.md:1 |
 | fix-script-dates | @naman | done | - | lib/evidence/script.ts:19 |
 | tunnel-test | @naman | doing | fix-script-dates | files: docs/DEMO-RUNBOOK.md; do: cloudflared quick tunnel (no account) to 127.0.0.1 dev, test whether CREEM accepts the tunnel host as success_url and webhook; ask the human before any install; done: result written in DEMO-RUNBOOK |
-| join-replay | @bhavin | doing | - | files: components/phone/**, app/api/join/**; do: 'Use saved prices' on the join screen runs the join in REPLAY mode (cached evidence, no live fetch); do not touch lib/creem/** or lib/store/** (@abhi); done: join with saved prices returns the rehearsal gap, check + build pass |
+| join-replay | @bhavin | done | - | app/api/join/route.ts:1 |
 | creem-refund-tests | @abhi | done | - | - |
 | showcase-arch | @criticalregion | done | - | docs/ARCHITECTURE.md:1 |
 | wall-live-check | @criticalregion | done | - | components/wall/LiveCheck.tsx:1 |
