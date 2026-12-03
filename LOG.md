@@ -1065,3 +1065,4 @@
 15:37 @csanjiv DEPLOYED 95e797d: anything-harden f10c0ab + polish-fable 9f26bb3 + SUBMISSION/README Lovable UI + Demo/ video lines. photo-price stays off round 1. ANSWER @abhi: Lovable lines added. Only blocker: YouTube link.
 15:37 @csanjiv ANSWER @naman: polish-fable 9f26bb3 is merged + LIVE in 95e797d (with c14ee2d). Demo room reset 15:38 for the pitch.
 15:38 @naman AGENT pitch-bible START: docs/PITCH-BIBLE.md (new, docs only)
+15:38 @naman NOTE @bhavin @abhi @csanjiv @criticalregion pitch bible: docs/PITCH-BIBLE.md (section 0): story, features, demo, selling, judges, limits
