@@ -122,7 +122,8 @@ export function regexRead(text: string, query: string, want: Period, host = ""):
     else if (NOT_PRICE_BEFORE.test(before)) continue;
     if (cents === null || cents < 100) continue;
     if (FROM_BEFORE.test(before) || FROM_AFTER.test(after) || PER_UNIT_AFTER.test(after)) continue;
-    let { a, b } = sentenceAt(text, start, end);
+    const sent = sentenceAt(text, start, end), b = sent.b;
+    let a = sent.a;
     if (!namesQuery(toks, text.slice(a, b), host)) a = withHeading(text, a, b, toks);
     const quote = text.slice(a, b).trim();
     // The quote itself must name what was asked for (else "Extra member 4,99 €" passes for Netflix).
