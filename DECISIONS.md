@@ -10,3 +10,4 @@
 11:23 @csanjiv contract: Store impl may add getWin/latestPayForwardWin/countParticipants + getRoom(roomId,{plan,since}); wall dots show only focusPlanKey participants while counters count all
 11:52 @csanjiv mustkeep: conflicting hosts → offer dropped with both verbatim quotes ('Pages disagree. A vs B'); supersedes 'not stated' for clauses
 11:55 @csanjiv contract: WinRequest.participantId? + PayForwardResponse.creemRedeemCount? (additive, t4)
+11:56 @csanjiv lib/evidence dates/proof: @criticalregion's fix-live-hero + fix-page-dates go first (owner of lib/evidence). @naman: don't push countsAsProof; rebase after and keep only non-overlapping changes (quotedFigure UI).
