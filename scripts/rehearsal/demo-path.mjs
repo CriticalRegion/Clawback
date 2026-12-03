@@ -61,7 +61,7 @@ async function payInPopup(ctx, ph, buttonName) {
 (async () => {
   const b = await chromium.launch();
   const errs = [];
-  const req = (await b.newContext()).request;
+  const req = (await b.newContext({ extraHTTPHeaders: process.env.ADMIN_TOKEN ? { 'x-admin-token': process.env.ADMIN_TOKEN } : {} })).request; // ADMIN_TOKEN: deploys that guard reset + wins
   await req.post(`${B}/api/rooms/${R}/reset`);
   const wall = await b.newPage({ viewport: { width: 1600, height: 900 } });
   wall.on('pageerror', (e) => errs.push(`wall ${e.message}`));

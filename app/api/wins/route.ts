@@ -5,6 +5,7 @@ import { mintPayForward } from "@/lib/creem/discounts";
 import { checkOffer } from "@/lib/wins";
 import type { WinRequest, WinResponse } from "@/contracts/api";
 import type { Participant, PayForward, Win } from "@/contracts/types";
+import { adminGuard } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,8 @@ const MAX_TEXT = 4000;
 // REAL: lib/wins checkOffer reads the offer (Claude; fake: true scripted parse without a key), verifies it in code against the
 // cached evidence, mints a CREEM pay-forward discount, saves the win, emits win.verified + payforward.minted.
 export async function POST(req: Request) {
+  const denied = adminGuard(req); // public deploy: only the presenter posts the win
+  if (denied) return denied;
   const body = await readJson<WinBody>(req);
   const bad = (m: string) => errorResponse(400, m, "bad_request");
   if (!body) return bad("JSON body required");

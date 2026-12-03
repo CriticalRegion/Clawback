@@ -12,7 +12,7 @@
 
 ## On stage
 - **Judge 1:** scans the QR → picks DNA Huoleton Plus 5G 400M and types €40.99, or taps "typical DNA customer" → gap card shows €6/month, €72 → taps must-keeps (60 GB EU data, no contract) → buys the €14.40 pack (test card) → the pack opens with sources and the message → "Send it to DNA now".
-- **Teammate win:** `POST /api/wins` with the written offer (roomId `demo`, the plan, label, text) → THE CLAW: red dot → gold, "Clawed back" climbs, pay-forward code minted.
+- **The win (post it AS Judge 1):** `POST /api/wins` (on Vercel with header `x-admin-token: $ADMIN_TOKEN`, see docs/DEPLOY-GUARD.md) with roomId `demo`, the plan, the text, and **`"label": "Judge 1 (demo offer)"`** (or `"participantId"` of Judge 1). Then THE CLAW grabs Judge 1's own red dot at €40.99 and sets it down gold at €34.99 ("Judge 1 · €72 back, demo offer"); "Loyalty tax" drops by €72 as "Clawed back" climbs; the pay-forward code is minted. A label that matches nobody (e.g. "Teammate …") still works but lands as a separate gold dot and leaves Judge 1 red.
 - **Judge 2:** scans → same plan → gift screen → Redeem (€0 checkout) → pack opens → wall "Proof paid forward: 0 → 1".
 
 ## Known risks (fix or rehearse around)

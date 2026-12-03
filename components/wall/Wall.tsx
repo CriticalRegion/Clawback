@@ -65,8 +65,14 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
   }, [planKey]);
 
   const startClaw = useCallback((s: RoomState) => {
-    const winDot = [...s.dots].reverse().find((d) => d.kind === "win");
-    const grab = s.plan?.listPriceCents ?? null;
+    // The newest win.verified names its owner (participantId) if a person in the room won; else it's a teammate's win.
+    const winner = [...s.events].reverse().find((e) => e.type === "win.verified")?.participantId ?? null;
+    const winDot = (winner && s.dots.find((d) => d.kind === "win" && d.participantId === winner))
+      || [...s.dots].reverse().find((d) => d.kind === "win" && !d.participantId)
+      || [...s.dots].reverse().find((d) => d.kind === "win");
+    // A participant's own win: grab their red dot at what they pay; anyone else's: at the plan's list price.
+    const owner = winDot?.participantId ? s.participants.find((p) => p.id === winDot.participantId) : null;
+    const grab = owner?.youPayCents ?? s.plan?.listPriceCents ?? null;
     if (!winDot || grab == null || grab <= winDot.priceCents || reducedMotion()) return;
     runKey.current += 1;
     setClaw({ key: runKey.current, dotId: winDot.id, grabCents: grab, dropCents: winDot.priceCents });
@@ -139,7 +145,8 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
         {state && (
           <Ladder
             dots={state.dots}
-            domainExtraCents={claw ? [claw.grabCents] : undefined}
+            // the plan's list price stays on the axis, so the scale doesn't jump when a rescued red dot turns gold
+            domainExtraCents={[...(claw ? [claw.grabCents] : []), ...(state?.plan?.listPriceCents != null ? [state.plan.listPriceCents] : [])]}
             operatorOwnSourceIds={operatorOwn}
             gap={gap}
             emptyHint={emptyHint}
