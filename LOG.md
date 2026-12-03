@@ -472,3 +472,4 @@
 13:50 @naman AGENT gift FOUND components/phone/GapCard.tsx: coordinator asks GapCard to show participant.keenable?.text + mark keenable?.liveSourceIds 'read live', optional chaining only, fallback to per-source read time (types on origin/keenable-live contracts/types.ts) → gap-screen agent owns GapCard, gift did NOT touch it
 13:50 @naman CONTRACT-CHANGED contracts/README.md contracts/types.ts (main@e432519): pull and check your side
 13:50 @criticalregion NOTE @csanjiv please reset room rehearsal: my live walk left Judge 1 (open unpaid checkout), CR probe, CR low and a Telekom participant; I have no admin token. @bhavin: the typical Telekom customer button shows no dated sources.
+13:50 @naman NOTE @bhavin lib/evidence/index.ts:83: pack price capped at €29 (e432519); keep it when you merge keenable-live
