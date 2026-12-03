@@ -17,7 +17,9 @@ const MAX_FETCH = 6;
 /** Late fetches keep running this long after we answered, to refresh the in-memory REPLAY cache. */
 const LATE_LIMIT_MS = 20_000;
 
-const NOT_PRODUCT = /\/(?:reviews?|questions|arvostelut|kysymykset|compare|search|haku|s)\/|[?&]q=|\/(?:Info|Pages|Product\/List)\//i;
+const NOT_PRODUCT = /\/(?:reviews?|questions|arvostelut|kysymykset|compare|search|haku|s|brand|merkki|kampanjat?|c|category|kategoria)\/|[?&]q=|\/(?:Info|Pages|Product\/List)\//i;
+/** Product-page URL shapes (shop products, comparison product pages): tried before anything else from that shop. */
+const PRODUCT = /\/(?:product|tuotteet|p|dp|Product\/Show)\/|\/p-\d+|hinta\.fi\/\d+\/|idealo\.[a-z]+\/preisvergleich\/(?:OffersOfProduct|Liste)\//i;
 const ACCESSORY = /\b(?:case|cover|kuori|suojakuori|suojalasi|suojakalvo|screen protector|panzerglas|hülle|kotelo|laturi|charger|kaapeli|cable|adapter|suodatin|filter|ersatz|varaosa|tarvike|accessor|zubehör|replacement|korvaava|yhteensopiva|compatible|kompatibel|teline|holder|grip|strap|skin)\b/i;
 
 const compact = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
@@ -91,6 +93,9 @@ function finalize(offers: DealOffer[]): DealOffer[] {
 }
 
 const eur = (c: number) => `€${(c / 100).toFixed(2)}`;
+/** Comparison sites: their price is the lowest one they list across shops. */
+const COMPARISON = new Set(["hinta.fi", "hintaopas.fi", "idealo.de", "idealo.fi"]);
+const at = (o: DealOffer) => (COMPARISON.has(o.shop) ? `${o.shop} (lowest it lists)` : o.shop);
 
 function bestOf(offers: DealOffer[], priceCents?: number): DealsResponse["best"] {
   if (offers.length === 0) return null;
@@ -98,7 +103,7 @@ function bestOf(offers: DealOffer[], priceCents?: number): DealsResponse["best"]
   const live = offers.filter((o) => o.mode === "LIVE").length;
   const pool = live === offers.length ? `${offers.length} shops read now`
     : live === 0 ? `${offers.length} shops (cached reads)` : `${offers.length} shops (${live} read now, ${offers.length - live} cached)`;
-  const parts = [`Cheapest of ${pool}: ${eur(top.priceCents)} at ${top.shop}`];
+  const parts = [`Cheapest of ${pool}: ${eur(top.priceCents)} at ${at(top)}`];
   if (next) parts.push(next.priceCents > top.priceCents ? `${eur(next.priceCents - top.priceCents)} below the next (${next.shop})` : `tied with ${next.shop}`);
   if (priceCents && priceCents > top.priceCents) parts.push(`${eur(priceCents - top.priceCents)} less than the ${eur(priceCents)} you paid`);
   return { index: 0, why: `${parts.join(", ")}.` };
@@ -121,7 +126,8 @@ export async function findDeals(query: string, priceCents?: number, opts: FindOp
 
   // 2. Best product page per shop.
   const perShop = new Map<string, SearchHit & { snippet?: string; acquired_at?: string }>();
-  for (const h of found as (SearchHit & { snippet?: string; acquired_at?: string })[]) {
+  const ordered = [...found].sort((a, b) => Number(PRODUCT.test(b.url)) - Number(PRODUCT.test(a.url)));
+  for (const h of ordered as (SearchHit & { snippet?: string; acquired_at?: string })[]) {
     const shop = hostOf(h.url);
     if (!shop || perShop.has(shop) || NOT_PRODUCT.test(h.url) || !relevant(query, h.title ?? "", h.url)) continue;
     perShop.set(shop, h);

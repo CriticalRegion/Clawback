@@ -50,6 +50,9 @@ function quoteAt(text: string, start: number, end: number): string {
     if (cut >= a) a = cut + 1;
   }
   if (b - start > 100) b = Math.min(b, end + 60);
+  // Stop at the next table cell or link after the price: the quote is the price phrase, not the row.
+  const stop = text.slice(end, b).search(/\s\||\]\(/);
+  if (stop >= 0) b = end + stop;
   return text.slice(a, b).trim();
 }
 
