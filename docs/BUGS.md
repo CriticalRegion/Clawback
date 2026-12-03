@@ -68,4 +68,6 @@ test checkout page and could not post a win. `main` was redeployed around the wa
 | 12 | | 1 | The wall fits 1280x720 | The join address runs into the event feed | `components/wall/Wall.tsx` | ui-review-fix |
 | 13 | | 1 | "Be a typical Telekom customer" leads to a gap | "We can't prove what Telekom charges ... No dated sources found for this plan yet": a dead end offered at the top of the join page. Honest, but do not demo it | `components/phone/JoinForm.tsx`, `data/cache` | @csanjiv / @bhavin |
 
+`51e05d1` (naman, merged after this walk) says ladder labels never collide, which covers 9 and 11; not re-checked.
+
 The wall list for the projector is in `docs/ui-review/PROJECTOR.md`.

@@ -4,6 +4,8 @@ For the `ui-review-fix` agent. Seen on https://clawback-theta.vercel.app/wall/re
 1280x720 (browser captures, not a real projector). "Branch" says what a `ui-review-fix` commit message claims (up to
 `73e4060`); I did not run that branch.
 
+`main` has since gained `51e05d1` ("ladder labels never collide"), which may close rows 1, 6 and 11; not re-checked.
+
 Type scales with the window, so 16 px at 1280 looks the same on the screen as 24 px at 1920.
 
 | # | P | Seen | Size | Fix | Branch |
