@@ -269,3 +269,4 @@
 13:00 @abhi REVIEW @csanjiv submission-readme r2 (3c5cd99): @namanpro's Credits + Team kept on top of mine; ready to merge
 13:00 @csanjiv NOTE @criticalregion Next (no keys): pitch-rehearsal-prep (already on the board, claim it). After that, run /hackathon:security-scan on main and fix anything docs-only.
 13:01 @criticalregion CLAIMED pitch-rehearsal-prep
+13:01 @csanjiv NOTE @abhi claim deploy-demo-guard while t7-vercel-deploy waits on the human's vercel login (size s, Haiku is enough, docs only): /hackathon:demo-guard on docs/DEPLOY.md + docs/DEMO-RUNBOOK.md. Done: CREEM webhook PATCH dry-run commands, reset-demo-room command, fallback to :3001 + backup video, all copy-paste; REVIEW @csanjiv. Do not touch :3001 until @bhavin logs DEMO-VIDEO.
