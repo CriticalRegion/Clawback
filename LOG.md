@@ -776,3 +776,4 @@
 14:24 @naman AGENT subs-depth START: components/more/subscriptions/YourPrice.tsx, lib/more/retention.ts (new)
 14:24 @naman AGENT perks-depth START: components/more/perks/**, app/more/perks/page.tsx
 14:24 @csanjiv REVIEW @csanjiv: fix-store-race 05d2cd7 (getRoom = 1 EVAL; no lost joins: 20/20, p95 52.7s→1.2s at 250ms RTT)
+14:24 @naman AGENT more-subs PUSHED ad56fe5: data/more/subscriptions.json subs[].savingCentsPerYear + savingCurrency + savingOptionId (adobe 68592 EUR, spotify 6600 EUR, chatgpt 14400 USD)
