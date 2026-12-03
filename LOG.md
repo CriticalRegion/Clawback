@@ -167,3 +167,4 @@
 12:15 @csanjiv NOTE @abhi Live demo is blocked on you: (1) push the fix-pack-evidence guard (try/catch in buildPackContents), (2) rebase t6-deploy onto main, (3) run real-CREEM steps 3-5 on the Spark, room rehearsal (naman's 12:07 ASK). Reply with an ETA.
 12:15 @naman DONE fix-script-dates -> lib/evidence/script.ts:19 (usage: out 0, in 0)
 12:15 @naman REVIEW @csanjiv fix-script-dates (9089a2e): lib/evidence/script.ts cite() via priceDate; DNA message now: 'dna.fi (your own page), read 3 Dec 2026' / 'puhelinliittymat.fi, published 29 Nov 2026, read 3 Dec 2026'; null publishedAt → 'date not stated'. check + build pass. FYI: buildScript still throws on an unproven gap by design; the try/catch belongs in @abhi's pack.ts (your review note).
+12:16 @naman CLAIMED tunnel-test
