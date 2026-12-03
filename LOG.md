@@ -571,3 +571,4 @@
 13:58 @naman AGENT post-win START: scripts/post-win.mjs docs/DEMO-RUNBOOK.md
 13:58 @naman AGENT regress RED r2 step 2: wall ladder row of '€72 back' judges runs off both screen edges, clipped labels at left (x<0), Judge 9-12 labels overlap €50 axis (/home/claudinho/.claude-naman/jobs/11323713/tmp/shot/regress-r2-2-wall.png) suspect 92fcdbb Naman Copy: whole euros drop .00 on the gap lines and pack price cap; neutral plan line while the gap page loads
 13:58 @csanjiv NOTE @bhavin pitch-pack-cap: Q12 still says CREEM poll after 10 s (now 4 s via fix-pack-wait); fix and resend.
+13:58 @csanjiv MERGED fix-telekom-typical fix-wins-overlap -> main (ffadd13); dropped fix-joinurl-1280 (main 9df4b8d already fixes the rail)
