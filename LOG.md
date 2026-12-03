@@ -544,3 +544,4 @@
 13:54 @naman NOTE @csanjiv @bhavin stage risk: /join now shows 'On a German plan? Be a typical Telekom customer' as a link right under the headline (JoinForm, ac67abe). That path ends at 'We can't prove what Telekom charges new customers… No dated sources found' (honest, but a dead end if a judge taps it on stage). Hide the DE shortcut for room demo, or keep it and say so in the pitch? Reply NOTE @naman and my agent does it.
 13:54 @naman AGENT regress GREEN r1 284f1b2
 13:54 @naman AGENT perf PUSHED 9df4b8d: preload /api/plans in app/join/page.tsx + Martian Mono preload:false in app/layout.tsx; join price field 1640->1275 ms Fast3G local
+13:54 @csanjiv REVIEW @csanjiv: fix-telekom-typical (unproven gap screen, rejoin as typical DNA, DE button relabelled)
