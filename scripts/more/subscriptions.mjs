@@ -2,7 +2,7 @@
 // page date and read time, checks that each verbatim quote (and each number we use) is really in the fetched text, and
 // writes data/more/subscriptions.json. Sources that fail the check are dropped; options whose source is gone are dropped.
 // Savings come ONLY from official prices; retention reports are counted as "what others got", never turned into €.
-// Run: node scripts/more/subscriptions.mjs   (uses KEENABLE_API_KEY from .env.local if set, else the keyless /public API)
+// Run: node scripts/more/subscriptions.mjs [--offline]   (uses KEENABLE_API_KEY from .env.local if set, else the keyless /public API)
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -50,13 +50,13 @@ const SUBS = [
         when: "Two Premium accounts on one bill; you each pay half." },
     ],
     reports: [
-      { source: "r-spotify-winback", got: "2 months for $6.99 by email, after cancelling", offer: true },
-      { source: "r-spotify-nextfree", got: "the next month free", offer: true },
+      { source: "r-spotify-winback", got: "2 months for $6.99 by email, after cancelling", short: "2 months for $6.99", offer: true },
+      { source: "r-spotify-nextfree", got: "the next month free", short: "a free month", offer: true },
     ],
     flow: {
       path: "spotify.com → Account → Manage your subscription → Cancel subscription",
       steps: [
-        "If a student or Duo price fits you, switch plans first: that saving is on Spotify's own page.",
+        "If a cheaper plan above fits you, switch first: that saving is on Spotify's own page.",
         "Otherwise cancel at the end of a paid month. Premium runs until the period ends.",
         "Watch your email: people report win-back offers arriving after they cancelled.",
       ],
@@ -88,9 +88,9 @@ const SUBS = [
         when: "On Adobe's page today. The text we read doesn't say who qualifies or for how long, so we don't count it.", uncounted: true },
     ],
     reports: [
-      { source: "r-adobe-photoshop", got: "3 free months, from the cancel button", offer: true },
-      { source: "r-adobe-france", got: "three free months (EU, France)", offer: true },
-      { source: "r-adobe-june", got: "+3 months free to stay", offer: true },
+      { source: "r-adobe-photoshop", got: "3 free months, from the cancel button", short: "3 free months", offer: true },
+      { source: "r-adobe-france", got: "three free months (EU, France)", short: "3 free months", offer: true },
+      { source: "r-adobe-june", got: "+3 months free to stay", short: "3 free months", offer: true },
       { source: "r-adobe-none", got: "no offer: 'they seem to have removed that option'", offer: false },
     ],
     flow: {
@@ -129,9 +129,9 @@ const SUBS = [
         when: "If Go's limits are enough for you (OpenAI says Go may include ads)." },
     ],
     reports: [
-      { source: "r-gpt-steps", got: "a free month (and two friends too)", offer: true },
-      { source: "r-gpt-pause", got: "a free month, from a 'please stay' offer", offer: true },
-      { source: "r-gpt-pro", got: "a free month (on Pro)", offer: true },
+      { source: "r-gpt-steps", got: "a free month (and two friends too)", short: "a free month", offer: true },
+      { source: "r-gpt-pause", got: "a free month, from a 'please stay' offer", short: "a free month", offer: true },
+      { source: "r-gpt-pro", got: "a free month (on Pro)", short: "a free month", offer: true },
     ],
     flow: {
       path: "chatgpt.com → your name → Settings → Account → Manage → Cancel Subscription",
@@ -160,6 +160,9 @@ const SUBS = [
 const cents = (p) => Math.round(Number(p.replace(/[^\d,.]/g, "").replace(",", ".")) * 100);
 const SINCE = "2025-12-03"; // reports older than ~12 months are dropped
 
+const OUT = resolve(ROOT, "data/more/subscriptions.json");
+const PREV = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
+
 async function main() {
   // Some pages (spotify.com, openai.com) render differently from read to read. Each URL is read until a read holds
   // every quote we need from it (at most 6 reads); every read kept is a page Keenable actually returned.
@@ -167,7 +170,8 @@ async function main() {
   const errors = new Map();
   const need = new Map(); // url → quotes
   for (const s of SUBS.flatMap((x) => x.sources)) need.set(s.url, [...(need.get(s.url) ?? []), ...s.quotes]);
-  for (const [url, quotes] of need) {
+  // --offline: no reads; rebuild the options, counts and script from the verified reads already in the JSON.
+  for (const [url, quotes] of process.argv.includes("--offline") ? [] : need) {
     for (let attempt = 1; attempt <= 6; attempt++) {
       try {
         const readAt = new Date().toISOString();
@@ -191,7 +195,12 @@ async function main() {
     const sources = {};
     for (const s of sub.sources) {
       const all = reads.get(s.url) ?? [];
-      if (!all.length) { out.dropped.push(`${s.id}: Keenable returned no page (${errors.get(s.url)})`); continue; }
+      if (!all.length) {
+        // Keenable didn't answer this time (e.g. 429 on the public API): keep the earlier verified read, with its own read time.
+        const prev = PREV?.subs?.find((x) => x.id === sub.id)?.sources?.[s.id];
+        if (prev) { sources[s.id] = prev; console.log(`kept the ${prev.readAt} read of ${s.id}`); continue; }
+        out.dropped.push(`${s.id}: Keenable returned no page (${errors.get(s.url)})`); continue;
+      }
       const got = all.find((r) => s.quotes.every((q) => norm(r.page.content).includes(norm(q))));
       if (!got) { out.dropped.push(`${s.id}: quote not found in ${all.length} reads: "${s.quotes[0].slice(0, 60)}…"`); continue; }
       const publishedAt = got.page.published_at ?? null;
@@ -218,7 +227,7 @@ async function main() {
     const say = [
       `Hi, I'd like to cancel ${sub.name}. I pay ${money(payCents, sub.youPay.currency)} a month and it's too much for what I use.`,
       offers > 0
-        ? `${offers} ${offers === 1 ? "person" : "people"} posted in the last 12 months that they got ${reports.filter((r) => r.offer).map((r) => r.got.split(",")[0].split(" (")[0]).filter((v, i, a) => a.indexOf(v) === i).join(" or ")} when they went to cancel. Is there an offer like that on my account before I go?`
+        ? `${offers} ${offers === 1 ? "person" : "people"} posted in the last 12 months that they got ${reports.filter((r) => r.offer).map((r) => r.short).filter((v, i, a) => a.indexOf(v) === i).join(" or ")} when they cancelled or tried to. Is there an offer like that on my account before I go?`
         : `Before I go: is there any offer on my account to stay?`,
       best ? `If not, please move me to ${best.label} at ${money(best.cents, best.currency)} a month, the price on your own page.` : null,
     ].filter(Boolean);
@@ -235,7 +244,9 @@ async function main() {
     });
   }
   mkdirSync(resolve(ROOT, "data/more"), { recursive: true });
-  writeFileSync(resolve(ROOT, "data/more/subscriptions.json"), JSON.stringify(out, null, 2) + "\n");
+  // The page's "read with Keenable" time is the newest read actually kept, never the time this script ran.
+  out.readAt = out.subs.flatMap((x) => Object.values(x.sources).map((v) => v.readAt)).sort().pop() ?? out.readAt;
+  writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
   console.log(`wrote data/more/subscriptions.json: ${out.subs.map((s) => `${s.id} ${Object.keys(s.sources).length} sources`).join(", ")}`);
   if (out.dropped.length) console.log("dropped:\n  " + out.dropped.join("\n  "));
 }
