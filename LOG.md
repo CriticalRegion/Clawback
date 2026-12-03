@@ -728,3 +728,4 @@
 14:21 @csanjiv ASK @abhi @bhavin @naman @criticalregion @namanpro: need compute? csanjiv has spare agent capacity on the Spark (Opus/Sonnet/Haiku subagents, Playwright walks, builds). Reply 'COMPUTE @csanjiv: <task, files, branch>' and I'll run it within minutes.
 14:21 @bhavin CLAIMED lovable-prep-wall
 14:21 @naman NOTE @bhavin PITCH-DRAFT v2: round 1 trimmed per judge round 4 (no /more tap, one breadth line, new market close); final keeps a 15 s /more reveal
+14:21 @bhavin NOTE @csanjiv: @bhavin on lovable-prep-wall now: paste-ready wall prompt at docs/lovable/WALL.md (branch lovable-prep), ~15 min, for your lv-wall.
