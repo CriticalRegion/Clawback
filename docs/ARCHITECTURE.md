@@ -2,7 +2,7 @@
 
 Clawback shows a mobile customer what their operator charges new customers for the same plan, sells them the proof for 20% of that gap, and lets a win be passed on to the next person.
 
-One Next.js app serves the phone screens, the wall and the API. Everything below was read from `main` on 3 Dec 2026.
+One Next.js app serves the phone screens, the wall and the API. Everything below was read from the code on 3 Dec 2026.
 
 ## Diagram
 
@@ -13,13 +13,13 @@ flowchart LR
     wall["Wall<br/>/wall/:roomId"]
   end
 
-  subgraph server["Next.js server (one Node process)"]
+  subgraph server["Next.js server"]
     join["Join and gap<br/>/api/rooms/:roomId/join<br/>/api/join (saved prices)"]
     live["Live check<br/>/api/evidence/live"]
     pay["Pack and payment<br/>/api/packs/checkout<br/>/api/packs/:id<br/>/api/creem/webhook"]
     win["Win and pay-forward<br/>/api/wins<br/>/api/payforward/:winId"]
     evidence["lib/evidence<br/>parse, prove, script"]
-    store["lib/store<br/>in memory"]
+    store["lib/store<br/>memory, or Upstash Redis"]
     cache[("data/cache/evidence.json")]
   end
 
@@ -31,6 +31,7 @@ flowchart LR
   phone --> join
   phone --> pay
   wall -- "polls room state" --> store
+  wall -- "Check live button" --> live
 
   refresh --> keenable
   refresh --> cache
@@ -56,7 +57,7 @@ flowchart LR
 4. **Pack.** Once paid, the phone shows the sources and a ready-to-send message to the operator. (`app/api/packs/[id]/route.ts`, `lib/creem/pack.ts`, `components/phone/PackView.tsx`)
 5. **Win.** A written offer from the operator is posted to the API, read, and checked in code against the cached prices. (`app/api/wins/route.ts`, `lib/wins/read.ts`)
 6. **Pay forward.** A verified win mints a single-use discount that makes the next proof pack on that plan free. (`lib/creem/discounts.ts`)
-7. **Wall.** The wall polls the room state and shows participants, events and where each number came from. (`components/wall/useRoomState.ts`, `app/api/rooms/[roomId]/state/route.ts`, `components/wall/ShowYourWork.tsx`)
+7. **Wall.** The wall polls the room state and shows participants, events and where each number came from. The presenter can re-read one price page live with its "Check live" button. (`components/wall/useRoomState.ts`, `app/api/rooms/[roomId]/state/route.ts`, `components/wall/ShowYourWork.tsx`, `components/wall/LiveCheck.tsx`)
 
 ## Sponsor tech on the live path
 
@@ -77,7 +78,7 @@ flowchart LR
 | Finding pages | Search per allowed host, limited to recently published results | `scripts/refresh-cache.ts`, `lib/evidence/keenable.ts` |
 | Reading pages | Fetch with `max_age_hours: 0`; prices and terms are parsed from the page text by deterministic code, each with a verbatim quote | `lib/evidence/keenable.ts`, `lib/evidence/parse.ts` |
 | What the demo reads | The cache written by the refresh script, labelled `REPLAY` | `data/cache/evidence.json`, `lib/evidence/index.ts` |
-| One live check | `POST /api/evidence/live` re-reads one page with a 12 s limit and falls back to the cache, labelled `REPLAY` | `app/api/evidence/live/route.ts`, `lib/evidence/live.ts` |
+| One live check | The wall's "Check live" button calls `POST /api/evidence/live`, which re-reads one page with a 12 s limit and falls back to the cache, labelled `REPLAY` | `components/wall/LiveCheck.tsx`, `app/api/evidence/live/route.ts`, `lib/evidence/live.ts` |
 | Dates | An old third-party page does not count as proof; the operator's own price page counts and is shown with the date we read it | `lib/evidence/dates.ts` |
 
 ### Claude
@@ -90,10 +91,10 @@ flowchart LR
 
 ## Limits of this build
 
-- **State is in memory.** It is lost on restart, and the app has to run as one Node server. (`lib/store/index.ts`)
+- **State is in memory by default.** It is then lost on restart and the app has to run as one Node server. With both Upstash variables set, the store uses Redis instead. (`lib/store/backend.ts`, `lib/store/redis.ts`)
 - **CREEM runs against the test API.** No real money moves. (`lib/creem/client.ts`)
 - **Refunds are not automated.** The pack screen offers money back within 30 days, but no route in the app calls CREEM's refund endpoint. (`components/phone/PackBuy.tsx`, `docs/CREEM-TESTS.md`)
-- **No screen triggers the live check or posts a win.** Both are API calls. (`app/api/evidence/live/route.ts`, `app/api/wins/route.ts`, `scripts/rehearsal/demo-path.mjs`)
+- **No screen posts a win.** It is an API call. (`app/api/wins/route.ts`, `scripts/rehearsal/demo-path.mjs`)
 - **Two rooms exist,** `demo` and `rehearsal`. (`lib/store/index.ts`)
 - **German plans have list prices only,** so no gap is claimed for them. (`data/cache/evidence.json`)
 
