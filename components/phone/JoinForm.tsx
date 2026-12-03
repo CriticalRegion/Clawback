@@ -323,7 +323,6 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                   </p>
                   <label htmlFor={priceId} className="mt-1 block text-meta text-text-2">
                     You pay a month
-                    {listPrice ? ` · ${OPERATOR_NAMES[picked?.operatorId ?? ""] ?? "the operator"}'s list price, change it if you pay something else` : ""}
                   </label>
                   <div className="mt-2 flex gap-2">
                     <div
@@ -345,6 +344,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                           setFailed(false);
                         }}
                         onFocus={(e) => e.currentTarget.select()}
+                        onPointerUp={(e) => e.currentTarget.select()}
                         aria-describedby={priceInvalid ? `${priceId}-err` : undefined}
                         aria-invalid={priceInvalid}
                         placeholder="40,99"
@@ -355,6 +355,13 @@ export default function JoinForm({ roomId }: { roomId: string }) {
                       {busy === "check" ? "Checking prices" : "Check my plan"}
                     </button>
                   </div>
+                  {picked?.listPriceCents != null && !priceInvalid && (
+                    <p className="mt-2 truncate text-meta text-text-2">
+                      {listPrice
+                        ? `${OPERATOR_NAMES[picked.operatorId] ?? "The operator"}'s list price. Change it if you pay something else.`
+                        : `${OPERATOR_NAMES[picked.operatorId] ?? "The operator"}'s list price is ${centsToInput(picked.listPriceCents)}.`}
+                    </p>
+                  )}
                   {priceInvalid && (
                     <p id={`${priceId}-err`} className="mt-2 text-small text-text">
                       Type what you pay a month, like 40,99.
