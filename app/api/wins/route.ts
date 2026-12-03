@@ -60,8 +60,18 @@ export async function POST(req: Request) {
     savedCentsPerMonth: saved,
   };
 
+  const saveFailed = (e: unknown) => {
+    console.error(`[wins] saveWin failed for ${win.id}: ${e instanceof Error ? e.message : String(e)}`);
+    // No store code exists in ErrorCode; creem_error (a backend dependency failed) is the closest.
+    return errorResponse(500, "could not save the win, try again", "creem_error");
+  };
+
   if (!verified) {
-    await store.saveWin(win, owner?.id ?? null);
+    try {
+      await store.saveWin(win, owner?.id ?? null);
+    } catch (e) {
+      return saveFailed(e);
+    }
     return Response.json({ win } satisfies WinResponse); // 200: not verified, no mint, no event
   }
 
@@ -79,7 +89,7 @@ export async function POST(req: Request) {
   try {
     await store.saveWin(win, owner?.id ?? null);
   } catch (e) {
-    return errorResponse(502, `could not save the win: ${(e as Error).message}`, "creem_error");
+    return saveFailed(e);
   }
   if (owner && owner.state !== "won") {
     owner.state = "won";
