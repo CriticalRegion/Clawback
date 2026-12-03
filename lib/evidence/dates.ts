@@ -26,6 +26,13 @@ export function priceDate(s: Pick<PriceSource, "publishedAt" | "fetchedAt">): Pr
   return { iso: s.fetchedAt, read: true };
 }
 
+/** The date wording every screen uses: "29 Nov", "read 3 Dec", or "dated 16 Jun 2025, read 3 Dec" for an old page. */
+export function dateLabel(s: Pick<PriceSource, "publishedAt" | "fetchedAt">, format: (iso: string) => string): string {
+  const pd = priceDate(s);
+  if (!pd.read) return format(pd.iso);
+  return `${s.publishedAt ? `dated ${format(s.publishedAt)}, ` : ""}read ${format(pd.iso)}`;
+}
+
 /** True when the page carries a date older than the price it shows (worth a quiet note, never the headline). */
 export function pageDateIsOld(s: Pick<PriceSource, "publishedAt" | "fetchedAt">): boolean {
   return Boolean(s.publishedAt) && priceDate(s).read;

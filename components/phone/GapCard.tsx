@@ -1,5 +1,5 @@
 import type { Participant, PriceSource } from "@/contracts/types";
-import { priceDate } from "@/lib/evidence/dates";
+import { dateLabel } from "@/lib/evidence/dates";
 
 export const OPERATOR_NAMES: Record<string, string> = {
   dna: "DNA",
@@ -25,11 +25,9 @@ export function formatDate(iso: string | null): string {
   return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
 }
 
-/** The date that vouches for a source's price: "29 Nov 2026", or "read 3 Dec 2026" when the page's own
- *  date is missing or older than the price (lib/evidence/dates.ts). */
+/** "29 Nov 2026", or "dated 16 Jun 2025, read 3 Dec 2026" for an old page (lib/evidence/dates.ts). */
 export function sourceDate(s: Pick<PriceSource, "publishedAt" | "fetchedAt">): string {
-  const pd = priceDate(s);
-  return `${pd.read ? "read " : ""}${formatDate(pd.iso)}`;
+  return dateLabel(s, formatDate);
 }
 
 /** "12:05" as written in the ISO string. */
