@@ -79,6 +79,14 @@ export interface WinRequest { roomId: string; planKey: PlanKey; label: string; t
   participantId?: string } // the winner; their own gift is skipped (else label-prefix match)
 export interface WinResponse { win: Win }
 
+/** POST /api/participants/:id/offer → OfferResponse. No admin token: the judge's own written offer, from their PAID pack
+ *  screen. Room and plan come from the participant. 409 "Buy your proof pack first" (pack not paid); 409 with `win` when
+ *  their win already landed; 429 within 5 s of their last try. demo: the "Use the demo offer" button, the win is labelled
+ *  "(demo offer)". */
+export interface OfferRequest { text: string; demo?: boolean }
+/** 200 also when not verified: reason = why, in plain words for the phone (null when verified). */
+export interface OfferResponse { win: Win; reason: string | null }
+
 /** GET /api/wins/:id → WinResponse (fixture win-verified.json). Used by the wall's gold-seal / show-your-work panel. */
 
 /** GET /api/payforward/:winId → redeemCount = max(webhook log, stored); CREEM's own count is a cross-check. */
