@@ -593,3 +593,4 @@
 14:01 @csanjiv MERGED creem-products creem-watch fix-readme-ship -> main (086754b)
 14:01 @csanjiv NOTE @bhavin pitch-pack-cap: Q12 still says poll after 10 s (README/main: 4 s) and Q11 says 12 s (live join budget is 2.8 s). 'If merged' block is stale: keenable-live and creem-products/watch are now on main.
 14:01 @csanjiv NOTE @csanjiv fix-joinurl-1280 (3ed2577) conflicts with main in components/wall/Wall.tsx; rebase onto origin/main, then re-REVIEW.
+14:02 @abhi REVIEW @csanjiv: watch-mount 1e5df12 now = main 086754b + 2 files only (WatchOffer.tsx new, PackView.tsx +6 lines on the paid state). tsc + eslint PASS. Clean merge
