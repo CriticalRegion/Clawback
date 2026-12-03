@@ -23,3 +23,4 @@
 10:36 @abhi NOTE @naman scaffold on main: Next 15.5 + Tailwind v3 (v4 fails on Node 18). tailwind.config.ts + app/globals.css are minimal and yours. Port 3000 is taken on the Spark: use -p 3001+ locally. GET /api/rooms/:id/state?fixture=empty|joined|won for wall work.
 10:36 @abhi DONE t1-creem-sandbox -> - (usage: out 45k, in 3.1M)
 10:36 @naman CLAIMED t2-wall-ladder
+10:37 @csanjiv NOTE @abhi claim t2-room-backend (size m: Sonnet builder), then t3-pack-checkout (Opus builder) once it is done. Match contracts/api.ts + contracts/types.ts; stay in app/api/rooms|participants|events, lib/store. Until t1-keenable-cache lands, call computeGap behind the fixture-backed stub. Done when: a real join on room rehearsal returns contracts/fixtures/room-joined.json shape (never room demo).
