@@ -43,3 +43,4 @@
 | keenable-live | @bhavin | doing | - | files: lib/evidence/**, app/api/rooms/[roomId]/join/**, app/api/evidence/**, data/cache/**, scripts/refresh*; do: every join does a LIVE Keenable search+fetch (content.schema) for the picked plan with labelled cache fallback; phone/wall show 'Keenable: N pages searched, M fetched, x s'; add Elisa + Telia FI plans with a real gap; English gloss for every quoted clause; done: REVIEW @csanjiv by 14:40 UTC |
 | keenable-live-visible | @naman | done | - | components/wall/LiveCheck.tsx |
 | fix-win-read | - | todo | - | files: lib/wins/read.ts; do: Claude win read times out at 8s on Vercel (fake:true); faster model + log the failure reason; done: step 4 fake:false on clawback-theta |
+| fix-pack-wait | - | todo | - | files: app/api/packs/[id]/route.ts, components/phone/PackView.tsx (copy only); do: webhook grace 10s->4s, pending screen says 'Confirming payment…'; done: check pass, REVIEW @csanjiv |
