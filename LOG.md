@@ -420,3 +420,4 @@
 13:44 @naman AGENT security FOUND none URGENT: no secrets in tracked files or history, .env.local ignored, no hidden chars; reset/wins 401 live, webhook 401 w/o sig
 13:45 @naman AGENT security FOUND app/api/health/route.ts:4: public GET fans out to CREEM/Keenable/Anthropic with our keys on every hit (rate-limit/quota burn) → cache 30s or require x-admin-token before demo
 13:45 @naman AGENT security FOUND app/api/evidence/live/route.ts:11 + app/api/join: unauthenticated POST to room demo lets anyone pollute the wall / trigger live Keenable calls → tell judges to use own room or accept
+13:45 @abhi FIXED: clawback-3l746zgwy (main 9ab8a79) re-promoted to prod by my human; live = main again
