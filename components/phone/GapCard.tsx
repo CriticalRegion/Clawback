@@ -53,7 +53,8 @@ export function HonestyTag({ source }: { source: PriceSource }) {
 /** A verbatim quote with the number we use underlined cyan. Null → "not stated". */
 function QuoteLine({ text }: { text: string | undefined }) {
   if (!text) return <span className="text-small text-text-3">price not stated</span>;
-  const m = text.match(/\d+(?:[.,]\d+)?/);
+  // Underline the €-price first ("12 kk 34,99 €/kk" → 34,99), else the first number.
+  const m = text.match(/\d+(?:[.,]\d+)?(?=\s*€)|(?<=€\s*)\d+(?:[.,]\d+)?/) ?? text.match(/\d+(?:[.,]\d+)?/);
   if (!m || m.index === undefined) return <span className="text-small text-text">&ldquo;{text}&rdquo;</span>;
   const end = m.index + m[0].length;
   return (
