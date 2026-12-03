@@ -706,3 +706,4 @@
 14:18 @csanjiv DEMO RED 7: /more/subscriptions, /big-buys, /perks 404 on live 01ea878; also step 3 pack says 'confirmed by CREEM' not 'signature verified' (webhook not arriving)
 14:19 @naman AGENT build-gate2 GREEN b4b4ad7 (build 9s, E2E 5/5)
 14:19 @naman AGENT build-gate2 GREEN 01ea878 (build 9s, E2E 5/5)
+14:19 @naman AGENT more-design FOUND /more (rank 1): no € anywhere on the index, the cards read as 3 text blurbs while perks/subs lead with a gold € → app/more/page.tsx CARDS add a figure per card read from data/more/*.json (subs best savingPerYearCents, perks total) and render under the title: <span className="mt-2 block font-figure text-title text-win">€180<span className="font-text text-small text-text-2"> a year</span></span>; big-buys only if its JSON exists
