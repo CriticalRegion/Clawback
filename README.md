@@ -15,10 +15,12 @@ Example from the demo: DNA Huoleton Plus 5G 400M costs a long-time customer €4
 | 1 | Scan the QR, pick the plan, type the price | Red dot appears high above three dated white dots; "Loyalty tax in this room" climbs | Keenable search and fetch, live on each join; cached and labelled `REPLAY` if that fails or is slow |
 | 2 | Tap must-keeps ("Keep 60 GB EU data", "No contract") | Offers that break them drop out, clause quoted | Keenable fetch + parser |
 | 3 | Buy proof pack €14.40, test card 4111 | "Fee paid ✓", pack opens with sources and the message to DNA; "Send it to DNA now" | CREEM checkout (`custom_price`) + signed webhook |
-| 4 | Teammate's written offer arrives | **The claw**: red dot → gold at €34.99; "Clawed back €72"; a pay-forward is minted | Claude reads the offer, code verifies it; CREEM discount |
+| 4 | The judge pastes the operator's written offer into the pack screen's offer box (or taps "Use the demo offer") | **The claw**: red dot → gold at €34.99; "Clawed back €72"; a pay-forward is minted | `POST /api/participants/:id/offer` (own plan, paid pack, one win per person): Claude reads, code verifies; CREEM discount |
 | 5 | Judge 2 joins the same plan: "Someone on your plan just won. They paid for your proof." Redeem €0 | "Proof paid forward 0 → 1" | CREEM 100%-off single-use discount, `redeem_count` |
 
 The pitch script, Q&A and backup-video shots are in [`.hackathon/PITCH.md`](.hackathon/PITCH.md). The stage checklist and fallbacks are in [`docs/DEMO-RUNBOOK.md`](docs/DEMO-RUNBOOK.md).
+
+Phone plans come first. [`/more/subscriptions`](app/more/subscriptions/page.tsx) and [`/more/perks`](app/more/perks/page.tsx) are previews of the same idea, read with Keenable, with packs not on sale yet; big purchases are next. Details in [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 ## Sponsor tech on the live path
 
@@ -45,7 +47,7 @@ Keys (`.env.local`): `KEENABLE_API_KEY`, `CREEM_API_KEY`, `CREEM_PRODUCT_ID`, `C
 
 ## Honest limits
 
-- **Win offer:** in the demo the teammate's written offer is staged and posted through the API; no screen posts a win. Without `ANTHROPIC_API_KEY` a scripted parser reads it and the win is marked `fake: true`.
+- **Win offer:** a win is posted from the paid pack screen (`POST /api/participants/:id/offer`, no admin token). The offer is checked against public prices, not proven to come from the operator; the demo offer is written by our team and labelled "demo offer". Without `ANTHROPIC_API_KEY` a scripted parser reads it and the win is marked `fake: true`.
 - **Live reads:** a join waits up to 2.8 s for a live Keenable read. If it fails or is slow, the gap comes from the cache and is labelled `REPLAY` with its time; "Use saved prices" and `KEENABLE_LIVE_JOIN=0` always use the cache.
 - **Payments and refunds:** CREEM runs in test mode, so no real money moves. The money-back promise is honoured manually (the refund call works, but no route automates it).
 - **Storage:** state is in memory unless the Upstash variables are set.

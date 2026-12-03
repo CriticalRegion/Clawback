@@ -53,6 +53,7 @@ export interface JoinResponse {
   participant: Participant;
   gift: Gift | null;          // a pay-forward waiting on this plan
   keenable?: KeenableStats;   // = participant.keenable: the join's live Keenable check, or REPLAY from the cache
+  secret?: string;            // returned once, only here: the phone sends it back as x-participant-secret (offer, pack contents)
 }
 
 /** GET /api/rooms/:roomId/state → fixture room-*.json. The wall polls every 1 s; ?since=<eventId> may trim events. */

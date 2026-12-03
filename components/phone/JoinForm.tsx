@@ -7,6 +7,7 @@ import type { Participant, PlanOption, PriceSource } from "@/contracts/types";
 import type { ReplayJoinRequest } from "@/app/api/join/types";
 import { operatorLang } from "@/components/phone/lang";
 import { HonestyTag, OPERATOR_NAMES, clock, planOperator, quotedFigure } from "@/components/phone/GapCard";
+import { saveSecret } from "@/components/phone/secret";
 
 type PlansState = { status: "loading" } | { status: "error" } | { status: "ok"; plans: PlanOption[] };
 
@@ -210,7 +211,8 @@ export default function JoinForm({ roomId }: { roomId: string }) {
         const e = (await r.json().catch(() => null)) as ApiError | null;
         throw new Error(!replay && r.status === 404 ? NO_ROOM : (e?.error ?? String(r.status)));
       }
-      const { participant } = (await r.json()) as JoinResponse;
+      const { participant, secret } = (await r.json()) as JoinResponse;
+      saveSecret(participant.id, secret);
       const read = await readSources(participant);
       if (read.length > 0) {
         setFound(read);

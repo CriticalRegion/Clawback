@@ -3,6 +3,7 @@ import { getStore } from "@/lib/store";
 import { customerIdOf, getCheckout, getCustomerPortalLink, isCheckoutPaid } from "@/lib/creem/client";
 import { creemState, markPackPaid, packForResponse } from "@/lib/creem/pack";
 import type { PackResponse } from "@/contracts/api";
+import { holdsSecret } from "@/lib/participants/secret";
 
 export const dynamic = "force-dynamic";
 
@@ -56,7 +57,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
 
   // Pack ids are public in room state: contents only for the owner (?participant=<id>), and never the CREEM customer id or portal link.
   const out = await packForResponse(pack);
-  const owner = new URL(req.url).searchParams.get("participant") === pack.participantId;
+  // ...and, when that participant joined with a secret, only on the phone holding it (x-participant-secret).
+  const claimed = new URL(req.url).searchParams.get("participant") === pack.participantId;
+  const who = claimed ? await getStore().getParticipant(pack.participantId) : null;
+  const owner = claimed && (!who || holdsSecret(who, req));
   const creem = { ...out.creem };
   delete creem.customerId;
   delete creem.portalUrl;

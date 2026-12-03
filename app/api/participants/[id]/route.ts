@@ -1,6 +1,7 @@
 import { errorResponse } from "@/lib/fixtures";
 import { getParticipant, giftFor } from "@/lib/store";
 import type { ParticipantResponse } from "@/contracts/api";
+import { publicParticipant } from "@/lib/participants/secret";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const gift = participant.state === "paid" || participant.state === "won"
     ? null
     : await giftFor(participant.roomId, participant.planKey, participant);
-  const res: ParticipantResponse = { participant, gift };
+  const res: ParticipantResponse = { participant: publicParticipant(participant), gift };
   return Response.json(res);
 }
