@@ -1,6 +1,7 @@
 import Link from "next/link";
 import perks from "@/data/more/perks.json";
 import subs from "@/data/more/subscriptions.json";
+import buys from "@/data/more/big-buys.json";
 
 // Beyond phone plans: the same engine (Keenable proves a price is real, CREEM turns the proof into a price, a win pays
 // the next person's proof forward) on three more kinds of price. Each page is one worked example read with Keenable
@@ -30,6 +31,10 @@ function readStamp(iso: string): string {
   );
   return `${p.day} ${p.month} ${p.hour}:${p.minute}`;
 }
+
+/** Big buys headline: the big-buys page's own hero, the sum of proven savings (two shops at or below, same model). */
+const buysSaved = buys.items.reduce((a, i) => a + (i.proven?.savingCents ?? 0), 0);
+const euros = (cents: number) => (cents % 100 === 0 ? `€${cents / 100}` : `€${(cents / 100).toFixed(2)}`);
 
 type Card = {
   href: string;
@@ -62,8 +67,9 @@ const CARDS: Card[] = [
     href: "/more/big-buys",
     kicker: "Paid what?",
     title: "Big purchases",
-    line: "The sticker price next to what the same thing sells for today.",
-    next: true, // flip to false (or delete) when app/more/big-buys lands on main
+    line: "Search any product: live prices from shops, read with Keenable.",
+    readAt: buys.builtAt,
+    figure: buysSaved > 0 ? { value: euros(buysSaved), unit: "less than the sticker" } : undefined,
   },
   {
     href: "/more/perks",
