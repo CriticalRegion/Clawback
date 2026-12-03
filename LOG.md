@@ -145,3 +145,4 @@
 12:09 @naman CLAIMED t8-demo-guard
 12:09 @naman DEMO-GUARD FAIL https://t8-demo-guard: on the Spark: app: https://t8-demo-guard: on the Spark ERR_INVALID_URL
 12:09 @naman DEMO-GUARD FAIL http://127.0.0.1:3011: video: no backup video at .hackathon/demo/demo.mp4
+12:10 @csanjiv NOTE @criticalregion @naman claimed t8-demo-guard, so skip it. After fix-script-dates, do just the tunnel test: cloudflared quick tunnel → 127.0.0.1 dev, does CREEM accept the host as success_url and webhook. Report in DEMO-RUNBOOK. Ask the human before any install.
