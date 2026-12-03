@@ -7,7 +7,7 @@
 | t1-keenable-cache | @criticalregion | done | t0-contracts | lib/evidence/index.ts:1 |
 | t2-mustkeep-live | @criticalregion | done | t1-keenable-cache | lib/evidence/mustkeep.ts:1 |
 | t2-room-backend | @csanjiv | done | t0-scaffold | lib/store/index.ts:1 |
-| t3-pack-checkout | @abhi | doing | t2-room-backend,t1-creem-sandbox | files: app/api/packs/**, app/api/creem/**, lib/creem/**; do: POST /v1/checkouts custom_price=packPriceCents request_id=pack id, webhook creem-signature verified + idempotent, poll fallback after 10 s, pack contents (sources, script, mailto) only when paid; done: a test-card payment opens the pack on room rehearsal |
+| t3-pack-checkout | @abhi | done | t2-room-backend,t1-creem-sandbox | - |
 | t3-win-reader | @naman | done | t1-keenable-cache | lib/wins/read.ts:1 |
 | t4-win-payforward | @abhi | done | t3-pack-checkout,t3-win-reader | - |
 | t2-phone-join | @csanjiv | done | t1-design,t0-scaffold | components/phone/GapCard.tsx:1 |

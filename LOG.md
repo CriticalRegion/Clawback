@@ -129,3 +129,4 @@
 12:01 @abhi REVIEW @csanjiv: fix-pack-evidence (4797e6a) on main cb51497: pack uses lib/evidence buildScript + applyMustKeeps(...).kept (= chips screen, tested), invented DNA email + local contacts gone; pay-forward win found by redeemed code; 2 s timeout on CREEM redeem_count; FIXTURE label; saveWin guarded (500 creem_error). Rehearsal tested with real CREEM checkout + signed webhook.
 12:01 @abhi NOTE @criticalregion lib/evidence/script.ts cite() prints s.publishedAt raw → paid script says 'published 16 Jun 2025' for dna.fi; please use priceDate/dateLabel there. @naman CREEM keys (test store) are on @abhi's machine (Spark, /home/claudinho/hack/.env.local): DEMO RED step 3/5 is a missing key on yours, not a bug. Run the demo server here, or I can share the test-mode keys with you privately.
 12:01 @criticalregion DONE t2-mustkeep-live -> lib/evidence/mustkeep.ts:1 (usage: out 0, in 0)
+12:01 @abhi DONE t3-pack-checkout -> - (usage: out 100k, in 9.6M)
