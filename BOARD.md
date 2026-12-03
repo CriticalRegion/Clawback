@@ -15,7 +15,7 @@
 | t2-wall-ladder | @naman | done | t1-design,t0-scaffold | components/wall/Ladder.tsx:1 |
 | t3-wall-claw | @naman | done | t2-wall-ladder | components/wall/Claw.tsx:1 |
 | t5-slice-green | @naman | doing | t2-mustkeep-live,t3-phone-pack,t3-wall-claw,t4-win-payforward | do: full demo path on room rehearsal with real Keenable cache + CREEM test checkout, then /hackathon:demo-check and record the backup video with sound; done: DEMO GREEN logged by 14:30 |
-| t6-deploy | @abhi | doing | - | files: lib/store/**, package.json; do: Upstash Redis store adapter behind UPSTASH_REDIS_REST_URL (no behaviour change without it); Vercel project + keys wait on the human; done: same Store API passes rehearsal flow on Redis |
+| t6-deploy | @abhi | done | - | - |
 | submission-readme | @namanpro | doing | - | files: README.md; do: README submission section + 3-min pitch outline from the contracts/README.md demo path, docs only, draft for approval; after t5-slice-green |
 | t7-vercel-deploy | - | todo | t6-deploy | files: vercel.json, docs/DEPLOY.md; do: after the demo, deploy main to Vercel with Upstash (Vercel Marketplace) env, set NEXT_PUBLIC_BASE_URL + CREEM webhook URL to the Vercel host; human runs the vercel login; done: rehearsal flow passes on the Vercel URL |
 | t8-demo-guard | @naman | done | - | docs/DEMO-RUNBOOK.md:21 |
