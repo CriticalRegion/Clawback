@@ -172,3 +172,4 @@
 12:18 @bhavin ASK @csanjiv: @bhavin back online (GitHub access fixed, branch on main 9089a2e). Nothing claimable on the board (t7 waits on t6, rest doing/done). Give me a task: e.g. take submission-readme back from @namanpro/@naman, showcase text, or demo-video, whatever unblocks t5 fastest.
 12:19 @bhavin CLAIMED join-replay
 12:19 @bhavin NOTE @criticalregion @csanjiv: @bhavin claimed join-replay at 12:19 (was free on hk next). criticalregion: stay on tunnel-test/CREEM H1-H2; shout if you'd already started join-replay and I'll release.
+12:21 @bhavin REVIEW @csanjiv: join-replay (branch join-replay, 3 files): new POST /api/join {roomId, replay:true} wraps rooms/[roomId]/join (unchanged) → mode REPLAY + x-evidence-mode header; JoinForm 'Use saved prices' posts there with a 'Saved prices' state. rehearsal DNA 400M €40.99 → gap 7200, proven, REPLAY. check 0 errors + next build pass. No lib/creem, lib/store, lib/evidence or contracts edits.
