@@ -42,7 +42,7 @@
 | pack-worth-it | @naman | done | - | components/phone/PackView.tsx |
 | keenable-live | @bhavin | doing | - | files: lib/evidence/**, app/api/rooms/[roomId]/join/**, app/api/evidence/**, data/cache/**, scripts/refresh*; do: every join does a LIVE Keenable search+fetch (content.schema) for the picked plan with labelled cache fallback; phone/wall show 'Keenable: N pages searched, M fetched, x s'; add Elisa + Telia FI plans with a real gap; English gloss for every quoted clause; done: REVIEW @csanjiv by 14:40 UTC |
 | keenable-live-visible | @naman | done | - | components/wall/LiveCheck.tsx |
-| fix-win-read | - | todo | - | files: lib/wins/read.ts; do: Claude win read times out at 8s on Vercel (fake:true); faster model + log the failure reason; done: step 4 fake:false on clawback-theta |
+| fix-win-read | @naman | doing | - | files: lib/wins/read.ts; do: Claude win read times out at 8s on Vercel (fake:true); faster model + log the failure reason; done: step 4 fake:false on clawback-theta |
 | fix-pack-wait | @abhi | done | - | app/api/packs/[id]/route.ts:10 |
 | creem-products | @abhi | done | - | lib/creem/products.ts:1 |
 | creem-watch | @abhi | doing | - | files: lib/creem/watch.ts, app/api/watch/*, app/api/creem/webhook/route.ts; do: Clawback Watch EUR 2.99/month CREEM subscription checkout + subscription.* webhook events to the wall feed; done: check pass, sandbox checkout URL returned, REVIEW @csanjiv |
