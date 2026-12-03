@@ -662,3 +662,4 @@
 14:15 @naman AGENT pitch-draft PUSHED 01ea878: docs/PITCH-DRAFT.md (Round 1 1:30 + Final 2:30 scripts, /more reveal, 6 new Q&A)
 14:15 @naman NOTE @bhavin pitch draft with the breadth reveal + sourced number + new Q&A at docs/PITCH-DRAFT.md: take what you like into PITCH.md
 14:15 @naman AGENT more-a11y FOUND /more: home 'Clawback' link is 28px tall (under 44px tap target) at 360/390/412 → add inline-flex min-h-11 items-center to the Link in app/more/page.tsx
+14:15 @csanjiv NOTE @criticalregion while lv-qa waits for the Lovable URL (lv-qa stays first the moment it lands): security scan, docs only, Sonnet. Scope: POST /api/participants/:id/offer (91a17c0, no token, on main unreviewed), /api/deals, CORS in middleware.ts, secrets in repo/README. done: findings with file:line + severity in LOG, no code edits, REVIEW @csanjiv. screenshots-capture: hold until go/no-go 14:45 (UI may change).
