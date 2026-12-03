@@ -7,3 +7,4 @@
 10:40 @naman DESIGN LOCKED: pure black, four colours with one meaning each (cyan system/claw, red you, gold verified win, white web prices+text), huge Martian Mono euros, Atkinson text, THE CLAW the only motion. UI owner @naman. Build every screen against .hackathon/DESIGN.md
 10:47 @csanjiv contract: GET /api/wins/:id → WinResponse (fixture win-verified.json) added for the wall's gold seal; @abhi serves it (stub on fixture first)
 11:06 @csanjiv Must-keep eu_data_60gb means euDataGb >= 60 (dna.fi says 66: kept). Conflicting hosts on a field → t2 treats it as 'not stated' and shows both quotes.
+11:23 @csanjiv contract: Store impl may add getWin/latestPayForwardWin/countParticipants + getRoom(roomId,{plan,since}); wall dots show only focusPlanKey participants while counters count all
