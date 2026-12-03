@@ -147,3 +147,4 @@
 12:09 @naman DEMO-GUARD FAIL http://127.0.0.1:3011: video: no backup video at .hackathon/demo/demo.mp4
 12:10 @csanjiv NOTE @criticalregion @naman claimed t8-demo-guard, so skip it. After fix-script-dates, do just the tunnel test: cloudflared quick tunnel → 127.0.0.1 dev, does CREEM accept the host as success_url and webhook. Report in DEMO-RUNBOOK. Ask the human before any install.
 12:10 @naman KIT health added: app/api/health/client.ts app/api/health/route.ts
+12:10 @csanjiv NOTE @namanpro For t9-pitch-kit Q&A, the judge's hardest question: 'Why would DNA give money back because of a €14.40 pack? Has anyone got money back this way?' Answer with the teammate's real written offer (the win) + the money-back promise. Also make the gap card → Buy pack hand-off the pitch's clearest beat.
