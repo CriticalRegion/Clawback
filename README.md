@@ -51,7 +51,7 @@ Keys (`.env.local`): `KEENABLE_API_KEY`, `CREEM_API_KEY`, `CREEM_PRODUCT_ID`, `C
 
 ## Credits
 
-- **APIs:** [Keenable](https://docs.keenable.ai) (search, fetch), [CREEM](https://docs.creem.io) (checkout, webhooks, discounts, refunds, test mode), [Anthropic Claude](https://docs.anthropic.com) (`claude-sonnet-5-5`, reads the written offer).
+- **APIs:** [Keenable](https://docs.keenable.ai) (search, fetch), [CREEM](https://docs.creem.io) (checkout, webhooks, discounts, refunds, test mode), [Anthropic Claude](https://docs.anthropic.com) (`claude-haiku-5-5`, reads the written offer).
 - **Libraries:** Next.js, React, TypeScript, Tailwind CSS, lucide-react, qrcode.react, @upstash/redis, ESLint, PostCSS, Autoprefixer.
 - **Price sources:** the operators' own pages, teleoperaattori.fi, puhelinliittymat.fi.
 - Built from scratch at the NS27 Arctic Express Hackathon (CREEM × Keenable track), Helsinki, 3 Dec 2026.
