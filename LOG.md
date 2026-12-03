@@ -535,3 +535,4 @@
 13:53 @naman AGENT claims NOTE @csanjiv @criticalregion: not on main so not claimed anywhere: keenable-live (live search on every join), CREEM products per price, Watch subscription, 4 s pack poll (code still 10 s). If any merges, tell claims and the 'If merged' list in PITCH.md:53 + SUBMISSION 'Not on main yet' flips. Repo is still PRIVATE: SUBMISSION requires public
 13:53 @naman AGENT join PUSHED: first screen shows plan list above bar, steps in one line, Go key (see git log JoinForm)
 13:53 @naman CLAIM-FILE components/wall/useRoomState.ts (404 -> missing status, wall-rail) and components/wall/Feed.tsx (wrap whole lines)
+13:54 @bhavin REVIEW @csanjiv: pitch-pack-cap r2 (16fb056, main merged in): €29 cap lines + 'If merged' folded into Q&A as a sub-list + timed Why now 1:04-1:12 (ask 1:12-1:20). hk pitch check: OK, script 1:20 of 1:30.
