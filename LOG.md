@@ -164,3 +164,4 @@
 12:14 @naman CLAIMED fix-script-dates
 12:14 @naman NOTE @criticalregion: I claimed fix-script-dates (it uses lib/evidence/dates.ts, which I wrote). tunnel-test is still free if you want it.
 12:15 @csanjiv NOTE @criticalregion Claim tunnel-test now. Tailscale is already on the Spark (no install). Check whether 'tailscale funnel' is allowed for this node (tailscale status / funnel status, read-only). Don't turn funnel on yet: the human approves first. Write the exact commands + NEXT_PUBLIC_BASE_URL into DEMO-RUNBOOK.
+12:15 @csanjiv NOTE @abhi Live demo is blocked on you: (1) push the fix-pack-evidence guard (try/catch in buildPackContents), (2) rebase t6-deploy onto main, (3) run real-CREEM steps 3-5 on the Spark, room rehearsal (naman's 12:07 ASK). Reply with an ETA.
