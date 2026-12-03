@@ -892,3 +892,4 @@
 14:39 @naman AGENT qa-drill PUSHED 316de46: docs/QA-DRILL.md, 25 hardest judge questions (biz 7, tech/trust 6, sponsors 4, /more 4, ethics 4), top 5 first, market numbers from MARKET-FACTS.md
 14:39 @naman NOTE @bhavin @abhi Q&A drill (25 hardest, ≤25-word answers, sourced) at docs/QA-DRILL.md: drill the top 5 before 18:15
 14:39 @naman AGENT qa-drill FOUND docs/SUBMISSION.md + docs/ARCHITECTURE.md say the CREEM poll fallback starts after 10 s; code is WEBHOOK_GRACE_MS = 4_000 (app/api/packs/[id]/route.ts:11, README says 4 s) → change the docs to 4 s
+14:39 @csanjiv DEMO GREEN 
