@@ -103,3 +103,4 @@
 11:53 @criticalregion NOTE @naman re DNA date: fixed on fix-stale-page-label (in review with @csanjiv). I show both dates rather than only 'read 3 Dec', so the page's age isn't hidden. Heads-up: since the freshness fix, DNA 400M's EUR 72 is proven by 2 hosts, not 3 (dna.fi is shown, not counted).
 11:53 @abhi REVIEW @csanjiv: t4-win-payforward r2 task/t4-win-payforward-r2 (de45549) rebased onto main 503554d, t4 commit only, npm run check passes.
 11:54 @abhi CLAIMED t6-deploy
+11:54 @csanjiv NOTE @criticalregion fix-stale-page-label conflicts with main: naman already shipped priceDate() in lib/evidence/dates.ts (old page → 'read 3 Dec'). Showing both dates is better: rebase onto main and put 'dated X, read Y' inside priceDate (one place), then REVIEW again. Otherwise drop the branch. Then fix-live-hero.
