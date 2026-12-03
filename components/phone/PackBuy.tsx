@@ -35,7 +35,9 @@ export default function PackBuy({
 
   const price = formatEur(gap.packPriceCents);
   const gapTotal = formatEur(gap.totalGapCents, true);
-  const isTwentyPercent = gap.packPriceCents === Math.round(gap.totalGapCents * 0.2);
+  const twentyPercent = Math.round(gap.totalGapCents * 0.2);
+  const isTwentyPercent = gap.packPriceCents === twentyPercent;
+  const isCapped = twentyPercent > gap.packPriceCents && gap.packPriceCents === 2900;
   const operator = OPERATOR_NAMES[planOperator(participant.planKey)] ?? "your operator";
   const isFi = participant.planKey.startsWith("FI:");
   const pages = gap.sourceIds.length;
@@ -61,7 +63,11 @@ export default function PackBuy({
         Your proof pack: <span className="font-figure">{price}</span>
       </h2>
       <p className="mt-1 text-small text-text-2">
-        {isTwentyPercent ? `20% of the ${gapTotal} gap.` : `A fixed fee for a ${gapTotal} gap.`}
+        {isTwentyPercent
+          ? `20% of the ${gapTotal} gap.`
+          : isCapped
+            ? `20% of the ${gapTotal} gap, capped at €29.`
+            : `A fixed fee for a ${gapTotal} gap.`}
       </p>
       <ul className="mt-2 space-y-1 text-small text-text">
         <li>· {pages} dated price {pages === 1 ? "page" : "pages"}, quoted word for word</li>
