@@ -39,3 +39,4 @@
 | win-phones | s | - |
 | pack-worth-it | s | - |
 | keenable-live | h | - |
+| keenable-live-visible | s | - |

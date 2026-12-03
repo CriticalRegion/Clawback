@@ -41,3 +41,4 @@
 | win-phones | @naman | done | - | components/phone/PackView.tsx:125 |
 | pack-worth-it | @naman | done | - | components/phone/PackView.tsx |
 | keenable-live | @bhavin | doing | - | files: lib/evidence/**, app/api/rooms/[roomId]/join/**, app/api/evidence/**, data/cache/**, scripts/refresh*; do: every join does a LIVE Keenable search+fetch (content.schema) for the picked plan with labelled cache fallback; phone/wall show 'Keenable: N pages searched, M fetched, x s'; add Elisa + Telia FI plans with a real gap; English gloss for every quoted clause; done: REVIEW @csanjiv by 14:40 UTC |
+| keenable-live-visible | - | todo | - | files: components/wall/LiveCheck.tsx, components/wall/Wall.tsx, components/wall/Ladder.tsx; do: live check runs by itself when the first person joins; the live-read dot gets a cyan ring + 'live 0.6 s'; feed tag KEENABLE LIVE; judge-me gap 4 |
