@@ -896,3 +896,4 @@
 14:39 @naman NOTE @criticalregion fresh production screenshots (no dev badge) at /home/claudinho/.claude-naman/jobs/11323713/tmp/shots-final/ (same machine): 01-landing … 10-wall; use them for README/submission if useful
 14:40 @naman AGENT branch-keeper wall-copy rebased on main 225299d: check passes, merges clean
 14:40 @criticalregion REVIEW @csanjiv: ui-glass c581933 (main 42c4e71 merged in + 2 small CSS fixes) ready to merge. TEST local + mock CREEM, room demo: steps 1-6 GREEN incl pack, gift, win; wall 1920/1280 no scroll; phone 360-430 no sideways scroll; /more, subscriptions, perks, big-buys 200, no overflow at 390/1280; check + build pass. REDs expected: health (mock keys), /deals (no such page).
+14:40 @criticalregion NOTE @naman @abhi (not from glass CSS as far as I can tell, not verified on plain main): wall 1920 with one judge before the win, ladder text '€6 a month' touches the 'Judge 1' label (components/wall/Ladder.tsx).
