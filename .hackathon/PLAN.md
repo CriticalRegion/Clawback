@@ -19,7 +19,7 @@
 - Model API (provider, model id, whose key; `hk preflight model` OK at): Anthropic, claude-sonnet-5-5, event credits (ANTHROPIC_API_KEY), only for reading the written offer; not OK yet (no key in .env.local) → scripted parse marked FAKE until then
 - Scaffold command (official starter/generator): npx create-next-app@latest . --ts --tailwind --app --eslint --no-src-dir --import-alias "@/*" --use-npm
 - Mocked, not integrated (FAKE:): every route starts on contracts/fixtures; the written-offer read without a key; redeem_count from our webhook log if CREEM lacks it; €1 pay-forward if CREEM refuses €0
-- Owners (directory -> @name): @abhi: skeleton, app/api (rooms, participants, packs, creem, wins, payforward, events), lib/store, lib/creem · @bhavin: lib/evidence, lib/wins, app/api (plans, evidence, mustkeep), data/cache · @naman: app/wall, app/join, app/p, components, theme · @csanjiv: orchestrator, contracts/, PLAN.md (contracts/README.md)
+- Owners (directory -> @name): @abhi: skeleton, app/api (rooms, participants, packs, creem, wins, payforward, events), lib/store, lib/creem · @bhavin: lib/evidence, lib/wins, app/api (plans, evidence, mustkeep), data/cache · @naman: app/wall, components/wall, theme · @csanjiv: app/join, app/p, components/phone · @csanjiv: orchestrator, contracts/, PLAN.md (contracts/README.md)
 - UI owner (only they change the theme; runs /hackathon:design): @naman
 - Contracts (shared ids, schemas, API shapes -> contracts/): contracts/types.ts, contracts/api.ts, contracts/fixtures/*.json (one per demo step)
 - Design: .hackathon/DESIGN.md (locked before any screen is built)

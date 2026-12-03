@@ -18,8 +18,9 @@ Files: `types.ts` (domain), `api.ts` (routes + module interfaces), `fixtures/` (
 |---|---|---|
 | @abhi | Skeleton, room/store, CREEM, all `/api` routes except evidence | `app/api/rooms/**`, `app/api/participants/**`, `app/api/packs/**`, `app/api/creem/**`, `app/api/wins/**`, `app/api/payforward/**`, `app/api/events/**`, `lib/store/**`, `lib/creem/**`, `lib/fixtures.ts`, `package.json`, config files |
 | @bhavin | Keenable evidence + reading the written offer | `lib/evidence/**`, `lib/wins/**`, `app/api/plans/**`, `app/api/evidence/**`, `app/api/mustkeep/**`, `data/cache/**`, `scripts/refresh-cache.ts` |
-| @naman | UI owner: design, wall, phone | `.hackathon/DESIGN.md`, `app/wall/**`, `app/join/**`, `app/p/**`, `components/**`, `app/globals.css`, `tailwind.config.*` |
-| @csanjiv | Contracts, plan, board, reviews/merges | `contracts/**`, `.hackathon/PLAN.md` |
+| @naman | UI owner: design, wall | `.hackathon/DESIGN.md`, `app/wall/**`, `components/wall/**`, `app/globals.css`, `tailwind.config.*` |
+| @csanjiv | Phone screens (on naman's locked design) | `app/join/**`, `app/p/**`, `components/phone/**` |
+| @csanjiv (also) | Contracts, plan, reviews/merges | `contracts/**`, `.hackathon/PLAN.md` |
 
 Shared imports: `import type { … } from "@/contracts/types"`; `@/` = repo root.
 
