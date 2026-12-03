@@ -46,3 +46,4 @@
 | fix-pack-wait | @abhi | done | - | app/api/packs/[id]/route.ts:10 |
 | creem-products | @abhi | done | - | lib/creem/products.ts:1 |
 | creem-watch | @abhi | done | - | lib/creem/watch.ts:34 |
+| lovable-prep-wall | - | todo | - | PREP ONLY, no edits to the live app or main. files: docs/lovable/WALL.md (branch lovable-prep); do: a paste-ready Lovable prompt for the projector wall /wall/:roomId (ladder, dots, claw win moment, QR rail, live feed, show-your-work panel) using docs/ui-review/THEME.md tokens + current copy; base it on docs/LOVABLE-BRIEF.md API section (branch lovable-brief, landing shortly); done: one prompt section + reference screenshot list, REVIEW @abhi |
