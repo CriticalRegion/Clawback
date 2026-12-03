@@ -15,3 +15,4 @@
 | t2-wall-ladder | m | - |
 | t3-wall-claw | m | - |
 | t5-slice-green | s | - |
+| submission-readme | s | - |
