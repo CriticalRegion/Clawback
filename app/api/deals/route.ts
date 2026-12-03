@@ -12,6 +12,13 @@ export const maxDuration = 30;
 // Each call costs 8 Keenable searches + up to 8 fetches: cache answers per query for 60 s and cap callers at 10 calls a minute.
 const CACHE_MS = 60_000, RATE = 10, WINDOW_MS = 60_000;
 const cache = new Map<string, { at: number; body: unknown }>();
+// The Anything engine also calls Claude: cap it per process per hour, like /api/anything; past the cap, shops only.
+const ANY_HOURLY_CAP = 300;
+let anyHour = { start: Date.now(), n: 0 };
+function anyBudget(): boolean {
+  if (Date.now() - anyHour.start > 3_600_000) anyHour = { start: Date.now(), n: 0 };
+  return ++anyHour.n <= ANY_HOURLY_CAP;
+}
 const hits = new Map<string, number[]>();
 function limited(req: Request): boolean {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "local";
@@ -35,7 +42,7 @@ export async function POST(req: Request) {
   // the shop search, and answer with Anything's offers when it found any; the shop search is the fallback.
   const [deals, any] = await Promise.all([
     findDeals(query, priceCents, { budgetMs }),
-    findAnything(query, "month").catch(() => null),
+    anyBudget() ? findAnything(query, "month").catch(() => null) : Promise.resolve(null),
   ]);
   const result = any && !any.mock && any.offers.length ? fromAnything(any) : deals;
   if (cache.size > 500) cache.clear();
