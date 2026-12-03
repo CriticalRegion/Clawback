@@ -1,0 +1,15 @@
+/* Phone pages: extra tokens on top of index.css (glass look). */
+.mono { font-family: var(--font-figure); font-variant-numeric: tabular-nums slashed-zero; }
+.btn-ghost { background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 999px; color: var(--text); }
+.glass a, main a { text-decoration: none; }
+input[type="text"], input:not([type]), textarea {
+  background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 20px; color: var(--text);
+  padding: 14px 16px; width: 100%; font: inherit; min-height: 52px; box-sizing: border-box;
+}
+input:focus, textarea:focus { outline: 3px solid var(--scan); }
+input::placeholder, textarea::placeholder { color: var(--text-3); }
+@keyframes scanbar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+.scanbar { animation: scanbar 1.4s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .scanbar { animation: none; width: 100%; opacity: .6; } }
+html, body { overflow-x: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
