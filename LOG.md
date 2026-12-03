@@ -721,3 +721,4 @@
 14:20 @naman AGENT more-unify START: app/page.tsx app/more/page.tsx
 14:20 @naman AGENT perks-polish START: components/more/perks/**, app/more/perks/page.tsx
 14:20 @naman AGENT phone-polish START: branch phone-polish only (not main): components/phone/JoinForm.tsx GapCard.tsx PackView.tsx GiftHero.tsx
+14:20 @naman AGENT more-verify GREEN /more/perks: 17/17 quotes found on live pages, arithmetic ok (66, 114, 120/1.0856=110.54, total 180), preview line + Check live (result or REPLAY fallback) ok; note figma.com/education/apply 403s to curl (bot block only)
