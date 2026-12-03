@@ -20,7 +20,7 @@ export default async function BigBuysPage() {
       <p className="mt-4 rounded-control border border-line px-4 py-3 text-small text-text-2">Preview: proof packs for big purchases are not on sale yet.</p>
       <DealSearch />
       <h2 className="mt-10 text-title font-medium text-text">Read earlier today</h2>
-      <p className="mt-1 text-small text-text-2">Two Sony headphones, each with the sticker page and the shop pages read with Keenable, kept with their dates.</p>
+      <p className="mt-1 text-small text-text-2">One pair of Sony headphones: the sticker page and the shop pages read with Keenable, kept with their dates.</p>
       <BuysPicker data={data} />
     </main>
   );
