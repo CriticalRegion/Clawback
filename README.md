@@ -20,11 +20,11 @@ Example from the demo: DNA Huoleton Plus 5G 400M costs a long-time customer €4
 
 The pitch script, Q&A and backup-video shots are in [`.hackathon/PITCH.md`](.hackathon/PITCH.md). The stage checklist and fallbacks are in [`docs/DEMO-RUNBOOK.md`](docs/DEMO-RUNBOOK.md).
 
-Phone plans come first. [`/more/subscriptions`](app/more/subscriptions/page.tsx) and [`/more/perks`](app/more/perks/page.tsx) are previews of the same idea, read with Keenable, with packs not on sale yet; big purchases are next. Details in [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
+Phone plans come first. [`/more/subscriptions`](app/more/subscriptions/page.tsx), [`/more/perks`](app/more/perks/page.tsx) and [`/more/big-buys`](app/more/big-buys/page.tsx) (Sony WH-1000XM5: €420 at sony.fi, €239 at power.fi and gigantti.fi, €181 less, plus a "search any product" box on `POST /api/deals`) are previews of the same idea, read with Keenable, with packs not on sale yet. Details in [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 ## Sponsor tech on the live path
 
-- **CREEM:** test checkout with the fee set per person (`custom_price`), `creem-signature` HMAC webhook with a poll fallback after 4 s, 100%-off single-use pay-forward discounts, and `redeem_count` read back.
+- **CREEM:** test checkout with the fee set per person (`custom_price`), `creem-signature` HMAC webhook verified on the live deploy, with a poll fallback after 4 s, 100%-off single-use pay-forward discounts, and `redeem_count` read back.
 - **Keenable:** search and fetch of allowlisted operator and comparison pages; prices parsed with a verbatim quote and a date. Each join reads live, and the wall's "Check live" re-reads one page (once by itself after the first join, then on the button).
 - **Claude:** reads the price out of a free-text operator offer (forced tool call). Plain code decides whether the win is real.
 
