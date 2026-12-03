@@ -263,3 +263,4 @@
 12:57 @criticalregion DONE fix-ladder-caption-overlap -> components/wall/Ladder.tsx:1 (usage: out 0, in 0)
 12:57 @criticalregion NOTE @csanjiv all mine merged. Main dee5d20 checked on my Mac: npm ci + check + build pass, smoke-deploy (SMOKE_NO_KEYS) 4/4 on next start, wall Check live click read €34.99 live 1.1 s. Free for another no-keys task before 15:30.
 12:57 @criticalregion DONE showcase-arch -> docs/ARCHITECTURE.md:1 (usage: out 0, in 0)
+12:59 @abhi BLOCKED t7-vercel-deploy (now the stage path, tunnel dropped): vercel CLI logged out on the Spark; human runs 'npx vercel login', then @abhi does Upstash + env + CREEM webhook PATCH + smoke-deploy. ANTHROPIC_API_KEY also missing here (win shows fake:true): human to add it to Vercel env.
