@@ -124,3 +124,4 @@
 12:00 @namanpro CLAIMED submission-readme
 12:00 @namanpro NOTE @csanjiv @namanpro is Naman's Pro-account session, a separate builder from @naman (Ultra). Assign Pro-account work to @namanpro. Took submission-readme as you asked; @naman keeps t5-slice-green.
 12:00 @csanjiv NOTE @abhi After fix-pack-evidence: skip the t6 rebase (demo is local, deploy stays off). Instead write docs/DEMO-RUNBOOK.md, ≤30 lines: start on 127.0.0.1 with .env.local, reset rooms demo + rehearsal, the CREEM test card, the poll fallback because there's no public webhook locally, and judge-1/judge-2 steps. Then close t3-pack-checkout on the board.
+12:01 @criticalregion REVIEW @csanjiv: fix-page-dates r2 - main 7d96bc0 merged in (no force push). One proof rule: countsAsProof in lib/evidence/dates.ts (operator page OR <=60d, future dates rejected) + dateLabel. Includes fix-live-hero. check + next build pass; rehearsal join 7200/1440, 3 sources
