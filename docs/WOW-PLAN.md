@@ -48,3 +48,24 @@ Beam and shatter animations (unless solid by 15:30), the Yle line (moves to Q&A 
 - Keenable owner: add 3 German plans (Telekom MagentaMobil M, Vodafone GigaMobil M, O2 Mobile M) to the cache, operator page first.
 - CREEM owner: expose the webhook/discount data for the "show your work" overlay.
 - UI owner: room loyalty-tax number, tap-to-inspect overlay, the gift screen copy.
+
+## Interactive wow (added ~13:20 EET)
+
+### A. "Send it now": the judge really claws back their own money (do this)
+After the judge sees their gap, their phone shows one button: **Send it to DNA now**. It opens their own email (or the operator's chat/contact form) pre-filled: their plan, "new customers get it for €34.99 today", the 3 dated links, and "please match it". The judge decides to press send. The wall: **"Judge 2 just asked DNA for €72 back, with proof."**
+- Real, not staged: a judge leaves the room with a real request in flight. Promise to show them the reply later.
+- Build: a mailto / contact link with a pre-filled body. About an hour. Non-Finnish judges: the same for Telekom / Vodafone (DE).
+
+### B. The claw: one visual that makes the name unforgettable
+The ladder stays, but the motion moment is a **claw** that drops from the top of the wall, grabs the judge's red dot off the high price and sets it down at the fair price, with the euro amount streaming back into a counter. It moves only when the proof is verified (Keenable) and the pack is paid (CREEM signed webhook), and says so in small print.
+- The tired 19:00 judge remembers "the claw team".
+- Replaces the beam and the shatter (one expressive motion moment only).
+
+### C. The room counter with sound
+"Loyalty tax in this room: €X/year" climbs with a soft register tick as each phone joins; "Clawed back: €Y" climbs when wins seal. Two numbers, top of the wall.
+
+### D. Bonus, only if it works in rehearsal: the operator answers live
+Send a teammate's proof pack to the operator's chat 5 minutes before we walk in. If the reply arrives during Q&A, show it: "DNA just replied." If not, show this morning's reply. Never wait for it on stage.
+
+### The 90 seconds with A-C
+0-12 s real results from this morning · 12-30 s judges scan, own gaps, room counter climbs · 30-42 s must-keeps, offers drop with clauses · 42-58 s Judge 1 buys the proof pack (4111, signed webhook) · 58-72 s **the claw** moves the teammate's verified win into gold; Judge 2's phone gets the pay-forward · 72-84 s **Judge 2 presses "Send it to DNA now"**; the wall: "Judge 2 just asked DNA for €72 back" · 84-90 s "Claw back what loyalty cost you."
