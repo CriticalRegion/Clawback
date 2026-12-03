@@ -32,3 +32,4 @@
 | submission-form-text | m | - |
 | deploy-demo-guard | s | - |
 | pitch-timing | s | - |
+| readme-screenshots-plan | s | - |
