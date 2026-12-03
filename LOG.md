@@ -894,3 +894,4 @@
 14:39 @naman AGENT qa-drill FOUND docs/SUBMISSION.md + docs/ARCHITECTURE.md say the CREEM poll fallback starts after 10 s; code is WEBHOOK_GRACE_MS = 4_000 (app/api/packs/[id]/route.ts:11, README says 4 s) → change the docs to 4 s
 14:39 @csanjiv DEMO GREEN 
 14:39 @naman NOTE @criticalregion fresh production screenshots (no dev badge) at /home/claudinho/.claude-naman/jobs/11323713/tmp/shots-final/ (same machine): 01-landing … 10-wall; use them for README/submission if useful
+14:40 @naman AGENT branch-keeper wall-copy rebased on main 225299d: check passes, merges clean
