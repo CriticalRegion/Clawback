@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Participant, PriceSource } from "@/contracts/types";
+import type { Participant, PlanTerms, PriceSource } from "@/contracts/types";
 import { dateLabel, pageDateIsOld, priceDate } from "@/lib/evidence/dates";
 
 export const OPERATOR_NAMES: Record<string, string> = {
@@ -58,6 +58,22 @@ export function quotedFigure(text: string): RegExpMatchArray | null {
     text.match(/€\s?\d+[.,]\d{2}|\d+[.,]\d{2}\s?(?:€(?:\/kk)?|euro\w*)/i) ??
     text.match(/\d+[.,]\d{2}/) ??
     text.match(/\d+(?:[.,]\d+)?/)
+  );
+}
+
+/** The English line for a verbatim quote, when the evidence carries one (PriceSource.english, from keenable-live). */
+export function englishOf(s: PriceSource, field: keyof PlanTerms): string | null {
+  return (s as PriceSource & { english?: Partial<Record<keyof PlanTerms, string>> }).english?.[field] ?? null;
+}
+
+/** "Translation: …" under a quote; renders nothing when there is no English for it. */
+export function Translation({ text, className = "" }: { text: string | null; className?: string }) {
+  if (!text) return null;
+  return (
+    <span lang="en" className={`block text-meta text-text-2 ${className}`}>
+      <span className="text-text-3">Translation: </span>
+      {text}
+    </span>
   );
 }
 
@@ -131,6 +147,7 @@ function Sources({ sources, operatorName }: { sources: PriceSource[]; operatorNa
                 )}
                 <span className="mt-1 block">
                   <QuoteLine text={s.verbatim.campaignPriceCents} />
+                  <Translation text={englishOf(s, "campaignPriceCents")} className="mt-1" />
                 </span>
                 <span className="mt-2 block">
                   <HonestyTag source={s} />

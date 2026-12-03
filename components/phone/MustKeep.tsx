@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import type { MustKeepRequest, MustKeepResponse } from "@/contracts/api";
 import type { MustKeepId, OfferCheck } from "@/contracts/types";
 import { hostLang, operatorLang } from "@/components/phone/lang";
-import { OPERATOR_NAMES, formatEur } from "@/components/phone/GapCard";
+import { OPERATOR_NAMES, Translation, formatEur } from "@/components/phone/GapCard";
 
 const CHIPS: { id: MustKeepId; label: string }[] = [
   { id: "eu_data_60gb", label: "Keep 60 GB EU data" },
@@ -47,6 +47,7 @@ function OfferRow({ offer }: { offer: OfferCheck }) {
               ))}
             </p>
           )}
+          <Translation text={(offer.failed as { english?: string }).english ?? null} className="mt-0.5" />
         </>
       ) : (
         <p className="mt-1 text-meta text-text-2">Keeps what you need</p>

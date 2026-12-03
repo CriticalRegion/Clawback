@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { Dot, PayForward, PriceSource, RoomState, Win } from "@/contracts/types";
+import type { Dot, PayForward, PlanTerms, PriceSource, RoomState, Win } from "@/contracts/types";
 import { pageDateIsOld } from "@/lib/evidence/dates";
 import { euros } from "./ladderLayout";
 
@@ -21,23 +21,30 @@ function fmtDate(iso: string | null, withTime = false): string {
 const hhmm = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Helsinki" });
 
 /** Verbatim page text, the number we use underlined 4px cyan (the whole quote if it has no number). */
-function Quote({ text }: { text: string }) {
-  // The price first ("34,99 €/kk", "€34.99"), then any figure with a unit ("60 Gt"), then any number.
-  const m =
-    text.match(/€\s?\d+[.,]\d{2}|\d+[.,]\d{2}\s?€(?:\/kk)?/) ??
-    text.match(/\d+(?:[.,]\d+)?\s?(?:€\/kk|€|Gt|GB|kk)/) ??
-    text.match(/\d+(?:[.,]\d+)?/);
+/** A verbatim quote, kept as written. Only a price is underlined cyan (a quote with no price has no underline);
+ *  an English line, labelled as a translation, sits under it when we have one. */
+function Quote({ text, english, label = "Translation" }: { text: string; english?: string | null; label?: string }) {
+  const m = text.match(/€\s?\d+(?:[.,]\d{2})?|\d+[.,]\d{2}\s?(?:€(?:\/kk)?|euro\w*)/i);
   const u = { textDecoration: "underline", textDecorationColor: "var(--scan)", textDecorationThickness: 4, textUnderlineOffset: 8 } as const;
+  const clean = text.replace(/\*\*/g, "");
   return (
     <div style={{ background: "var(--surface)", borderRadius: "var(--radius-control)", padding: "0.4em 0.7em", fontSize: "var(--wall-body)", color: "var(--text)", lineHeight: 1.35 }}>
-      {m && m.index !== undefined ? (
-        <>
-          {text.slice(0, m.index)}
-          <span style={u}>{m[0]}</span>
-          {text.slice(m.index + m[0].length)}
-        </>
-      ) : (
-        <span style={u}>{text}</span>
+      <p lang="fi">
+        {m && m.index !== undefined && clean === text ? (
+          <>
+            {text.slice(0, m.index)}
+            <span style={u}>{m[0]}</span>
+            {text.slice(m.index + m[0].length)}
+          </>
+        ) : (
+          clean
+        )}
+      </p>
+      {english && (
+        <p lang="en" style={{ fontSize: "var(--wall-meta)", color: "var(--text-2)", marginTop: "0.3em" }}>
+          <span style={{ color: "var(--text-3)" }}>{label}: </span>
+          {english}
+        </p>
       )}
     </div>
   );
@@ -61,12 +68,17 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
   // The price quote first; the live cache repeats one sentence under several fields, so dedupe.
   const ORDER = ["campaignPriceCents", "campaignMonths", "priceAfterCents", "bindingMonths", "euDataGb", "speedMbps"];
   const keys = Object.keys(source.verbatim).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
-  const quotes = [...new Set(keys.map((k) => source.verbatim[k as keyof typeof source.verbatim]).filter((q): q is string => Boolean(q)))];
+  // English per field when the evidence carries it (PriceSource.english, keenable-live); optional.
+  const english = (source as PriceSource & { english?: Partial<Record<keyof PlanTerms, string>> }).english;
+  const seen = new Set<string>();
+  const quotes = keys
+    .map((k) => ({ text: source.verbatim[k as keyof PlanTerms], en: english?.[k as keyof PlanTerms] ?? null }))
+    .filter((q): q is { text: string; en: string | null } => Boolean(q.text) && !seen.has(q.text!) && Boolean(seen.add(q.text!)));
   return (
     <>
       {source.isOperatorOwn && <p style={{ ...meta, color: "var(--text-2)" }}>{OPERATOR[source.operatorId] ?? source.operatorId}&apos;s own price page</p>}
       {/* The price quote first: if the rail is short, the later blocks drop out whole, never this one. */}
-      {quotes[0] && <Quote text={quotes[0]} />}
+      {quotes[0] && <Quote text={quotes[0].text} english={quotes[0].en} />}
       {/* Only a real live read says "live"; a cached one is a saved copy with its read time and a small REPLAY tag. */}
       {live ? (
         <p style={{ ...body, color: "var(--scan)" }}>Read by Keenable, live in {(live.latencyMs / 1000).toFixed(1)} s</p>
@@ -85,7 +97,7 @@ function WebPanel({ source, state }: { source: PriceSource | null; state: RoomSt
           <span>Published {fmtDate(source.publishedAt)}</span>
         )}
       </div>
-      {quotes[1] && <Quote text={quotes[1]} />}
+      {quotes[1] && <Quote text={quotes[1].text} english={quotes[1].en} />}
       <p className="truncate" style={meta}>{source.url}</p>
     </>
   );
@@ -113,7 +125,7 @@ function WinPanel({ dot, state, win, payForward }: { dot: Dot; state: RoomState;
         <span style={{ fontFamily: "var(--font-figure)", color: "var(--win)" }}>{backCents != null ? euros(backCents) : "?"}</span> a month back
       </h2>
       {/* One block each, most important first: when the rail is short, the tail drops out whole. */}
-      {win ? <Quote text={win.evidence.text} /> : <p style={{ ...body, color: "var(--text-2)" }}>{ev("win.verified")?.text ?? dot.label}</p>}
+      {win ? <Quote text={win.evidence.text.replace(/\s*\[[^\]]*blurred[^\]]*\]/gi, "")} english={`${op} offers ${euros(win.newPriceCents)} a month`} label="Our reading" /> : <p style={{ ...body, color: "var(--text-2)" }}>{ev("win.verified")?.text ?? dot.label}</p>}
       {win?.fake && <p style={meta}>Scripted read: Claude was unavailable</p>}
       {paid?.creem?.signatureVerified && (
         <p style={{ ...body, color: "var(--scan)", borderTop: "1px solid var(--line)", paddingTop: "0.4em" }}>Paid via CREEM, signature verified</p>
