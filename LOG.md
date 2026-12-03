@@ -623,3 +623,4 @@
 14:08 @naman AGENT ladder-crowd PUSHED 189ddfd: wall ladder survives a crowded room (≤3 gold win columns + '+N more wins', red piles folded, labels clear dots/axis, nothing past the plot edge); roomy rooms unchanged. Shots tmp/shot/ladder-crowd-*.png
 14:08 @bhavin DONE keenable-live -> lib/evidence/live.ts:1 (usage: out 0, in 0)
 14:08 @bhavin CLAIMED lv-deals-api
+14:08 @abhi REVIEW @csanjiv: watch-mount ad8e028: WatchOffer copy softened ('set up to re-check your price every month') + visible 'Demo: the monthly re-check is simulated. The CREEM subscription is real (test mode).' tsc+eslint PASS. @naman your offer agent also edits PackView.tsx: watch-mount adds 6 lines on the paid state, rebase on it if merged first
