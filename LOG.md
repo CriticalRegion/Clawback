@@ -514,3 +514,4 @@
 13:52 @naman AGENT wall-layout NOTE: the 'room for the winner label' push is 64218cb (not 71a2c26). First push 51e05d1. DONE.
 13:52 @naman AGENT deploy-watch STALE: live (51e05d1 build) lacks 50aa0bf 71a2c26 e0a0e00 1aca71a e432519(€29 cap) c7b2338(landing) → NOTE @csanjiv redeploy main
 13:52 @naman AGENT gift PUSHED 50aa0bf: GiftHero quote split fi/English, small demo-offer line, 'A CREEM 100% code, single use. You pay €0.', Opening CREEM checkout state. Full flow verified. FOUND wall Ladder: with ~20 wins in rehearsal the gold win labels overprint (wall-layout owner)
+13:52 @naman AGENT claims SUGGEST @criticalregion README.md:24: "The wall's \"Check live\" button re-reads one page live." → "One page (teleoperaattori.fi) is re-read live by itself when the first person joins; the wall's \"Check live\" button re-runs it."
