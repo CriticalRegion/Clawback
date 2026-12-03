@@ -34,13 +34,13 @@ Follow-ups for these five are below (marked ★).
 
 **B2 ★ Why would DNA ever agree?**
 - Say: "DNA already sells this exact plan for €34.99 on its own dated page. Matching keeps a customer it would otherwise lose to its own campaign."
-- If pushed: "Not proven with DNA yet: no reply so far, hence money back. In our Adobe preview, 3 of 4 Reddit reports got a retention offer."
-- Source: `data/cache/evidence.json` (dna.fi "34,99 €/kk/12 kk", "Jatkossa" price €40.99 after the campaign); `data/more/subscriptions.json` (adobe: offers 3, nothing 1); `docs/PITCH-DRAFT.md` Q&A 2 and 7.
+- If pushed: "Not proven with DNA yet: no reply so far, hence money back. KKV 2023: Finns often stay once their own operator makes a good offer."
+- Source: `data/cache/evidence.json` (dna.fi "34,99 €/kk/12 kk", "Jatkossa" price €40.99 after the campaign); `docs/MARKET-FACTS.md` #10 (KKV p. 18); `docs/PITCH-DRAFT.md` Q&A 2 and 7. Backup: in the Adobe preview 3 of 4 Reddit reports got a retention offer (`data/more/subscriptions.json`).
 
 **B3 How big is this?**
-- Say: "Britain measured the loyalty penalty at £4 billion a year. Nobody measures it per plan in Finland; we do, and the wall shows this room's."
-- If pushed: "Citizens Advice's 2018 super-complaint: £4.1 billion across mobile, broadband, insurance, mortgages, savings; the CMA said about £4 billion. No Finnish euro figure: we won't invent one."
-- Source: `docs/PITCH-DRAFT.md`, "Market source (if asked)".
+- Say: "Traficom counts 9 million mobile subscriptions in Finland. When an offer ends, the price jumps to list, and 45% still haven't moved four months later."
+- If pushed: "UK: Citizens Advice put the loyalty penalty at £4.1 billion a year across five markets. Ofcom: mobile overpayment fell from £182m to £83m after end-of-contract notices."
+- Source: `docs/MARKET-FACTS.md` #1 (Traficom), #4 (KKV p. 26: 55% switch within 4 months), #6, #7. Our own Finnish € estimates are in its "Market size" section, marked **estimate**: say "estimate" if you use them.
 
 **B4 How do you make money?**
 - Say: "The customer pays 20% of the proven gap, at most €29, money back. Proof costs per plan, not per person, so margin grows per customer."
@@ -154,9 +154,9 @@ Follow-ups for these five are below (marked ★).
 - Source: `lib/evidence/index.ts:13` (`ALLOWED_HOSTS`); `lib/evidence/parse.ts` (each number with its page substring).
 
 **E2 Your own Finnish regulator says loyal customers don't pay more?**
-- Say: "That's an average. The same KKV report found people who shop around pay about 15% less. We claim a gap only per plan, with proof."
-- If pushed: "Agreed, many loyal customers aren't overcharged, and we sell no pack without a proven gap. Here DNA's own page says €34.99, then €40.99."
-- Source: `docs/PITCH-DRAFT.md` "Market source" (KKV 4/2023: foreword says passive customers don't pay significantly more on average; shoppers pay ~15% less); `app/api/packs/checkout/route.ts:25`; `data/cache/evidence.json` (dna.fi "Jatkossa 40,99").
+- Say: "Right: on average the gap is €1.34 a month, 15%. It's not spread evenly: it sits where the offer ends and price jumps to list."
+- If pushed: "We don't claim Finns are robbed. KKV says the market works while enough people ask; we make asking one tap. €72 is one plan, not an average."
+- Source: `docs/MARKET-FACTS.md` "The hard question" (KKV 4/2023 foreword p. 8), #3 (p. 17), #4 (p. 18); `app/api/packs/checkout/route.ts:25` (no pack without a proven gap). Never quote the UK £877 as Finnish.
 
 **E3 What do you keep about me?**
 - Say: "A first name or 'Judge 1', your plan, what you pay. Card and email go into CREEM's hosted checkout; we keep CREEM's order id."
@@ -170,4 +170,4 @@ Follow-ups for these five are below (marked ★).
 
 ---
 
-**Never say:** "DNA paid out", "a real DNA reply", "we do subscriptions/perks", "signature verified" unless the pack shows it, "live" over a REPLAY chip, any Finnish euro market size, any big-buys XM6 figure.
+**Never say:** "DNA paid out", "a real DNA reply", "we do subscriptions/perks", "signature verified" unless the pack shows it, "live" over a REPLAY chip, a Finnish euro market size without the word "estimate", any number not in `docs/MARKET-FACTS.md`, any big-buys XM6 figure.
