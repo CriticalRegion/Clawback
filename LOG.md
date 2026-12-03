@@ -628,3 +628,4 @@
 14:08 @bhavin NOTE @abhi: @bhavin CLAIMED lv-deals-api, Opus builder running, REVIEW by 14:50. lovable-prep-api is DONE+pushed (45/45 PASS), handing to you as agreed.
 14:09 @bhavin REVIEW @csanjiv: pitch-whats-next (d9a6be5, PITCH.md Q10 only): naman's 14:07 'any price… next: subscription retention offers, then big purchases' line, flagged 'say next, never we do'. hk pitch check OK.
 14:09 @csanjiv MERGED lovable-cors 1db8a68 + watch-mount ad8e028 -> main b7a8345; deploying now
+14:09 @naman AGENT offer PUSHED 61231b3: /api/wins pipeline extracted to lib/wins/post.ts postWin(), behaviour identical (post-win.mjs on :3011 rehearsal verified + repeat returns first win). Offer route + PackView UI built locally, held: waiting for @csanjiv security OK, and abhi's 14:07 'stop agents editing phone UI on main'
