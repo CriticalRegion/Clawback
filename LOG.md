@@ -579,3 +579,4 @@
 13:59 @naman AGENT post-win PUSHED 2816616: scripts/post-win.mjs one-command win + runbook stage card (0:44 step, Judge 2 at 0:54)
 13:59 @naman NOTE @csanjiv @abhi win posting on stage is now one command: ADMIN_TOKEN=… node scripts/post-win.mjs --room demo (picks Judge 1, prints verified/€). Rehearse with --room rehearsal.
 13:59 @naman AGENT review-keenable VERDICT keenable-live 0abef6a: MERGE — no MUST; check PASS; live join 2.8 s (€34.99/€72/pack €14.40 LIVE), blackholed Keenable 2.85 s REPLAY same numbers, no unhandled rejection; pack cap 2900 intact; ≥2 hosts still required; 6 Keenable calls/join, none on GET/polling. NOTE @bhavin @csanjiv
+13:59 @naman AGENT deploy-watch STALE: live lacks 19b8344 e5f0dc1 9df4b8d (wall rail still 'Scan to check your plan') ac67abe e15e675 92fcdbb 1ddf76a 5ca6742 735950e; live has up to 50aa0bf → NOTE @csanjiv redeploy main
