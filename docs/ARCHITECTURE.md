@@ -53,7 +53,7 @@ flowchart LR
 
 1. **Join.** The phone sends a plan and the monthly price paid. The server computes the gap from cached price pages and records the participant. The first join also makes the wall read one operator page live with Keenable (below). (`components/phone/JoinForm.tsx`, `app/api/rooms/[roomId]/join/route.ts`)
 2. **Prove.** A gap is claimed only when at least two allowed hosts quote the same new-customer price on pages that count as proof, and the campaign length is stated. Otherwise the app says there is not enough proof. Must-keeps drop offers that break a term, with a plain-English reason and the clause quoted. (`computeGap` in `lib/evidence/index.ts`, `lib/evidence/mustkeep.ts`)
-3. **Pay.** The fee is 20% of the total gap, at least €1, charged through a CREEM test checkout. (`lib/evidence/index.ts`, `app/api/packs/checkout/route.ts`)
+3. **Pay.** The fee is 20% of the total gap, at least €1 and at most €29 (€14.40 for the DNA demo), charged through a CREEM test checkout. (`lib/evidence/index.ts`, `app/api/packs/checkout/route.ts`)
 4. **Pack.** Once paid, the phone shows the proof first, then the message to the operator (Finnish for Finnish plans, with an English toggle), the price after the campaign, a "what you get" block with the 20% math and the 30-day money-back promise, and the CREEM receipt link and order id. (`app/api/packs/[id]/route.ts`, `lib/creem/pack.ts`, `components/phone/PackView.tsx`, `components/phone/PackBuy.tsx`)
 5. **Win.** A written offer from the operator is posted to the API. `claude-haiku-5-5` reads the plan and price out of the text; plain code then checks them against the cached prices. The win is tied to the participant it was posted for, so the wall's claw carries that person's own red dot down to gold and the phone shows "€72 back". The demo offer is one our team wrote and is labelled "demo offer". (`app/api/wins/route.ts`, `lib/wins/read.ts`, `lib/store/index.ts`)
 6. **Pay forward.** A verified win mints a single-use discount that makes the next proof pack on that plan free; that person's gift card shows "Their written offer". (`lib/creem/discounts.ts`, `components/phone/GiftHero.tsx`)
@@ -78,7 +78,7 @@ flowchart LR
 |---|---|---|
 | Finding pages | Search per allowed host, limited to recently published results | `scripts/refresh-cache.ts`, `lib/evidence/keenable.ts` |
 | Reading pages | Fetch with `max_age_hours: 0`; prices and terms are parsed from the page text by deterministic code, each with a verbatim quote | `lib/evidence/keenable.ts`, `lib/evidence/parse.ts` |
-| What the demo reads | The cache written by the refresh script, labelled `REPLAY` | `data/cache/evidence.json`, `lib/evidence/index.ts` |
+| What the demo reads | The cache written by the refresh script (43 reads, 22 plans, 5 hosts, refreshed 3 Dec 12:51), labelled `REPLAY` on the wall and "cached 12:51" on the phone | `data/cache/evidence.json`, `lib/evidence/index.ts` |
 | One live check | It runs by itself when the first person joins, and the "Check live" button re-runs it. It calls `POST /api/evidence/live`, which re-reads one page (teleoperaattori.fi) with a 12 s limit and falls back to the cache, labelled `REPLAY`. A real live read shows a cyan ring, its time and a `KEENABLE LIVE` feed tag | `components/wall/LiveCheck.tsx`, `app/api/evidence/live/route.ts`, `lib/evidence/live.ts` |
 | Dates | An old third-party page does not count as proof; the operator's own price page counts and is shown with the date we read it | `lib/evidence/dates.ts` |
 
@@ -97,7 +97,7 @@ flowchart LR
 - **Refunds are not automated.** The pack screen offers money back within 30 days, but no route in the app calls CREEM's refund endpoint. (`components/phone/PackBuy.tsx`, `docs/CREEM-TESTS.md`)
 - **No screen posts a win.** It is an API call, and the demo win is a demo offer our team wrote, not a reply from DNA. (`app/api/wins/route.ts`, `scripts/rehearsal/demo-path.mjs`)
 - **Two rooms exist,** `demo` and `rehearsal`. (`lib/store/index.ts`)
-- **German plans have list prices only,** so no gap is claimed for them. (`data/cache/evidence.json`)
+- **German plans are not proven,** only list prices with no dated new-customer price, so no gap is claimed for them: the phone says "We can't prove what Telekom charges new customers for your plan yet" and "No dated sources found for this plan yet". (`data/cache/evidence.json`)
 
 ## Run it
 

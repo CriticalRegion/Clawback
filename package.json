@@ -1,5 +1,6 @@
 {
   "name": "clawback",
+  "description": "Your operator sells your exact plan cheaper. Claw it back.",
   "version": "0.1.0",
   "private": true,
   "scripts": {
