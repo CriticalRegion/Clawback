@@ -190,14 +190,17 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
       <aside className="flex min-h-0 flex-col gap-4">
         {/* Wordmark, plan and the QR stay put; a tapped dot's proof opens between them. */}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2" style={{ fontSize: "var(--wall-body)", color: "var(--text-2)" }}>Clawback{planKey && <LiveCheck key={planKey} roomId={roomId} planKey={planKey} autoRun={(state?.participants.length ?? 0) > 0} />}</div>
-        <h1 style={{ fontSize: selected || compact ? "var(--wall-body)" : "var(--wall-title)", lineHeight: 1.15, color: "var(--text)" }}>
+        {!selected && (
+          <p style={{ fontSize: compact ? "var(--wall-body)" : "var(--wall-title)", lineHeight: 1.15, color: "var(--text)", fontWeight: 500 }}>
+            Your operator sells your exact plan cheaper. Claw it back.
+          </p>
+        )}
+        <h1 style={{ fontSize: "var(--wall-body)", lineHeight: 1.15, color: selected ? "var(--text)" : "var(--text-2)" }}>
           {state?.plan ? `${OPERATOR[state.plan.operatorId] ?? state.plan.operatorId} ${state.plan.planName}` : " "}
         </h1>
         {selected && state ? (
           <ShowYourWork key={selected.id} dot={selected} state={state} sources={sources} onClose={() => setSelected(null)} />
-        ) : (
-          !compact && <div style={{ fontSize: "var(--wall-meta)", color: "var(--text-3)" }}>€/month, sold today</div>
-        )}
+        ) : null}
         <div className={selected ? "mt-auto flex items-center gap-4" : "mt-auto flex flex-col gap-3"}>
           <div style={{ width: selected ? "9vh" : compact ? "min(max(180px, 70%), 22vh)" : "min(max(240px, 30%), 30vh)", flex: "none", transition: "width 600ms var(--ease-out)" }}>
             {origin && (
