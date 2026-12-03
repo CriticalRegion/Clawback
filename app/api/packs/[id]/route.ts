@@ -1,6 +1,6 @@
 import { errorResponse } from "@/lib/fixtures";
 import { getStore } from "@/lib/store";
-import { getCheckout, isCheckoutPaid } from "@/lib/creem/client";
+import { customerIdOf, getCheckout, getCustomerPortalLink, isCheckoutPaid } from "@/lib/creem/client";
 import { creemState, markPackPaid, packForResponse } from "@/lib/creem/pack";
 import type { PackResponse } from "@/contracts/api";
 
@@ -29,11 +29,27 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       try {
         const c = await getCheckout(checkoutId);
         if (isCheckoutPaid(c)) {
-          const r = await markPackPaid(id, { via: "poll", checkoutId: c.id, orderId: c.order?.id ?? null, signatureVerified: false });
+          const r = await markPackPaid(id, { via: "poll", checkoutId: c.id, orderId: c.order?.id ?? null, customerId: customerIdOf(c), signatureVerified: false });
           pack = r.pack ?? pack;
         }
       } catch (e) {
         console.error(`[packs] CREEM poll for ${id} failed: ${(e as Error).message}`); // keep serving the pending pack
+      }
+    }
+  }
+
+  // Paid with a CREEM customer id but no receipt link yet: ask CREEM for the portal link. Garnish only: any failure
+  // is logged and the pack is served without the link (retried at most every 30 s).
+  const cust = pack.creem.customerId;
+  if (pack.status === "paid" && cust && !pack.creem.portalUrl) {
+    const now = Date.now();
+    if (now - (creemState.portalTried.get(id) ?? 0) >= 30_000) {
+      creemState.portalTried.set(id, now);
+      try {
+        pack = { ...pack, creem: { ...pack.creem, portalUrl: await getCustomerPortalLink(cust) } };
+        await getStore().savePack(pack);
+      } catch (e) {
+        console.warn(`[packs] CREEM portal link for ${id} unavailable: ${(e as Error).message}`);
       }
     }
   }

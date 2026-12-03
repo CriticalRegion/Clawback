@@ -145,7 +145,7 @@ export default function Wall({ roomId, fixture, replay = false }: { roomId: stri
       key: e.id,
       at: e.at,
       text: e.text,
-      tag: e.type === "mustkeep.applied" ? "MUST-KEEP" : e.type === "evidence.live" && e.keenable?.mode === "LIVE" ? "KEENABLE LIVE" : i === a.length - 1 ? fixtureTag : null,
+      tag: e.creem ? `CREEM ${e.creem.id.slice(0, 10)}…` : e.type === "mustkeep.applied" ? "MUST-KEEP" : e.type === "evidence.live" && e.keenable?.mode === "LIVE" ? "KEENABLE LIVE" : i === a.length - 1 ? fixtureTag : null,
     }));
   } else feedLines = [{ key: "s", at: state.serverTime ?? null, text: "Waiting for the first phone", tag: fixtureTag }];
 

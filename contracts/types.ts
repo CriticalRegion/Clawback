@@ -132,6 +132,8 @@ export interface ProofPack {
     discountCode: string | null;   // pay-forward code used, if any
     signatureVerified: boolean;    // webhook signature checked (show-your-work overlay)
     via: "webhook" | "poll" | null;
+    customerId?: string;           // CREEM "cust_…" from the paid checkout
+    portalUrl?: string;            // CREEM customer portal link (receipt/invoice); omitted when CREEM did not give one
   };
   contents: PackContents | null;
   paidAt: string | null;

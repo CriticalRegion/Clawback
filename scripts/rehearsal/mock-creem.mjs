@@ -94,7 +94,7 @@ http
         res.writeHead(303, { location: co.success_url.replace("://localhost", "://127.0.0.1") });
         return res.end();
       }
-      res.writeHead(200, { "content-type": "text/html" });
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(`<!doctype html><title>MOCK CREEM checkout</title><body style="font:20px system-ui;padding:24px"><p>MOCK CREEM test checkout ${co.id}</p><p>${co.discount_code ? `Code ${co.discount_code}: €0.00` : `€${(co.custom_price / 100).toFixed(2)}`}</p><form method="post"><button>Pay</button></form></body>`);
     }
     json(res, 404, { error: `no route ${req.method} ${path}` });

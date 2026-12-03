@@ -225,6 +225,15 @@ export default function PackView({ participantId, packId }: { participantId: str
 
   async function onSend() {
     setSent(true);
+    if (!isMail) {
+      // A web contact page has no message in it: copy it so it can be pasted into the form.
+      try {
+        await navigator.clipboard.writeText(message);
+        setCopied("done");
+      } catch {
+        setCopied("failed");
+      }
+    }
     if (!roomId) return;
     const body: ClientEventRequest = { roomId, participantId, type: "send.clicked" };
     try {
@@ -275,6 +284,17 @@ export default function PackView({ participantId, packId }: { participantId: str
           <span>
             {gifted ? "Paid €0 with a gift from a win." : `Paid ${price}.`}
             {pack.creem.signatureVerified && " CREEM signature verified."}
+            {(pack.creem.portalUrl || pack.creem.orderId) && (
+              <span className="mt-1 block text-small text-text-2">
+                {pack.creem.portalUrl && (
+                  <a href={pack.creem.portalUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                    CREEM receipt
+                  </a>
+                )}
+                {pack.creem.portalUrl && pack.creem.orderId && " · "}
+                {pack.creem.orderId && <span className="text-meta">Order {pack.creem.orderId}</span>}
+              </span>
+            )}
           </span>
         </p>
       )}
@@ -289,7 +309,11 @@ export default function PackView({ participantId, packId }: { participantId: str
       </a>
       <p className="mt-3 text-small text-text-2">
         {sent
-          ? "Your email app has the message. Press send there."
+          ? isMail
+            ? "Your email app has the message. Press send there."
+            : copied === "failed"
+              ? `Copy the message below and paste it into ${operatorName}'s contact form.`
+              : `Message copied. Paste it into ${operatorName}'s contact form.`
           : address
             ? `Opens your email to ${address}`
             : `Opens ${operatorName}'s contact page`}
@@ -337,7 +361,10 @@ export default function PackView({ participantId, packId }: { participantId: str
           <ul className="mt-3 divide-y divide-line border-y border-line">
             {c.keptOffers.map((o) => (
               <li key={o.sourceId} className="flex items-baseline justify-between gap-3 py-3">
-                <span className="min-w-0 text-small text-text">{o.planName}</span>
+                <span className="min-w-0 text-small">
+                  <span className="text-text-2">{OPERATOR_NAMES[o.operatorId] ?? o.operatorId}</span>{" "}
+                  <span className="text-text">{o.planName}</span>
+                </span>
                 {o.priceCents == null ? (
                   <span className="text-small text-text-3">not stated</span>
                 ) : (
