@@ -1,5 +1,189 @@
+/* Clawback design tokens. Owner: @naman (UI owner). Source of truth: .hackathon/DESIGN.md (LOCKED).
+   Tailwind v3 (Node 18): tokens live here as CSS custom properties; tailwind.config.ts maps them to utilities.
+   Fonts: app/layout.tsx (@abhi) loads them with next/font (snippet in DESIGN.md) as --font-atkinson and
+   --font-martian; until then the var() fallbacks below use local/system faces, so nothing breaks. */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Minimal on purpose: the UI owner (@naman) replaces this file and owns the theme. */
+:root {
+  /* Surfaces: pure black, depth from one surface step and hairlines, never shadows */
+  --ink: #000000;          /* page, wall and phone */
+  --surface: #15181c;      /* raised: show-your-work rail, sheets, quote blocks, list rows */
+  --surface-2: #202429;    /* pressed / selected row */
+  --line: rgb(242 242 238 / 0.14); /* hairline (a bit stronger than usual: projectors wash out) */
+
+  /* The four colours. Each has one meaning and is never used for anything else. */
+  --scan: #2ed3ee;  /* cyan: the system working: scan, live call, loading, focus ring, THE CLAW */
+  --you: #ff4f3f;   /* red: you, overpaying: your dot, your price, the gap. Never an error colour */
+  --win: #ffc233;   /* gold: verified wins, money clawed back, the seal, the gift */
+  --web: #f2f2ee;   /* white: dated web prices (dots) and all text */
+
+  /* Same colours as RGB channels, so Tailwind v3 opacity modifiers work (bg-you/40, border-text/15) */
+  --ink-rgb: 0 0 0;
+  --surface-rgb: 21 24 28;
+  --surface-2-rgb: 32 36 41;
+  --scan-rgb: 46 211 238;
+  --you-rgb: 255 79 63;
+  --win-rgb: 255 194 51;
+  --web-rgb: 242 242 238;
+  --text-2-rgb: 180 182 184;
+  --text-3-rgb: 139 142 146;
+
+  /* Text roles (white ramp). Contrast on --ink / --surface: 18.7/15.9, 10.3/8.8, 6.4/5.4 */
+  --text: #f2f2ee;
+  --text-2: #b4b6b8;
+  --text-3: #8b8e92;
+
+  /* Fonts (fallbacks keep it working before layout.tsx wires next/font) */
+  --font-text: var(--font-atkinson, "Atkinson Hyperlegible Next"), "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-figure: var(--font-martian, "Martian Mono"), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Phone type scale (390 wide) */
+  --fs-meta: 14px;   --lh-meta: 20px;
+  --fs-small: 16px;  --lh-small: 24px;
+  --fs-body: 18px;   --lh-body: 28px;
+  --fs-title: 24px;  --lh-title: 32px;
+  --fs-head: 32px;   --lh-head: 40px;
+  --fs-figure-s: 40px;
+  --fs-figure: 64px;
+
+  /* Projector scale (wall, 1280-1920 wide). Sizes in comments are at 1920.
+     Floor: nothing on the wall smaller than --wall-meta. */
+  --wall-meta: clamp(16px, 1.25vw, 32px);    /* 24px: axis ticks, hosts, dates, ids */
+  --wall-body: clamp(21px, 1.667vw, 40px);   /* 32px: counter labels, feed, overlay text */
+  --wall-title: clamp(29px, 2.292vw, 56px);  /* 44px: plan name, overlay heading */
+  --wall-figure-s: clamp(53px, 4.167vw, 100px); /* 80px: proof paid forward, ladder price callouts */
+  --wall-figure: clamp(85px, 6.667vw, 160px);   /* 128px: loyalty tax, clawed back */
+
+  /* Radius by size, not one radius for everything */
+  --radius-chip: 6px;     /* must-keep chips, REPLAY/live tags */
+  --radius-control: 10px; /* buttons, inputs, plan rows */
+  --radius-sheet: 16px;   /* quote blocks, phone sheets, wall rail panel */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-carry: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-ui: 150ms;          /* answers to a tap: overlay open, state swap */
+  --dur-fade: 200ms;        /* dropped offer fades to 40% */
+  --claw-total: 3400ms;     /* THE CLAW, see DESIGN.md "The claw" */
+
+  /* Spacing beyond Tailwind's 4px steps (wall is fluid so it reads the same at 1280 and 1920) */
+  --wall-margin: 3vw;
+  --wall-gap: 1.25vw;
+  --phone-margin: 16px;
+
+  /* shadcn/ui variable names, mapped onto the tokens above so `shadcn add` components match */
+  --background: var(--ink);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--text);          /* primary button: white fill, black text */
+  --primary-foreground: var(--ink);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface);
+  --muted-foreground: var(--text-2);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--text);
+  --destructive: var(--text);      /* errors are white text, never red: red means "you" */
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--scan);
+  --radius: var(--radius-control);
+}
+
+/* THE CLAW keyframes (3400 ms). Tailwind classes animate-claw-* are mapped in tailwind.config.ts.
+   Components set --claw-start-y, --claw-grab-y, --claw-drop-y (px; SVG viewBox = pixel size) inline.
+   See DESIGN.md "The claw". */
+/* 0-700 descend | 700-950 close | 950-1150 hold | 1150-2350 carry | 2350-2600 open + gold | 2600-3400 retract */
+@keyframes claw-travel {
+  0% { transform: translateY(var(--claw-start-y)); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  20.59% { transform: translateY(var(--claw-grab-y)); }
+  33.82% { transform: translateY(var(--claw-grab-y)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  69.12% { transform: translateY(var(--claw-drop-y)); }
+  76.47% { transform: translateY(var(--claw-drop-y)); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  100% { transform: translateY(var(--claw-start-y)); }
+}
+@keyframes claw-prong-l {
+  0%, 20.59% { transform: rotate(28deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  27.94%, 69.12% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  76.47%, 100% { transform: rotate(28deg); }
+}
+@keyframes claw-prong-r {
+  0%, 20.59% { transform: rotate(-28deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  27.94%, 69.12% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  76.47%, 100% { transform: rotate(-28deg); }
+}
+/* The grabbed dot: rendered at the grab price, red; carried down with the claw; turns gold as it is set down */
+@keyframes claw-dot {
+  0%, 33.82% { transform: translateY(0); fill: var(--you); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  69.12% { transform: translateY(calc(var(--claw-drop-y) - var(--claw-grab-y))); fill: var(--you); }
+  76.47%, 100% { transform: translateY(calc(var(--claw-drop-y) - var(--claw-grab-y))); fill: var(--win); }
+}
+/* The gold seal ring around the set-down dot */
+@keyframes claw-seal {
+  0%, 69.12% { opacity: 0; transform: scale(0.6); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  76.47%, 100% { opacity: 1; transform: scale(1); }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+  /* Every figure is tabular so counters do not jitter */
+  .font-figure,
+  .font-mono {
+    font-variant-numeric: tabular-nums slashed-zero;
+    letter-spacing: 0;
+  }
+  :focus-visible {
+    outline: 3px solid var(--scan);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  /* SVG pieces the claw rotates/scales around their own box */
+  .claw-part,
+  .claw-dot,
+  .claw-seal {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .claw-prong {
+    transform-box: fill-box;
+    transform-origin: 50% 0%; /* hinge at the top of each prong */
+  }
+}
+
+/* Everything static under reduced motion: no claw, no fades. Components also skip the sequence
+   and render the final state (gold dot at the fair price, counters at their final values). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .claw {
+    display: none !important;
+  }
+}
