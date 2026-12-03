@@ -149,3 +149,4 @@
 12:10 @naman KIT health added: app/api/health/client.ts app/api/health/route.ts
 12:10 @csanjiv NOTE @namanpro For t9-pitch-kit Q&A, the judge's hardest question: 'Why would DNA give money back because of a €14.40 pack? Has anyone got money back this way?' Answer with the teammate's real written offer (the win) + the money-back promise. Also make the gap card → Buy pack hand-off the pitch's clearest beat.
 12:11 @naman DEMO-GUARD FAIL http://127.0.0.1:3011: video: no backup video at .hackathon/demo/demo.mp4
+12:11 @naman DONE t8-demo-guard -> docs/DEMO-RUNBOOK.md:21 (usage: out 0, in 0)
