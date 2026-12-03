@@ -12,11 +12,24 @@ const perksYear = perks.options
   .filter((o) => o.annualEur != null && !o.annualApprox)
   .reduce((a, o) => a + (o.annualEur ?? 0), 0);
 
-/** Subscriptions headline: the biggest yearly saving with an official € price (the subscriptions page's own hero). */
+/** Subscriptions headline: the biggest yearly saving (savingPerYearCents = what you pay minus the cheaper option, x12) with
+ *  an official € price, worded like the subscriptions page hero ("a year less"), never a bare price. */
 const subsBest = subs.subs
   .flatMap((s) => s.options.map((o) => ({ name: s.name.split(" ")[0], cur: o.currency, cents: o.savingPerYearCents })))
   .filter((o) => o.cur === "EUR" && typeof o.cents === "number" && o.cents > 0)
   .sort((a, b) => (b.cents ?? 0) - (a.cents ?? 0))[0];
+
+/** "3 Dec 16:15" in Helsinki time, as on every other screen (GapCard's readStamp lives in a client module). */
+function readStamp(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Helsinki" })
+      .formatToParts(d)
+      .map((x) => [x.type, x.value]),
+  );
+  return `${p.day} ${p.month} ${p.hour}:${p.minute}`;
+}
 
 type Card = {
   href: string;
@@ -25,6 +38,8 @@ type Card = {
   line: string;
   /** The headline gold figure, only when a page's own data carries one ("€180", " a year"). */
   figure?: { value: string; unit: string };
+  /** When Keenable read the page's sources (from its JSON). */
+  readAt?: string;
   next?: boolean;
 };
 
@@ -40,7 +55,8 @@ const CARDS: Card[] = [
     kicker: "Secret menu",
     title: "Your subscriptions",
     line: "Cheaper plans and retention offers people actually got, with the post and the date.",
-    figure: subsBest ? { value: `€${((subsBest.cents ?? 0) / 100).toFixed(2)}`, unit: `a year on ${subsBest.name}` } : undefined,
+    readAt: subs.readAt,
+    figure: subsBest ? { value: `€${((subsBest.cents ?? 0) / 100).toFixed(2)}`, unit: `a year less on ${subsBest.name}` } : undefined,
   },
   {
     href: "/more/big-buys",
@@ -54,6 +70,7 @@ const CARDS: Card[] = [
     kicker: "Free with your…",
     title: "Perks you already have",
     line: "What your student email already gets you, from the official pages.",
+    readAt: perks.generatedAt,
     figure: perksYear > 0 ? { value: `€${Math.round(perksYear)}`, unit: "a year" } : undefined,
   },
 ];
@@ -83,6 +100,9 @@ function CardBody({ c, dim }: { c: Card; dim?: boolean }) {
         </span>
       )}
       <span className={`mt-1 block text-small ${dim ? "text-text-3" : "text-text-2"}`}>{c.line}</span>
+      {c.readAt && readStamp(c.readAt) && (
+        <span className="mt-2 block text-meta text-text-3">Read with Keenable &middot; {readStamp(c.readAt)}</span>
+      )}
     </>
   );
 }
@@ -97,11 +117,11 @@ export default function More() {
         Phone plans first. <span className="text-text-2">The same engine works on any price someone else pays less for.</span>
       </h1>
       <p className="mt-4 max-w-[60ch] text-body text-text-2">
-        Keenable proves the price is real, with a link and a date. CREEM turns the proof into a price, and every win pays
-        the next person&apos;s proof forward.
+        Keenable proves a price is real, with a link and a date. On phone plans, CREEM then sells you the proof pack, and
+        every win pays the next person&apos;s proof forward.
       </p>
       <p className="mt-4 rounded-control border border-line px-4 py-3 text-small text-text-2">
-        Preview: each page is a real example Keenable read today. Proof packs for them are not on sale yet; phone plans are.
+        Preview: the pages below run the same Keenable check on other prices. Proof packs for them are not on sale yet.
       </p>
 
       <ul className="mt-8 flex flex-col gap-3">
