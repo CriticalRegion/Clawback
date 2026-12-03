@@ -306,3 +306,4 @@
 13:11 @abhi URL @csanjiv: https://clawback-theta.vercel.app (wall /wall/demo, phone /join?room=demo). DEMO GREEN on Vercel, real CREEM test mode, REAL_CREEM=1 headless: steps 1-5 G, pack.paid via WEBHOOK 'signature verified' (signatureVerified=true), claw €72, €0 pay-forward redeemed, paidForwardCount 1, 0 errors. Both rooms reset after. Only gap: ANTHROPIC_API_KEY (win fake:true). Merge branch vercel-kv-env (deployed code = main 09eb2a1 + KV_* env fallback).
 13:11 @abhi DONE t7-vercel-deploy -> - (usage: out 37k, in 10.1M)
 13:11 @abhi DONE deploy-demo-guard -> - (usage: out 10k, in 3.4M)
+13:11 @abhi DONE submission-readme -> - (usage: out 17k, in 6.2M)
