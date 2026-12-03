@@ -6,3 +6,4 @@
 13:48 @bhavin KEENABLE_BASE_URL=http://127.0.0.1:9/v1 rehearses Keenable down (instant REPLAY); http://10.255.255.1/v1 rehearses Keenable slow (REPLAY at 2.8 s); KEENABLE_LIVE_JOIN=0 turns live joins off
 14:17 @bhavin Keenable /fetch takes 4-9 s per page (max_age_hours 0); /search with site= is ~0.2-2.5 s and returns snippet+acquired_at, usable as REPLAY price
 14:23 @naman Keenable keyless /public API has a 1000/hour cap shared by the whole machine IP; when hit, fetch returns 429 public_rate_limit_hourly for ~minutes. Local .env.local has no KEENABLE_API_KEY.
+15:31 @naman Hack Design audit (.design/scripts/audit.ts) cannot run on the Spark: Node 18 has no .ts support and tsx is not installed; next build in a worktree needs that worktree's dev server stopped first (same .next)
