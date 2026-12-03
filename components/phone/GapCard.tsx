@@ -37,17 +37,17 @@ export function clock(iso: string): string {
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Helsinki" });
 }
 
-/** The honesty tag: "cached 12:05" (white, hairline chip; REPLAY mode, kept on the wall's show-your-work panel) or "live 1.8 s" (cyan). */
+/** The honesty tag: "REPLAY 12:05" (white, hairline chip; REPLAY mode, kept on the wall's show-your-work panel) or "LIVE 1.8 s" (cyan). */
 export function HonestyTag({ source }: { source: PriceSource }) {
   if (source.mode === "REPLAY") {
     return (
       <span className="inline-block rounded-chip border border-line px-2 text-meta text-text-2">
-        cached {clock(source.fetchedAt)}
+        REPLAY {clock(source.fetchedAt)}
       </span>
     );
   }
   const secs = source.latencyMs == null ? "" : ` ${(source.latencyMs / 1000).toFixed(1)} s`;
-  return <span className="inline-block rounded-chip border border-scan px-2 text-meta text-scan">live{secs}</span>;
+  return <span className="inline-block rounded-chip border border-scan px-2 text-meta text-scan">LIVE{secs}</span>;
 }
 
 /** "3 Dec 12:50" in Helsinki time (the wall's clock), whatever the phone's own time zone. */

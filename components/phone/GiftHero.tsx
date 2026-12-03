@@ -61,12 +61,12 @@ export default function GiftHero({
   return (
     <section aria-labelledby="gift-h" className="mb-8 border-b border-line pb-8">
       {parts ? (
-        <h1 id="gift-h" className="text-title text-text">
+        <h1 id="gift-h" className="text-title text-text [text-wrap:balance]">
           {parts.lead}
           <span className="mt-2 block font-figure text-figure-s font-medium text-win">{parts.amount}<span className="font-text text-title font-normal text-text">{parts.unit}</span></span>
         </h1>
       ) : (
-        <h1 id="gift-h" className="text-title text-text">
+        <h1 id="gift-h" className="text-title text-text [text-wrap:balance]">
           {gift.headline}
         </h1>
       )}
