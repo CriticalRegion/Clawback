@@ -24,10 +24,12 @@ interface CreemState {
   lastPoll: Map<string, number>;
   /** packId → when its CREEM checkout was created (ProofPack has no createdAt): starts the 10 s webhook grace. */
   createdAt: Map<string, number>;
+  /** packId → last time we asked CREEM for the customer portal link (retry at most every 30 s). */
+  portalTried: Map<string, number>;
 }
 const g = globalThis as unknown as { __clawbackCreem?: CreemState };
 export const creemState: CreemState = (g.__clawbackCreem ??= {
-  seenEvents: new Set(), lastPoll: new Map(), createdAt: new Map(),
+  seenEvents: new Set(), lastPoll: new Map(), createdAt: new Map(), portalTried: new Map(),
 });
 
 // ───────── pack contents ─────────
@@ -96,6 +98,7 @@ export interface PaidVia {
   via: "webhook" | "poll";
   checkoutId: string | null;
   orderId: string | null;
+  customerId?: string | null;
   signatureVerified: boolean;
   /** CREEM's discount id from the webhook object, if any (shown on the redeem event). */
   discountId?: string | null;
@@ -122,6 +125,7 @@ export async function markPackPaid(packId: string, how: PaidVia): Promise<{ pack
       ...pack.creem,
       checkoutId: how.checkoutId ?? pack.creem.checkoutId,
       orderId: how.orderId ?? pack.creem.orderId,
+      ...(how.customerId ? { customerId: how.customerId } : {}),
       signatureVerified: how.signatureVerified,
       via: how.via,
     };

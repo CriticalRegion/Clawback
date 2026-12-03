@@ -42,6 +42,8 @@ export interface CreemCheckout {
   custom_price?: number;
   checkout_url?: string;
   order?: CreemOrder | null;
+  /** CREEM returns the customer expanded (object) or as an id string, depending on the checkout. */
+  customer?: string | { id?: string; email?: string } | null;
   metadata?: Record<string, unknown> | null;
 }
 
@@ -102,6 +104,20 @@ export function createCheckout(input: CreateCheckoutInput): Promise<CreemCheckou
 
 export function getCheckout(checkoutId: string): Promise<CreemCheckout> {
   return call<CreemCheckout>("GET", `/checkouts?checkout_id=${encodeURIComponent(checkoutId)}`);
+}
+
+/** The "cust_…" id on a checkout object, whether CREEM sent it expanded or as a bare id. */
+export function customerIdOf(c: Pick<CreemCheckout, "customer"> | null | undefined): string | null {
+  const cu = c?.customer;
+  if (typeof cu === "string") return cu || null;
+  return typeof cu?.id === "string" && cu.id ? cu.id : null;
+}
+
+/** POST /customers/billing {customer_id} → hosted customer portal link (receipts, invoices). Short timeout: it is garnish. */
+export async function getCustomerPortalLink(customerId: string): Promise<string> {
+  const r = await call<{ customer_portal_link?: string }>("POST", "/customers/billing", { customer_id: customerId }, 4_000);
+  if (!r?.customer_portal_link) throw new CreemError("CREEM returned no customer_portal_link", 502, null);
+  return r.customer_portal_link;
 }
 
 /** A checkout CREEM considers paid: completed, or carrying a paid order. */

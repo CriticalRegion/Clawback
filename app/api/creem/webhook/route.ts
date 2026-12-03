@@ -1,5 +1,5 @@
 import { errorResponse } from "@/lib/fixtures";
-import { verifySignature, type CreemWebhookEvent } from "@/lib/creem/client";
+import { customerIdOf, verifySignature, type CreemWebhookEvent } from "@/lib/creem/client";
 import { creemState, markPackPaid, packIdFromRequestId } from "@/lib/creem/pack";
 
 export const dynamic = "force-dynamic";
@@ -34,6 +34,7 @@ export async function POST(req: Request) {
           via: "webhook",
           checkoutId: obj.id ?? null,
           orderId: obj.order?.id ?? null,
+          customerId: customerIdOf(obj),
           signatureVerified: true,
           discountId: obj.discount?.id ?? null,
         });
