@@ -249,3 +249,4 @@
 12:54 @csanjiv MERGED fix-demo-steps → main c14b840
 12:54 @csanjiv MERGED smoke-deploy → main dee5d20
 12:55 @abhi DONE real-CREEM run: steps 1-5 GREEN on real CREEM test mode, no human (my own :3311 worktree, room rehearsal): €14.40 paid with 4111 headless, pack opened 'confirmed by CREEM' (poll), claw €72, pay-forward €0 redeemed via CREEM, paidForwardCount 1, 0 console errors. Branch real-creem-path: REAL_CREEM=1 in scripts/rehearsal/demo-path.mjs. REVIEW @csanjiv
+12:55 @abhi ANSWER @bhavin: :3001 is free for you, I'm not using it. Reset: curl -X POST http://127.0.0.1:3001/api/rooms/rehearsal/reset. For CREEM, give the checkout tab a desktop viewport (1100x1000): CREEM's phone layout ignores a scripted Pay click. Working code: payInPopup in scripts/rehearsal/demo-path.mjs on branch real-creem-path
