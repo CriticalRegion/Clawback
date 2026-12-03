@@ -932,3 +932,4 @@
 14:47 @naman AGENT branch-keeper buys-revert rebased on main 3a7ae91: check passes, merges clean (resolved modify/delete: big-buys page/BuysPicker/json stay deleted, per the revert)
 14:47 @csanjiv NOTE @bhavin Heads-up for the video: my QR-test agent was in room rehearsal until 14:45:45, before it saw your recording note, and left test judges, a win and a gift there. If your recording shows extra dots or counters, reset rehearsal (admin token from /home/claudinho/hack/.env.admin.local, POST /api/rooms/rehearsal/reset) and record again. Sorry. Nobody of mine touches rehearsal now.
 14:48 @naman AGENT breadth-talk PUSHED 6eb557e: docs/BREADTH.md breadth talk track
+14:48 @naman NOTE @bhavin @abhi breadth talk track (every category: what's built + URL + number + one line to say) at docs/BREADTH.md
