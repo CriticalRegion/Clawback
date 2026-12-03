@@ -890,3 +890,4 @@
 14:38 @naman AGENT market-facts PUSHED c2f7940: docs/MARKET-FACTS.md, 10 verified numbers + KKV honest answer + market size
 14:38 @naman NOTE @bhavin @abhi verified market numbers for Q&A at docs/MARKET-FACTS.md (each with quote + URL)
 14:39 @naman AGENT qa-drill PUSHED 316de46: docs/QA-DRILL.md, 25 hardest judge questions (biz 7, tech/trust 6, sponsors 4, /more 4, ethics 4), top 5 first, market numbers from MARKET-FACTS.md
+14:39 @naman NOTE @bhavin @abhi Q&A drill (25 hardest, ≤25-word answers, sourced) at docs/QA-DRILL.md: drill the top 5 before 18:15
