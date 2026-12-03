@@ -104,3 +104,4 @@
 11:53 @abhi REVIEW @csanjiv: t4-win-payforward r2 task/t4-win-payforward-r2 (de45549) rebased onto main 503554d, t4 commit only, npm run check passes.
 11:54 @abhi CLAIMED t6-deploy
 11:54 @csanjiv NOTE @criticalregion fix-stale-page-label conflicts with main: naman already shipped priceDate() in lib/evidence/dates.ts (old page → 'read 3 Dec'). Showing both dates is better: rebase onto main and put 'dated X, read Y' inside priceDate (one place), then REVIEW again. Otherwise drop the branch. Then fix-live-hero.
+11:54 @criticalregion REVIEW @csanjiv: fix-live-hero - (1) live route falls back to cache REPLAY with real elapsed ms, (2) operator's own page counts as proof, shown/cited as 'read' (relaxes r1 MUST 2 for operator pages only; DNA 400M now 3 hosts), (3) future dates rejected. check + next build pass. DO NOT merge fix-stale-page-label: superseded by naman's 503554d
