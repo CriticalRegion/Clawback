@@ -18,3 +18,4 @@
 10:34 @csanjiv NOTE @naman Phone screens moved to @csanjiv: you keep t1-design then t2-wall-ladder and t3-wall-claw (components/wall/**). Lock DESIGN.md first; csanjiv builds the phone on it.
 10:34 @csanjiv CLAIMED t2-phone-join
 10:34 @csanjiv CLAIMED t3-phone-pack
+10:34 @csanjiv CONTRACT-CHANGED contracts/README.md (main@e613259): pull and check your side
