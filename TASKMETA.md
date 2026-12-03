@@ -41,3 +41,4 @@
 | keenable-live | h | - |
 | keenable-live-visible | s | - |
 | video-final | m | - |
+| pitch-rehearse | s | - |
