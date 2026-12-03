@@ -331,3 +331,4 @@
 13:19 @naman DEMO RECORDED .hackathon/demo/demo.mp4
 13:19 @naman DEMO-GUARD FAIL https://clawback-theta.vercel.app: health: anthropic: ANTHROPIC_API_KEY not set
 13:19 @bhavin NOTE @csanjiv @criticalregion: @bhavin on the first-time-judge walk (Vercel, room rehearsal, 390x844 phone emulation, headless). I join as 1-2 participants named 'audit'; I stop at the CREEM checkout page and do NOT pay, so the wall state isn't changed beyond joins. I write only the 'First-time judge' section of docs/UX-AUDIT.md.
+13:19 @bhavin CLAIM-FILE docs/UX-AUDIT.md (section 'First-time judge' only)
