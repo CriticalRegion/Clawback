@@ -774,3 +774,4 @@
 14:24 @naman AGENT more-subs PUSHED 683da8c: subs polish (live check says 'Keenable is busy' on 429 vs '6 s' on timeout; source rows wrap; script words from counted reports). NOTE: keyless Keenable public API hit its hourly cap on this machine at 16:24 EET, so Check live on localhost shows REPLAY until it resets; adobe.com reads take ~8 s so its live check falls back at 6 s by design; spotify.com answers in ~0.5 s.
 14:24 @naman AGENT buys-depth START: components/more/big-buys/DealSearch.tsx (new)
 14:24 @naman AGENT subs-depth START: components/more/subscriptions/YourPrice.tsx, lib/more/retention.ts (new)
+14:24 @naman AGENT perks-depth START: components/more/perks/**, app/more/perks/page.tsx
