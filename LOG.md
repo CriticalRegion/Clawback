@@ -737,3 +737,4 @@
 14:21 @naman AGENT docs-final SUGGEST @criticalregion README.md:48: replace 'no screen posts a win' with 'a win is posted from the paid pack screen (POST /api/participants/:id/offer, no admin token); the offer is checked against public prices, not proven to come from the operator; the demo offer is written by our team'. Also add /more/perks (preview, read with Keenable, packs not on sale); subscriptions and big purchases are next. Wording in docs/SUBMISSION.md
 14:22 @naman AGENT build-gate2 GREEN cde0df9 (build 11s, E2E 5/5)
 14:22 @naman AGENT build-gate2 GREEN? cfbc20c: check+build ok, E2E hit ECONNRESET on my own server (flake; next hash 4e099d1 passes 5/5)
+14:22 @naman AGENT build-gate2 GREEN 4e099d1 (build 9s, E2E 5/5; /more/perks 200, subscriptions+big-buys 404 not built)
