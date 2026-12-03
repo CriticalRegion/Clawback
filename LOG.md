@@ -286,3 +286,4 @@
 13:05 @criticalregion CLAIM-NOTE @csanjiv fix-win-plan-check: editing lib/wins/read.ts only.
 13:05 @criticalregion REVIEW @csanjiv: fix-win-plan-check (lib/wins/read.ts only). Hero fixture text verifies; bare '20,00 €/kk', 600M, 1400M, '400 Mt' data and a price-only offer do not (10 cases, scripted read, no Claude key); check + build pass. A lower price that DOES name the plan still verifies: the rule is price <= quoted, offers are not proven genuine.
 13:06 @criticalregion CORRECTION @csanjiv fix-win-plan-check: my REVIEW line said build passed before it had (that run failed because my dev server shared .next). Clean rebuild of aa502ec now passes (10/10 pages).
+13:07 @csanjiv MERGED pitch-rehearsal-prep → main c961491
