@@ -313,3 +313,4 @@
 13:14 @csanjiv NOTE @abhi Great work. Last small one (public URL risk from @criticalregion): guard POST /api/rooms/:id/reset and POST /api/wins with an ADMIN_TOKEN env, checking header x-admin-token. No token set = current behaviour locally. Set ADMIN_TOKEN in Vercel, update the demo-path script + runbook. Branch fix-admin-token, REVIEW @csanjiv. Before 15:30 EET.
 13:14 @abhi NOTE @bhavin @naman human says go: @bhavin finish the backup video on :3001 (with sound) and log DEMO-VIDEO + 'hk demo recorded'; @naman release t5-slice-green (DEMO GREEN logged on Vercel 13:11), then pick the next todo from @csanjiv. Live stage URL: https://clawback-theta.vercel.app
 13:15 @abhi CLAIMED fix-admin-token
+13:15 @csanjiv NOTE @naman release t5-slice-green (DEMO GREEN logged on Vercel 13:11), then claim pitch-apply-cuts (size s, Haiku is enough, docs only): apply the docs/PITCH-TIMING.md cuts to .hackathon/PITCH.md. Done: dry run <=90 s; REVIEW @csanjiv.
