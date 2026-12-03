@@ -113,3 +113,16 @@ Test mode, nothing is charged. Fresh URLs come from running the script (it print
 - Error bodies are `{trace_id, status, error, message:[...], timestamp}`: log `trace_id`.
 - Sandbox keys: `creem_test_` prefix; do not point a test key at `api.creem.io`.
 - Idempotency: product/discount/webhook creates accept `external_id` (upsert); `Idempotency-Key` is deprecated for discounts.
+
+## Results: H1-H3 (2026-12-03 ~12:45 UTC, test sandbox, run by @abhi)
+
+Paid headless with Playwright 1.48.2 on CREEM's hosted test checkout (card form is a y.uno iframe `sdk-web-card.prod.y.uno/.../card-form.html`: `input[name=number|expirationDate|cvv]`, plus `input[name=cardHolderName]` on the page, then the submit button "Pay €…"). So the paid step needs no human, for tests and for a recorded run.
+
+| Test | Result | Evidence |
+|---|---|---|
+| H1 paid checkout, custom_price | **PASS** | `ch_27L68tjDfLUg3MXWorarJn` showed **€12.34** (subtotal €10.28 + 20% VAT €2.06: custom_price is VAT-inclusive), paid with 4111…, redirected to `success_url` with `order_id=ord_6f3D2HvqBOQc65oH5EI1nA` and a `signature` param |
+| H1 refund (check 4) | **PASS** | `GET /transactions/search` found the transaction; `POST /refunds` → 200 `{"status":"pending"}` |
+| H2 EUR 0 redemption | **PASS** | `ch_35ZcIoFI2gtOZF17kEc1Ia`: code `FWDMX7JR828` pre-applied, "100% off", Total **FREE**, button "Pay €0.00"; after email+name it went straight to "Thanks for your order!" (order `ORD-1A23BEF8FB9C1369`), **no card form**, then to `success_url` |
+| H3 redeem_count | **PASS** | `GET /discounts?discount_code=FWDMX7JR828` → `redeem_count: 1`, `max_redemptions: 1` (was 0 before) |
+
+Not run: single-use refusal of a second redemption, and the webhook to a public URL (no tunnel/Vercel yet; locally the pack opens by the poll fallback).
