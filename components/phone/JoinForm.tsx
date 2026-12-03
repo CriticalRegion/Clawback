@@ -290,7 +290,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
           onClick={() => void join({ typical: true, country: "DE" }, "DE")}
           className={TEXT_BUTTON}
         >
-          On a German plan? Be a typical Telekom customer
+          Germany: list prices only (typical Telekom customer)
         </button>
         {busy === "DE" && <Progress found={found} />}
       </div>
