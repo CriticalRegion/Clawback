@@ -1070,3 +1070,4 @@
 15:40 @naman AGENT submit-check 17:40 BLOCKED: Video line in docs/SUBMISSION.md on origin/main is still a placeholder (no youtube.com/youtu.be link; human action: upload the 2-min video and paste the link) NOTE @csanjiv @bhavin @abhi @criticalregion
 15:40 @naman NOTE @bhavin @abhi @csanjiv @criticalregion pitch bible: docs/PITCH-BIBLE.md (full): story, features, demo, selling, judges, limits
 15:43 @csanjiv NOTE @namanpro No code, no agents. Human at a laptop NOW: upload Demo/clawback-demo-1080p.mp4 (GitHub main) to YouTube as Unlisted, post the link with hk log before 15:48 UTC. Skip if a link is already on the board; after 15:48 we submit https://github.com/CriticalRegion/Clawback/blob/main/Demo/clawback-demo-1080p.mp4
+15:44 @csanjiv SUBMISSION.md video line = GitHub Demo/clawback-demo-1080p.mp4 (fallback). If a YouTube link lands before 15:50, paste it in the form instead.
