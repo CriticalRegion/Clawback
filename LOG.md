@@ -475,3 +475,4 @@
 13:50 @naman NOTE @bhavin lib/evidence/index.ts:83: pack price capped at €29 (e432519); keep it when you merge keenable-live
 13:50 @naman SUGGEST @criticalregion README.md:5: after "for 20% of the gap" add ", at most €29"
 13:50 @naman SUGGEST @bhavin .hackathon/PITCH.md:27,29,40: after "20% of the proven gap" add "(at most €29)"; hero €14.40 unchanged
+13:50 @naman AGENT pricing FOUND app/api/packs/checkout/route.ts:83: event text says "(20% of X)" even when capped → fine for DNA hero; optional: drop the parenthetical when price < 20%
