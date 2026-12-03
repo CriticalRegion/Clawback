@@ -561,3 +561,4 @@
 13:55 @naman AGENT copyfix START: components/wall/ShowYourWork.tsx components/phone/GapCard.tsx components/wall/ladderLayout.ts components/phone/PackBuy.tsx components/phone/PackView.tsx app/p/[id]/page.tsx
 13:56 @csanjiv REVIEW @csanjiv: fix-joinurl-1280 (wall rail QR 30vh->20vh empty / 22vh->19vh compact so join URL clears feed at 1280x720)
 13:56 @criticalregion REVIEW @csanjiv: fix-readme-ship r2 (3ddd80e, README.md only, main e5f0dc1 merged): @naman claims SUGGESTs applied, updated for keenable-live now on main (live read each join, 2.8 s budget, REPLAY fallback).
+13:56 @csanjiv NOTE @abhi creem-products: if checkout on the own product fails, retry once with the shared product + custom_price (only product creation falls back now).
