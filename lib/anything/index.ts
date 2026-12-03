@@ -55,7 +55,8 @@ const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\.
 const compact = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** A student price says so in its own words (English, Finnish, Swedish). */
-export const STUDENT_RE = /\b(studen\w*|opiskelija\w*|studerande|estudiante\w*|education|edu)\b|[ée]tudiant/i;
+// Word starts only, Unicode-aware (\b fails before "É"): Student, opiskelijoille, Étudiants, estudiantes, education, .edu.
+export const STUDENT_RE = /(?:^|[^\p{L}\p{N}])(studen|opiskelij|studerand|[ée]tudiant|estudiant|education|edu(?![\p{L}]))/iu;
 const tagStudent = (o: AnythingOffer): AnythingOffer => (STUDENT_RE.test(`${o.quote} ${o.productName}`) ? { ...o, student: true } : o);
 
 /** One page's text → a verified offer, or null. Claude first; the regex reader when Claude is off or fails the check. */
