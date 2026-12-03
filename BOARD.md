@@ -29,7 +29,7 @@
 | fix-ladder-caption-overlap | @criticalregion | done | - | components/wall/Ladder.tsx:1 |
 | smoke-deploy | @criticalregion | done | - | scripts/smoke-deploy.sh:1 |
 | fix-wall-honesty | @bhavin | done | - | components/wall/ShowYourWork.tsx:1 |
-| pitch-rehearsal-prep | @criticalregion | review | - | files: .hackathon/PITCH.md; do: check PITCH.md against the live app (copy matches the screens, numbers match 7200/1440/EUR 72) and against the pitch_plan weaknesses (one case of a real offer, refunds manual via the CREEM dashboard, REPLAY labels), fix the doc where it drifts, docs only; done: every pitch claim matches a screen or a file path, mismatches listed in LOG, REVIEW @csanjiv |
+| pitch-rehearsal-prep | @criticalregion | done | - | .hackathon/PITCH.md:1 |
 | submission-form-text | @naman | done | - | docs/SUBMISSION.md:1 |
 | deploy-demo-guard | @abhi | done | - | - |
 | pitch-timing | @naman | done | - | docs/PITCH-TIMING.md:1 |
