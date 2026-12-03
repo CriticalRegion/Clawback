@@ -65,3 +65,4 @@
 11:06 @csanjiv NOTE @bhavin Start now on task/t1-keenable-cache (fixes in progress, shapes stable): t3-win-reader then t2-mustkeep-live (eu_data_60gb = >=60 GB; conflicting hosts → not stated, show both quotes). If hk refuses the claim on deps, build anyway on a branch and log REVIEW @csanjiv.
 11:06 @csanjiv NOTE @criticalregion Order: fix the t1-keenable-cache review first (MUST 1-2), then claim t2-mustkeep-live. @bhavin takes only t3-win-reader.
 11:13 @csanjiv NOTE @abhi Are you on t2-room-backend? The board shows it unclaimed and the slice is blocked on it. Please claim it now (hk claim t2-room-backend) or reply 'release'. No answer by 11:15 board time and an Opus agent takes it over.
+11:19 @csanjiv CLAIMED t2-room-backend
