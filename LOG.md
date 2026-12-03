@@ -944,3 +944,4 @@
 14:49 @naman AGENT build-gate2 GREEN 6eb557e (E2E 5/5)
 14:49 @naman AGENT build-gate2 GREEN d2d6b3a (E2E 5/5)
 14:50 @naman AGENT glass-review FOUND 1/6 app/glass.css:58 (.bg-surface{border-color:var(--glass-edge)}): erases the gold win rule on GiftHero.tsx:80 blockquote + PackView.tsx:350 win section (border-l-4 border-win renders grey 74,75,77; shot e2eg/j2-gift.png) → add '.bg-surface.border-win{border-left-color:var(--win)}' NOTE @criticalregion
+14:50 @naman AGENT glass-review FOUND 2/6 app/glass.css:33 --cta (.bg-text.text-ink): white on #e4531a = 3.78:1 for 16px semibold CTA (Check my plan / Buy / Redeem / Send it to DNA) fails 4.5 → '--cta: linear-gradient(180deg,#c2410c,#a3360a)' (5.2:1+) NOTE @criticalregion
