@@ -12,7 +12,7 @@
 
 ## On stage
 - **Judge 1:** scans the QR → picks DNA Huoleton Plus 5G 400M and types €40.99, or taps "typical DNA customer" → gap card shows €6/month, €72 → taps must-keeps (60 GB EU data, no contract) → buys the €14.40 pack (test card) → the pack opens with sources and the message → "Send it to DNA now".
-- **Teammate win:** `POST /api/wins` with the written offer (roomId `demo`, the plan, label, text) → THE CLAW: red dot → gold, "Clawed back" climbs, pay-forward code minted.
+- **Teammate win:** `POST /api/wins` (on Vercel with header `x-admin-token: $ADMIN_TOKEN`, see docs/DEPLOY-GUARD.md) with the written offer (roomId `demo`, the plan, label, text) → THE CLAW: red dot → gold, "Clawed back" climbs, pay-forward code minted.
 - **Judge 2:** scans → same plan → gift screen → Redeem (€0 checkout) → pack opens → wall "Proof paid forward: 0 → 1".
 
 ## Known risks (fix or rehearse around)
