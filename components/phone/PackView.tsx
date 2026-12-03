@@ -177,6 +177,8 @@ export default function PackView({ participantId, packId }: { participantId: str
   const [me, setMe] = useState<Participant | null>(null);
   const [offerText, setOfferText] = useState("");
   const [offer, setOffer] = useState<OfferState>({ s: "idle" });
+  const [winId, setWinId] = useState<string | null>(null);
+  const [shared, setShared] = useState<"idle" | "copied" | "failed">("idle");
   useEffect(() => {
     let alive = true;
     const read = () =>
@@ -196,6 +198,22 @@ export default function PackView({ participantId, packId }: { participantId: str
       clearInterval(t);
     };
   }, [participantId, wonCents]);
+
+  // A reload after the win: the win's id is on this person's gold dot in the room state (the share link needs it).
+  useEffect(() => {
+    if (wonCents === null || winId || !roomId) return;
+    let alive = true;
+    fetch(`/api/rooms/${encodeURIComponent(roomId)}/state`, { cache: "no-store" })
+      .then((r) => (r.ok ? (r.json() as Promise<{ dots?: { kind: string; participantId: string | null; winId: string | null }[] }>) : null))
+      .then((s) => {
+        const id = s?.dots?.find((d) => d.kind === "win" && d.participantId === participantId)?.winId;
+        if (alive && id) setWinId(id);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [wonCents, winId, roomId, participantId]);
 
   const back = (
     <a href={`/p/${encodeURIComponent(participantId)}`} className="mt-8 inline-block min-h-12 py-3 text-small text-text-2 underline decoration-line underline-offset-4">
@@ -312,6 +330,7 @@ export default function PackView({ participantId, packId }: { participantId: str
       if (d?.win?.verified) {
         // 200 for a new win, 409 when this person's win already landed: either way the gold banner takes over.
         setWonCents(me?.gap.totalGapCents ?? d.win.savedCentsPerMonth * 12);
+        setWinId(d.win.id);
         setOffer({ s: "idle" });
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (r.ok && d?.win) {
@@ -340,6 +359,24 @@ export default function PackView({ participantId, packId }: { participantId: str
     await checkOffer(text, true);
   }
 
+  function shareUrl(id: string) {
+    return `${window.location.origin}/wins/${encodeURIComponent(id)}`;
+  }
+
+  // The system share sheet where there is one (phones); otherwise copy the link. A cancelled sheet is not an error.
+  async function onShare(id: string) {
+    const url = shareUrl(id);
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: "Clawback", text: `A win checked against ${operatorName}'s own new-customer price. Your plan might be next.`, url });
+        return;
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") return;
+      }
+    }
+    setShared((await copyText(url)) ? "copied" : "failed");
+  }
+
   async function onCopy() {
     setCopied((await copyText(message)) ? "done" : "failed");
   }
@@ -355,6 +392,19 @@ export default function PackView({ participantId, packId }: { participantId: str
           <p className="mt-2 text-body text-text">
             Your written offer matches {operatorName}&apos;s own price. Your win just paid for the next person&apos;s proof.
           </p>
+          {winId && (
+            <>
+              <button type="button" onClick={() => void onShare(winId)} className={`${SECONDARY} mt-4 w-full`}>
+                Share your win
+              </button>
+              {shared !== "idle" && (
+                <p role="status" className="mt-2 text-small text-text-2">
+                  {shared === "copied" ? "Link copied. Paste it anywhere: it previews as your win card." : "Couldn't copy the link. Long-press to copy it: "}
+                  {shared === "failed" && <span className="break-all text-text">{shareUrl(winId)}</span>}
+                </p>
+              )}
+            </>
+          )}
         </section>
       )}
       <h1 className="text-head font-medium text-text">Your proof pack</h1>

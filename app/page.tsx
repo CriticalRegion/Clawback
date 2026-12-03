@@ -43,6 +43,13 @@ export default function Home() {
         </svg>
       </Link>
 
+      <Link
+        href="/more#anything"
+        className="inline-flex min-h-12 items-center self-start text-small text-text-2 underline decoration-line underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-scan"
+      >
+        Or type anything you pay for &rarr;
+      </Link>
+
       <p className="mt-6 text-small text-text-3">CREEM test mode: use card 4111 1111 1111 1111</p>
       <a
         href="https://github.com/CriticalRegion/Clawback"
