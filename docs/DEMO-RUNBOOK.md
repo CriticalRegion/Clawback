@@ -1,3 +1,28 @@
+# Stage card, 18:15 (live: https://clawback-theta.vercel.app, room `demo`)
+
+**Who:** Presenter = talks and holds the wall. Poster = @csanjiv or @abhi (they hold `ADMIN_TOKEN`; naman's side never posts or resets). Judge 1 and Judge 2 use their own phones.
+`H=https://clawback-theta.vercel.app; T=<ADMIN_TOKEN>` (shell on the poster's laptop, token never on screen).
+
+| When | Step | Check |
+|---|---|---|
+| 18:13 (-2 min) | Poster resets: `curl -sS -X POST -H "x-admin-token: $T" $H/api/rooms/demo/reset` | `{"ok":true,"roomId":"demo"}` (401 = wrong token) |
+| 18:13 | Wall on `$H/wall/demo` (projector, fullscreen); scan the QR once with a phone | phone opens `/join?room=demo` |
+| 0:00 | Judge 1: DNA Huoleton Plus 5G 400M, price 40,99 | gap card EUR 6/mo, EUR 72 |
+| 0:20 | Judge 1 taps the must-keeps, then Buy EUR 14.40 (CREEM test card 4111 1111 1111 1111, 12/30, 123; the phone shows it) | pack opens after CREEM confirms |
+| 0:44 | Poster posts the win AS Judge 1: get id from `curl -s $H/api/rooms/demo/state` (participants[].id), then `curl -sS -X POST $H/api/wins -H "x-admin-token: $T" -H 'content-type: application/json' -d '{"roomId":"demo","planKey":"FI:dna:huoleton-plus-5g-400m","participantId":"<ID>","label":"Judge 1 (demo offer)","text":"DNA: Voimme tarjota liittymäsi Huoleton Plus 5G 400M hintaan 34,99 €/kk 12 kk ajan.","receivedAt":"<ISO now>"}'` | claw moves Judge 1's dot to 34,99, EUR 72 back; say "a demo offer written by the Clawback team" |
+| 1:15 | Judge 2 scans, gift screen, Redeem (EUR 0) | wall "Proof paid forward 0 -> 1" |
+
+Do not post test wins to `demo` after the reset (any price at or below the quote is accepted).
+
+**If it fails, do this**
+- Keenable slow or down: nothing to do, the page says REPLAY hh:mm (cached proof); keep talking.
+- CREEM checkout slow: keep talking; the pack flips on the poll fallback, about 10-13 s after paying (no webhook wait needed). Phone says "CREEM checkout didn't open": tap Buy again once, else video.
+- Win read slow: it is Haiku with a 10 s budget; on timeout it falls back to the scripted read (wall says "Scripted read: Claude was unavailable") and the claw still runs. Do not post twice (a repeat returns the first win).
+- Redeem refused: say so, show step 5 in the video.
+- Wifi dead or Vercel down: play `.hackathon/demo/demo.mp4` (116 s, offline copy on the presenter laptop).
+
+Verified: GET `/`, `/wall/demo`, `/join?room=demo`, `/api/health`, `/api/plans`, `/api/rooms/demo/state` all 200 on live (health: creem, keenable, anthropic ok); reset/wins shapes read from code, POSTs not called on Vercel. `hk demo-guard` fails only on local keys (not the live run); video PASS.
+
 # Demo runbook (local server, in-memory store, CREEM test mode)
 
 1. **Keys:** `.env.local` on the demo machine needs `KEENABLE_API_KEY`, `CREEM_API_KEY`, `CREEM_PRODUCT_ID`, `CREEM_WEBHOOK_SECRET` (test store, see docs/CREEM-TESTS.md) and `ANTHROPIC_API_KEY` (without it the win is read by the scripted parser, `fake: true`). No `UPSTASH_*` vars: the store stays in memory.
