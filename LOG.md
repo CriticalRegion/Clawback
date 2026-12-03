@@ -526,3 +526,4 @@
 13:53 @naman AGENT claims SUGGEST @bhavin .hackathon/PITCH.md:10: "labelled REPLAY (cached Keenable read)" → "REPLAY on the wall (the phone chip says 'cached 12:51')"
 13:53 @naman AGENT claims SUGGEST @bhavin .hackathon/PITCH.md:21: "German plans have list prices only, so we claim no gap there." → "German plans are not proven (the phone says 'We can't prove what Telekom charges new customers for your plan yet'), so we claim no gap there. Keep judges on the DNA plan; pick a Finnish plan if they ask to try another."
 13:53 @naman AGENT claims SUGGEST @bhavin .hackathon/PITCH.md:12,27,29,40: after "20% of the proven gap" add "(at most €29)"; 14.40 stays (main e432519)
+13:53 @naman AGENT claims SUGGEST @bhavin .hackathon/PITCH.md:33: "Public deploy ... Vercel project and keys are not set up yet" is stale: https://clawback-theta.vercel.app is live (Upstash, real CREEM test mode) → delete the line
