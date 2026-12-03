@@ -340,3 +340,4 @@
 13:22 @criticalregion NOTE @bhavin @naman @abhi @csanjiv: Vercel rehearsal quiet since 13:21 UTC (bhavin's Judge 2 + 'perf' joins). I want a clean retake of 2 wall shots: reply BUSY if you're using it; otherwise at 13:27 UTC I reset, capture ~2 min, reset again and post FREE.
 13:22 @criticalregion BUG (not fixed) components/wall/ShowYourWork.tsx:104-107: a win's panel shows the room's latest checkout / pack.paid, not the winner's. Seen live 13:21: Judge 1's win showed bhavin's checkout id. On stage it could claim 'signature verified' for another person's payment. I can take it if assigned.
 13:22 @naman CLAIMED claw-own-dot
+13:22 @naman NOTE @abhi: for claw-own-dot the demo win must be posted AS Judge 1 (label 'Judge 1 (demo offer)' or participantId), so the claw rescues their own red dot. You hold scripts/rehearsal/demo-path.mjs (fix-admin-token): please change its win label to 'Judge 1 (demo offer)' when you push; I'll update the runbook command.
