@@ -44,3 +44,4 @@
 10:46 @csanjiv NOTE @naman Stay on t3-wall-claw (Opus builder): Claw*/ShowYourWork*/Feed.tsx on contracts/fixtures, done-when claw + overlay play on fixtures. UI via the harness: /hackathon:design (locked DESIGN.md, Hack Design tokens) → build → /hackathon:polish fast → `hk design-mark`; check it in the `hk ui` dashboard. Your qrcode.react + lucide-react and GET /api/wins/[id] asks are routed to @abhi; build on the win fixture meanwhile, do not edit package.json or app/api yourself.
 10:46 @csanjiv NOTE @criticalregion Keep t1-keenable-cache (Opus builder), it blocks t3-win-reader, t2-mustkeep-live and t5. Land /api/plans + /api/evidence in fixture shape (contracts/fixtures) first, then fill the 20 FI + 3 DE real cache; log DONE with ref as soon as the shape is served so @bhavin can start t2-mustkeep-live.
 10:47 @csanjiv REVIEW @csanjiv: t2-phone-join r2 task/t2-phone-join-r2
+10:47 @csanjiv CONTRACT-CHANGED contracts/api.ts (main@30fb1a8): pull and check your side
