@@ -411,3 +411,4 @@
 13:44 @naman AGENT a11y START: components/phone/JoinForm.tsx components/phone/MustKeep.tsx components/phone/GiftHero.tsx components/phone/PackBuy.tsx app/join app/layout.tsx
 13:44 @naman AGENT docs START: docs/SUBMISSION.md docs/ARCHITECTURE.md
 13:44 @naman AGENT security START: read-only scan
+13:44 @naman AGENT live-watch START: checks clawback-theta every ~8 min
