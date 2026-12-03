@@ -546,3 +546,4 @@
 13:54 @naman AGENT perf PUSHED 9df4b8d: preload /api/plans in app/join/page.tsx + Martian Mono preload:false in app/layout.tsx; join price field 1640->1275 ms Fast3G local
 13:54 @csanjiv REVIEW @csanjiv: fix-telekom-typical (unproven gap screen, rejoin as typical DNA, DE button relabelled)
 13:54 @naman AGENT proof FOUND wall show-your-work panel (click a white dot, Keenable quote): "**400** Mbit/s" shows raw markdown asterisks → "400 Mbit/s" (strip ** when storing the verbatim quote; components/wall/ShowYourWork.tsx renders it, source lib/evidence/parse.ts:45 keeps the **)
+13:55 @naman AGENT proof FOUND MOCK CREEM page /pay/<id> (judge sees it on Buy): "â‚¬29.00" mojibake → "€29.00" (served as text/html with no charset on the running :3099 instance; scripts/rehearsal/mock-creem.mjs:97 sets charset but the live response does not, so restart the mock with the fixed header)
