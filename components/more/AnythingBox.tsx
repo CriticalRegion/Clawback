@@ -53,9 +53,11 @@ function Quote({ o }: { o: AnythingOffer }) {
 }
 
 function Chip({ o }: { o: AnythingOffer }) {
-  return o.mode === "LIVE"
+  const live = o.mode === "LIVE"
     ? <span className="inline-block rounded-chip border border-scan px-2 text-scan">LIVE</span>
     : <span className="inline-block rounded-chip border border-line px-2">REPLAY</span>;
+  if (!o.student) return live;
+  return <>{live} <span className="inline-block rounded-chip border border-win px-2 text-win">Student price</span></>;
 }
 
 type State =
@@ -69,6 +71,7 @@ export default function AnythingBox() {
   const [query, setQuery] = useState("");
   const [price, setPrice] = useState("");
   const [period, setPeriod] = useState<Period>("month");
+  const [student, setStudent] = useState(false);
   const [st, setSt] = useState<State>({ s: "idle" });
   const [ph, setPh] = useState(0);
   const qRef = useRef<HTMLInputElement>(null);
@@ -91,7 +94,7 @@ export default function AnythingBox() {
       const r = await fetch("/api/anything", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ query: q, period, ...(you && !Number.isNaN(you) ? { youPayCents: you } : {}) }),
+        body: JSON.stringify({ query: q, period, ...(student ? { student: true } : {}), ...(you && !Number.isNaN(you) ? { youPayCents: you } : {}) }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       if (r.status === 429) return setSt({ s: "error", text: "Too many live searches from this network right now. Try again in a minute.", retry: true });
@@ -137,6 +140,13 @@ export default function AnythingBox() {
               </button>
             ))}
           </div>
+          <button type="button" role="switch" aria-checked={student} onClick={() => setStudent((v) => !v)}
+            className={`mt-3 flex min-h-11 w-full items-center justify-between gap-3 rounded-control border px-4 text-small ${student ? "border-win text-text" : "border-line text-text-2"} ${FOCUS}`}>
+            <span>I&apos;m a student <span className="text-text-3">· Keenable also looks for student prices</span></span>
+            <span aria-hidden="true" className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${student ? "bg-win" : "bg-surface-2"}`}>
+              <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-text transition-all ${student ? "left-[22px]" : "left-0.5"}`} />
+            </span>
+          </button>
           {priceBad && <p id={`${pId}-err`} role="alert" className="mt-2 text-small text-text">Type a price in euros, like 13,99 or 699.</p>}
         </div>
         <button type="submit" disabled={busy || query.trim().length < 2 || priceBad} className={BUTTON}>
@@ -252,7 +262,7 @@ function Result({ data }: { data: AnythingAnswer }) {
     head = (
       <>
         <div className="mt-5 rounded-sheet border border-line bg-surface px-4 py-4">
-          <p className="text-small text-text-2">Lowest price we found today</p>
+          <p className="text-small text-text-2">{best.student ? "Lowest student price we found today" : data.student ? "Lowest price we found today (no student price on these pages)" : "Lowest price we found today"}</p>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
             <span className={`font-figure font-medium text-win ${eur(inYour).length > 6 ? "text-figure-s" : "text-figure"}`}>{eur(inYour)}</span>
             {per && <span className="text-small text-text-2">{per}</span>}
@@ -261,7 +271,7 @@ function Result({ data }: { data: AnythingAnswer }) {
           <p className="mt-2 text-small text-text">
             {data.gapCents ? (
               data.gapPerYearCents ? (
-                <><span className="font-figure font-medium text-win">{eur(data.gapPerYearCents)}</span> a year less than the <span className="font-figure text-you">{eur(you!)}</span>{per ? ` ${per}` : ""} you pay.</>
+                <><span className="font-figure font-medium text-win">{eur(data.gapPerYearCents)}</span> a year less{best.student ? " as a student" : ""} than the <span className="font-figure text-you">{eur(you!)}</span>{per ? ` ${per}` : ""} you pay.</>
               ) : (
                 <><span className="font-figure font-medium text-win">{eur(data.gapCents)}</span> less than the <span className="font-figure text-you">{eur(you!)}</span> you paid.</>
               )

@@ -6,6 +6,7 @@ const PAGES: Record<string, { title: string; text: string }> = {
   "https://shop-c.example/dyson-v15": { title: "Dyson V15 Detect Absolute (mock)", text: "Dyson V15 Detect Absolute\nHinta nyt 549,00 €\nToimitus 0 €" },
   "https://shop-d.example/v15": { title: "Dyson V15 (mock)", text: "Dyson V15 Detect – our price €599.90, free delivery." },
   "https://shop-e.example/spotify": { title: "Spotify Premium (mock)", text: "Spotify Premium Individual 11,99 €/kk\nSpotify Premium Duo 15,99 €/kk" },
+  "https://shop-i.example/spotify-student": { title: "Spotify Premium Student (mock)", text: "Spotify Premium Student 6,99 €/kk opiskelijoille, kun opiskelet hyväksytyssä oppilaitoksessa." },
   "https://shop-f.example/gym": { title: "Gym membership Helsinki (mock)", text: "Gym membership Helsinki: ask at the desk for this season's offer." },
   "https://shop-g.example/slowpoke": { title: "Slowpoke streaming (mock)", text: "Slowpoke streaming costs 4,99 €/kk." },
   "https://shop-h.example/slowpoke": { title: "Slowpoke (mock)", text: "Slowpoke Plus 6,49 €/kk" },
