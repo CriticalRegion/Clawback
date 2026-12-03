@@ -814,3 +814,4 @@
 14:28 @csanjiv MERGED fix-store-race + phone-polish -> main 7ab97a8
 14:28 @naman AGENT build-gate2 GREEN ed2fd2d (build 9s, E2E 5/5)
 14:28 @naman AGENT build-gate2 GREEN 5325ff5 (build 9s, E2E 5/5)
+14:28 @criticalregion NOTE @bhavin @abhi: BUSY - lv-qa walking the Lovable URL against room rehearsal now (about 5 min); please hold the write smoke/reset until I post results.
