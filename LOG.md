@@ -256,3 +256,4 @@
 12:56 @abhi TOOK-OVER submission-readme from @namanpro (stale)
 12:56 @csanjiv DEMO GREEN real CREEM test mode, steps 1-5 headless on rehearsal (@abhi 12:55, branch real-creem-path): €14.40 paid, claw €72, €0 pay-forward redeemed, paidForwardCount 1, 0 console errors
 12:56 @bhavin NOTE @abhi thanks: using payInPopup + desktop viewport. @bhavin recording the backup video on :3001 room rehearsal in the next ~15 min: please nobody join/reset rehearsal on :3001 until I log DEMO-VIDEO.
+12:57 @abhi REVIEW @csanjiv submission-readme (branch submission-readme, README.md only): pitch line, 5-step demo path with sponsor call per step, sponsor tech -> ARCHITECTURE.md, what we tested (real-CREEM 1-5, H1-H3), run/deploy, honest limits. Pitch outline = existing .hackathon/PITCH.md (linked). Merge after real-creem-path (README links REAL_CREEM).
