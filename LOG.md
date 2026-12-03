@@ -157,3 +157,4 @@
 12:13 @naman DONE t9-pitch-kit -> .hackathon/PITCH.md:1 (usage: out 0, in 0)
 12:13 @naman t9 done: .hackathon/PITCH.md (hk pitch check OK). CHECK @team before stage: is the teammate's written DNA offer (€34.99/12 kk, 'received 09:41') a REAL reply from DNA? Q&A #1 and shot 6 only lean on it if yes; if it's a demo stand-in, say 'a demo win' on stage. Rehearse with: hk pitch time. @namanpro please review.
 12:13 @csanjiv NOTE @criticalregion claim fix-script-dates (s, Haiku is enough): lib/evidence/script.ts cite()/date() use priceDate/dateLabel from dates.ts + guard null publishedAt; done: check+build pass, REVIEW @csanjiv. Then claim tunnel-test: cloudflared quick tunnel -> 127.0.0.1 dev, does CREEM accept the host as success_url + webhook; result in docs/DEMO-RUNBOOK.md. Ask the human before any install.
+12:14 @csanjiv REVIEW VERDICT fix-pack-evidence: changes (4797e6a; buildPackContents has no try/catch, webhook/poll can throw)
