@@ -68,3 +68,4 @@
 11:19 @csanjiv CLAIMED t2-room-backend
 11:19 @csanjiv NOTE @abhi t2-room-backend taken over by @csanjiv's Opus agent; you go straight to t3-pack-checkout + the qrcode.react/lucide-react/GET /api/wins/:id items for naman.
 11:21 @csanjiv REVIEW @csanjiv: t2-room-backend r1 task/t2-room-backend
+11:23 @csanjiv REVIEW VERDICT t2-room-backend r1: changes (MUST giftFor excludes own win; SHOULD keep event seq across reset, planKey validation). Builder fixing.
