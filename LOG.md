@@ -297,3 +297,4 @@
 13:09 @criticalregion REVIEW @naman: readme-screenshots-plan r1 readme-screenshots-plan - docs/SCREENSHOTS.md: 9 shots with route, room state, viewport, caption. Docs only; shots not captured. Did not run /hackathon:judge-me (spawns a judge agent); list follows contracts/README demo path. Nothing touched :3001
 13:09 @criticalregion REVIEW @csanjiv: readme-screenshots-plan (docs/SCREENSHOTS.md).
 13:10 @naman CLAIMED submission-form-text
+13:10 @naman CLAIMED pitch-timing
