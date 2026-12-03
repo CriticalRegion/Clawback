@@ -8,7 +8,7 @@ import type { Store } from "@/contracts/api";
 import type {
   Dot, Gift, OperatorId, Participant, PayForward, PlanKey, PlanOption, PriceSource, ProofPack, RoomEvent, RoomState, Win,
 } from "@/contracts/types";
-import { computeGap, getSources, listPlans } from "@/lib/evidence";
+import { computeGap, getSources, isFresh, listPlans } from "@/lib/evidence";
 
 /** Rooms that exist. `demo` is the stage; `rehearsal` is for tests. Anything else is a 404 at the route. */
 export const ROOM_IDS = ["demo", "rehearsal"] as const;
@@ -54,15 +54,20 @@ function room(roomId: string): RoomData {
 
 const evId = (n: number) => `ev_${String(n).padStart(4, "0")}`;
 
-/** "dna.fi · 3 Dec" (year added when not this year); undated pages say so. */
-function webDotLabel(s: PriceSource): string {
-  if (!s.publishedAt) return `${s.host} · date not stated`;
-  const d = new Date(s.publishedAt);
+/** "3 Dec" (year added when not this year). */
+function shortDate(iso: string): string {
+  const d = new Date(iso);
   const sameYear = d.getUTCFullYear() === new Date().getUTCFullYear();
-  const date = d.toLocaleDateString("en-GB", {
+  return d.toLocaleDateString("en-GB", {
     day: "numeric", month: "short", ...(sameYear ? {} : { year: "numeric" }), timeZone: "Europe/Helsinki",
   });
-  return `${s.host} · ${date}`;
+}
+
+/** "dna.fi · 3 Dec"; a page older than the proof window shows both its date and when we read it. */
+function webDotLabel(s: PriceSource): string {
+  if (!s.publishedAt) return `${s.host} · date not stated`;
+  if (isFresh(s)) return `${s.host} · ${shortDate(s.publishedAt)}`;
+  return `${s.host} · dated ${shortDate(s.publishedAt)}, read ${shortDate(s.fetchedAt)}`;
 }
 
 async function findPlan(planKey: PlanKey): Promise<PlanOption | null> {
