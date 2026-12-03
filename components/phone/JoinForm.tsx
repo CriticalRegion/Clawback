@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ApiError, EvidenceResponse, JoinRequest, JoinResponse, PlansResponse } from "@/contracts/api";
 import type { Participant, PlanOption, PriceSource } from "@/contracts/types";
+import type { ReplayJoinRequest } from "@/app/api/join/types";
 import { HonestyTag, OPERATOR_NAMES, planOperator, quotedFigure } from "@/components/phone/GapCard";
 
 type PlansState = { status: "loading" } | { status: "error" } | { status: "ok"; plans: PlanOption[] };
@@ -26,7 +27,7 @@ const READOUT_MS = 600;
 /** Never let the (cached, normally instant) evidence read hold up the redirect. */
 const EVIDENCE_WAIT_MS = 1500;
 
-type Mode = "check" | "FI" | "DE";
+type Mode = "check" | "FI" | "DE" | "saved";
 
 /** The plan a join request is about: the picked plan, or the typical plan of that country. */
 function requestPlanKey(body: JoinRequest, plans: PlansState): string | null {
@@ -156,6 +157,7 @@ export default function JoinForm({ roomId }: { roomId: string }) {
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [failedOperator, setFailedOperator] = useState("the operator");
   const last = useRef<{ body: JoinRequest; mode: Mode } | null>(null);
+  const lastTry = useRef<Mode>("check");
 
   const loadPlans = useCallback(() => {
     setPlans({ status: "loading" });
@@ -173,17 +175,25 @@ export default function JoinForm({ roomId }: { roomId: string }) {
 
   useEffect(loadPlans, [loadPlans]);
 
-  async function join(body: JoinRequest, mode: Mode) {
-    last.current = { body, mode };
-    setBusy(mode);
+  /** replay = "Use saved prices": the join API reads the cache only, no live fetch. */
+  async function join(body: JoinRequest, mode: Mode, replay = false) {
+    last.current = { body, mode: replay ? lastTry.current : mode };
+    if (!replay) lastTry.current = mode;
+    setBusy(replay ? "saved" : mode);
     setFailed(false);
     setFound(null);
     try {
-      const r = await fetch(`/api/rooms/${encodeURIComponent(roomId)}/join`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(body),
-      });
+      const r = replay
+        ? await fetch("/api/join", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ ...body, roomId, replay: true } satisfies ReplayJoinRequest),
+          })
+        : await fetch(`/api/rooms/${encodeURIComponent(roomId)}/join`, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(body),
+          });
       if (!r.ok) {
         const e = (await r.json().catch(() => null)) as ApiError | null;
         throw new Error(e?.error ?? String(r.status));
@@ -209,8 +219,8 @@ export default function JoinForm({ roomId }: { roomId: string }) {
     }
   }
 
-  function again() {
-    if (last.current) void join(last.current.body, last.current.mode);
+  function again(replay = false) {
+    if (last.current) void join(last.current.body, last.current.mode, replay);
   }
 
   const cents = parseCents(price);
@@ -309,11 +319,18 @@ export default function JoinForm({ roomId }: { roomId: string }) {
           </button>
           <button
             type="button"
-            onClick={() => again()}
+            onClick={() => again(true)}
             className="mt-2 flex min-h-14 w-full items-center justify-center rounded-control border border-line px-4 text-body font-medium text-text"
           >
             Use saved prices
           </button>
+        </div>
+      )}
+
+      {busy === "saved" && (
+        <div className="mt-6">
+          <p className="text-small text-text">Reading the saved prices</p>
+          <Progress found={found} />
         </div>
       )}
 
